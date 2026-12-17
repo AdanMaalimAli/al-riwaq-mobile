@@ -29,6 +29,27 @@ android {
         versionName = flutter.versionName
     }
 
+    // One flavor per environment. Each installs as its own app, so dev, staging
+    // and prod can sit side by side on one phone. Pair each with its env file:
+    // flutter run --flavor dev --dart-define-from-file=config/dev.json
+    flavorDimensions += "env"
+    productFlavors {
+        create("dev") {
+            dimension = "env"
+            applicationIdSuffix = ".dev"
+            manifestPlaceholders["appLabel"] = "الرواق Dev"
+        }
+        create("staging") {
+            dimension = "env"
+            applicationIdSuffix = ".staging"
+            manifestPlaceholders["appLabel"] = "الرواق Staging"
+        }
+        create("prod") {
+            dimension = "env"
+            manifestPlaceholders["appLabel"] = "الرواق"
+        }
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.

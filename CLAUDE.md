@@ -8,7 +8,7 @@ Owner of the project: Adan (Garissa, Kenya). Prefers decisive output, minimal an
 
 - Flutter 3.50.3 stable, Dart 3.14, Windows 11, Android emulator `Pixel_8` (API 36).
 - `android/app/build.gradle.kts` uses `ndkVersion = "30.0.16248370"` (NDK 28.2 auto-install fails on this machine).
-- Android label is `الرواق` (`android/app/src/main/AndroidManifest.xml`). Project name `al_riwaq`, org `com.alriwaq`.
+- Android label is set per flavor in `android/app/build.gradle.kts` (`appLabel` placeholder). Project name `al_riwaq`, org `com.alriwaq`.
 - Done: theme (`lib/core/theme`), router with 5 tutor tabs (`lib/core/router`, `lib/core/widgets/main_shell.dart`), placeholder screens.
 - Not yet on GitHub. Commit locally with clear messages.
 
@@ -16,12 +16,28 @@ Owner of the project: Adan (Garissa, Kenya). Prefers decisive output, minimal an
 
 ```powershell
 flutter emulators --launch Pixel_8
-flutter run                      # press r = hot reload, R = hot restart
+flutter run --flavor dev --dart-define-from-file=config/dev.json          # daily work; r = hot reload, R = hot restart
+flutter run --flavor staging --dart-define-from-file=config/staging.json
+flutter run --flavor prod --dart-define-from-file=config/prod.json --release
+flutter build appbundle --flavor prod --dart-define-from-file=config/prod.json
 flutter pub get
 flutter analyze                  # must be clean before finishing a task
 flutter test
 dart run build_runner build --delete-conflicting-outputs   # after editing freezed/json models
 ```
+
+## Flavors and config
+
+| Flavor | Android app id | Launcher label | Env file |
+|---|---|---|---|
+| dev | `com.alriwaq.al_riwaq.dev` | الرواق Dev | `config/dev.json` |
+| staging | `com.alriwaq.al_riwaq.staging` | الرواق Staging | `config/staging.json` |
+| prod | `com.alriwaq.al_riwaq` | الرواق | `config/prod.json` |
+
+- `--flavor` and the env file must match; `AppConfig.fromEnvironment()` (`lib/core/config/app_config.dart`) throws at startup otherwise. Read config through `appConfigProvider`.
+- Env files are compiled into the app: no secrets in them. Keys: `APP_ENV`, `API_BASE_URL`, `USE_MOCK_DATA`.
+- Staging/prod `API_BASE_URL` are placeholders until the API is deployed. Dev points at `10.0.2.2:3000` (the host machine from the Android emulator).
+- iOS flavors (Xcode schemes) not set up yet; needs a Mac.
 
 ## Stack
 
