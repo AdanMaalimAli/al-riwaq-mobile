@@ -6,6 +6,7 @@ analyzer:
     - build/**
     - "**/*.g.dart"
     - "**/*.freezed.dart"
+    - lib/l10n/gen/**
     - android/**
     - ios/**
     - web/**

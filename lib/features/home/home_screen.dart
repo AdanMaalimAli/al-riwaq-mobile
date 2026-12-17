@@ -1,4 +1,5 @@
 import 'package:al_riwaq/core/widgets/placeholder_view.dart';
+import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -7,10 +8,10 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Assalamu alaikum')),
-      body: const PlaceholderView(
+      appBar: AppBar(title: Text(context.l10n.homeGreeting)),
+      body: PlaceholderView(
         icon: Icons.home_outlined,
-        label: "Today's classes will appear here",
+        label: context.l10n.homeEmpty,
       ),
     );
   }

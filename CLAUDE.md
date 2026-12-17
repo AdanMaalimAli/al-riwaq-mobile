@@ -99,7 +99,15 @@ Palette (`lib/core/theme/app_colors.dart`):
 | success / successBg | #16A06A / #E3F3EA | present, active |
 | danger / dangerBg | #D8483A / #FBE5E2 | absent, failed |
 
-Rules: cards = white, 1px border, radius 14; buttons radius 12, height 48; touch targets ≥ 44px; 16px screen padding; Inter; no gradients, shadows or emoji; icons are outline style. UI copy in English for now; the app must render RTL correctly (Arabic names, surah names). Arabic/Somali/Swahili localisation comes later via `flutter_localizations`.
+Rules: cards = white, 1px border, radius 14; buttons radius 12, height 48; touch targets ≥ 44px; 16px screen padding; Inter; no gradients, shadows or emoji; icons are outline style. The app must render RTL correctly (Arabic names, surah names).
+
+## Localization
+
+- Every user-facing string lives in `lib/l10n/arb/app_en.arb` (template, with `@key` descriptions) and `app_ar.arb`. No string literals in widgets; use `context.l10n.key` (`import 'package:al_riwaq/l10n/l10n.dart'`).
+- Classes are generated into `lib/l10n/gen/` by `flutter gen-l10n` (also runs on `flutter pub get` / `flutter run`). Generated files are committed.
+- `test/l10n_test.dart` fails if `app_ar.arb` is missing a key or has extra ones.
+- Debug builds have an "Arabic / RTL (debug)" switch at the bottom of More. It forces the Arabic locale (RTL) through `debugLocaleProvider`; release builds compile it out and follow the device language.
+- Arabic copy is a first draft: have a native speaker review it before release. Somali/Swahili come later (add `app_so.arb`, `app_sw.arb`).
 
 Reference screens (design canvas): https://claude.ai/artifact/3E3k6WjPRqNQvYDzegMDpy — see `docs/screens.md` for the specs in text.
 

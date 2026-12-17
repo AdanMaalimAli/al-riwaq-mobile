@@ -1,6 +1,8 @@
 import 'package:al_riwaq/core/config/app_config.dart';
 import 'package:al_riwaq/core/router/app_router.dart';
 import 'package:al_riwaq/core/theme/app_theme.dart';
+import 'package:al_riwaq/l10n/debug_locale.dart';
+import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,16 +17,20 @@ void main() {
   );
 }
 
-class AlRiwaqApp extends StatelessWidget {
+class AlRiwaqApp extends ConsumerWidget {
   const new({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp.router(
-      title: 'الرواق',
+      onGenerateTitle: (context) => context.l10n.appTitle,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       routerConfig: appRouter,
+      // Arabic switches Directionality to RTL automatically.
+      locale: ref.watch(debugLocaleProvider),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
     );
   }
 }

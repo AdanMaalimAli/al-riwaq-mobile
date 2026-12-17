@@ -1,0 +1,44 @@
+{
+  "@@locale": "en",
+  "appTitle": "Al-Riwaq",
+  "@appTitle": {"description": "App name shown in the task switcher."},
+
+  "tabHome": "Home",
+  "@tabHome": {"description": "Bottom tab label."},
+  "tabSchedule": "Schedule",
+  "@tabSchedule": {"description": "Bottom tab label."},
+  "tabStudents": "Students",
+  "@tabStudents": {"description": "Bottom tab label."},
+  "tabChats": "Chats",
+  "@tabChats": {"description": "Bottom tab label."},
+  "tabMore": "More",
+  "@tabMore": {"description": "Bottom tab label."},
+
+  "homeGreeting": "Assalamu alaikum",
+  "@homeGreeting": {"description": "Islamic greeting at the top of Home."},
+  "homeEmpty": "Today's classes will appear here",
+  "@homeEmpty": {"description": "Placeholder on Home before data exists."},
+
+  "scheduleTitle": "Schedule",
+  "@scheduleTitle": {"description": "Schedule screen title."},
+  "scheduleEmpty": "Your timetable will appear here",
+  "@scheduleEmpty": {"description": "Placeholder on Schedule."},
+
+  "studentsTitle": "My students",
+  "@studentsTitle": {"description": "Students screen title."},
+  "studentsEmpty": "Students in your classes will appear here",
+  "@studentsEmpty": {"description": "Placeholder on Students."},
+
+  "chatsTitle": "Chats",
+  "@chatsTitle": {"description": "Chats screen title."},
+  "chatsEmpty": "Conversations will appear here",
+  "@chatsEmpty": {"description": "Placeholder on Chats."},
+
+  "moreTitle": "More",
+  "@moreTitle": {"description": "More screen title."},
+  "moreEmpty": "Profile, library and settings",
+  "@moreEmpty": {"description": "Placeholder on More."},
+
+  "debugArabicSwitch": "Arabic / RTL (debug)",
+  "@debugArabicSwitch": {"description": "Debug-only switch that forces the Arabic locale. Never shown in release builds."}
+}
