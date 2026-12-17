@@ -1,0 +1,161 @@
+# Al-Riwaq (الرواق) — Flutter mobile app
+
+Multi-tenant SaaS for independent Islamic tutors. Each academy is a **Markaz**. This repo is the **Flutter mobile app**. Web app and API come later; for now the app runs on **mock data** shaped exactly like the planned database and API, so the real backend drops in without touching screens.
+
+Owner of the project: Adan (Garissa, Kenya). Prefers decisive output, minimal and functional UI, no decorative or explanatory clutter.
+
+## Current state (Dec 2026)
+
+- Flutter 3.50.3 stable, Dart 3.14, Windows 11, Android emulator `Pixel_8` (API 36).
+- `android/app/build.gradle.kts` uses `ndkVersion = "30.0.16248370"` (NDK 28.2 auto-install fails on this machine).
+- Android label is `الرواق` (`android/app/src/main/AndroidManifest.xml`). Project name `al_riwaq`, org `com.alriwaq`.
+- Done: theme (`lib/core/theme`), router with 5 tutor tabs (`lib/core/router`, `lib/core/widgets/main_shell.dart`), placeholder screens.
+- Not yet on GitHub. Commit locally with clear messages.
+
+## Commands
+
+```powershell
+flutter emulators --launch Pixel_8
+flutter run                      # press r = hot reload, R = hot restart
+flutter pub get
+flutter analyze                  # must be clean before finishing a task
+flutter test
+dart run build_runner build --delete-conflicting-outputs   # after editing freezed/json models
+```
+
+## Stack
+
+| Concern | Choice |
+|---|---|
+| State | `flutter_riverpod` (providers, `AsyncNotifier` for screens that load data) |
+| Routing | `go_router`, `StatefulShellRoute.indexedStack` for bottom tabs |
+| Models | `freezed` + `json_serializable` (add when first model is written) |
+| HTTP (later) | `dio` with a Clerk bearer token interceptor |
+| Auth (later) | Clerk. `clerk_flutter` is a community beta: keep every Clerk call inside one `AuthRepository` so it can be swapped |
+| Storage (later) | `flutter_secure_storage` for tokens |
+| Push (later) | Firebase Cloud Messaging only (`firebase_messaging`); no other Firebase products |
+| Realtime (later) | `socket_io_client` against the API's Socket.IO |
+| Font | Inter via `google_fonts` |
+
+Backend (separate repo, later): Node + Express + TypeScript, Prisma, PostgreSQL (Neon), Clerk, Socket.IO, Cloudflare R2 for files. REST under `/api/v1`.
+
+## Folder structure (feature-first)
+
+```
+lib/
+  main.dart
+  core/
+    theme/        app_colors.dart, app_theme.dart
+    router/       app_router.dart
+    widgets/      shared widgets (MainShell, StatusChip, EmptyState…)
+    data/         api client, mock clock, shared providers
+  features/<area>/
+    data/         models, repository interface + mock implementation
+    providers/    Riverpod providers / notifiers
+    ui/           screens and feature widgets
+```
+
+Rules:
+- Screens never build data themselves. Screen → provider → repository.
+- Every repository is an abstract class with a `Mock…Repository` now and an `Api…Repository` later. Swap with one provider override.
+- Models mirror the Prisma models in `docs/schema.prisma` (same field names, camelCase). Ids are strings.
+- Dates: store/transport UTC ISO strings; display in the Markaz timezone (default `Africa/Nairobi`).
+- Money: integer minor units + ISO currency code.
+- Qur'an references: `surah` 1–114 and `ayahFrom`/`ayahTo` as ints; render names from a local surah list.
+- No business logic or permission decisions in widgets. The API is the source of truth for permissions; the app only hides what a role cannot use.
+
+## Design system
+
+Palette (`lib/core/theme/app_colors.dart`):
+
+| Token | Hex | Use |
+|---|---|---|
+| emerald | #064E3B | primary, buttons, active tab, highlighted cards |
+| emeraldLight | #075B46 | secondary surfaces on dark green |
+| deepGreen | #032F27 | dark headers, sign-in background |
+| gold | #D6AD58 | accent CTA (e.g. "Start class" on emerald) |
+| goldLight | #F3E5C3 | tab indicator, soft highlights |
+| background | #F7F5EF | scaffold |
+| surface | #FFFFFF | cards |
+| border | #E8E5DC | card and input borders |
+| text | #1B2924 | body |
+| textSecondary | #5F6B64 | secondary text (use this, not #77827B, which fails contrast) |
+| success / successBg | #16A06A / #E3F3EA | present, active |
+| danger / dangerBg | #D8483A / #FBE5E2 | absent, failed |
+
+Rules: cards = white, 1px border, radius 14; buttons radius 12, height 48; touch targets ≥ 44px; 16px screen padding; Inter; no gradients, shadows or emoji; icons are outline style. UI copy in English for now; the app must render RTL correctly (Arabic names, surah names). Arabic/Somali/Swahili localisation comes later via `flutter_localizations`.
+
+Reference screens (design canvas): https://claude.ai/artifact/3E3k6WjPRqNQvYDzegMDpy — see `docs/screens.md` for the specs in text.
+
+## Roles
+
+| Role | Scope | Mobile app |
+|---|---|---|
+| Platform admin | Whole platform | Web only |
+| Owner | Creates the Markaz and everything in it: courses, classes, schedules, invites tutors/students/parents, assigns one tutor per class, billing, reports. Can teach by assigning themselves | Owner dashboard + teaching tools (phase 2) |
+| Tutor | Only classes assigned to them: start/end class, attendance, assessments, Hifz log, homework, chats with those students. Cannot create courses/classes, invite, or see billing | **Building now** |
+| Student | Own classes, progress, homework, library, chat with tutor | Phase 3 |
+| Parent | Linked children's schedule, attendance, progress, shared assessments; chat with tutor. Students and parents are never charged | Phase 3 |
+
+A user can have different roles in different Markaz (one account, many `Membership` rows). Active Markaz comes from the Clerk token's org id.
+
+## Domain glossary
+
+- **Markaz** — one academy (tenant). `Markaz.id` = Clerk organization id.
+- **Course** — subject the owner offers (e.g. Tajweed Level 2). Categories: HIFZ, TAJWEED, ARABIC, QAIDA, FIQH, AQIDAH, SEERAH, OTHER.
+- **ClassGroup** — one teaching group of a course ("Group A") with exactly one assigned tutor and enrolled students. "My classes" for a tutor = ClassGroups where `tutorId` = me.
+- **ScheduleRule** — weekly slot (weekday 0=Sun…6=Sat, `startTime` "16:30" in Markaz timezone, `durationMin`).
+- **ClassSession** — one dated occurrence generated from a rule. Status: SCHEDULED, LIVE, DONE, CANCELLED. `tutorId` may differ when substituting.
+- **Attendance** — one row per student per session: PRESENT, ABSENT, LATE, EXCUSED.
+- **Assessment** — type RECITATION, MEMORISATION, WRITTEN, ORAL; optional surah/ayah range; grade EXCELLENT, GOOD, NEEDS_WORK; criterion scores 1–5 (tajweed, makharij, fluency, accuracy); `sharedWithParent`.
+- **HifzRecord** — daily memorisation log line. Type NEW (sabaq), RECENT_REVISION (sabqi), OLD_REVISION (manzil); surah, ayah range, mistakes, quality.
+- **StudentProgress** — cached summary per student per course (percent, current surah/ayah, juz completed, attendance rate).
+
+Full schema: `docs/schema.prisma` (38 tables, validated). System and database design doc: https://claude.ai/artifact/UjfsFCwk2VNJe7LNz88u4B
+
+## Planned API (mock repositories must match these shapes)
+
+| Module | Endpoints |
+|---|---|
+| me | `GET /me` → user, memberships, active Markaz, role |
+| classes | `GET /classes?mine=true`, `GET /classes/:id` |
+| sessions | `GET /sessions?from&to`, `POST /sessions/:id/start`, `POST /sessions/:id/end` |
+| attendance | `GET /sessions/:id/attendance`, `PUT /sessions/:id/attendance` (bulk upsert) |
+| students | `GET /students` (tutor: only in own classes), `GET /students/:id`, `GET /students/:id/progress`, `POST /students/:id/hifz` |
+| assessments | `GET/POST /assessments`, `GET/PATCH /assessments/:id` |
+| homework | `GET/POST /homework`, `PATCH /submissions/:id` |
+| chats | `GET/POST /conversations`, `GET/POST /conversations/:id/messages`, `POST /conversations/:id/read` |
+| notifications | `GET /notifications`, `POST /notifications/read`, `POST /devices` |
+
+Lists return `{ items, nextCursor }`; errors return `{ error: { code, message } }`.
+
+## Tutor app — build order
+
+1. ✅ Theme, router, 5 tabs (Home, Schedule, Students, Chats, More)
+2. Mock data layer: models (User, ClassGroup, ClassSession, Enrollment, Attendance) + mock repositories with realistic sample data (Markaz "Al-Noor Islamic Academy", tutor "Ahmed Hassan", students Yusuf Ali, Maryam Abdi, Ibrahim Noor, Hafsa Omar, Zakaria Hussein, Aisha Mohamed…)
+3. Home: greeting, next-class card (Start class / Attendance), today stats, today's schedule, quick actions
+4. Schedule: week strip day picker, day's sessions, highlight next session
+5. Class detail → Start class (status LIVE) → End class
+6. Attendance: per-student Present/Absent/Late, counts, mark all present, save
+7. Students list (search, course filter) → Student profile (progress, attendance rate, recent assessments, parent)
+8. New assessment (student, type, surah/ayah, criterion ratings 1–5, grade, notes, share with parent)
+9. Hifz log entry
+10. Chats list + conversation (mock, then Socket.IO)
+11. More: profile, library, notifications, settings, help, sign out
+12. Sign in (Clerk) — after backend exists
+
+## Open decisions (don't assume; ask Adan)
+
+- Payment provider for Markaz subscriptions (Paystack / Flutterwave / Stripe; M-Pesa matters)
+- One tutor per class (current) or allow two
+- Owner on mobile: everything, or dashboard + teaching with setup on web
+- Live class: external meeting link (current) or built-in video (LiveKit/Agora)
+- Under-13 chat restrictions (needs date of birth on User)
+- Launch languages: English, Arabic, Somali, Swahili
+
+## Working agreements
+
+- Run `flutter analyze` and fix every issue before saying a task is done.
+- Small, reviewable steps; one feature per commit.
+- Explain new Flutter concepts briefly when introducing them (Adan is new to Flutter, strong in React/Node/SQL).
+- Don't add packages without saying why.

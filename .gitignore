@@ -1,0 +1,60 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.log
+.history
+.atom/
+.build/
+.buildlog/
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ / Android Studio (project settings are per machine)
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# VS Code: share launch/tasks if you add them, ignore the rest
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+
+# Flutter / Dart / pub
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/build/
+/coverage/
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.widget_preview/
+
+# Code generation is committed (freezed/json_serializable output stays in git
+# so the app builds without running build_runner first).
+
+# Android build output and caches (see also android/.gitignore)
+/android/app/debug
+/android/app/profile
+/android/app/release
+/android/.kotlin/
+/android/app/.cxx/
+
+# Symbolication / obfuscation
+app.*.symbols
+app.*.map.json
+
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+key.properties

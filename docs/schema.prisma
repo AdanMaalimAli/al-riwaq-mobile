@@ -1,0 +1,885 @@
+// Noor Academy — full schema (PostgreSQL + Prisma)
+// Roles: platform admin (flag on User), then per Markaz: OWNER, TUTOR, STUDENT, PARENT.
+// Students and parents are never charged; only the Markaz pays a subscription.
+// Tenant = Markaz = Clerk Organization. Every tenant table carries markazId.
+// Ids: Clerk ids for User and Markaz, cuid() for everything else.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  // Prisma 7+: DATABASE_URL goes in prisma.config.ts.
+  // On Prisma 6, add here: url = env("DATABASE_URL")
+}
+
+// ═══ Enums ═══════════════════════════════════════════════
+
+enum MarkazStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+}
+
+enum MemberRole {
+  OWNER // creates and runs the Markaz; can also teach
+  TUTOR // teaches only the classes the owner assigns
+  STUDENT
+  PARENT
+}
+
+enum InvitationStatus {
+  PENDING
+  ACCEPTED
+  REVOKED
+  EXPIRED
+}
+
+enum BillingInterval {
+  MONTHLY
+  ANNUAL
+}
+
+enum SubscriptionStatus {
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  CANCELLED
+}
+
+enum InvoiceStatus {
+  DRAFT
+  OPEN
+  PAID
+  FAILED
+  REFUNDED
+  VOID
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  REFUNDED
+}
+
+enum CourseCategory {
+  HIFZ
+  TAJWEED
+  ARABIC
+  QAIDA
+  FIQH
+  AQIDAH
+  SEERAH
+  OTHER
+}
+
+enum ClassMode {
+  ONLINE
+  IN_PERSON
+}
+
+enum ClassStatus {
+  SCHEDULED
+  LIVE
+  DONE
+  CANCELLED
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+  EXCUSED
+}
+
+enum AssessmentType {
+  RECITATION
+  MEMORISATION
+  WRITTEN
+  ORAL
+}
+
+enum Grade {
+  EXCELLENT
+  GOOD
+  NEEDS_WORK
+}
+
+enum HifzType {
+  NEW // sabaq
+  RECENT_REVISION // sabqi
+  OLD_REVISION // manzil
+}
+
+enum SubmissionStatus {
+  SUBMITTED
+  REVIEWED
+  RETURNED
+}
+
+enum ConversationType {
+  DIRECT
+  GROUP
+  CLASS
+}
+
+enum LibraryItemType {
+  PDF
+  AUDIO
+  VIDEO
+  IMAGE
+  LINK
+}
+
+enum Visibility {
+  MARKAZ // everyone in the Markaz
+  COURSES // only the linked courses
+}
+
+enum DevicePlatform {
+  ANDROID
+  IOS
+  WEB
+}
+
+
+
+enum TicketStatus {
+  OPEN
+  PENDING
+  RESOLVED
+  CLOSED
+}
+
+enum TicketPriority {
+  LOW
+  NORMAL
+  HIGH
+}
+
+// ═══ Identity & tenancy (synced from Clerk webhooks) ═════
+
+model User {
+  id            String   @id // Clerk user id
+  email         String   @unique
+  firstName     String?
+  lastName      String?
+  phone         String?
+  imageUrl      String?
+  locale        String   @default("en")
+  platformAdmin Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  deletedAt     DateTime?
+
+  memberships         Membership[]
+  invitationsSent     Invitation[]             @relation("InvitedBy")
+  childLinks          Guardian[]               @relation("ParentLinks")
+  parentLinks         Guardian[]               @relation("StudentLinks")
+  classesTaught       ClassGroup[]
+  enrollments         Enrollment[]
+  taughtSessions      ClassSession[]
+  attendance          Attendance[]             @relation("AttendanceStudent")
+  attendanceMarked    Attendance[]             @relation("AttendanceMarkedBy")
+  assessmentsTaken    Assessment[]             @relation("AssessmentStudent")
+  assessmentsGiven    Assessment[]             @relation("AssessmentTutor")
+  hifzRecords         HifzRecord[]             @relation("HifzStudent")
+  hifzRecorded        HifzRecord[]             @relation("HifzTutor")
+  progress            StudentProgress[]
+  homeworkSet         Homework[]
+  submissions         HomeworkSubmission[]
+  conversationMembers ConversationMember[]
+  messages            Message[]
+  libraryUploads      LibraryItem[]
+  whiteboards         WhiteboardBoard[]
+  notifications       Notification[]
+  devices             DeviceToken[]
+  notificationPrefs   NotificationPreference[]
+  tickets             SupportTicket[]
+  ticketMessages      TicketMessage[]
+  auditLogs           AuditLog[]
+}
+
+model Markaz {
+  id          String       @id // Clerk organization id
+  name        String
+  slug        String       @unique
+  logoUrl     String?
+  description String?
+  country     String? // ISO 3166-1 alpha-2, e.g. KE
+  timezone    String       @default("Africa/Nairobi")
+  currency    String       @default("KES") // ISO 4217, for student fees
+  status      MarkazStatus @default(PENDING)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  memberships      Membership[]
+  invitations      Invitation[]
+  guardians        Guardian[]
+  subscription     Subscription?
+  paymentMethods   PaymentMethod[]
+  platformInvoices PlatformInvoice[]
+  courses          Course[]
+  classGroups      ClassGroup[]
+  enrollments      Enrollment[]
+  scheduleRules    ScheduleRule[]
+  sessions         ClassSession[]
+  attendance       Attendance[]
+  assessments      Assessment[]
+  hifzRecords      HifzRecord[]
+  progress         StudentProgress[]
+  homework         Homework[]
+  conversations    Conversation[]
+  libraryItems     LibraryItem[]
+  whiteboards      WhiteboardBoard[]
+  notifications    Notification[]
+  tickets          SupportTicket[]
+  auditLogs        AuditLog[]
+}
+
+model Membership {
+  id        String     @id @default(cuid())
+  markazId  String
+  userId    String
+  role      MemberRole
+  active    Boolean    @default(true)
+  joinedAt  DateTime   @default(now())
+
+  markaz Markaz @relation(fields: [markazId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([markazId, userId])
+  @@index([markazId, role])
+}
+
+model Invitation {
+  id          String           @id @default(cuid())
+  markazId    String
+  email       String?
+  phone       String?
+  role        MemberRole
+  clerkInviteId String?        @unique
+  studentId   String? // set when inviting a parent for a known student
+  status      InvitationStatus @default(PENDING)
+  invitedById String
+  expiresAt   DateTime
+  createdAt   DateTime         @default(now())
+
+  markaz    Markaz @relation(fields: [markazId], references: [id], onDelete: Cascade)
+  invitedBy User   @relation("InvitedBy", fields: [invitedById], references: [id])
+
+  @@index([markazId, status])
+}
+
+model Guardian {
+  id        String   @id @default(cuid())
+  markazId  String
+  parentId  String
+  studentId String
+  relation  String? // father, mother, guardian
+  createdAt DateTime @default(now())
+
+  markaz  Markaz @relation(fields: [markazId], references: [id], onDelete: Cascade)
+  parent  User   @relation("ParentLinks", fields: [parentId], references: [id], onDelete: Cascade)
+  student User   @relation("StudentLinks", fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([markazId, parentId, studentId])
+  @@index([markazId, studentId])
+}
+
+// ═══ Platform billing (Markaz pays Noor Academy) ═════════
+
+model Plan {
+  id          String   @id @default(cuid())
+  code        String   @unique // STARTER, ACADEMY, INSTITUTE
+  name        String
+  description String?
+  maxStudents Int? // null = unlimited
+  maxCourses  Int?
+  maxTutors   Int?
+  features    Json? // { whiteboardArabicTools: true, reportsExport: true }
+  active      Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  prices        PlanPrice[]
+  subscriptions Subscription[]
+}
+
+model PlanPrice {
+  id          String          @id @default(cuid())
+  planId      String
+  currency    String
+  interval    BillingInterval
+  amountMinor Int // smallest currency unit
+  providerPriceId String?
+  active      Boolean         @default(true)
+
+  plan          Plan           @relation(fields: [planId], references: [id], onDelete: Cascade)
+  subscriptions Subscription[]
+
+  @@unique([planId, currency, interval])
+}
+
+model Subscription {
+  id                 String             @id @default(cuid())
+  markazId           String             @unique
+  planId             String
+  priceId            String?
+  status             SubscriptionStatus @default(TRIALING)
+  trialEndsAt        DateTime?
+  currentPeriodStart DateTime?
+  currentPeriodEnd   DateTime?
+  cancelAtPeriodEnd  Boolean            @default(false)
+  provider           String? // paystack, stripe, flutterwave
+  providerRef        String?            @unique
+  updatedAt          DateTime           @updatedAt
+
+  markaz Markaz     @relation(fields: [markazId], references: [id], onDelete: Cascade)
+  plan   Plan       @relation(fields: [planId], references: [id])
+  price  PlanPrice? @relation(fields: [priceId], references: [id])
+}
+
+model PaymentMethod {
+  id          String   @id @default(cuid())
+  markazId    String
+  kind        String // card, mpesa
+  brand       String?
+  last4       String?
+  expMonth    Int?
+  expYear     Int?
+  isDefault   Boolean  @default(false)
+  providerRef String   @unique
+  createdAt   DateTime @default(now())
+
+  markaz Markaz @relation(fields: [markazId], references: [id], onDelete: Cascade)
+
+  @@index([markazId])
+}
+
+model PlatformInvoice {
+  id          String        @id @default(cuid())
+  markazId    String
+  number      String        @unique // INV-2026-0142
+  planCode    String
+  amountMinor Int
+  currency    String
+  status      InvoiceStatus @default(OPEN)
+  periodStart DateTime
+  periodEnd   DateTime
+  pdfUrl      String?
+  issuedAt    DateTime      @default(now())
+  paidAt      DateTime?
+
+  markaz   Markaz            @relation(fields: [markazId], references: [id], onDelete: Cascade)
+  payments PlatformPayment[]
+
+  @@index([markazId, issuedAt])
+}
+
+model PlatformPayment {
+  id          String        @id @default(cuid())
+  invoiceId   String
+  amountMinor Int
+  currency    String
+  status      PaymentStatus @default(PENDING)
+  provider    String
+  providerRef String        @unique
+  failureReason String?
+  createdAt   DateTime      @default(now())
+
+  invoice PlatformInvoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+}
+
+// ═══ Teaching ════════════════════════════════════════════
+
+model Course {
+  id          String         @id @default(cuid())
+  markazId    String
+  title       String
+  category    CourseCategory
+  level       String? // Level 2, Juz 30
+  description String?
+  coverUrl    String?
+  capacity    Int?
+  active      Boolean        @default(true)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  markaz        Markaz          @relation(fields: [markazId], references: [id], onDelete: Cascade)
+  classGroups   ClassGroup[]
+  lessons       Lesson[]
+  assessments   Assessment[]
+  progress      StudentProgress[]
+  libraryAccess LibraryAccess[]
+
+  @@index([markazId, active])
+}
+
+// A class = one teaching group of a course, owned by the Markaz owner.
+// The owner creates it and assigns one tutor; students enrol into it.
+model ClassGroup {
+  id        String   @id @default(cuid())
+  markazId  String
+  courseId  String
+  tutorId   String // assigned by the owner
+  name      String // Tajweed Level 2 · Group A
+  capacity  Int?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  markaz        Markaz         @relation(fields: [markazId], references: [id], onDelete: Cascade)
+  course        Course         @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  tutor         User           @relation(fields: [tutorId], references: [id])
+  enrollments   Enrollment[]
+  scheduleRules ScheduleRule[]
+  sessions      ClassSession[]
+  homework      Homework[]
+  conversations Conversation[]
+
+  @@index([markazId, active])
+  @@index([tutorId])
+}
+
+model Lesson {
+  id            String   @id @default(cuid())
+  courseId      String
+  position      Int
+  title         String
+  content       String? // markdown
+  libraryItemId String?
+  createdAt     DateTime @default(now())
+
+  course      Course         @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  libraryItem LibraryItem?   @relation(fields: [libraryItemId], references: [id], onDelete: SetNull)
+  sessions    ClassSession[]
+
+  @@unique([courseId, position])
+}
+
+model Enrollment {
+  id           String    @id @default(cuid())
+  markazId     String
+  classGroupId String
+  studentId    String
+  active     Boolean   @default(true)
+  enrolledAt DateTime  @default(now())
+  endedAt    DateTime?
+
+  markaz     Markaz     @relation(fields: [markazId], references: [id], onDelete: Cascade)
+  classGroup ClassGroup @relation(fields: [classGroupId], references: [id], onDelete: Cascade)
+  student    User       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([classGroupId, studentId])
+  @@index([markazId, studentId])
+}
+
+// Recurring timetable slot; sessions are generated from it
+model ScheduleRule {
+  id          String    @id @default(cuid())
+  markazId     String
+  classGroupId String
+  weekday     Int // 0 = Sunday … 6 = Saturday, in Markaz timezone
+  startTime   String // "16:30", Markaz timezone
+  durationMin Int
+  mode        ClassMode @default(ONLINE)
+  meetingUrl  String?
+  location    String?
+  startsOn    DateTime  @db.Date
+  endsOn      DateTime? @db.Date
+  active      Boolean   @default(true)
+
+  markaz     Markaz         @relation(fields: [markazId], references: [id], onDelete: Cascade)
+  classGroup ClassGroup     @relation(fields: [classGroupId], references: [id], onDelete: Cascade)
+  sessions   ClassSession[]
+
+  @@index([markazId, active])
+}
+
+model ClassSession {
+  id             String      @id @default(cuid())
+  markazId       String
+  classGroupId   String
+  tutorId        String // class tutor by default; another tutor when substituting
+  scheduleRuleId String?
+  lessonId       String?
+  topic          String?
+  startsAt       DateTime // UTC
+  endsAt         DateTime
+  mode           ClassMode   @default(ONLINE)
+  status         ClassStatus @default(SCHEDULED)
+  meetingUrl     String?
+  location       String?
+  startedAt      DateTime?
+  endedAt        DateTime?
+  cancelReason   String?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  markaz       Markaz            @relation(fields: [markazId], references: [id], onDelete: Cascade)
+  classGroup   ClassGroup        @relation(fields: [classGroupId], references: [id], onDelete: Cascade)
+  tutor        User              @relation(fields: [tutorId], references: [id])
+  scheduleRule ScheduleRule?     @relation(fields: [scheduleRuleId], references: [id], onDelete: SetNull)
+  lesson       Lesson?           @relation(fields: [lessonId], references: [id], onDelete: SetNull)
+  attendance   Attendance[]
+  assessments  Assessment[]
+  homework     Homework[]
+  whiteboards  WhiteboardBoard[]
+
+  @@unique([scheduleRuleId, startsAt])
+  @@index([markazId, startsAt])
+  @@index([tutorId, startsAt])
+}
+
+model Attendance {
+  id         String           @id @default(cuid())
+  markazId   String
+  sessionId  String
+  studentId  String
+  status     AttendanceStatus
+  note       String?
+  markedById String
+  markedAt   DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+
+  markaz   Markaz       @relation(fields: [markazId], references: [id], onDelete: Cascade)
+  session  ClassSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  student  User         @relation("AttendanceStudent", fields: [studentId], references: [id], onDelete: Cascade)
+  markedBy User         @relation("AttendanceMarkedBy", fields: [markedById], references: [id])
+
+  @@unique([sessionId, studentId])
+  @@index([markazId, studentId])
+}
+
+// ═══ Assessment & progress ═══════════════════════════════
+
+model Assessment {
+  id               String         @id @default(cuid())
+  markazId         String
+  studentId        String
+  tutorId          String
+  courseId         String?
+  sessionId        String?
+  type             AssessmentType
+  title            String?
+  surah            Int? // 1–114
+  ayahFrom         Int?
+  ayahTo           Int?
+  grade            Grade?
+  notes            String?
+  sharedWithParent Boolean        @default(false)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  markaz  Markaz            @relation(fields: [markazId], references: [id], onDelete: Cascade)
+  student User              @relation("AssessmentStudent", fields: [studentId], references: [id], onDelete: Cascade)
+  tutor   User              @relation("AssessmentTutor", fields: [tutorId], references: [id])
+  course  Course?           @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  session ClassSession?     @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  scores  AssessmentScore[]
+
+  @@index([markazId, studentId, createdAt])
+}
+
+model AssessmentScore {
+  id           String @id @default(cuid())
+  assessmentId String
+  criterion    String // tajweed, makharij, fluency, accuracy
+  score        Int // 1–5
+
+  assessment Assessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+
+  @@unique([assessmentId, criterion])
+}
+
+// One line in the Hifz log: what was recited on a day
+model HifzRecord {
+  id        String   @id @default(cuid())
+  markazId  String
+  studentId String
+  tutorId   String
+  date      DateTime @db.Date
+  type      HifzType
+  surah     Int
+  ayahFrom  Int
+  ayahTo    Int
+  mistakes  Int?
+  quality   Grade?
+  notes     String?
+  createdAt DateTime @default(now())
+
+  markaz  Markaz @relation(fields: [markazId], references: [id], onDelete: Cascade)
+  student User   @relation("HifzStudent", fields: [studentId], references: [id], onDelete: Cascade)
+  tutor   User   @relation("HifzTutor", fields: [tutorId], references: [id])
+
+  @@index([markazId, studentId, date])
+}
+
+// Cached summary per student per course, refreshed on writes
+model StudentProgress {
+  id            String   @id @default(cuid())
+  markazId      String
+  studentId     String
+  courseId      String
+  percent       Int      @default(0)
+  currentSurah  Int?
+  currentAyah   Int?
+  juzCompleted  Int      @default(0)
+  attendanceRate Int?    // last 30 days, %
+  updatedAt     DateTime @updatedAt
+
+  markaz  Markaz @relation(fields: [markazId], references: [id], onDelete: Cascade)
+  student User   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  course  Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, courseId])
+  @@index([markazId])
+}
+
+model Homework {
+  id           String    @id @default(cuid())
+  markazId     String
+  classGroupId String
+  sessionId    String?
+  createdById  String
+  title        String
+  instructions String?
+  dueAt        DateTime?
+  createdAt    DateTime  @default(now())
+
+  markaz      Markaz               @relation(fields: [markazId], references: [id], onDelete: Cascade)
+  classGroup  ClassGroup           @relation(fields: [classGroupId], references: [id], onDelete: Cascade)
+  session     ClassSession?        @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  createdBy   User                 @relation(fields: [createdById], references: [id])
+  submissions HomeworkSubmission[]
+
+  @@index([markazId, classGroupId, dueAt])
+}
+
+model HomeworkSubmission {
+  id          String           @id @default(cuid())
+  homeworkId  String
+  studentId   String
+  text        String?
+  fileKey     String? // audio recitation or document
+  status      SubmissionStatus @default(SUBMITTED)
+  feedback    String?
+  grade       Grade?
+  submittedAt DateTime         @default(now())
+  reviewedAt  DateTime?
+
+  homework Homework @relation(fields: [homeworkId], references: [id], onDelete: Cascade)
+  student  User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([homeworkId, studentId])
+}
+
+// ═══ Chats ═══════════════════════════════════════════════
+
+model Conversation {
+  id            String           @id @default(cuid())
+  markazId      String
+  type          ConversationType
+  title         String?
+  classGroupId  String?
+  lastMessageAt DateTime?
+  createdAt     DateTime         @default(now())
+
+  markaz   Markaz               @relation(fields: [markazId], references: [id], onDelete: Cascade)
+  classGroup ClassGroup?        @relation(fields: [classGroupId], references: [id], onDelete: Cascade)
+  members  ConversationMember[]
+  messages Message[]
+
+  @@index([markazId, lastMessageAt])
+}
+
+model ConversationMember {
+  conversationId String
+  userId         String
+  lastReadAt     DateTime?
+  muted          Boolean   @default(false)
+  joinedAt       DateTime  @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([conversationId, userId])
+  @@index([userId])
+}
+
+model Message {
+  id             String    @id @default(cuid())
+  conversationId String
+  senderId       String
+  body           String?
+  fileKey        String?
+  fileType       String?
+  createdAt      DateTime  @default(now())
+  editedAt       DateTime?
+  deletedAt      DateTime?
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender       User         @relation(fields: [senderId], references: [id])
+
+  @@index([conversationId, createdAt])
+}
+
+// ═══ Library & whiteboard ════════════════════════════════
+
+model LibraryItem {
+  id           String          @id @default(cuid())
+  markazId     String
+  title        String
+  description  String?
+  type         LibraryItemType
+  fileKey      String? // object storage key
+  url          String? // for LINK
+  sizeBytes    Int?
+  language     String? // ar, en, so, sw
+  visibility   Visibility      @default(MARKAZ)
+  uploadedById String
+  createdAt    DateTime        @default(now())
+
+  markaz     Markaz          @relation(fields: [markazId], references: [id], onDelete: Cascade)
+  uploadedBy User            @relation(fields: [uploadedById], references: [id])
+  access     LibraryAccess[]
+  lessons    Lesson[]
+
+  @@index([markazId, type])
+}
+
+model LibraryAccess {
+  itemId   String
+  courseId String
+
+  item   LibraryItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  course Course      @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@id([itemId, courseId])
+}
+
+model WhiteboardBoard {
+  id          String   @id @default(cuid())
+  markazId    String
+  sessionId   String?
+  title       String
+  data        Json // strokes and shapes
+  createdById String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  markaz    Markaz        @relation(fields: [markazId], references: [id], onDelete: Cascade)
+  session   ClassSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  createdBy User          @relation(fields: [createdById], references: [id])
+
+  @@index([markazId, updatedAt])
+}
+
+// ═══ Notifications ═══════════════════════════════════════
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  markazId  String?
+  type      String // class.starting, assessment.shared, message.new, fee.due
+  title     String
+  body      String?
+  data      Json? // deep-link target
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  markaz Markaz? @relation(fields: [markazId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt, createdAt])
+}
+
+model DeviceToken {
+  id         String         @id @default(cuid())
+  userId     String
+  platform   DevicePlatform
+  token      String         @unique // FCM token
+  lastSeenAt DateTime       @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model NotificationPreference {
+  userId  String
+  type    String
+  push    Boolean @default(true)
+  email   Boolean @default(false)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, type])
+}
+
+// ═══ Support & platform admin ════════════════════════════
+
+model SupportTicket {
+  id        String         @id @default(cuid())
+  markazId  String?
+  userId    String
+  subject   String
+  status    TicketStatus   @default(OPEN)
+  priority  TicketPriority @default(NORMAL)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  markaz   Markaz?         @relation(fields: [markazId], references: [id], onDelete: SetNull)
+  user     User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages TicketMessage[]
+
+  @@index([status, updatedAt])
+}
+
+model TicketMessage {
+  id        String   @id @default(cuid())
+  ticketId  String
+  authorId  String
+  body      String
+  fileKey   String?
+  createdAt DateTime @default(now())
+
+  ticket SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  author User          @relation(fields: [authorId], references: [id])
+
+  @@index([ticketId, createdAt])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  markazId  String?
+  actorId   String?
+  action    String // markaz.suspended, plan.changed, member.removed
+  entity    String
+  entityId  String?
+  meta      Json?
+  createdAt DateTime @default(now())
+
+  markaz Markaz? @relation(fields: [markazId], references: [id], onDelete: SetNull)
+  actor  User?   @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([markazId, createdAt])
+  @@index([entity, entityId])
+}
+
+model PlatformSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+// Idempotency for Clerk and payment webhooks
+model WebhookEvent {
+  id         String   @id // provider's event id
+  provider   String
+  type       String
+  receivedAt DateTime @default(now())
+}
