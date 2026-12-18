@@ -59,4 +59,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get debugArabicSwitch => 'Arabic / RTL (debug)';
+
+  @override
+  String get errorNetwork => 'Can\'t reach Al-Riwaq. Check your connection.';
+
+  @override
+  String get errorUnauthorized => 'Your session has ended. Sign in again.';
+
+  @override
+  String get errorForbidden => 'You don\'t have access to this.';
+
+  @override
+  String get errorNotFound => 'This item no longer exists.';
+
+  @override
+  String get errorServer =>
+      'The server couldn\'t complete this. Try again shortly.';
+
+  @override
+  String get errorUnexpected => 'Something went wrong.';
+
+  @override
+  String get errorRetry => 'Try again';
 }

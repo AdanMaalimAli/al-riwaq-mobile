@@ -1,0 +1,29 @@
+import 'package:al_riwaq/l10n/l10n.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+const en = Locale('en');
+const ar = Locale('ar');
+
+extension PumpApp on WidgetTester {
+  /// Renders [child] alone with providers and localizations, without the
+  /// router or tab bar.
+  Future<void> pumpLocalized(Widget child, {Locale locale = en}) async {
+    await pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          locale: locale,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: child,
+        ),
+      ),
+    );
+    await pumpAndSettle();
+  }
+}
+
+/// Text direction where [finder] sits.
+TextDirection directionOf(WidgetTester tester, Finder finder) =>
+    Directionality.of(tester.element(finder));

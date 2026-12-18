@@ -35,7 +35,7 @@ dart run build_runner build --delete-conflicting-outputs   # after editing freez
 | prod | `com.alriwaq.al_riwaq` | الرواق | `config/prod.json` |
 
 - `--flavor` and the env file must match; `AppConfig.fromEnvironment()` (`lib/core/config/app_config.dart`) throws at startup otherwise. Read config through `appConfigProvider`.
-- Env files are compiled into the app: no secrets in them. Keys: `APP_ENV`, `API_BASE_URL`, `USE_MOCK_DATA`.
+- Env files are compiled into the app: no secrets in them. Keys: `APP_ENV`, `API_BASE_URL`, `USE_MOCK_DATA`, `SENTRY_DSN`.
 - Staging/prod `API_BASE_URL` are placeholders until the API is deployed. Dev points at `10.0.2.2:3000` (the host machine from the Android emulator).
 - iOS flavors (Xcode schemes) not set up yet; needs a Mac.
 
@@ -54,6 +54,17 @@ dart run build_runner build --delete-conflicting-outputs   # after editing freez
 | Font | Inter via `google_fonts` |
 
 Backend (separate repo, later): Node + Express + TypeScript, Prisma, PostgreSQL (Neon), Clerk, Socket.IO, Cloudflare R2 for files. REST under `/api/v1`.
+
+## Errors and monitoring
+
+- Repositories return `Result<T>` (`lib/core/data/result.dart`): `Ok(value)` or `Err(failure)`. Wrap calls in `guard(() async => ...)`; unknown exceptions become `UnexpectedFailure` and go to Sentry.
+- `Failure` is sealed: `NetworkFailure`, `UnauthorizedFailure` (401), `ForbiddenFailure` (403), `NotFoundFailure` (404), `ServerFailure` (other API `{ error: { code, message } }`), `UnexpectedFailure`. No UI text in failures.
+- Providers call `result.getOrThrow()` so the failure lands in `AsyncValue.error`; screens show `ErrorRetryView(error: e, onRetry: () => ref.invalidate(provider))`.
+- Sentry (`lib/core/observability/error_reporting.dart`) starts only when `APP_ENV` is not dev and `SENTRY_DSN` is set in the env file. `sendDefaultPii` stays false (students are children).
+
+## CI
+
+`.github/workflows/ci.yml` on push to main and on PRs: generated l10n up to date, `dart format` check, `flutter analyze`, `flutter test`, then a prod release APK build. Keep the Flutter version there in step with local.
 
 ## Folder structure (feature-first)
 

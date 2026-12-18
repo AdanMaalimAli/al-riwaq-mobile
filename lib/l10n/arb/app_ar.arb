@@ -1,27 +1,27 @@
 {
   "@@locale": "ar",
   "appTitle": "الرواق",
-
   "tabHome": "الرئيسية",
   "tabSchedule": "الجدول",
   "tabStudents": "الطلاب",
   "tabChats": "المحادثات",
   "tabMore": "المزيد",
-
   "homeGreeting": "السلام عليكم",
   "homeEmpty": "ستظهر حصص اليوم هنا",
-
   "scheduleTitle": "الجدول",
   "scheduleEmpty": "سيظهر جدولك هنا",
-
   "studentsTitle": "طلابي",
   "studentsEmpty": "سيظهر طلاب حصصك هنا",
-
   "chatsTitle": "المحادثات",
   "chatsEmpty": "ستظهر المحادثات هنا",
-
   "moreTitle": "المزيد",
   "moreEmpty": "الملف الشخصي والمكتبة والإعدادات",
-
-  "debugArabicSwitch": "العربية / من اليمين لليسار (تصحيح)"
+  "debugArabicSwitch": "العربية / من اليمين لليسار (تصحيح)",
+  "errorNetwork": "تعذّر الوصول إلى الرواق. تحقّق من اتصالك.",
+  "errorUnauthorized": "انتهت جلستك. سجّل الدخول مرة أخرى.",
+  "errorForbidden": "ليست لديك صلاحية للوصول إلى هذا.",
+  "errorNotFound": "هذا العنصر لم يعد موجودًا.",
+  "errorServer": "تعذّر على الخادم إتمام الطلب. حاول مرة أخرى بعد قليل.",
+  "errorUnexpected": "حدث خطأ ما.",
+  "errorRetry": "حاول مرة أخرى"
 }

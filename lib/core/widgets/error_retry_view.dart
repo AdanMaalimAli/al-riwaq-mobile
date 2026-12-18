@@ -1,0 +1,50 @@
+import 'package:al_riwaq/core/data/failure.dart';
+import 'package:al_riwaq/core/theme/app_colors.dart';
+import 'package:al_riwaq/l10n/l10n.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Full-area error state with a retry button. Pass the error from
+/// `AsyncValue.error` (a [Failure], or anything else for a generic message).
+class ErrorRetryView extends StatelessWidget {
+  const new({required this.error, required this.onRetry, super.key});
+
+  final Object error;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.error_outline, size: 40, color: AppColors.danger),
+            const SizedBox(height: 12),
+            Text(
+              failureMessage(context.l10n, error),
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: AppColors.text, fontSize: 14),
+            ),
+            const SizedBox(height: 16),
+            OutlinedButton(
+              onPressed: onRetry,
+              style: OutlinedButton.styleFrom(minimumSize: const Size(140, 48)),
+              child: Text(context.l10n.errorRetry),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Localized, user-facing text for an error. Never shows raw exception text.
+String failureMessage(AppLocalizations l10n, Object error) => switch (error) {
+  NetworkFailure() => l10n.errorNetwork,
+  UnauthorizedFailure() => l10n.errorUnauthorized,
+  ForbiddenFailure() => l10n.errorForbidden,
+  NotFoundFailure() => l10n.errorNotFound,
+  ServerFailure() => l10n.errorServer,
+  UnexpectedFailure() || _ => l10n.errorUnexpected,
+};

@@ -196,6 +196,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Arabic / RTL (debug)'**
   String get debugArabicSwitch;
+
+  /// No connection or timeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t reach Al-Riwaq. Check your connection.'**
+  String get errorNetwork;
+
+  /// 401 from the API.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has ended. Sign in again.'**
+  String get errorUnauthorized;
+
+  /// 403: role not allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have access to this.'**
+  String get errorForbidden;
+
+  /// 404.
+  ///
+  /// In en, this message translates to:
+  /// **'This item no longer exists.'**
+  String get errorNotFound;
+
+  /// Other API error.
+  ///
+  /// In en, this message translates to:
+  /// **'The server couldn\'t complete this. Try again shortly.'**
+  String get errorServer;
+
+  /// Unexpected error or bug.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong.'**
+  String get errorUnexpected;
+
+  /// Button under an error message.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get errorRetry;
 }
 
 class _AppLocalizationsDelegate

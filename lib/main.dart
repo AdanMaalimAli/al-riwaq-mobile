@@ -1,4 +1,5 @@
 import 'package:al_riwaq/core/config/app_config.dart';
+import 'package:al_riwaq/core/observability/error_reporting.dart';
 import 'package:al_riwaq/core/router/app_router.dart';
 import 'package:al_riwaq/core/theme/app_theme.dart';
 import 'package:al_riwaq/l10n/debug_locale.dart';
@@ -6,13 +7,16 @@ import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-void main() {
+Future<void> main() async {
   // Fails fast if the env file is missing or doesn't match --flavor.
   final config = AppConfig.fromEnvironment();
-  runApp(
-    ProviderScope(
-      overrides: [appConfigProvider.overrideWithValue(config)],
-      child: const AlRiwaqApp(),
+  await runWithErrorReporting(
+    config,
+    () => runApp(
+      ProviderScope(
+        overrides: [appConfigProvider.overrideWithValue(config)],
+        child: const AlRiwaqApp(),
+      ),
     ),
   );
 }

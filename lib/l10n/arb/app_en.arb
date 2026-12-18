@@ -1,44 +1,99 @@
 {
   "@@locale": "en",
   "appTitle": "Al-Riwaq",
-  "@appTitle": {"description": "App name shown in the task switcher."},
-
+  "@appTitle": {
+    "description": "App name shown in the task switcher."
+  },
   "tabHome": "Home",
-  "@tabHome": {"description": "Bottom tab label."},
+  "@tabHome": {
+    "description": "Bottom tab label."
+  },
   "tabSchedule": "Schedule",
-  "@tabSchedule": {"description": "Bottom tab label."},
+  "@tabSchedule": {
+    "description": "Bottom tab label."
+  },
   "tabStudents": "Students",
-  "@tabStudents": {"description": "Bottom tab label."},
+  "@tabStudents": {
+    "description": "Bottom tab label."
+  },
   "tabChats": "Chats",
-  "@tabChats": {"description": "Bottom tab label."},
+  "@tabChats": {
+    "description": "Bottom tab label."
+  },
   "tabMore": "More",
-  "@tabMore": {"description": "Bottom tab label."},
-
+  "@tabMore": {
+    "description": "Bottom tab label."
+  },
   "homeGreeting": "Assalamu alaikum",
-  "@homeGreeting": {"description": "Islamic greeting at the top of Home."},
+  "@homeGreeting": {
+    "description": "Islamic greeting at the top of Home."
+  },
   "homeEmpty": "Today's classes will appear here",
-  "@homeEmpty": {"description": "Placeholder on Home before data exists."},
-
+  "@homeEmpty": {
+    "description": "Placeholder on Home before data exists."
+  },
   "scheduleTitle": "Schedule",
-  "@scheduleTitle": {"description": "Schedule screen title."},
+  "@scheduleTitle": {
+    "description": "Schedule screen title."
+  },
   "scheduleEmpty": "Your timetable will appear here",
-  "@scheduleEmpty": {"description": "Placeholder on Schedule."},
-
+  "@scheduleEmpty": {
+    "description": "Placeholder on Schedule."
+  },
   "studentsTitle": "My students",
-  "@studentsTitle": {"description": "Students screen title."},
+  "@studentsTitle": {
+    "description": "Students screen title."
+  },
   "studentsEmpty": "Students in your classes will appear here",
-  "@studentsEmpty": {"description": "Placeholder on Students."},
-
+  "@studentsEmpty": {
+    "description": "Placeholder on Students."
+  },
   "chatsTitle": "Chats",
-  "@chatsTitle": {"description": "Chats screen title."},
+  "@chatsTitle": {
+    "description": "Chats screen title."
+  },
   "chatsEmpty": "Conversations will appear here",
-  "@chatsEmpty": {"description": "Placeholder on Chats."},
-
+  "@chatsEmpty": {
+    "description": "Placeholder on Chats."
+  },
   "moreTitle": "More",
-  "@moreTitle": {"description": "More screen title."},
+  "@moreTitle": {
+    "description": "More screen title."
+  },
   "moreEmpty": "Profile, library and settings",
-  "@moreEmpty": {"description": "Placeholder on More."},
-
+  "@moreEmpty": {
+    "description": "Placeholder on More."
+  },
   "debugArabicSwitch": "Arabic / RTL (debug)",
-  "@debugArabicSwitch": {"description": "Debug-only switch that forces the Arabic locale. Never shown in release builds."}
+  "@debugArabicSwitch": {
+    "description": "Debug-only switch that forces the Arabic locale. Never shown in release builds."
+  },
+  "errorNetwork": "Can't reach Al-Riwaq. Check your connection.",
+  "@errorNetwork": {
+    "description": "No connection or timeout."
+  },
+  "errorUnauthorized": "Your session has ended. Sign in again.",
+  "@errorUnauthorized": {
+    "description": "401 from the API."
+  },
+  "errorForbidden": "You don't have access to this.",
+  "@errorForbidden": {
+    "description": "403: role not allowed."
+  },
+  "errorNotFound": "This item no longer exists.",
+  "@errorNotFound": {
+    "description": "404."
+  },
+  "errorServer": "The server couldn't complete this. Try again shortly.",
+  "@errorServer": {
+    "description": "Other API error."
+  },
+  "errorUnexpected": "Something went wrong.",
+  "@errorUnexpected": {
+    "description": "Unexpected error or bug."
+  },
+  "errorRetry": "Try again",
+  "@errorRetry": {
+    "description": "Button under an error message."
+  }
 }

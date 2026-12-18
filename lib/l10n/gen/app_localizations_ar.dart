@@ -59,4 +59,26 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get debugArabicSwitch => 'العربية / من اليمين لليسار (تصحيح)';
+
+  @override
+  String get errorNetwork => 'تعذّر الوصول إلى الرواق. تحقّق من اتصالك.';
+
+  @override
+  String get errorUnauthorized => 'انتهت جلستك. سجّل الدخول مرة أخرى.';
+
+  @override
+  String get errorForbidden => 'ليست لديك صلاحية للوصول إلى هذا.';
+
+  @override
+  String get errorNotFound => 'هذا العنصر لم يعد موجودًا.';
+
+  @override
+  String get errorServer =>
+      'تعذّر على الخادم إتمام الطلب. حاول مرة أخرى بعد قليل.';
+
+  @override
+  String get errorUnexpected => 'حدث خطأ ما.';
+
+  @override
+  String get errorRetry => 'حاول مرة أخرى';
 }
