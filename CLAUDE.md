@@ -148,6 +148,13 @@ A user can have different roles in different Markaz (one account, many `Membersh
 
 Full schema: `docs/schema.prisma` (38 tables, validated). System and database design doc: https://claude.ai/artifact/UjfsFCwk2VNJe7LNz88u4B
 
+## API contract
+
+`docs/api/openapi.yaml` (OpenAPI 3.1) is the contract for the tutor endpoints; mock repositories and models must match it. Rules baked into it:
+- Field names = Prisma field names. Schemas say which model they mirror with `x-prisma-model`; extra fields carry `x-computed: true` (only `studentCount` so far).
+- Tutor scope: out-of-scope ids return 404, not 403. Start/end session are idempotent. `POST /assessments` takes an optional `Idempotency-Key`.
+- Checks (also in CI): `npx --yes @redocly/cli@2.96.0 lint` and `node tool/check_api_matches_prisma.mjs`.
+
 ## Planned API (mock repositories must match these shapes)
 
 | Module | Endpoints |

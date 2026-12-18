@@ -1,0 +1,1651 @@
+openapi: 3.1.0
+info:
+  title: Al-Riwaq API (tutor endpoints)
+  version: 0.1.0
+  summary: REST API used by the Al-Riwaq mobile app, tutor role.
+  description: |
+    Endpoints the tutor app needs. Field names match `docs/schema.prisma`
+    exactly (camelCase). Responses may embed related records under their
+    Prisma relation name (`course`, `tutor`, `student`, `scores`...) so a
+    screen renders from one call. Fields that are not Prisma columns or
+    relations are marked `x-computed: true`.
+
+    **Tenant.** The active Markaz is the Clerk organization in the bearer
+    token. No endpoint takes a `markazId`; every query is scoped to it.
+
+    **Tutor scope.** A TUTOR sees only class groups they are assigned to
+    (`ClassGroup.tutorId`), sessions they teach (`ClassSession.tutorId`),
+    and students actively enrolled in those class groups. Anything outside
+    that scope returns 404, not 403, so ids of other classes don't leak.
+
+    **Dates.** `date-time` values are UTC ISO 8601 with `Z`. `date` values
+    (`YYYY-MM-DD`) are calendar days in the Markaz timezone.
+
+    **Lists.** Every list returns `{ items, nextCursor }`. Pass `nextCursor`
+    back as `cursor` for the next page; `null` means there are no more.
+
+    **Errors.** Every non-2xx response has the body
+    `{ error: { code, message, details? } }`. Clients branch on `code`
+    (and HTTP status), never on `message`, and treat unknown codes as
+    generic errors.
+servers:
+  - url: http://localhost:3000/api/v1
+    description: Local API (Android emulator reaches it as 10.0.2.2)
+  - url: https://staging-api.example.com/api/v1
+    description: Staging (placeholder until deployed)
+  - url: https://api.example.com/api/v1
+    description: Production (placeholder until deployed)
+security:
+  - bearerAuth: []
+tags:
+  - name: me
+    description: The signed-in user and their Markaz memberships.
+  - name: classes
+    description: Class groups (one course, one tutor, enrolled students).
+  - name: sessions
+    description: Dated class occurrences; start and end a class.
+  - name: attendance
+    description: Per-student attendance for a session.
+  - name: students
+    description: Students in the caller's classes and their progress.
+  - name: assessments
+    description: Recitation, memorisation, written and oral assessments.
+
+paths:
+  /me:
+    get:
+      tags: [me]
+      operationId: getMe
+      summary: Signed-in user, their memberships and the active Markaz
+      responses:
+        '200':
+          description: The signed-in user.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MeResponse'
+              example:
+                user:
+                  id: user_2tutorAhmed
+                  email: ahmed.hassan@example.com
+                  firstName: Ahmed
+                  lastName: Hassan
+                  phone: '+254700000001'
+                  imageUrl: null
+                  locale: en
+                  platformAdmin: false
+                  createdAt: '2026-03-01T08:00:00Z'
+                  updatedAt: '2026-03-01T08:00:00Z'
+                memberships:
+                  - id: cmem0001
+                    markazId: org_2alNoor
+                    userId: user_2tutorAhmed
+                    role: TUTOR
+                    active: true
+                    joinedAt: '2026-03-01T08:00:00Z'
+                    markaz:
+                      id: org_2alNoor
+                      name: Al-Noor Islamic Academy
+                      slug: al-noor
+                      logoUrl: null
+                      timezone: Africa/Nairobi
+                activeMarkaz:
+                  id: org_2alNoor
+                  name: Al-Noor Islamic Academy
+                  slug: al-noor
+                  logoUrl: null
+                  description: null
+                  country: KE
+                  timezone: Africa/Nairobi
+                  currency: KES
+                  status: ACTIVE
+                  createdAt: '2026-02-01T08:00:00Z'
+                  updatedAt: '2026-02-01T08:00:00Z'
+                role: TUTOR
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /classes:
+    get:
+      tags: [classes]
+      operationId: listClasses
+      summary: Class groups
+      description: |
+        With `mine=true`, only class groups where `tutorId` is the caller.
+        A TUTOR always gets only their own class groups, whatever `mine` is.
+      parameters:
+        - name: mine
+          in: query
+          schema:
+            type: boolean
+            default: false
+        - name: active
+          in: query
+          description: Filter on `ClassGroup.active`. Omit for both.
+          schema:
+            type: boolean
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: A page of class groups, ordered by `name`.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClassGroupPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /classes/{classGroupId}:
+    parameters:
+      - $ref: '#/components/parameters/ClassGroupId'
+    get:
+      tags: [classes]
+      operationId: getClass
+      summary: One class group with its weekly schedule and enrolled students
+      responses:
+        '200':
+          description: The class group.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClassGroupDetail'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /sessions:
+    get:
+      tags: [sessions]
+      operationId: listSessions
+      summary: Class sessions in a time range
+      description: |
+        Sessions whose `startsAt` is in `[from, to)`, ordered by `startsAt`.
+        A TUTOR gets only sessions where `ClassSession.tutorId` is them
+        (includes sessions they substitute for). The range may span at
+        most 31 days.
+      parameters:
+        - name: from
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date-time
+          example: '2026-12-13T21:00:00Z'
+        - name: to
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date-time
+          example: '2026-12-20T21:00:00Z'
+        - name: classGroupId
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          description: Repeat to match several, e.g. `status=SCHEDULED&status=LIVE`.
+          style: form
+          explode: true
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/ClassStatus'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: A page of sessions.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClassSessionPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /sessions/{sessionId}/start:
+    parameters:
+      - $ref: '#/components/parameters/SessionId'
+    post:
+      tags: [sessions]
+      operationId: startSession
+      summary: Start a class (SCHEDULED → LIVE)
+      description: |
+        Sets `status` to LIVE and `startedAt` to now. Idempotent: starting a
+        session that is already LIVE returns it unchanged with 200, so a
+        retry after a dropped connection is safe. DONE or CANCELLED → 409.
+      responses:
+        '200':
+          description: The session, now LIVE.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClassSession'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /sessions/{sessionId}/end:
+    parameters:
+      - $ref: '#/components/parameters/SessionId'
+    post:
+      tags: [sessions]
+      operationId: endSession
+      summary: End a class (LIVE → DONE)
+      description: |
+        Sets `status` to DONE and `endedAt` to now. Idempotent: ending a
+        session that is already DONE returns it unchanged with 200.
+        SCHEDULED or CANCELLED → 409.
+      responses:
+        '200':
+          description: The session, now DONE.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClassSession'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /sessions/{sessionId}/attendance:
+    parameters:
+      - $ref: '#/components/parameters/SessionId'
+    get:
+      tags: [attendance]
+      operationId: getSessionAttendance
+      summary: Attendance roster for a session
+      description: |
+        One entry per student actively enrolled in the session's class group,
+        ordered by first name. `attendance` is null until marked. Bounded by
+        class size, so never paginated: `nextCursor` is always null.
+      responses:
+        '200':
+          description: The roster.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttendanceRosterPage'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    put:
+      tags: [attendance]
+      operationId: putSessionAttendance
+      summary: Mark attendance for several students at once
+      description: |
+        Upserts one `Attendance` row per item on `(sessionId, studentId)`,
+        setting `markedById` to the caller. Students not in the body are
+        left as they are. All items succeed or none do. Every `studentId`
+        must be enrolled in the class group (else 400 with `details`).
+        Not allowed on a CANCELLED session (409). Returns the full roster.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AttendanceBulkUpsert'
+            example:
+              items:
+                - studentId: user_2yusufAli
+                  status: PRESENT
+                - studentId: user_2maryamAbdi
+                  status: LATE
+                  note: Joined 10 minutes late
+      responses:
+        '200':
+          description: The roster after the update.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttendanceRosterPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /students:
+    get:
+      tags: [students]
+      operationId: listStudents
+      summary: Students
+      description: |
+        A TUTOR gets only students actively enrolled in their class groups,
+        and each student's `enrollments` and `progress` are limited to
+        those class groups and their courses. Ordered by first name.
+      parameters:
+        - name: q
+          in: query
+          description: Case-insensitive match on first or last name.
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
+        - name: courseId
+          in: query
+          schema:
+            type: string
+        - name: classGroupId
+          in: query
+          schema:
+            type: string
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: A page of students.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /students/{studentId}:
+    parameters:
+      - $ref: '#/components/parameters/StudentId'
+    get:
+      tags: [students]
+      operationId: getStudent
+      summary: Student profile with enrollments and guardians
+      responses:
+        '200':
+          description: The student.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentDetail'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /students/{studentId}/progress:
+    parameters:
+      - $ref: '#/components/parameters/StudentId'
+    get:
+      tags: [students]
+      operationId: getStudentProgress
+      summary: Progress per course for a student
+      description: |
+        One `StudentProgress` per course (for a TUTOR: courses of their class
+        groups). Never paginated: `nextCursor` is always null.
+      responses:
+        '200':
+          description: Progress rows.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentProgressPage'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /assessments:
+    get:
+      tags: [assessments]
+      operationId: listAssessments
+      summary: Assessments, newest first
+      description: |
+        A TUTOR sees assessments of students enrolled in their class groups,
+        including ones written by other tutors. Ordered by `createdAt` desc.
+      parameters:
+        - name: studentId
+          in: query
+          schema:
+            type: string
+        - name: courseId
+          in: query
+          schema:
+            type: string
+        - name: sessionId
+          in: query
+          schema:
+            type: string
+        - name: type
+          in: query
+          schema:
+            $ref: '#/components/schemas/AssessmentType'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: A page of assessments.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssessmentPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    post:
+      tags: [assessments]
+      operationId: createAssessment
+      summary: Record an assessment
+      description: |
+        `tutorId` is the caller. The student must be enrolled in one of the
+        caller's class groups (else 404). `ayahTo` must be ≥ `ayahFrom` and
+        within the surah (else 400).
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssessmentCreate'
+            example:
+              studentId: user_2yusufAli
+              courseId: ccourse_hifz
+              type: RECITATION
+              title: Surah Al-Mulk revision
+              surah: 67
+              ayahFrom: 1
+              ayahTo: 15
+              grade: GOOD
+              notes: Watch the madd in ayah 3.
+              sharedWithParent: true
+              scores:
+                - criterion: tajweed
+                  score: 4
+                - criterion: fluency
+                  score: 5
+      responses:
+        '201':
+          description: Created.
+          headers:
+            Location:
+              description: URL of the new assessment.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Assessment'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /assessments/{assessmentId}:
+    parameters:
+      - $ref: '#/components/parameters/AssessmentId'
+    get:
+      tags: [assessments]
+      operationId: getAssessment
+      summary: One assessment with scores
+      responses:
+        '200':
+          description: The assessment.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Assessment'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    patch:
+      tags: [assessments]
+      operationId: updateAssessment
+      summary: Edit an assessment
+      description: |
+        Only the tutor who wrote it (or the Markaz OWNER) may edit (else 403).
+        Send only fields to change; `null` clears a nullable field. If
+        `scores` is sent it replaces the whole set.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssessmentUpdate'
+            example:
+              grade: EXCELLENT
+              sharedWithParent: true
+      responses:
+        '200':
+          description: The updated assessment.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Assessment'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: |
+        Clerk session token. Its organization claim selects the active
+        Markaz. A token without an active organization gets 403
+        `NO_ACTIVE_MARKAZ` on every endpoint except `GET /me`.
+
+  parameters:
+    Cursor:
+      name: cursor
+      in: query
+      description: Opaque `nextCursor` from the previous page. Omit for the first page.
+      schema:
+        type: string
+    Limit:
+      name: limit
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      description: |
+        Optional client-generated UUID. A repeat request with the same key
+        within 24 h returns the first result instead of creating a duplicate.
+      schema:
+        type: string
+        format: uuid
+    ClassGroupId:
+      name: classGroupId
+      in: path
+      required: true
+      schema:
+        type: string
+    SessionId:
+      name: sessionId
+      in: path
+      required: true
+      schema:
+        type: string
+    StudentId:
+      name: studentId
+      in: path
+      required: true
+      schema:
+        type: string
+    AssessmentId:
+      name: assessmentId
+      in: path
+      required: true
+      schema:
+        type: string
+
+  responses:
+    BadRequest:
+      description: Invalid input (`VALIDATION_FAILED`, with `details` per field).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            error:
+              code: VALIDATION_FAILED
+              message: Request body is invalid.
+              details:
+                - field: items[1].studentId
+                  message: Student is not enrolled in this class.
+    Unauthorized:
+      description: Missing, invalid or expired token (`UNAUTHENTICATED`).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            error:
+              code: UNAUTHENTICATED
+              message: Session expired.
+    Forbidden:
+      description: The caller's role may not do this (`FORBIDDEN`, `NO_ACTIVE_MARKAZ`).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            error:
+              code: FORBIDDEN
+              message: Only the assessing tutor can edit this assessment.
+    NotFound:
+      description: No such record, or not visible to the caller (`NOT_FOUND`).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            error:
+              code: NOT_FOUND
+              message: Session not found.
+    Conflict:
+      description: The record's state doesn't allow this (`CONFLICT`).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            error:
+              code: CONFLICT
+              message: Session is CANCELLED and cannot be started.
+    InternalError:
+      description: Unexpected server error (`INTERNAL`).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            error:
+              code: INTERNAL
+              message: Something went wrong.
+
+  schemas:
+    # ── Errors and pagination ─────────────────────────────────
+    ErrorResponse:
+      type: object
+      required: [error]
+      additionalProperties: false
+      properties:
+        error:
+          $ref: '#/components/schemas/ApiError'
+    ApiError:
+      type: object
+      required: [code, message]
+      additionalProperties: false
+      properties:
+        code:
+          type: string
+          description: |
+            Machine-readable. Known: UNAUTHENTICATED, FORBIDDEN,
+            NO_ACTIVE_MARKAZ, NOT_FOUND, VALIDATION_FAILED, CONFLICT,
+            RATE_LIMITED, INTERNAL. Treat others as generic.
+          examples: [NOT_FOUND]
+        message:
+          type: string
+          description: For logs and developers. Not shown to users.
+        details:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApiErrorDetail'
+    ApiErrorDetail:
+      type: object
+      required: [field, message]
+      additionalProperties: false
+      properties:
+        field:
+          type: string
+          description: Path into the request, e.g. `items[1].status`.
+        message:
+          type: string
+    NextCursor:
+      type: [string, 'null']
+      description: Pass as `cursor` to get the next page. `null` when this is the last page.
+
+    # ── Enums (identical to schema.prisma) ────────────────────
+    MarkazStatus:
+      type: string
+      enum: [PENDING, ACTIVE, SUSPENDED]
+    MemberRole:
+      type: string
+      enum: [OWNER, TUTOR, STUDENT, PARENT]
+    CourseCategory:
+      type: string
+      enum: [HIFZ, TAJWEED, ARABIC, QAIDA, FIQH, AQIDAH, SEERAH, OTHER]
+    ClassMode:
+      type: string
+      enum: [ONLINE, IN_PERSON]
+    ClassStatus:
+      type: string
+      enum: [SCHEDULED, LIVE, DONE, CANCELLED]
+    AttendanceStatus:
+      type: string
+      enum: [PRESENT, ABSENT, LATE, EXCUSED]
+    AssessmentType:
+      type: string
+      enum: [RECITATION, MEMORISATION, WRITTEN, ORAL]
+    Grade:
+      type: string
+      enum: [EXCELLENT, GOOD, NEEDS_WORK]
+
+    # ── Shared field shapes ───────────────────────────────────
+    Surah:
+      type: integer
+      minimum: 1
+      maximum: 114
+    Ayah:
+      type: integer
+      minimum: 1
+      maximum: 286
+
+    # ── Users and Markaz ──────────────────────────────────────
+    User:
+      x-prisma-model: User
+      description: The signed-in user. `deletedAt` is never returned.
+      type: object
+      additionalProperties: false
+      required: [id, email, firstName, lastName, phone, imageUrl, locale, platformAdmin, createdAt, updatedAt]
+      properties:
+        id:
+          type: string
+          description: Clerk user id.
+        email:
+          type: string
+          format: email
+        firstName:
+          type: [string, 'null']
+        lastName:
+          type: [string, 'null']
+        phone:
+          type: [string, 'null']
+        imageUrl:
+          type: [string, 'null']
+          format: uri
+        locale:
+          type: string
+          examples: [en]
+        platformAdmin:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    UserSummary:
+      x-prisma-model: User
+      description: A person as other users see them. No email or phone.
+      type: object
+      additionalProperties: false
+      required: [id, firstName, lastName, imageUrl]
+      properties:
+        id:
+          type: string
+        firstName:
+          type: [string, 'null']
+        lastName:
+          type: [string, 'null']
+        imageUrl:
+          type: [string, 'null']
+          format: uri
+    ParentContact:
+      x-prisma-model: User
+      description: A parent as their child's tutor sees them; includes phone for "Call parent".
+      type: object
+      additionalProperties: false
+      required: [id, firstName, lastName, imageUrl, phone]
+      properties:
+        id:
+          type: string
+        firstName:
+          type: [string, 'null']
+        lastName:
+          type: [string, 'null']
+        imageUrl:
+          type: [string, 'null']
+          format: uri
+        phone:
+          type: [string, 'null']
+    Markaz:
+      x-prisma-model: Markaz
+      type: object
+      additionalProperties: false
+      required: [id, name, slug, logoUrl, description, country, timezone, currency, status, createdAt, updatedAt]
+      properties:
+        id:
+          type: string
+          description: Clerk organization id.
+        name:
+          type: string
+        slug:
+          type: string
+        logoUrl:
+          type: [string, 'null']
+          format: uri
+        description:
+          type: [string, 'null']
+        country:
+          type: [string, 'null']
+          description: ISO 3166-1 alpha-2.
+          pattern: '^[A-Z]{2}$'
+        timezone:
+          type: string
+          description: IANA timezone; display all times in it.
+          examples: [Africa/Nairobi]
+        currency:
+          type: string
+          description: ISO 4217.
+          pattern: '^[A-Z]{3}$'
+        status:
+          $ref: '#/components/schemas/MarkazStatus'
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    MarkazSummary:
+      x-prisma-model: Markaz
+      type: object
+      additionalProperties: false
+      required: [id, name, slug, logoUrl, timezone]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        slug:
+          type: string
+        logoUrl:
+          type: [string, 'null']
+          format: uri
+        timezone:
+          type: string
+    Membership:
+      x-prisma-model: Membership
+      type: object
+      additionalProperties: false
+      required: [id, markazId, userId, role, active, joinedAt, markaz]
+      properties:
+        id:
+          type: string
+        markazId:
+          type: string
+        userId:
+          type: string
+        role:
+          $ref: '#/components/schemas/MemberRole'
+        active:
+          type: boolean
+        joinedAt:
+          type: string
+          format: date-time
+        markaz:
+          $ref: '#/components/schemas/MarkazSummary'
+    MeResponse:
+      type: object
+      additionalProperties: false
+      required: [user, memberships, activeMarkaz, role]
+      properties:
+        user:
+          $ref: '#/components/schemas/User'
+        memberships:
+          type: array
+          description: Active memberships across all Markaz.
+          items:
+            $ref: '#/components/schemas/Membership'
+        activeMarkaz:
+          description: The Markaz selected by the token, or null if none.
+          oneOf:
+            - $ref: '#/components/schemas/Markaz'
+            - type: 'null'
+        role:
+          description: The caller's role in `activeMarkaz`, or null if none.
+          oneOf:
+            - $ref: '#/components/schemas/MemberRole'
+            - type: 'null'
+
+    # ── Courses and classes ───────────────────────────────────
+    CourseSummary:
+      x-prisma-model: Course
+      type: object
+      additionalProperties: false
+      required: [id, title, category, level]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        category:
+          $ref: '#/components/schemas/CourseCategory'
+        level:
+          type: [string, 'null']
+          examples: [Level 2, Juz 30]
+    ClassGroupSummary:
+      x-prisma-model: ClassGroup
+      type: object
+      additionalProperties: false
+      required: [id, name, courseId, course, studentCount]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+          examples: [Tajweed Level 2 · Group A]
+        courseId:
+          type: string
+        course:
+          $ref: '#/components/schemas/CourseSummary'
+        studentCount:
+          x-computed: true
+          type: integer
+          minimum: 0
+          description: Active enrollments.
+    ClassGroup:
+      x-prisma-model: ClassGroup
+      type: object
+      additionalProperties: false
+      required: [id, markazId, courseId, tutorId, name, capacity, active, createdAt, updatedAt, course, tutor, studentCount]
+      properties:
+        id:
+          type: string
+        markazId:
+          type: string
+        courseId:
+          type: string
+        tutorId:
+          type: string
+        name:
+          type: string
+        capacity:
+          type: [integer, 'null']
+          minimum: 1
+        active:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        course:
+          $ref: '#/components/schemas/CourseSummary'
+        tutor:
+          $ref: '#/components/schemas/UserSummary'
+        studentCount:
+          x-computed: true
+          type: integer
+          minimum: 0
+          description: Active enrollments.
+    ClassGroupDetail:
+      x-prisma-model: ClassGroup
+      description: '`ClassGroup` plus its active schedule rules and active enrollments.'
+      type: object
+      additionalProperties: false
+      required: [id, markazId, courseId, tutorId, name, capacity, active, createdAt, updatedAt, course, tutor, studentCount, scheduleRules, enrollments]
+      properties:
+        id:
+          type: string
+        markazId:
+          type: string
+        courseId:
+          type: string
+        tutorId:
+          type: string
+        name:
+          type: string
+        capacity:
+          type: [integer, 'null']
+          minimum: 1
+        active:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        course:
+          $ref: '#/components/schemas/CourseSummary'
+        tutor:
+          $ref: '#/components/schemas/UserSummary'
+        studentCount:
+          x-computed: true
+          type: integer
+          minimum: 0
+          description: Active enrollments.
+        scheduleRules:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScheduleRule'
+        enrollments:
+          type: array
+          items:
+            $ref: '#/components/schemas/Enrollment'
+    ClassGroupPage:
+      type: object
+      additionalProperties: false
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ClassGroup'
+        nextCursor:
+          $ref: '#/components/schemas/NextCursor'
+    ScheduleRule:
+      x-prisma-model: ScheduleRule
+      type: object
+      additionalProperties: false
+      required: [id, markazId, classGroupId, weekday, startTime, durationMin, mode, meetingUrl, location, startsOn, endsOn, active]
+      properties:
+        id:
+          type: string
+        markazId:
+          type: string
+        classGroupId:
+          type: string
+        weekday:
+          type: integer
+          minimum: 0
+          maximum: 6
+          description: 0 = Sunday … 6 = Saturday, Markaz timezone.
+        startTime:
+          type: string
+          pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+          description: 24 h "HH:mm" in the Markaz timezone.
+          examples: ['16:30']
+        durationMin:
+          type: integer
+          minimum: 1
+        mode:
+          $ref: '#/components/schemas/ClassMode'
+        meetingUrl:
+          type: [string, 'null']
+          format: uri
+        location:
+          type: [string, 'null']
+        startsOn:
+          type: string
+          format: date
+        endsOn:
+          type: [string, 'null']
+          format: date
+        active:
+          type: boolean
+    Enrollment:
+      x-prisma-model: Enrollment
+      type: object
+      additionalProperties: false
+      required: [id, markazId, classGroupId, studentId, active, enrolledAt, endedAt, student]
+      properties:
+        id:
+          type: string
+        markazId:
+          type: string
+        classGroupId:
+          type: string
+        studentId:
+          type: string
+        active:
+          type: boolean
+        enrolledAt:
+          type: string
+          format: date-time
+        endedAt:
+          type: [string, 'null']
+          format: date-time
+        student:
+          $ref: '#/components/schemas/UserSummary'
+    StudentEnrollment:
+      x-prisma-model: Enrollment
+      description: An enrollment seen from the student's side, with its class group.
+      type: object
+      additionalProperties: false
+      required: [id, classGroupId, active, enrolledAt, endedAt, classGroup]
+      properties:
+        id:
+          type: string
+        classGroupId:
+          type: string
+        active:
+          type: boolean
+        enrolledAt:
+          type: string
+          format: date-time
+        endedAt:
+          type: [string, 'null']
+          format: date-time
+        classGroup:
+          $ref: '#/components/schemas/ClassGroupSummary'
+
+    # ── Sessions ──────────────────────────────────────────────
+    LessonSummary:
+      x-prisma-model: Lesson
+      type: object
+      additionalProperties: false
+      required: [id, position, title]
+      properties:
+        id:
+          type: string
+        position:
+          type: integer
+          minimum: 0
+        title:
+          type: string
+    ClassSession:
+      x-prisma-model: ClassSession
+      type: object
+      additionalProperties: false
+      required: [id, markazId, classGroupId, tutorId, scheduleRuleId, lessonId, topic, startsAt, endsAt, mode, status, meetingUrl, location, startedAt, endedAt, cancelReason, createdAt, updatedAt, classGroup, lesson]
+      properties:
+        id:
+          type: string
+        markazId:
+          type: string
+        classGroupId:
+          type: string
+        tutorId:
+          type: string
+          description: The class tutor, or a substitute.
+        scheduleRuleId:
+          type: [string, 'null']
+        lessonId:
+          type: [string, 'null']
+        topic:
+          type: [string, 'null']
+        startsAt:
+          type: string
+          format: date-time
+        endsAt:
+          type: string
+          format: date-time
+        mode:
+          $ref: '#/components/schemas/ClassMode'
+        status:
+          $ref: '#/components/schemas/ClassStatus'
+        meetingUrl:
+          type: [string, 'null']
+          format: uri
+        location:
+          type: [string, 'null']
+        startedAt:
+          type: [string, 'null']
+          format: date-time
+        endedAt:
+          type: [string, 'null']
+          format: date-time
+        cancelReason:
+          type: [string, 'null']
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        classGroup:
+          $ref: '#/components/schemas/ClassGroupSummary'
+        lesson:
+          oneOf:
+            - $ref: '#/components/schemas/LessonSummary'
+            - type: 'null'
+    ClassSessionPage:
+      type: object
+      additionalProperties: false
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ClassSession'
+        nextCursor:
+          $ref: '#/components/schemas/NextCursor'
+
+    # ── Attendance ────────────────────────────────────────────
+    Attendance:
+      x-prisma-model: Attendance
+      type: object
+      additionalProperties: false
+      required: [id, markazId, sessionId, studentId, status, note, markedById, markedAt, updatedAt]
+      properties:
+        id:
+          type: string
+        markazId:
+          type: string
+        sessionId:
+          type: string
+        studentId:
+          type: string
+        status:
+          $ref: '#/components/schemas/AttendanceStatus'
+        note:
+          type: [string, 'null']
+          maxLength: 500
+        markedById:
+          type: string
+        markedAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    AttendanceRosterEntry:
+      type: object
+      additionalProperties: false
+      required: [studentId, student, attendance]
+      properties:
+        studentId:
+          type: string
+        student:
+          $ref: '#/components/schemas/UserSummary'
+        attendance:
+          description: Null until marked.
+          oneOf:
+            - $ref: '#/components/schemas/Attendance'
+            - type: 'null'
+    AttendanceRosterPage:
+      type: object
+      additionalProperties: false
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AttendanceRosterEntry'
+        nextCursor:
+          $ref: '#/components/schemas/NextCursor'
+    AttendanceBulkUpsert:
+      type: object
+      additionalProperties: false
+      required: [items]
+      properties:
+        items:
+          type: array
+          minItems: 1
+          maxItems: 200
+          items:
+            $ref: '#/components/schemas/AttendanceUpsertItem'
+    AttendanceUpsertItem:
+      x-prisma-model: Attendance
+      type: object
+      additionalProperties: false
+      required: [studentId, status]
+      properties:
+        studentId:
+          type: string
+        status:
+          $ref: '#/components/schemas/AttendanceStatus'
+        note:
+          type: [string, 'null']
+          maxLength: 500
+
+    # ── Students and progress ─────────────────────────────────
+    StudentProgress:
+      x-prisma-model: StudentProgress
+      type: object
+      additionalProperties: false
+      required: [id, markazId, studentId, courseId, percent, currentSurah, currentAyah, juzCompleted, attendanceRate, updatedAt, course]
+      properties:
+        id:
+          type: string
+        markazId:
+          type: string
+        studentId:
+          type: string
+        courseId:
+          type: string
+        percent:
+          type: integer
+          minimum: 0
+          maximum: 100
+        currentSurah:
+          oneOf:
+            - $ref: '#/components/schemas/Surah'
+            - type: 'null'
+        currentAyah:
+          oneOf:
+            - $ref: '#/components/schemas/Ayah'
+            - type: 'null'
+        juzCompleted:
+          type: integer
+          minimum: 0
+          maximum: 30
+        attendanceRate:
+          type: [integer, 'null']
+          minimum: 0
+          maximum: 100
+          description: Percent, last 30 days.
+        updatedAt:
+          type: string
+          format: date-time
+        course:
+          $ref: '#/components/schemas/CourseSummary'
+    StudentProgressPage:
+      type: object
+      additionalProperties: false
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/StudentProgress'
+        nextCursor:
+          $ref: '#/components/schemas/NextCursor'
+    Student:
+      x-prisma-model: User
+      description: A student row in the Students list.
+      type: object
+      additionalProperties: false
+      required: [id, firstName, lastName, imageUrl, enrollments, progress]
+      properties:
+        id:
+          type: string
+        firstName:
+          type: [string, 'null']
+        lastName:
+          type: [string, 'null']
+        imageUrl:
+          type: [string, 'null']
+          format: uri
+        enrollments:
+          type: array
+          items:
+            $ref: '#/components/schemas/StudentEnrollment'
+        progress:
+          type: array
+          items:
+            $ref: '#/components/schemas/StudentProgress'
+    StudentPage:
+      type: object
+      additionalProperties: false
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Student'
+        nextCursor:
+          $ref: '#/components/schemas/NextCursor'
+    Guardian:
+      x-prisma-model: Guardian
+      type: object
+      additionalProperties: false
+      required: [id, parentId, studentId, relation, parent]
+      properties:
+        id:
+          type: string
+        parentId:
+          type: string
+        studentId:
+          type: string
+        relation:
+          type: [string, 'null']
+          examples: [father, mother, guardian]
+        parent:
+          $ref: '#/components/schemas/ParentContact'
+    StudentDetail:
+      x-prisma-model: User
+      description: '`Student` plus guardians (Prisma relation `User.parentLinks`: the Guardian rows where this user is the student).'
+      type: object
+      additionalProperties: false
+      required: [id, firstName, lastName, imageUrl, enrollments, progress, parentLinks]
+      properties:
+        id:
+          type: string
+        firstName:
+          type: [string, 'null']
+        lastName:
+          type: [string, 'null']
+        imageUrl:
+          type: [string, 'null']
+          format: uri
+        enrollments:
+          type: array
+          items:
+            $ref: '#/components/schemas/StudentEnrollment'
+        progress:
+          type: array
+          items:
+            $ref: '#/components/schemas/StudentProgress'
+        parentLinks:
+          type: array
+          items:
+            $ref: '#/components/schemas/Guardian'
+
+    # ── Assessments ───────────────────────────────────────────
+    Criterion:
+      type: string
+      pattern: '^[a-z_]{1,32}$'
+      description: Lower-case key. Used now; tajweed, makharij, fluency, accuracy.
+      examples: [tajweed, makharij, fluency, accuracy]
+    Score:
+      type: integer
+      minimum: 1
+      maximum: 5
+    AssessmentScore:
+      x-prisma-model: AssessmentScore
+      type: object
+      additionalProperties: false
+      required: [id, assessmentId, criterion, score]
+      properties:
+        id:
+          type: string
+        assessmentId:
+          type: string
+        criterion:
+          $ref: '#/components/schemas/Criterion'
+        score:
+          $ref: '#/components/schemas/Score'
+    AssessmentScoreInput:
+      x-prisma-model: AssessmentScore
+      type: object
+      additionalProperties: false
+      required: [criterion, score]
+      properties:
+        criterion:
+          $ref: '#/components/schemas/Criterion'
+        score:
+          $ref: '#/components/schemas/Score'
+    Assessment:
+      x-prisma-model: Assessment
+      type: object
+      additionalProperties: false
+      required: [id, markazId, studentId, tutorId, courseId, sessionId, type, title, surah, ayahFrom, ayahTo, grade, notes, sharedWithParent, createdAt, updatedAt, student, tutor, scores]
+      properties:
+        id:
+          type: string
+        markazId:
+          type: string
+        studentId:
+          type: string
+        tutorId:
+          type: string
+        courseId:
+          type: [string, 'null']
+        sessionId:
+          type: [string, 'null']
+        type:
+          $ref: '#/components/schemas/AssessmentType'
+        title:
+          type: [string, 'null']
+        surah:
+          oneOf:
+            - $ref: '#/components/schemas/Surah'
+            - type: 'null'
+        ayahFrom:
+          oneOf:
+            - $ref: '#/components/schemas/Ayah'
+            - type: 'null'
+        ayahTo:
+          oneOf:
+            - $ref: '#/components/schemas/Ayah'
+            - type: 'null'
+        grade:
+          oneOf:
+            - $ref: '#/components/schemas/Grade'
+            - type: 'null'
+        notes:
+          type: [string, 'null']
+        sharedWithParent:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        student:
+          $ref: '#/components/schemas/UserSummary'
+        tutor:
+          $ref: '#/components/schemas/UserSummary'
+        scores:
+          type: array
+          items:
+            $ref: '#/components/schemas/AssessmentScore'
+    AssessmentPage:
+      type: object
+      additionalProperties: false
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Assessment'
+        nextCursor:
+          $ref: '#/components/schemas/NextCursor'
+    AssessmentCreate:
+      x-prisma-model: Assessment
+      type: object
+      additionalProperties: false
+      required: [studentId, type]
+      dependentRequired:
+        ayahFrom: [surah]
+        ayahTo: [ayahFrom]
+      properties:
+        studentId:
+          type: string
+        courseId:
+          type: [string, 'null']
+        sessionId:
+          type: [string, 'null']
+        type:
+          $ref: '#/components/schemas/AssessmentType'
+        title:
+          type: [string, 'null']
+          maxLength: 200
+        surah:
+          oneOf:
+            - $ref: '#/components/schemas/Surah'
+            - type: 'null'
+        ayahFrom:
+          oneOf:
+            - $ref: '#/components/schemas/Ayah'
+            - type: 'null'
+        ayahTo:
+          oneOf:
+            - $ref: '#/components/schemas/Ayah'
+            - type: 'null'
+        grade:
+          oneOf:
+            - $ref: '#/components/schemas/Grade'
+            - type: 'null'
+        notes:
+          type: [string, 'null']
+          maxLength: 2000
+        sharedWithParent:
+          type: boolean
+          default: false
+        scores:
+          type: array
+          maxItems: 10
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/AssessmentScoreInput'
+    AssessmentUpdate:
+      x-prisma-model: Assessment
+      description: Any subset of the editable fields. `studentId` and `tutorId` cannot change.
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        courseId:
+          type: [string, 'null']
+        sessionId:
+          type: [string, 'null']
+        type:
+          $ref: '#/components/schemas/AssessmentType'
+        title:
+          type: [string, 'null']
+          maxLength: 200
+        surah:
+          oneOf:
+            - $ref: '#/components/schemas/Surah'
+            - type: 'null'
+        ayahFrom:
+          oneOf:
+            - $ref: '#/components/schemas/Ayah'
+            - type: 'null'
+        ayahTo:
+          oneOf:
+            - $ref: '#/components/schemas/Ayah'
+            - type: 'null'
+        grade:
+          oneOf:
+            - $ref: '#/components/schemas/Grade'
+            - type: 'null'
+        notes:
+          type: [string, 'null']
+          maxLength: 2000
+        sharedWithParent:
+          type: boolean
+        scores:
+          type: array
+          maxItems: 10
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/AssessmentScoreInput'

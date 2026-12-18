@@ -14,6 +14,23 @@ permissions:
   contents: read
 
 jobs:
+  api-spec:
+    name: API spec
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Lint OpenAPI (Redocly, redocly.yaml)
+        run: npx --yes @redocly/cli@2.96.0 lint
+
+      - name: Spec field names match docs/schema.prisma
+        run: node tool/check_api_matches_prisma.mjs
+
   check:
     name: Analyze and test
     runs-on: ubuntu-latest

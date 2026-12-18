@@ -1,0 +1,12 @@
+# Lint config for docs/api/openapi.yaml: npx @redocly/cli@2.96.0 lint
+apis:
+  tutor:
+    root: docs/api/openapi.yaml
+extends:
+  - recommended-strict
+rules:
+  # Private API: no public licence.
+  info-license: off
+  info-license-strict: off
+  # Servers are localhost and placeholders until the API is deployed.
+  no-server-example.com: off
