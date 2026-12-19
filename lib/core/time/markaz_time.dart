@@ -31,3 +31,24 @@ DateTime markazToUtc(
   hour,
   minute,
 ).toUtc();
+
+/// The Markaz calendar date of [utc], as a date-only `DateTime.utc(y, m, d)`.
+/// Date-only values are compared and stepped as plain dates: never convert
+/// them to local time.
+DateTime markazDate(DateTime utc, String timezone) {
+  final t = markazTime(utc, timezone);
+  return DateTime.utc(t.year, t.month, t.day);
+}
+
+/// [date] moved by [days] calendar days.
+DateTime addDays(DateTime date, int days) =>
+    DateTime.utc(date.year, date.month, date.day + days);
+
+/// The first day of [date]'s week, for weeks starting on [firstWeekday]
+/// (`DateTime.monday` … `DateTime.sunday`).
+DateTime startOfWeek(DateTime date, int firstWeekday) =>
+    addDays(date, -((date.weekday - firstWeekday) % 7));
+
+/// The UTC instant [date] begins in the Markaz [timezone].
+DateTime markazDayStart(String timezone, DateTime date) =>
+    markazToUtc(timezone, date.year, date.month, date.day);

@@ -34,7 +34,93 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scheduleTitle => 'Schedule';
 
   @override
-  String get scheduleEmpty => 'Your timetable will appear here';
+  String get scheduleToday => 'Today';
+
+  @override
+  String scheduleTodayDate(String date) {
+    return 'Today · $date';
+  }
+
+  @override
+  String get schedulePreviousWeek => 'Previous week';
+
+  @override
+  String get scheduleNextWeek => 'Next week';
+
+  @override
+  String get scheduleAddClass => 'Add class';
+
+  @override
+  String get scheduleNoClasses => 'No classes on this day';
+
+  @override
+  String get scheduleLoading => 'Loading schedule';
+
+  @override
+  String scheduleDayHasClasses(String date) {
+    return '$date, has classes';
+  }
+
+  @override
+  String scheduleClassCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString classes',
+      one: '1 class',
+      zero: 'No classes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String durationHours(int hours) {
+    final intl.NumberFormat hoursNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String hoursString = hoursNumberFormat.format(hours);
+
+    return '${hoursString}h';
+  }
+
+  @override
+  String durationHoursMinutes(int hours, int minutes) {
+    final intl.NumberFormat hoursNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String hoursString = hoursNumberFormat.format(hours);
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return '${hoursString}h ${minutesString}m';
+  }
+
+  @override
+  String sessionInMinutes(int minutes) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return 'IN $minutesString MIN';
+  }
+
+  @override
+  String sessionInHours(int hours, int minutes) {
+    final intl.NumberFormat hoursNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String hoursString = hoursNumberFormat.format(hours);
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return 'IN ${hoursString}H ${minutesString}M';
+  }
+
+  @override
+  String get sessionNow => 'NOW';
 
   @override
   String get studentsTitle => 'My students';

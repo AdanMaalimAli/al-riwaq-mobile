@@ -1,7 +1,7 @@
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/time/time_format.dart';
 import 'package:al_riwaq/core/widgets/status_chip.dart';
-import 'package:al_riwaq/features/home/providers/home_notifier.dart';
+import 'package:al_riwaq/features/sessions/domain/session_timeline.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,7 +15,7 @@ class TodaySchedule extends StatelessWidget {
     super.key,
   });
 
-  final List<HomeSession> sessions;
+  final List<TimedSession> sessions;
   final MarkazTimeFormat timeFormat;
   final VoidCallback onSeeAll;
   final ValueChanged<String> onOpen;
@@ -76,7 +76,7 @@ class _ScheduleRow extends StatelessWidget {
     required this.onTap,
   });
 
-  final HomeSession item;
+  final TimedSession item;
   final MarkazTimeFormat timeFormat;
   final VoidCallback onTap;
 
@@ -86,18 +86,18 @@ class _ScheduleRow extends StatelessWidget {
     final s = item.session;
     final minutes = s.endsAt.difference(s.startsAt).inMinutes;
     final highlighted =
-        item.status == HomeSessionStatus.next ||
-        item.status == HomeSessionStatus.live;
+        item.status == SessionTimeStatus.next ||
+        item.status == SessionTimeStatus.live;
     final (chipLabel, chipStyle) = switch (item.status) {
-      HomeSessionStatus.done => (l10n.sessionDone, StatusChipStyle.neutral),
-      HomeSessionStatus.next => (l10n.sessionNext, StatusChipStyle.primary),
-      HomeSessionStatus.live => (l10n.sessionLive, StatusChipStyle.success),
-      HomeSessionStatus.later => (l10n.sessionLater, StatusChipStyle.outlined),
-      HomeSessionStatus.notStarted => (
+      SessionTimeStatus.done => (l10n.sessionDone, StatusChipStyle.neutral),
+      SessionTimeStatus.next => (l10n.sessionNext, StatusChipStyle.primary),
+      SessionTimeStatus.live => (l10n.sessionLive, StatusChipStyle.success),
+      SessionTimeStatus.later => (l10n.sessionLater, StatusChipStyle.outlined),
+      SessionTimeStatus.notStarted => (
         l10n.sessionNotStarted,
         StatusChipStyle.outlined,
       ),
-      HomeSessionStatus.cancelled => (
+      SessionTimeStatus.cancelled => (
         l10n.sessionCancelled,
         StatusChipStyle.danger,
       ),

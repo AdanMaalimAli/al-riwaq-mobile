@@ -30,3 +30,35 @@ class MarkazTimeFormat {
   /// "PM".
   String period(DateTime utc) => _period.format(markazTime(utc, timezone));
 }
+
+/// Formats Markaz calendar dates (from `markazDate`) in the app's locale,
+/// with Western digits like [MarkazTimeFormat].
+class MarkazDateFormat {
+  new(String locale)
+    : _month = DateFormat.yMMMM(locale)..useNativeDigits = false,
+      _day = DateFormat('EEEE d MMM', locale)..useNativeDigits = false,
+      _full = DateFormat.yMMMMEEEEd(locale)..useNativeDigits = false,
+      _weekday = DateFormat.E(locale),
+      _dayNumber = DateFormat.d(locale)..useNativeDigits = false;
+
+  final DateFormat _month;
+  final DateFormat _day;
+  final DateFormat _full;
+  final DateFormat _weekday;
+  final DateFormat _dayNumber;
+
+  /// "December 2026".
+  String month(DateTime date) => _month.format(date);
+
+  /// "Monday 14 Dec".
+  String day(DateTime date) => _day.format(date);
+
+  /// "Monday, December 14, 2026", for screen readers.
+  String full(DateTime date) => _full.format(date);
+
+  /// "Mon".
+  String weekday(DateTime date) => _weekday.format(date);
+
+  /// "14".
+  String dayNumber(DateTime date) => _dayNumber.format(date);
+}

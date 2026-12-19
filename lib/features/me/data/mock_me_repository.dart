@@ -4,7 +4,8 @@ import 'package:al_riwaq/core/data/mock/mock_repository.dart';
 import 'package:al_riwaq/core/data/result.dart';
 import 'package:al_riwaq/features/me/data/me_repository.dart';
 
-/// Signed in as tutor Ahmed Hassan at Al-Noor Islamic Academy.
+/// Signed in as Ahmed Hassan at Al-Noor Islamic Academy, with the role of
+/// `db.membership` (TUTOR in the seed).
 class MockMeRepository extends MockRepository implements MeRepository {
   new(this.db, {super.latency});
 
@@ -16,7 +17,7 @@ class MockMeRepository extends MockRepository implements MeRepository {
       user: db.users[MockDb.tutorId]!,
       memberships: [db.membership],
       activeMarkaz: db.markaz,
-      role: MemberRole.tutor,
+      role: db.membership.role,
     ),
   );
 }

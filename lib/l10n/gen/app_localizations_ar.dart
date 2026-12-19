@@ -34,7 +34,96 @@ class AppLocalizationsAr extends AppLocalizations {
   String get scheduleTitle => 'الجدول';
 
   @override
-  String get scheduleEmpty => 'سيظهر جدولك هنا';
+  String get scheduleToday => 'اليوم';
+
+  @override
+  String scheduleTodayDate(String date) {
+    return 'اليوم · $date';
+  }
+
+  @override
+  String get schedulePreviousWeek => 'الأسبوع السابق';
+
+  @override
+  String get scheduleNextWeek => 'الأسبوع التالي';
+
+  @override
+  String get scheduleAddClass => 'إضافة حصة';
+
+  @override
+  String get scheduleNoClasses => 'لا حصص في هذا اليوم';
+
+  @override
+  String get scheduleLoading => 'جارٍ تحميل الجدول';
+
+  @override
+  String scheduleDayHasClasses(String date) {
+    return '$date، فيه حصص';
+  }
+
+  @override
+  String scheduleClassCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString حصة',
+      many: '$countString حصة',
+      few: '$countString حصص',
+      two: 'حصتان',
+      one: 'حصة واحدة',
+      zero: 'لا حصص',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String durationHours(int hours) {
+    final intl.NumberFormat hoursNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String hoursString = hoursNumberFormat.format(hours);
+
+    return '$hoursString س';
+  }
+
+  @override
+  String durationHoursMinutes(int hours, int minutes) {
+    final intl.NumberFormat hoursNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String hoursString = hoursNumberFormat.format(hours);
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return '$hoursString س $minutesString د';
+  }
+
+  @override
+  String sessionInMinutes(int minutes) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return 'بعد $minutesString د';
+  }
+
+  @override
+  String sessionInHours(int hours, int minutes) {
+    final intl.NumberFormat hoursNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String hoursString = hoursNumberFormat.format(hours);
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return 'بعد $hoursString س $minutesString د';
+  }
+
+  @override
+  String get sessionNow => 'الآن';
 
   @override
   String get studentsTitle => 'طلابي';

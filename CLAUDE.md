@@ -141,6 +141,9 @@ Reference screens (design canvas): https://claude.ai/artifact/3E3k6WjPRqNQvYDzeg
 - Notifications: the bell shows no unread dot and isn't tappable until step 11. `NotificationsRepository.getUnreadCount()` (mock, not used yet) is ahead of the spec; add `GET /notifications` to the OpenAPI spec then.
 - Quick actions show only actions whose screens exist (Attendance, Parents); add Assess in step 8 and Whiteboard later, removing the spacer that keeps the four-column grid.
 - Names with titles: `User.title` (USTADH, USTADHA, SHEIKH, SHAYKHA, or null) via `l10n.titledName(title, firstName)` (`lib/l10n/user_title.dart`); null shows the first name alone.
+- Session status (done/live/next/later/not started/cancelled) comes from `classifySessions()` in `lib/features/sessions/domain/session_timeline.dart`, shared by Home and Schedule; page through lists with `collectPages()` / `fetchAllSessions()`.
+- Calendar dates are date-only `DateTime.utc(y, m, d)` in the Markaz calendar: `markazDate`, `addDays`, `startOfWeek`, `markazDayStart` (`markaz_time.dart`); format with `MarkazDateFormat`.
+- Schedule: weeks start on Monday (`ScheduleNotifier.firstWeekday`; per-Markaz setting later). Selecting a day in the loaded week is instant; another week reloads. "Next" is only marked in the current week. The owner-only + opens the stub `AppRoutes.newSession`; `MockMeRepository` returns `db.membership.role`, so tests can sign in as owner.
 - Tests: `test/helpers/app_overrides.dart` (`mockOverrides`, `pumpFullApp`, `mondayNow` = Mon 14 Dec 2026 16:05 Nairobi). Goldens use the test font (boxes) and are per platform (`goldens/windows/`, `goldens/linux/`, via `golden()` in `test/helpers/golden.dart`): rendering differs 1–2% between them. CI compares the Linux set; after a visual change update both: `--update-goldens` locally, and the Linux set with Actions → "Update goldens" → download the `linux-goldens` artifact into `test/` and commit. A failed CI run uploads diffs as `golden-failures`.
 
 ## Roles
@@ -206,7 +209,7 @@ Lists return `{ items, nextCursor }`; errors return `{ error: { code, message } 
 1. ✅ Theme, router, 5 tabs (Home, Schedule, Students, Chats, More)
 2. ✅ API contract (`docs/api/openapi.yaml`) and mock data layer: models (User, ClassGroup, ClassSession, Enrollment, Attendance) + mock repositories with realistic sample data (Markaz "Al-Noor Islamic Academy", tutor "Ahmed Hassan", students Yusuf Ali, Maryam Abdi, Ibrahim Noor, Hafsa Omar, Zakaria Hussein, Aisha Mohamed…)
 3. ✅ Home: greeting, next-class card (Start class / Attendance), today stats, today's schedule, quick actions
-4. Schedule: week strip day picker, day's sessions, highlight next session
+4. ✅ Schedule: week strip day picker, day's sessions, highlight next session
 5. Class detail → Start class (status LIVE) → End class
 6. Attendance: per-student Present/Absent/Late, counts, mark all present, save
 7. Students list (search, course filter) → Student profile (progress, attendance rate, recent assessments, parent)

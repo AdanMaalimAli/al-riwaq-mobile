@@ -3,6 +3,7 @@ import 'package:al_riwaq/core/data/mock/mock_db.dart';
 import 'package:al_riwaq/core/data/result.dart';
 import 'package:al_riwaq/features/home/providers/home_notifier.dart';
 import 'package:al_riwaq/features/sessions/data/mock_sessions_repository.dart';
+import 'package:al_riwaq/features/sessions/domain/session_timeline.dart';
 import 'package:al_riwaq/features/students/data/mock_students_repository.dart';
 import 'package:al_riwaq/features/students/data/students_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -23,7 +24,7 @@ void main() {
     return container.read(homeProvider.future);
   }
 
-  String idOf(HomeSession s) => s.session.id;
+  String idOf(TimedSession s) => s.session.id;
 
   test(
     'Monday 16:05: Hifz A done, Tajweed next in 25 min, Hifz B later',
@@ -36,9 +37,9 @@ void main() {
         'session_class_hifz_b_20261214',
       ]);
       expect(state.today.map((s) => s.status), [
-        HomeSessionStatus.done,
-        HomeSessionStatus.next,
-        HomeSessionStatus.later,
+        SessionTimeStatus.done,
+        SessionTimeStatus.next,
+        SessionTimeStatus.later,
       ]);
       expect(state.next?.session.id, 'session_class_tajweed_a_20261214');
       expect(state.minutesUntilNext, 25);
@@ -66,12 +67,12 @@ void main() {
     final state = await load(db);
 
     expect(state.next?.session.id, id);
-    expect(state.next?.status, HomeSessionStatus.live);
+    expect(state.next?.status, SessionTimeStatus.live);
     expect(state.minutesUntilNext, isNull);
     expect(state.today.map((s) => s.status), [
-      HomeSessionStatus.done,
-      HomeSessionStatus.live,
-      HomeSessionStatus.later,
+      SessionTimeStatus.done,
+      SessionTimeStatus.live,
+      SessionTimeStatus.later,
     ]);
   });
 
@@ -85,9 +86,9 @@ void main() {
       );
 
       expect(state.today.map((s) => s.status), [
-        HomeSessionStatus.done,
-        HomeSessionStatus.notStarted,
-        HomeSessionStatus.notStarted,
+        SessionTimeStatus.done,
+        SessionTimeStatus.notStarted,
+        SessionTimeStatus.notStarted,
       ]);
       expect(state.next, isNull);
     },

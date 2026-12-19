@@ -183,7 +183,7 @@ void main() {
       await tester.tap(find.text('See all'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Your timetable will appear here'), findsOneWidget);
+      expect(find.text('Today · Monday 14 Dec'), findsOneWidget);
     });
   });
 

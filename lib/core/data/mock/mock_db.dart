@@ -24,7 +24,7 @@ class MockDb {
   static const timezone = 'Africa/Nairobi';
 
   late final Markaz markaz;
-  late final Membership membership;
+  late Membership membership;
   final users = <String, User>{};
   final courses = <String, CourseSummary>{};
   final lessons = <String, LessonSummary>{};

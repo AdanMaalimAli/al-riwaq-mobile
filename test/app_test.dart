@@ -19,7 +19,7 @@ void main() {
     await tester.tap(find.text('Schedule'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Your timetable will appear here'), findsOneWidget);
+    expect(find.text('Today · Monday 14 Dec'), findsOneWidget);
   });
 
   testWidgets('debug switch on More flips the app to Arabic and RTL', (

@@ -9,6 +9,7 @@ import 'package:al_riwaq/features/home/ui/widgets/home_stats.dart';
 import 'package:al_riwaq/features/home/ui/widgets/next_class_card.dart';
 import 'package:al_riwaq/features/home/ui/widgets/quick_actions.dart';
 import 'package:al_riwaq/features/home/ui/widgets/today_schedule.dart';
+import 'package:al_riwaq/features/sessions/domain/session_timeline.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -72,7 +73,7 @@ class _HomeContent extends StatelessWidget {
         if (next != null) ...[
           NextClassCard(
             session: next.session,
-            isLive: next.status == HomeSessionStatus.live,
+            isLive: next.status == SessionTimeStatus.live,
             minutesUntil: state.minutesUntilNext,
             timeFormat: timeFormat,
             onStart: () => openClass(next.session.id),

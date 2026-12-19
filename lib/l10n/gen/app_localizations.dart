@@ -143,11 +143,89 @@ abstract class AppLocalizations {
   /// **'Schedule'**
   String get scheduleTitle;
 
-  /// Placeholder on Schedule.
+  /// Button that jumps the schedule to today.
   ///
   /// In en, this message translates to:
-  /// **'Your timetable will appear here'**
-  String get scheduleEmpty;
+  /// **'Today'**
+  String get scheduleToday;
+
+  /// Day header when the selected day is today. {date} is like 'Monday 14 Dec'.
+  ///
+  /// In en, this message translates to:
+  /// **'Today · {date}'**
+  String scheduleTodayDate(String date);
+
+  /// Arrow button label for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous week'**
+  String get schedulePreviousWeek;
+
+  /// Arrow button label for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get scheduleNextWeek;
+
+  /// Owner-only + button, and the title of its screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Add class'**
+  String get scheduleAddClass;
+
+  /// Empty state for a day without sessions.
+  ///
+  /// In en, this message translates to:
+  /// **'No classes on this day'**
+  String get scheduleNoClasses;
+
+  /// Screen-reader label while the schedule loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading schedule'**
+  String get scheduleLoading;
+
+  /// Screen-reader label of a week-strip day with sessions.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, has classes'**
+  String scheduleDayHasClasses(String date);
+
+  /// Number of classes on the selected day.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No classes} =1{1 class} other{{count} classes}}'**
+  String scheduleClassCount(int count);
+
+  /// Total teaching time, whole hours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h'**
+  String durationHours(int hours);
+
+  /// Total teaching time, e.g. 3h 40m.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h {minutes}m'**
+  String durationHoursMinutes(int hours, int minutes);
+
+  /// Pill on the next session, under an hour away.
+  ///
+  /// In en, this message translates to:
+  /// **'IN {minutes} MIN'**
+  String sessionInMinutes(int minutes);
+
+  /// Pill on the next session, an hour or more away.
+  ///
+  /// In en, this message translates to:
+  /// **'IN {hours}H {minutes}M'**
+  String sessionInHours(int hours, int minutes);
+
+  /// Pill on the next session once its start time has come.
+  ///
+  /// In en, this message translates to:
+  /// **'NOW'**
+  String get sessionNow;
 
   /// Students screen title.
   ///

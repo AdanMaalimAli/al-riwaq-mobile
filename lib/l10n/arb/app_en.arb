@@ -32,9 +32,109 @@
   "@scheduleTitle": {
     "description": "Schedule screen title."
   },
-  "scheduleEmpty": "Your timetable will appear here",
-  "@scheduleEmpty": {
-    "description": "Placeholder on Schedule."
+  "scheduleToday": "Today",
+  "@scheduleToday": {
+    "description": "Button that jumps the schedule to today."
+  },
+  "scheduleTodayDate": "Today · {date}",
+  "@scheduleTodayDate": {
+    "description": "Day header when the selected day is today. {date} is like 'Monday 14 Dec'.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "schedulePreviousWeek": "Previous week",
+  "@schedulePreviousWeek": {
+    "description": "Arrow button label for screen readers."
+  },
+  "scheduleNextWeek": "Next week",
+  "@scheduleNextWeek": {
+    "description": "Arrow button label for screen readers."
+  },
+  "scheduleAddClass": "Add class",
+  "@scheduleAddClass": {
+    "description": "Owner-only + button, and the title of its screen."
+  },
+  "scheduleNoClasses": "No classes on this day",
+  "@scheduleNoClasses": {
+    "description": "Empty state for a day without sessions."
+  },
+  "scheduleLoading": "Loading schedule",
+  "@scheduleLoading": {
+    "description": "Screen-reader label while the schedule loads."
+  },
+  "scheduleDayHasClasses": "{date}, has classes",
+  "@scheduleDayHasClasses": {
+    "description": "Screen-reader label of a week-strip day with sessions.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduleClassCount": "{count, plural, =0{No classes} =1{1 class} other{{count} classes}}",
+  "@scheduleClassCount": {
+    "description": "Number of classes on the selected day.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "durationHours": "{hours}h",
+  "@durationHours": {
+    "description": "Total teaching time, whole hours.",
+    "placeholders": {
+      "hours": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours}h {minutes}m",
+  "@durationHoursMinutes": {
+    "description": "Total teaching time, e.g. 3h 40m.",
+    "placeholders": {
+      "hours": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "minutes": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "sessionInMinutes": "IN {minutes} MIN",
+  "@sessionInMinutes": {
+    "description": "Pill on the next session, under an hour away.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "sessionInHours": "IN {hours}H {minutes}M",
+  "@sessionInHours": {
+    "description": "Pill on the next session, an hour or more away.",
+    "placeholders": {
+      "hours": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "minutes": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "sessionNow": "NOW",
+  "@sessionNow": {
+    "description": "Pill on the next session once its start time has come."
   },
   "studentsTitle": "My students",
   "@studentsTitle": {

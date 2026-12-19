@@ -3,8 +3,9 @@ import 'package:al_riwaq/features/attendance/ui/attendance_screen.dart';
 import 'package:al_riwaq/features/chats/chats_screen.dart';
 import 'package:al_riwaq/features/home/ui/home_screen.dart';
 import 'package:al_riwaq/features/more/more_screen.dart';
-import 'package:al_riwaq/features/schedule/schedule_screen.dart';
+import 'package:al_riwaq/features/schedule/ui/schedule_screen.dart';
 import 'package:al_riwaq/features/sessions/ui/class_detail_screen.dart';
+import 'package:al_riwaq/features/sessions/ui/new_session_screen.dart';
 import 'package:al_riwaq/features/students/students_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -17,6 +18,9 @@ abstract final class AppRoutes {
   static const students = '/students';
   static const chats = '/chats';
   static const more = '/more';
+
+  /// Owner only.
+  static const newSession = '/schedule/new';
 
   static String classDetail(String sessionId) => '/sessions/$sessionId';
   static String attendance(String sessionId) =>
@@ -73,6 +77,10 @@ GoRouter createRouter() => GoRouter(
           ],
         ),
       ],
+    ),
+    GoRoute(
+      path: AppRoutes.newSession,
+      builder: (context, state) => const NewSessionScreen(),
     ),
     GoRoute(
       path: '/sessions/:sessionId',
