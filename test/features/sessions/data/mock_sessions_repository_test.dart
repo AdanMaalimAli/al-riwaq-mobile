@@ -185,5 +185,77 @@ void main() {
       expect(err(await repo.startSession('nope')), isA<NotFoundFailure>());
       expect(err(await repo.endSession('nope')), isA<NotFoundFailure>());
     });
+
+    test('the substitute can start and end', () async {
+      const covered = 'session_class_hifz_c_20261217';
+      expect(ok(await repo.startSession(covered)).status, ClassStatus.live);
+      expect(ok(await repo.endSession(covered)).status, ClassStatus.done);
+    });
+
+    test("the class's tutor can't start a covered session: 403", () async {
+      db.sessions[wednesdayTajweed] = db.sessions[wednesdayTajweed]!.copyWith(
+        tutorId: MockDb.otherTutorId,
+      );
+      expect(
+        err(await repo.startSession(wednesdayTajweed)),
+        isA<ForbiddenFailure>(),
+      );
+    });
+
+    test("another tutor's session is NotFound", () async {
+      expect(
+        err(await repo.startSession('session_class_hifz_c_20261215')),
+        isA<NotFoundFailure>(),
+      );
+    });
+
+    test('an owner can start any session', () async {
+      db.membership = db.membership.copyWith(role: MemberRole.owner);
+      const omars = 'session_class_hifz_c_20261222';
+      expect(ok(await repo.startSession(omars)).status, ClassStatus.live);
+    });
+  });
+
+  group('getSession', () {
+    test('includes group, enrollments, tutor and lesson', () async {
+      final d = ok(await repo.getSession('session_class_tajweed_a_20261214'));
+
+      expect(d.classGroup.name, 'Group A');
+      expect(d.classGroup.course.title, 'Tajweed Level 2');
+      expect(d.classGroup.enrollments, hasLength(d.classGroup.studentCount));
+      expect(d.tutor.id, MockDb.tutorId);
+      expect(d.lesson?.title, isNotEmpty);
+      expect(d.lesson?.libraryItem?.type, LibraryItemType.pdf);
+      expect(d.canManage, isTrue);
+    });
+
+    test('a Hifz session has no lesson', () async {
+      final d = ok(await repo.getSession('session_class_hifz_b_20261214'));
+      expect(d.lesson, isNull);
+    });
+
+    test('the substitute sees the covered session and manages it', () async {
+      final d = ok(await repo.getSession('session_class_hifz_c_20261217'));
+      expect(d.tutorId, MockDb.tutorId);
+      expect(d.classGroup.tutorId, MockDb.otherTutorId);
+      expect(d.canManage, isTrue);
+    });
+
+    test("the class's tutor sees a covered session read-only", () async {
+      const id = 'session_class_tajweed_a_20261216';
+      db.sessions[id] = db.sessions[id]!.copyWith(tutorId: MockDb.otherTutorId);
+      final d = ok(await repo.getSession(id));
+      expect(d.tutor.id, MockDb.otherTutorId);
+      expect(d.canManage, isFalse);
+    });
+
+    test("another tutor's session is NotFound, unless owner", () async {
+      const omars = 'session_class_hifz_c_20261215';
+      expect(err(await repo.getSession(omars)), isA<NotFoundFailure>());
+      expect(err(await repo.getSession('nope')), isA<NotFoundFailure>());
+
+      db.membership = db.membership.copyWith(role: MemberRole.owner);
+      expect(ok(await repo.getSession(omars)).canManage, isTrue);
+    });
   });
 }

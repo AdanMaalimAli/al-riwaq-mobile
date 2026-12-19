@@ -1,11 +1,12 @@
 import 'package:al_riwaq/core/widgets/main_shell.dart';
+import 'package:al_riwaq/features/assessments/ui/new_assessment_screen.dart';
 import 'package:al_riwaq/features/attendance/ui/attendance_screen.dart';
 import 'package:al_riwaq/features/chats/chats_screen.dart';
 import 'package:al_riwaq/features/home/ui/home_screen.dart';
 import 'package:al_riwaq/features/more/more_screen.dart';
 import 'package:al_riwaq/features/schedule/ui/schedule_screen.dart';
-import 'package:al_riwaq/features/sessions/ui/class_detail_screen.dart';
 import 'package:al_riwaq/features/sessions/ui/new_session_screen.dart';
+import 'package:al_riwaq/features/sessions/ui/session_detail_screen.dart';
 import 'package:al_riwaq/features/students/students_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -25,6 +26,13 @@ abstract final class AppRoutes {
   static String classDetail(String sessionId) => '/sessions/$sessionId';
   static String attendance(String sessionId) =>
       '/sessions/$sessionId/attendance';
+
+  static const _newAssessment = '/assessments/new';
+
+  /// New assessment, for the students of [sessionId] when given.
+  static String newAssessment([String? sessionId]) => sessionId == null
+      ? _newAssessment
+      : '$_newAssessment?sessionId=${Uri.encodeQueryComponent(sessionId)}';
 }
 
 /// Tutor app: five tabs, each keeps its own navigation stack, plus detail
@@ -79,13 +87,19 @@ GoRouter createRouter() => GoRouter(
       ],
     ),
     GoRoute(
+      path: AppRoutes._newAssessment,
+      builder: (context, state) => NewAssessmentScreen(
+        sessionId: state.uri.queryParameters['sessionId'],
+      ),
+    ),
+    GoRoute(
       path: AppRoutes.newSession,
       builder: (context, state) => const NewSessionScreen(),
     ),
     GoRoute(
       path: '/sessions/:sessionId',
       builder: (context, state) =>
-          ClassDetailScreen(sessionId: state.pathParameters['sessionId']!),
+          SessionDetailScreen(sessionId: state.pathParameters['sessionId']!),
       routes: [
         GoRoute(
           path: 'attendance',

@@ -311,4 +311,125 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get screenComingSoon => 'This screen is coming soon';
+
+  @override
+  String get sessionScheduled => 'Scheduled';
+
+  @override
+  String sessionCoveringFor(String name) {
+    return 'You\'re covering for $name';
+  }
+
+  @override
+  String sessionCoveredBy(String name) {
+    return '$name is covering this class';
+  }
+
+  @override
+  String sessionCoverOther(String substitute, String tutor) {
+    return '$substitute is covering for $tutor';
+  }
+
+  @override
+  String sessionCancelledReason(String reason) {
+    return 'Cancelled: $reason';
+  }
+
+  @override
+  String get sessionCancelledNoReason => 'This class was cancelled.';
+
+  @override
+  String get sessionLessonPlan => 'Lesson plan';
+
+  @override
+  String get sessionNoLesson => 'No lesson linked';
+
+  @override
+  String get libraryPdf => 'PDF';
+
+  @override
+  String get libraryAudio => 'Audio';
+
+  @override
+  String get libraryVideo => 'Video';
+
+  @override
+  String get libraryImage => 'Image';
+
+  @override
+  String get libraryLink => 'Link';
+
+  @override
+  String get sessionStudents => 'Students';
+
+  @override
+  String get sessionNewAssessment => 'New assessment';
+
+  @override
+  String get sessionWhiteboard => 'Whiteboard';
+
+  @override
+  String get comingSoon => 'Coming soon';
+
+  @override
+  String get sessionStart => 'Start class';
+
+  @override
+  String get sessionEnd => 'End class';
+
+  @override
+  String get sessionEnded => 'Class ended';
+
+  @override
+  String sessionStartOpensAt(String time) {
+    return 'You can start from $time';
+  }
+
+  @override
+  String sessionElapsed(String time) {
+    return 'Live · $time';
+  }
+
+  @override
+  String get sessionOpenMeeting => 'Open meeting link';
+
+  @override
+  String get sessionOpenLinkFailed => 'Couldn\'t open the link.';
+
+  @override
+  String get sessionEndConfirmTitle => 'End class?';
+
+  @override
+  String get sessionEndConfirmBody =>
+      'The class will be marked as ended for everyone.';
+
+  @override
+  String get actionCancel => 'Cancel';
+
+  @override
+  String get sessionStartFailed => 'Couldn\'t start the class.';
+
+  @override
+  String get sessionEndFailed => 'Couldn\'t end the class.';
+
+  @override
+  String sessionAttendanceSummary(int attended, int total) {
+    final intl.NumberFormat attendedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String attendedString = attendedNumberFormat.format(attended);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$attendedString of $totalString attended';
+  }
+
+  @override
+  String get sessionAttendanceNotTaken => 'Attendance not taken';
+
+  @override
+  String get sessionLoading => 'Loading class';
+
+  @override
+  String get newAssessmentTitle => 'New assessment';
 }

@@ -44,8 +44,38 @@ class MockSessionsRepository extends MockRepository
   });
 
   @override
+  Future<Result<ClassSessionDetail>> getSession(String sessionId) => run(() {
+    final s = _visibleSession(sessionId);
+    final lesson = s.lessonId == null ? null : db.lessonDetails[s.lessonId];
+    return ClassSessionDetail(
+      id: s.id,
+      markazId: s.markazId,
+      classGroupId: s.classGroupId,
+      tutorId: s.tutorId,
+      scheduleRuleId: s.scheduleRuleId,
+      lessonId: s.lessonId,
+      topic: s.topic,
+      startsAt: s.startsAt,
+      endsAt: s.endsAt,
+      mode: s.mode,
+      status: s.status,
+      meetingUrl: s.meetingUrl,
+      location: s.location,
+      startedAt: s.startedAt,
+      endedAt: s.endedAt,
+      cancelReason: s.cancelReason,
+      createdAt: s.createdAt,
+      updatedAt: s.updatedAt,
+      classGroup: db.classGroupDetail(s.classGroupId),
+      tutor: db.userSummary(s.tutorId),
+      lesson: lesson,
+      canManage: _canManage(s),
+    );
+  });
+
+  @override
   Future<Result<ClassSession>> startSession(String sessionId) => run(() {
-    final s = _ownSession(sessionId);
+    final s = _manageableSession(sessionId);
     switch (s.status) {
       case ClassStatus.live:
         return s;
@@ -64,7 +94,7 @@ class MockSessionsRepository extends MockRepository
 
   @override
   Future<Result<ClassSession>> endSession(String sessionId) => run(() {
-    final s = _ownSession(sessionId);
+    final s = _manageableSession(sessionId);
     switch (s.status) {
       case ClassStatus.done:
         return s;
@@ -81,11 +111,25 @@ class MockSessionsRepository extends MockRepository
     }
   });
 
-  ClassSession _ownSession(String id) {
+  bool get _isOwner => db.membership.role == MemberRole.owner;
+
+  /// Its tutor (the substitute, if any), its class group's tutor, or an
+  /// owner may see it; for anyone else it doesn't exist.
+  ClassSession _visibleSession(String id) {
     final s = db.sessions[id];
-    if (s == null || s.tutorId != MockDb.tutorId) {
-      throw const NotFoundFailure();
-    }
+    if (s == null) throw const NotFoundFailure();
+    final groupTutor = db.classGroups[s.classGroupId]!.tutorId;
+    final visible =
+        _isOwner || s.tutorId == MockDb.tutorId || groupTutor == MockDb.tutorId;
+    if (!visible) throw const NotFoundFailure();
+    return s;
+  }
+
+  bool _canManage(ClassSession s) => _isOwner || s.tutorId == MockDb.tutorId;
+
+  ClassSession _manageableSession(String id) {
+    final s = _visibleSession(id);
+    if (!_canManage(s)) throw const ForbiddenFailure();
     return s;
   }
 }

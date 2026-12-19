@@ -463,6 +463,66 @@ const _$ClassStatusEnumMap = {
   ClassStatus.cancelled: 'CANCELLED',
 };
 
+ClassSessionDetail _$ClassSessionDetailFromJson(Map<String, dynamic> json) =>
+    ClassSessionDetail(
+      id: json['id'] as String,
+      markazId: json['markazId'] as String,
+      classGroupId: json['classGroupId'] as String,
+      tutorId: json['tutorId'] as String,
+      scheduleRuleId: json['scheduleRuleId'] as String?,
+      lessonId: json['lessonId'] as String?,
+      topic: json['topic'] as String?,
+      startsAt: DateTime.parse(json['startsAt'] as String),
+      endsAt: DateTime.parse(json['endsAt'] as String),
+      mode: $enumDecode(_$ClassModeEnumMap, json['mode']),
+      status: $enumDecode(_$ClassStatusEnumMap, json['status']),
+      meetingUrl: json['meetingUrl'] as String?,
+      location: json['location'] as String?,
+      startedAt: json['startedAt'] == null
+          ? null
+          : DateTime.parse(json['startedAt'] as String),
+      endedAt: json['endedAt'] == null
+          ? null
+          : DateTime.parse(json['endedAt'] as String),
+      cancelReason: json['cancelReason'] as String?,
+      createdAt: DateTime.parse(json['createdAt'] as String),
+      updatedAt: DateTime.parse(json['updatedAt'] as String),
+      classGroup: ClassGroupDetail.fromJson(
+        json['classGroup'] as Map<String, dynamic>,
+      ),
+      tutor: UserSummary.fromJson(json['tutor'] as Map<String, dynamic>),
+      lesson: json['lesson'] == null
+          ? null
+          : LessonDetail.fromJson(json['lesson'] as Map<String, dynamic>),
+      canManage: json['canManage'] as bool,
+    );
+
+Map<String, dynamic> _$ClassSessionDetailToJson(ClassSessionDetail instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'markazId': instance.markazId,
+      'classGroupId': instance.classGroupId,
+      'tutorId': instance.tutorId,
+      'scheduleRuleId': instance.scheduleRuleId,
+      'lessonId': instance.lessonId,
+      'topic': instance.topic,
+      'startsAt': instance.startsAt.toIso8601String(),
+      'endsAt': instance.endsAt.toIso8601String(),
+      'mode': _$ClassModeEnumMap[instance.mode]!,
+      'status': _$ClassStatusEnumMap[instance.status]!,
+      'meetingUrl': instance.meetingUrl,
+      'location': instance.location,
+      'startedAt': instance.startedAt?.toIso8601String(),
+      'endedAt': instance.endedAt?.toIso8601String(),
+      'cancelReason': instance.cancelReason,
+      'createdAt': instance.createdAt.toIso8601String(),
+      'updatedAt': instance.updatedAt.toIso8601String(),
+      'classGroup': instance.classGroup.toJson(),
+      'tutor': instance.tutor.toJson(),
+      'lesson': instance.lesson?.toJson(),
+      'canManage': instance.canManage,
+    };
+
 ClassSessionPage _$ClassSessionPageFromJson(Map<String, dynamic> json) =>
     ClassSessionPage(
       items: (json['items'] as List<dynamic>)
@@ -553,6 +613,29 @@ Map<String, dynamic> _$GuardianToJson(Guardian instance) => <String, dynamic>{
   'parent': instance.parent.toJson(),
 };
 
+LessonDetail _$LessonDetailFromJson(Map<String, dynamic> json) => LessonDetail(
+  id: json['id'] as String,
+  courseId: json['courseId'] as String,
+  position: (json['position'] as num).toInt(),
+  title: json['title'] as String,
+  content: json['content'] as String?,
+  libraryItem: json['libraryItem'] == null
+      ? null
+      : LibraryItemSummary.fromJson(
+          json['libraryItem'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic> _$LessonDetailToJson(LessonDetail instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'courseId': instance.courseId,
+      'position': instance.position,
+      'title': instance.title,
+      'content': instance.content,
+      'libraryItem': instance.libraryItem?.toJson(),
+    };
+
 LessonSummary _$LessonSummaryFromJson(Map<String, dynamic> json) =>
     LessonSummary(
       id: json['id'] as String,
@@ -566,6 +649,30 @@ Map<String, dynamic> _$LessonSummaryToJson(LessonSummary instance) =>
       'position': instance.position,
       'title': instance.title,
     };
+
+LibraryItemSummary _$LibraryItemSummaryFromJson(Map<String, dynamic> json) =>
+    LibraryItemSummary(
+      id: json['id'] as String,
+      title: json['title'] as String,
+      type: $enumDecode(_$LibraryItemTypeEnumMap, json['type']),
+      url: json['url'] as String?,
+    );
+
+Map<String, dynamic> _$LibraryItemSummaryToJson(LibraryItemSummary instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'title': instance.title,
+      'type': _$LibraryItemTypeEnumMap[instance.type]!,
+      'url': instance.url,
+    };
+
+const _$LibraryItemTypeEnumMap = {
+  LibraryItemType.pdf: 'PDF',
+  LibraryItemType.audio: 'AUDIO',
+  LibraryItemType.video: 'VIDEO',
+  LibraryItemType.image: 'IMAGE',
+  LibraryItemType.link: 'LINK',
+};
 
 Markaz _$MarkazFromJson(Map<String, dynamic> json) => Markaz(
   id: json['id'] as String,

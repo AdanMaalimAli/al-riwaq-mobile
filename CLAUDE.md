@@ -55,6 +55,7 @@ node tool/generate_models.mjs && dart run build_runner build   # after editing d
 | Push (later) | Firebase Cloud Messaging only (`firebase_messaging`); no other Firebase products |
 | Realtime (later) | `socket_io_client` against the API's Socket.IO |
 | Font | Inter via `google_fonts` |
+| Links | `url_launcher` (meeting links), called only through `openUrlProvider` (`lib/core/platform/open_url.dart`) so tests can replace it; Android needs the https `<queries>` entry in the manifest |
 
 Backend (separate repo, later): Node + Express + TypeScript, Prisma, PostgreSQL (Neon), Clerk, Socket.IO, Cloudflare R2 for files. REST under `/api/v1`.
 
@@ -144,6 +145,8 @@ Reference screens (design canvas): https://claude.ai/artifact/3E3k6WjPRqNQvYDzeg
 - Session status (done/live/next/later/not started/cancelled) comes from `classifySessions()` in `lib/features/sessions/domain/session_timeline.dart`, shared by Home and Schedule; page through lists with `collectPages()` / `fetchAllSessions()`.
 - Calendar dates are date-only `DateTime.utc(y, m, d)` in the Markaz calendar: `markazDate`, `addDays`, `startOfWeek`, `markazDayStart` (`markaz_time.dart`); format with `MarkazDateFormat`.
 - Schedule: weeks start on Monday (`ScheduleNotifier.firstWeekday`; per-Markaz setting later). Selecting a day in the loaded week is instant; another week reloads. "Next" is only marked in the current week. The owner-only + opens the stub `AppRoutes.newSession`; `MockMeRepository` returns `db.membership.role`, so tests can sign in as owner.
+- Class screen (`/sessions/:id`, `SessionDetailScreen`, `sessionDetailProvider(id)`, a family): `GET /sessions/:id` returns `ClassSessionDetail` with group, enrollments, tutor, lesson and `canManage`. Who sees it: the session's tutor (a substitute too), the class group's tutor, owners; others get 404. Who starts/ends: the session's tutor or an owner; others who can see it get 403 and the screen is read-only (no tools, no button). Start opens `SessionDetailNotifier.startWindow` (15 min) before the start; the screen enables itself when it does. A cover label shows when `session.tutorId != classGroup.tutorId`.
+- Start/End are optimistic: `sessionUpdatesProvider` (`features/sessions/providers/session_updates.dart`) holds sessions changed in this run; Home and Schedule lay them over what they fetched (`applySessionUpdates`) and recompute without refetching. A refused call rolls back everywhere and the screen shows a snackbar. Any new screen listing sessions must apply the same overlay.
 - Tests: `test/helpers/app_overrides.dart` (`mockOverrides`, `pumpFullApp`, `mondayNow` = Mon 14 Dec 2026 16:05 Nairobi). Goldens use the test font (boxes) and are per platform (`goldens/windows/`, `goldens/linux/`, via `golden()` in `test/helpers/golden.dart`): rendering differs 1–2% between them. CI compares the Linux set; after a visual change update both: `--update-goldens` locally, and the Linux set with Actions → "Update goldens" → download the `linux-goldens` artifact into `test/` and commit. A failed CI run uploads diffs as `golden-failures`.
 
 ## Roles
@@ -185,6 +188,7 @@ Full schema: `docs/schema.prisma` (38 tables, validated). System and database de
 - Optional fields are omitted from JSON when null, so in PATCH bodies null means "leave unchanged"; the app can't clear a field yet.
 - One repository per API area in `lib/features/<area>/data/`: an `abstract interface class …Repository` returning `Future<Result<T>>`, its Riverpod provider, and `Mock…Repository`. Areas: me, classes, sessions, attendance, students, assessments.
 - Mocks share one `MockDb` (`lib/core/data/mock/mock_db.dart`): Al-Noor Islamic Academy, tutor Ahmed Hassan (signed in) and tutor Omar Farah, 2 courses, 4 class groups with short names (Ahmed: Tajweed Level 2 Group A, Hifz Juz 30 Groups A and B; Omar: Hifz Juz 30 Group C), 10 students, 5 parents, three Mon–Sun weeks of sessions (last, current, next; Markaz time; 13 of Ahmed's a week), attendance for ended sessions, progress, 6 assessments. The current week also has one CANCELLED session (Friday's Tajweed) and one substitution (Ahmed teaches Omar's Group C on Thursday 10:00), so every session state shows. Two weeks out is empty (use it for empty-state tests). Mocks mutate it, wait `MockRepository.defaultLatency` (350 ms), and enforce the spec's rules (scope 404s, 409s, validation, idempotency).
+- `MockDb.lessonDetails` holds notes and one material for Tajweed lessons 1–2 (lesson 3 notes only); Hifz sessions have a topic but no lesson. `MockDb.classGroupDetail(id)` builds `ClassGroupDetail` for both `GET /classes/:id` and `GET /sessions/:id`. Class-screen test helpers: `test/features/sessions/session_fakes.dart` (`GatedSessions` holds or fails start/end; `Sessions` ids; `coverBy`).
 - Tests: `MockDb.seed(now: seedNow)` from `test/helpers/mock_data.dart` (Wed 16 Dec 2026 13:00 Nairobi) and `latency: Duration.zero`.
 - Times: `lib/core/time/markaz_time.dart` (`markazTime`, `markazToUtc`) over the IANA database from `package:timezone`.
 
@@ -194,7 +198,7 @@ Full schema: `docs/schema.prisma` (38 tables, validated). System and database de
 |---|---|
 | me | `GET /me` → user, memberships, active Markaz, role |
 | classes | `GET /classes?mine=true`, `GET /classes/:id` |
-| sessions | `GET /sessions?from&to`, `POST /sessions/:id/start`, `POST /sessions/:id/end` |
+| sessions | `GET /sessions?from&to`, `GET /sessions/:id`, `POST /sessions/:id/start`, `POST /sessions/:id/end` |
 | attendance | `GET /sessions/:id/attendance`, `PUT /sessions/:id/attendance` (bulk upsert) |
 | students | `GET /students` (tutor: only in own classes), `GET /students/:id`, `GET /students/:id/progress`, `POST /students/:id/hifz` |
 | assessments | `GET/POST /assessments`, `GET/PATCH /assessments/:id` |
@@ -212,7 +216,7 @@ This list is the source of truth for step numbers: refer to steps (in code comme
 2. ✅ API contract (`docs/api/openapi.yaml`) and mock data layer: models (User, ClassGroup, ClassSession, Enrollment, Attendance) + mock repositories with realistic sample data (Markaz "Al-Noor Islamic Academy", tutor "Ahmed Hassan", students Yusuf Ali, Maryam Abdi, Ibrahim Noor, Hafsa Omar, Zakaria Hussein, Aisha Mohamed…)
 3. ✅ Home: greeting, next-class card (Start class / Attendance), today stats, today's schedule, quick actions
 4. ✅ Schedule: week strip day picker, day's sessions, highlight next session
-5. Class detail → Start class (status LIVE) → End class
+5. ✅ Class detail → Start class (status LIVE) → End class
 6. Attendance: per-student Present/Absent/Late, counts, mark all present, save
 7. Students list (search, course filter) → Student profile (progress, attendance rate, recent assessments, parent)
 8. New assessment (student, type, surah/ayah, criterion ratings 1–5, grade, notes, share with parent)

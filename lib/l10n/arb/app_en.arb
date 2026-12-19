@@ -379,5 +379,180 @@
   "screenComingSoon": "This screen is coming soon",
   "@screenComingSoon": {
     "description": "Body of screens not built yet."
+  },
+  "sessionScheduled": "Scheduled",
+  "@sessionScheduled": {
+    "description": "Status chip on the class screen."
+  },
+  "sessionCoveringFor": "You're covering for {name}",
+  "@sessionCoveringFor": {
+    "description": "Cover label when the viewer is the substitute. {name} is the class's own tutor.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionCoveredBy": "{name} is covering this class",
+  "@sessionCoveredBy": {
+    "description": "Cover label for the class's own tutor. {name} is the substitute.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionCoverOther": "{substitute} is covering for {tutor}",
+  "@sessionCoverOther": {
+    "description": "Cover label for anyone else (an owner).",
+    "placeholders": {
+      "substitute": {
+        "type": "String"
+      },
+      "tutor": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionCancelledReason": "Cancelled: {reason}",
+  "@sessionCancelledReason": {
+    "description": "Why a class was cancelled.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionCancelledNoReason": "This class was cancelled.",
+  "@sessionCancelledNoReason": {
+    "description": "A cancelled class with no reason given."
+  },
+  "sessionLessonPlan": "Lesson plan",
+  "@sessionLessonPlan": {
+    "description": "Card title on the class screen."
+  },
+  "sessionNoLesson": "No lesson linked",
+  "@sessionNoLesson": {
+    "description": "Lesson plan card when the session has no lesson."
+  },
+  "libraryPdf": "PDF",
+  "@libraryPdf": {
+    "description": "Library material type."
+  },
+  "libraryAudio": "Audio",
+  "@libraryAudio": {
+    "description": "Library material type."
+  },
+  "libraryVideo": "Video",
+  "@libraryVideo": {
+    "description": "Library material type."
+  },
+  "libraryImage": "Image",
+  "@libraryImage": {
+    "description": "Library material type."
+  },
+  "libraryLink": "Link",
+  "@libraryLink": {
+    "description": "Library material type."
+  },
+  "sessionStudents": "Students",
+  "@sessionStudents": {
+    "description": "Enrolled students card and sheet title."
+  },
+  "sessionNewAssessment": "New assessment",
+  "@sessionNewAssessment": {
+    "description": "Class tool tile."
+  },
+  "sessionWhiteboard": "Whiteboard",
+  "@sessionWhiteboard": {
+    "description": "Class tool tile."
+  },
+  "comingSoon": "Coming soon",
+  "@comingSoon": {
+    "description": "Under a feature that isn't available yet."
+  },
+  "sessionStart": "Start class",
+  "@sessionStart": {
+    "description": "Bottom button, class not started."
+  },
+  "sessionEnd": "End class",
+  "@sessionEnd": {
+    "description": "Bottom button while live, and the confirm button."
+  },
+  "sessionEnded": "Class ended",
+  "@sessionEnded": {
+    "description": "Bottom button (disabled) after the class."
+  },
+  "sessionStartOpensAt": "You can start from {time}",
+  "@sessionStartOpensAt": {
+    "description": "Under a disabled Start class button. {time} is like 4:15 PM.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionElapsed": "Live · {time}",
+  "@sessionElapsed": {
+    "description": "Elapsed time while live, e.g. Live · 12:05.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionOpenMeeting": "Open meeting link",
+  "@sessionOpenMeeting": {
+    "description": "Button for online classes while live."
+  },
+  "sessionOpenLinkFailed": "Couldn't open the link.",
+  "@sessionOpenLinkFailed": {
+    "description": "Snackbar when the meeting link can't be opened."
+  },
+  "sessionEndConfirmTitle": "End class?",
+  "@sessionEndConfirmTitle": {
+    "description": "Confirm dialog title."
+  },
+  "sessionEndConfirmBody": "The class will be marked as ended for everyone.",
+  "@sessionEndConfirmBody": {
+    "description": "Confirm dialog text."
+  },
+  "actionCancel": "Cancel",
+  "@actionCancel": {
+    "description": "Dismisses a dialog without doing anything."
+  },
+  "sessionStartFailed": "Couldn't start the class.",
+  "@sessionStartFailed": {
+    "description": "Snackbar prefix when starting fails; the reason follows."
+  },
+  "sessionEndFailed": "Couldn't end the class.",
+  "@sessionEndFailed": {
+    "description": "Snackbar prefix when ending fails; the reason follows."
+  },
+  "sessionAttendanceSummary": "{attended} of {total} attended",
+  "@sessionAttendanceSummary": {
+    "description": "After the class: present or late out of enrolled.",
+    "placeholders": {
+      "attended": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "sessionAttendanceNotTaken": "Attendance not taken",
+  "@sessionAttendanceNotTaken": {
+    "description": "After the class, when no attendance was saved."
+  },
+  "sessionLoading": "Loading class",
+  "@sessionLoading": {
+    "description": "Screen-reader label while the class screen loads."
+  },
+  "newAssessmentTitle": "New assessment",
+  "@newAssessmentTitle": {
+    "description": "Title of the new assessment screen."
   }
 }

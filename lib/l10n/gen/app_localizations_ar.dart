@@ -317,4 +317,124 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get screenComingSoon => 'هذه الشاشة قيد الإنشاء';
+
+  @override
+  String get sessionScheduled => 'مجدولة';
+
+  @override
+  String sessionCoveringFor(String name) {
+    return 'أنت تنوب عن $name';
+  }
+
+  @override
+  String sessionCoveredBy(String name) {
+    return '$name ينوب في هذه الحصة';
+  }
+
+  @override
+  String sessionCoverOther(String substitute, String tutor) {
+    return '$substitute ينوب عن $tutor';
+  }
+
+  @override
+  String sessionCancelledReason(String reason) {
+    return 'أُلغيت: $reason';
+  }
+
+  @override
+  String get sessionCancelledNoReason => 'أُلغيت هذه الحصة.';
+
+  @override
+  String get sessionLessonPlan => 'خطة الدرس';
+
+  @override
+  String get sessionNoLesson => 'لا يوجد درس مرتبط';
+
+  @override
+  String get libraryPdf => 'PDF';
+
+  @override
+  String get libraryAudio => 'صوت';
+
+  @override
+  String get libraryVideo => 'فيديو';
+
+  @override
+  String get libraryImage => 'صورة';
+
+  @override
+  String get libraryLink => 'رابط';
+
+  @override
+  String get sessionStudents => 'الطلاب';
+
+  @override
+  String get sessionNewAssessment => 'تقييم جديد';
+
+  @override
+  String get sessionWhiteboard => 'السبورة';
+
+  @override
+  String get comingSoon => 'قريبًا';
+
+  @override
+  String get sessionStart => 'ابدأ الحصة';
+
+  @override
+  String get sessionEnd => 'إنهاء الحصة';
+
+  @override
+  String get sessionEnded => 'انتهت الحصة';
+
+  @override
+  String sessionStartOpensAt(String time) {
+    return 'يمكنك البدء من $time';
+  }
+
+  @override
+  String sessionElapsed(String time) {
+    return 'مباشر · $time';
+  }
+
+  @override
+  String get sessionOpenMeeting => 'فتح رابط الاجتماع';
+
+  @override
+  String get sessionOpenLinkFailed => 'تعذّر فتح الرابط.';
+
+  @override
+  String get sessionEndConfirmTitle => 'إنهاء الحصة؟';
+
+  @override
+  String get sessionEndConfirmBody => 'ستُعلَّم الحصة كمنتهية للجميع.';
+
+  @override
+  String get actionCancel => 'إلغاء';
+
+  @override
+  String get sessionStartFailed => 'تعذّر بدء الحصة.';
+
+  @override
+  String get sessionEndFailed => 'تعذّر إنهاء الحصة.';
+
+  @override
+  String sessionAttendanceSummary(int attended, int total) {
+    final intl.NumberFormat attendedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String attendedString = attendedNumberFormat.format(attended);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'حضر $attendedString من $totalString';
+  }
+
+  @override
+  String get sessionAttendanceNotTaken => 'لم يُسجَّل الحضور';
+
+  @override
+  String get sessionLoading => 'جارٍ تحميل الحصة';
+
+  @override
+  String get newAssessmentTitle => 'تقييم جديد';
 }

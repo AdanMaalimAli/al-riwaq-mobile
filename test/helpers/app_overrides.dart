@@ -26,17 +26,19 @@ import 'package:material_ui/material_ui.dart';
 /// (16:30) starts in 25 minutes, Hifz B (18:00) is later.
 final mondayNow = DateTime.utc(2026, 12, 14, 13, 5);
 
-/// Every repository backed by one [db], a fixed clock and [latency].
-/// Pass a repository to use it instead of its mock.
+/// Every repository backed by one [db], a fixed clock (or [clock], to move
+/// time in a test) and [latency]. Pass a repository to use it instead of
+/// its mock.
 List<Override> mockOverrides(
   MockDb db, {
   DateTime? now,
+  DateTime Function()? clock,
   Duration latency = Duration.zero,
   SessionsRepository? sessions,
   StudentsRepository? students,
 }) => [
   mockDbProvider.overrideWithValue(db),
-  clockProvider.overrideWithValue(() => now ?? db.now),
+  clockProvider.overrideWithValue(clock ?? () => now ?? db.now),
   meRepositoryProvider.overrideWithValue(
     MockMeRepository(db, latency: latency),
   ),

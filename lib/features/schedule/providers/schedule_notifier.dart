@@ -4,6 +4,7 @@ import 'package:al_riwaq/core/time/markaz_time.dart';
 import 'package:al_riwaq/features/me/data/me_repository.dart';
 import 'package:al_riwaq/features/sessions/data/sessions_repository.dart';
 import 'package:al_riwaq/features/sessions/domain/session_timeline.dart';
+import 'package:al_riwaq/features/sessions/providers/session_updates.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// One day of the week strip, with its sessions.
@@ -82,6 +83,10 @@ class ScheduleNotifier extends AsyncNotifier<ScheduleState> {
   /// Survives rebuilds (refresh, retry): Riverpod keeps the notifier.
   DateTime? _selectedDay;
 
+  /// Rebuilds the state from the fetched week and the current session
+  /// updates; set once data is in.
+  ScheduleState Function()? _compose;
+
   @override
   Future<ScheduleState> build() async {
     initTimeZones();
@@ -89,6 +94,12 @@ class ScheduleNotifier extends AsyncNotifier<ScheduleState> {
     final now = ref.watch(clockProvider)().toUtc();
     final meRepo = ref.watch(meRepositoryProvider);
     final sessionsRepo = ref.watch(sessionsRepositoryProvider);
+    // A class started or ended elsewhere: recompute, no refetch.
+    _compose = null;
+    ref.listen(sessionUpdatesProvider, (_, _) {
+      final compose = _compose;
+      if (compose != null && state.hasValue) state = AsyncData(compose());
+    });
 
     final me = (await meRepo.getMe()).getOrThrow();
     final timezone = me.activeMarkaz?.timezone ?? _defaultTimezone;
@@ -110,7 +121,33 @@ class ScheduleNotifier extends AsyncNotifier<ScheduleState> {
     // Only the current week can hold the real next session: in a future
     // week an earlier session (this week) comes first.
     final isCurrentWeek = !now.isBefore(from) && now.isBefore(to);
-    final timed = classifySessions(mine, now, allowNext: isCurrentWeek);
+
+    ScheduleState compose() => _state(
+      sessions: applySessionUpdates(mine, ref.read(sessionUpdatesProvider)),
+      now: now,
+      timezone: timezone,
+      today: today,
+      weekStart: weekStart,
+      // The day picked since loading, if any.
+      selected: _selectedDay ?? selected,
+      isCurrentWeek: isCurrentWeek,
+      canAddSession: me.role == MemberRole.owner,
+    );
+    _compose = compose;
+    return compose();
+  }
+
+  ScheduleState _state({
+    required List<ClassSession> sessions,
+    required DateTime now,
+    required String timezone,
+    required DateTime today,
+    required DateTime weekStart,
+    required DateTime selected,
+    required bool isCurrentWeek,
+    required bool canAddSession,
+  }) {
+    final timed = classifySessions(sessions, now, allowNext: isCurrentWeek);
     final next = timed
         .where((s) => s.status == SessionTimeStatus.next)
         .firstOrNull;
@@ -135,7 +172,7 @@ class ScheduleNotifier extends AsyncNotifier<ScheduleState> {
       minutesUntilNext: next == null
           ? null
           : minutesUntil(next.session.startsAt, now),
-      canAddSession: me.role == MemberRole.owner,
+      canAddSession: canAddSession,
     );
   }
 

@@ -38,23 +38,6 @@ class MockClassesRepository extends MockRepository
     if (g == null || g.tutorId != MockDb.tutorId) {
       throw const NotFoundFailure();
     }
-    return ClassGroupDetail(
-      id: g.id,
-      markazId: g.markazId,
-      courseId: g.courseId,
-      tutorId: g.tutorId,
-      name: g.name,
-      capacity: g.capacity,
-      active: g.active,
-      createdAt: g.createdAt,
-      updatedAt: g.updatedAt,
-      course: g.course,
-      tutor: g.tutor,
-      studentCount: g.studentCount,
-      scheduleRules: db.scheduleRules
-          .where((r) => r.classGroupId == g.id && r.active)
-          .toList(),
-      enrollments: db.enrollmentsOf(g.id),
-    );
+    return db.classGroupDetail(g.id);
   });
 }

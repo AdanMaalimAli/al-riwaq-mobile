@@ -34,6 +34,9 @@ class MockDb {
   final users = <String, User>{};
   final courses = <String, CourseSummary>{};
   final lessons = <String, LessonSummary>{};
+
+  /// Lesson notes and materials, by lesson id.
+  final lessonDetails = <String, LessonDetail>{};
   final classGroups = <String, ClassGroup>{};
   final scheduleRules = <ScheduleRule>[];
   final enrollments = <Enrollment>[];
@@ -80,6 +83,29 @@ class MockDb {
       courseId: g.courseId,
       course: g.course,
       studentCount: g.studentCount,
+    );
+  }
+
+  /// The class group with its course, tutor, active rules and enrollments.
+  ClassGroupDetail classGroupDetail(String id) {
+    final g = classGroups[id]!;
+    return ClassGroupDetail(
+      id: g.id,
+      markazId: g.markazId,
+      courseId: g.courseId,
+      tutorId: g.tutorId,
+      name: g.name,
+      capacity: g.capacity,
+      active: g.active,
+      createdAt: g.createdAt,
+      updatedAt: g.updatedAt,
+      course: g.course,
+      tutor: g.tutor,
+      studentCount: g.studentCount,
+      scheduleRules: scheduleRules
+          .where((r) => r.classGroupId == g.id && r.active)
+          .toList(),
+      enrollments: enrollmentsOf(g.id),
     );
   }
 
@@ -210,11 +236,37 @@ class MockDb {
       'Noon saakin and tanween: idgham',
       'Ikhfa and iqlab',
     ];
+    // Notes and one material each, except lesson 3 (notes only).
+    const tajweedMaterials = [
+      (
+        'Read each example aloud; stop on the letter after the noon. '
+            'Throat letters: ء ه ع ح غ خ.',
+        ('Izhar chart', LibraryItemType.pdf),
+      ),
+      (
+        'Idgham with and without ghunnah. Practise Al-Baqarah 2:5 and 2:19.',
+        ('Idgham recitation examples', LibraryItemType.audio),
+      ),
+      ('Ikhfa: 15 letters. Iqlab: noon before baa becomes meem.', null),
+    ];
     for (final (i, title) in tajweedLessons.indexed) {
-      lessons['lesson_tajweed_${i + 1}'] = LessonSummary(
-        id: 'lesson_tajweed_${i + 1}',
+      final id = 'lesson_tajweed_${i + 1}';
+      lessons[id] = LessonSummary(id: id, position: i + 1, title: title);
+      final (notes, material) = tajweedMaterials[i];
+      lessonDetails[id] = LessonDetail(
+        id: id,
+        courseId: 'course_tajweed2',
         position: i + 1,
         title: title,
+        content: notes,
+        libraryItem: material == null
+            ? null
+            : LibraryItemSummary(
+                id: 'library_tajweed_${i + 1}',
+                title: material.$1,
+                type: material.$2,
+                url: null,
+              ),
       );
     }
 

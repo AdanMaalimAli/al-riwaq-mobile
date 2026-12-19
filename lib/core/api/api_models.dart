@@ -75,6 +75,19 @@ enum Grade {
   needsWork,
 }
 
+enum LibraryItemType {
+  @JsonValue('PDF')
+  pdf,
+  @JsonValue('AUDIO')
+  audio,
+  @JsonValue('VIDEO')
+  video,
+  @JsonValue('IMAGE')
+  image,
+  @JsonValue('LINK')
+  link,
+}
+
 enum MarkazStatus {
   @JsonValue('PENDING')
   pending,
@@ -406,6 +419,44 @@ class ClassSession({
   Map<String, dynamic> toJson() => _$ClassSessionToJson(this);
 }
 
+/// `ClassSession` with its class group, tutor and lesson, for the session
+/// screen.
+@freezed
+@JsonSerializable()
+class ClassSessionDetail({
+  required final String id,
+  required final String markazId,
+  required final String classGroupId,
+
+  /// The tutor teaching this session; a substitute when it differs from
+  /// `classGroup.tutorId`.
+  required final String tutorId,
+  required final String? scheduleRuleId,
+  required final String? lessonId,
+  required final String? topic,
+  required final DateTime startsAt,
+  required final DateTime endsAt,
+  required final ClassMode mode,
+  required final ClassStatus status,
+  required final String? meetingUrl,
+  required final String? location,
+  required final DateTime? startedAt,
+  required final DateTime? endedAt,
+  required final String? cancelReason,
+  required final DateTime createdAt,
+  required final DateTime updatedAt,
+  required final ClassGroupDetail classGroup,
+  required final UserSummary tutor,
+  required final LessonDetail? lesson,
+
+  /// Whether the caller may start or end this session (its tutor, or an OWNER).
+  required final bool canManage,
+}) with _$ClassSessionDetail {
+  factory fromJson(Map<String, dynamic> json) =>
+      _$ClassSessionDetailFromJson(json);
+  Map<String, dynamic> toJson() => _$ClassSessionDetailToJson(this);
+}
+
 @freezed
 @JsonSerializable()
 class ClassSessionPage({
@@ -467,6 +518,22 @@ class Guardian({
 
 @freezed
 @JsonSerializable()
+class LessonDetail({
+  required final String id,
+  required final String courseId,
+  required final int position,
+  required final String title,
+
+  /// Lesson notes (markdown).
+  required final String? content,
+  required final LibraryItemSummary? libraryItem,
+}) with _$LessonDetail {
+  factory fromJson(Map<String, dynamic> json) => _$LessonDetailFromJson(json);
+  Map<String, dynamic> toJson() => _$LessonDetailToJson(this);
+}
+
+@freezed
+@JsonSerializable()
 class LessonSummary({
   required final String id,
   required final int position,
@@ -474,6 +541,21 @@ class LessonSummary({
 }) with _$LessonSummary {
   factory fromJson(Map<String, dynamic> json) => _$LessonSummaryFromJson(json);
   Map<String, dynamic> toJson() => _$LessonSummaryToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class LibraryItemSummary({
+  required final String id,
+  required final String title,
+  required final LibraryItemType type,
+
+  /// Set for LINK items; files are fetched by id.
+  required final String? url,
+}) with _$LibraryItemSummary {
+  factory fromJson(Map<String, dynamic> json) =>
+      _$LibraryItemSummaryFromJson(json);
+  Map<String, dynamic> toJson() => _$LibraryItemSummaryToJson(this);
 }
 
 @freezed

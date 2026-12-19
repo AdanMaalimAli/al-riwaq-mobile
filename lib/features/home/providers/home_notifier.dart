@@ -7,6 +7,7 @@ import 'package:al_riwaq/features/assessments/data/assessments_repository.dart';
 import 'package:al_riwaq/features/me/data/me_repository.dart';
 import 'package:al_riwaq/features/sessions/data/sessions_repository.dart';
 import 'package:al_riwaq/features/sessions/domain/session_timeline.dart';
+import 'package:al_riwaq/features/sessions/providers/session_updates.dart';
 import 'package:al_riwaq/features/students/data/students_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -62,6 +63,10 @@ class HomeNotifier extends AsyncNotifier<HomeState> {
   static const _defaultTimezone = 'Africa/Nairobi';
   static const _assessWindow = Duration(days: 7);
 
+  /// Rebuilds the state from the fetched data and the current session
+  /// updates; set once data is in.
+  HomeState Function()? _compose;
+
   @override
   Future<HomeState> build() async {
     initTimeZones();
@@ -72,6 +77,12 @@ class HomeNotifier extends AsyncNotifier<HomeState> {
     final sessionsRepo = ref.watch(sessionsRepositoryProvider);
     final studentsRepo = ref.watch(studentsRepositoryProvider);
     final assessmentsRepo = ref.watch(assessmentsRepositoryProvider);
+    // A class started or ended elsewhere: recompute, no refetch.
+    _compose = null;
+    ref.listen(sessionUpdatesProvider, (_, _) {
+      final compose = _compose;
+      if (compose != null && state.hasValue) state = AsyncData(compose());
+    });
 
     final me = (await meRepo.getMe()).getOrThrow();
     final timezone = me.activeMarkaz?.timezone ?? _defaultTimezone;
@@ -95,10 +106,30 @@ class HomeNotifier extends AsyncNotifier<HomeState> {
     final studentsF = _allStudents(studentsRepo);
     final assessedF = _recentlyAssessedStudentIds(assessmentsRepo, now);
 
-    final sessions = (await sessionsF).getOrThrow();
+    final fetched = (await sessionsF).getOrThrow();
     final students = (await studentsF).getOrThrow();
     final assessed = (await assessedF).getOrThrow();
 
+    HomeState compose() => _state(
+      me: me,
+      timezone: timezone,
+      now: now,
+      sessions: applySessionUpdates(fetched, ref.read(sessionUpdatesProvider)),
+      students: students,
+      assessed: assessed,
+    );
+    _compose = compose;
+    return compose();
+  }
+
+  HomeState _state({
+    required MeResponse me,
+    required String timezone,
+    required DateTime now,
+    required List<ClassSession> sessions,
+    required List<Student> students,
+    required Set<String> assessed,
+  }) {
     final today = classifySessions(sessions, now);
     final next = today
         .where(

@@ -520,6 +520,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This screen is coming soon'**
   String get screenComingSoon;
+
+  /// Status chip on the class screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled'**
+  String get sessionScheduled;
+
+  /// Cover label when the viewer is the substitute. {name} is the class's own tutor.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re covering for {name}'**
+  String sessionCoveringFor(String name);
+
+  /// Cover label for the class's own tutor. {name} is the substitute.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is covering this class'**
+  String sessionCoveredBy(String name);
+
+  /// Cover label for anyone else (an owner).
+  ///
+  /// In en, this message translates to:
+  /// **'{substitute} is covering for {tutor}'**
+  String sessionCoverOther(String substitute, String tutor);
+
+  /// Why a class was cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled: {reason}'**
+  String sessionCancelledReason(String reason);
+
+  /// A cancelled class with no reason given.
+  ///
+  /// In en, this message translates to:
+  /// **'This class was cancelled.'**
+  String get sessionCancelledNoReason;
+
+  /// Card title on the class screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson plan'**
+  String get sessionLessonPlan;
+
+  /// Lesson plan card when the session has no lesson.
+  ///
+  /// In en, this message translates to:
+  /// **'No lesson linked'**
+  String get sessionNoLesson;
+
+  /// Library material type.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF'**
+  String get libraryPdf;
+
+  /// Library material type.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio'**
+  String get libraryAudio;
+
+  /// Library material type.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get libraryVideo;
+
+  /// Library material type.
+  ///
+  /// In en, this message translates to:
+  /// **'Image'**
+  String get libraryImage;
+
+  /// Library material type.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get libraryLink;
+
+  /// Enrolled students card and sheet title.
+  ///
+  /// In en, this message translates to:
+  /// **'Students'**
+  String get sessionStudents;
+
+  /// Class tool tile.
+  ///
+  /// In en, this message translates to:
+  /// **'New assessment'**
+  String get sessionNewAssessment;
+
+  /// Class tool tile.
+  ///
+  /// In en, this message translates to:
+  /// **'Whiteboard'**
+  String get sessionWhiteboard;
+
+  /// Under a feature that isn't available yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get comingSoon;
+
+  /// Bottom button, class not started.
+  ///
+  /// In en, this message translates to:
+  /// **'Start class'**
+  String get sessionStart;
+
+  /// Bottom button while live, and the confirm button.
+  ///
+  /// In en, this message translates to:
+  /// **'End class'**
+  String get sessionEnd;
+
+  /// Bottom button (disabled) after the class.
+  ///
+  /// In en, this message translates to:
+  /// **'Class ended'**
+  String get sessionEnded;
+
+  /// Under a disabled Start class button. {time} is like 4:15 PM.
+  ///
+  /// In en, this message translates to:
+  /// **'You can start from {time}'**
+  String sessionStartOpensAt(String time);
+
+  /// Elapsed time while live, e.g. Live · 12:05.
+  ///
+  /// In en, this message translates to:
+  /// **'Live · {time}'**
+  String sessionElapsed(String time);
+
+  /// Button for online classes while live.
+  ///
+  /// In en, this message translates to:
+  /// **'Open meeting link'**
+  String get sessionOpenMeeting;
+
+  /// Snackbar when the meeting link can't be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the link.'**
+  String get sessionOpenLinkFailed;
+
+  /// Confirm dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'End class?'**
+  String get sessionEndConfirmTitle;
+
+  /// Confirm dialog text.
+  ///
+  /// In en, this message translates to:
+  /// **'The class will be marked as ended for everyone.'**
+  String get sessionEndConfirmBody;
+
+  /// Dismisses a dialog without doing anything.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get actionCancel;
+
+  /// Snackbar prefix when starting fails; the reason follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t start the class.'**
+  String get sessionStartFailed;
+
+  /// Snackbar prefix when ending fails; the reason follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t end the class.'**
+  String get sessionEndFailed;
+
+  /// After the class: present or late out of enrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'{attended} of {total} attended'**
+  String sessionAttendanceSummary(int attended, int total);
+
+  /// After the class, when no attendance was saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance not taken'**
+  String get sessionAttendanceNotTaken;
+
+  /// Screen-reader label while the class screen loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading class'**
+  String get sessionLoading;
+
+  /// Title of the new assessment screen.
+  ///
+  /// In en, this message translates to:
+  /// **'New assessment'**
+  String get newAssessmentTitle;
 }
 
 class _AppLocalizationsDelegate
