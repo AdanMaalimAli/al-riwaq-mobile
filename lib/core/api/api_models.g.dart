@@ -1,0 +1,889 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'api_models.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+ApiError _$ApiErrorFromJson(Map<String, dynamic> json) => ApiError(
+  code: json['code'] as String,
+  message: json['message'] as String,
+  details: (json['details'] as List<dynamic>?)
+      ?.map((e) => ApiErrorDetail.fromJson(e as Map<String, dynamic>))
+      .toList(),
+);
+
+Map<String, dynamic> _$ApiErrorToJson(ApiError instance) => <String, dynamic>{
+  'code': instance.code,
+  'message': instance.message,
+  'details': ?instance.details?.map((e) => e.toJson()).toList(),
+};
+
+ApiErrorDetail _$ApiErrorDetailFromJson(Map<String, dynamic> json) =>
+    ApiErrorDetail(
+      field: json['field'] as String,
+      message: json['message'] as String,
+    );
+
+Map<String, dynamic> _$ApiErrorDetailToJson(ApiErrorDetail instance) =>
+    <String, dynamic>{'field': instance.field, 'message': instance.message};
+
+Assessment _$AssessmentFromJson(Map<String, dynamic> json) => Assessment(
+  id: json['id'] as String,
+  markazId: json['markazId'] as String,
+  studentId: json['studentId'] as String,
+  tutorId: json['tutorId'] as String,
+  courseId: json['courseId'] as String?,
+  sessionId: json['sessionId'] as String?,
+  type: $enumDecode(_$AssessmentTypeEnumMap, json['type']),
+  title: json['title'] as String?,
+  surah: (json['surah'] as num?)?.toInt(),
+  ayahFrom: (json['ayahFrom'] as num?)?.toInt(),
+  ayahTo: (json['ayahTo'] as num?)?.toInt(),
+  grade: $enumDecodeNullable(_$GradeEnumMap, json['grade']),
+  notes: json['notes'] as String?,
+  sharedWithParent: json['sharedWithParent'] as bool,
+  createdAt: DateTime.parse(json['createdAt'] as String),
+  updatedAt: DateTime.parse(json['updatedAt'] as String),
+  student: UserSummary.fromJson(json['student'] as Map<String, dynamic>),
+  tutor: UserSummary.fromJson(json['tutor'] as Map<String, dynamic>),
+  scores: (json['scores'] as List<dynamic>)
+      .map((e) => AssessmentScore.fromJson(e as Map<String, dynamic>))
+      .toList(),
+);
+
+Map<String, dynamic> _$AssessmentToJson(Assessment instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'markazId': instance.markazId,
+      'studentId': instance.studentId,
+      'tutorId': instance.tutorId,
+      'courseId': instance.courseId,
+      'sessionId': instance.sessionId,
+      'type': _$AssessmentTypeEnumMap[instance.type]!,
+      'title': instance.title,
+      'surah': instance.surah,
+      'ayahFrom': instance.ayahFrom,
+      'ayahTo': instance.ayahTo,
+      'grade': _$GradeEnumMap[instance.grade],
+      'notes': instance.notes,
+      'sharedWithParent': instance.sharedWithParent,
+      'createdAt': instance.createdAt.toIso8601String(),
+      'updatedAt': instance.updatedAt.toIso8601String(),
+      'student': instance.student.toJson(),
+      'tutor': instance.tutor.toJson(),
+      'scores': instance.scores.map((e) => e.toJson()).toList(),
+    };
+
+const _$AssessmentTypeEnumMap = {
+  AssessmentType.recitation: 'RECITATION',
+  AssessmentType.memorisation: 'MEMORISATION',
+  AssessmentType.written: 'WRITTEN',
+  AssessmentType.oral: 'ORAL',
+};
+
+const _$GradeEnumMap = {
+  Grade.excellent: 'EXCELLENT',
+  Grade.good: 'GOOD',
+  Grade.needsWork: 'NEEDS_WORK',
+};
+
+AssessmentCreate _$AssessmentCreateFromJson(Map<String, dynamic> json) =>
+    AssessmentCreate(
+      studentId: json['studentId'] as String,
+      type: $enumDecode(_$AssessmentTypeEnumMap, json['type']),
+      courseId: json['courseId'] as String?,
+      sessionId: json['sessionId'] as String?,
+      title: json['title'] as String?,
+      surah: (json['surah'] as num?)?.toInt(),
+      ayahFrom: (json['ayahFrom'] as num?)?.toInt(),
+      ayahTo: (json['ayahTo'] as num?)?.toInt(),
+      grade: $enumDecodeNullable(_$GradeEnumMap, json['grade']),
+      notes: json['notes'] as String?,
+      sharedWithParent: json['sharedWithParent'] as bool? ?? false,
+      scores: (json['scores'] as List<dynamic>?)
+          ?.map((e) => AssessmentScoreInput.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$AssessmentCreateToJson(AssessmentCreate instance) =>
+    <String, dynamic>{
+      'studentId': instance.studentId,
+      'type': _$AssessmentTypeEnumMap[instance.type]!,
+      'courseId': ?instance.courseId,
+      'sessionId': ?instance.sessionId,
+      'title': ?instance.title,
+      'surah': ?instance.surah,
+      'ayahFrom': ?instance.ayahFrom,
+      'ayahTo': ?instance.ayahTo,
+      'grade': ?_$GradeEnumMap[instance.grade],
+      'notes': ?instance.notes,
+      'sharedWithParent': instance.sharedWithParent,
+      'scores': ?instance.scores?.map((e) => e.toJson()).toList(),
+    };
+
+AssessmentPage _$AssessmentPageFromJson(Map<String, dynamic> json) =>
+    AssessmentPage(
+      items: (json['items'] as List<dynamic>)
+          .map((e) => Assessment.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      nextCursor: json['nextCursor'] as String?,
+    );
+
+Map<String, dynamic> _$AssessmentPageToJson(AssessmentPage instance) =>
+    <String, dynamic>{
+      'items': instance.items.map((e) => e.toJson()).toList(),
+      'nextCursor': instance.nextCursor,
+    };
+
+AssessmentScore _$AssessmentScoreFromJson(Map<String, dynamic> json) =>
+    AssessmentScore(
+      id: json['id'] as String,
+      assessmentId: json['assessmentId'] as String,
+      criterion: json['criterion'] as String,
+      score: (json['score'] as num).toInt(),
+    );
+
+Map<String, dynamic> _$AssessmentScoreToJson(AssessmentScore instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'assessmentId': instance.assessmentId,
+      'criterion': instance.criterion,
+      'score': instance.score,
+    };
+
+AssessmentScoreInput _$AssessmentScoreInputFromJson(
+  Map<String, dynamic> json,
+) => AssessmentScoreInput(
+  criterion: json['criterion'] as String,
+  score: (json['score'] as num).toInt(),
+);
+
+Map<String, dynamic> _$AssessmentScoreInputToJson(
+  AssessmentScoreInput instance,
+) => <String, dynamic>{
+  'criterion': instance.criterion,
+  'score': instance.score,
+};
+
+AssessmentUpdate _$AssessmentUpdateFromJson(Map<String, dynamic> json) =>
+    AssessmentUpdate(
+      courseId: json['courseId'] as String?,
+      sessionId: json['sessionId'] as String?,
+      type: $enumDecodeNullable(_$AssessmentTypeEnumMap, json['type']),
+      title: json['title'] as String?,
+      surah: (json['surah'] as num?)?.toInt(),
+      ayahFrom: (json['ayahFrom'] as num?)?.toInt(),
+      ayahTo: (json['ayahTo'] as num?)?.toInt(),
+      grade: $enumDecodeNullable(_$GradeEnumMap, json['grade']),
+      notes: json['notes'] as String?,
+      sharedWithParent: json['sharedWithParent'] as bool?,
+      scores: (json['scores'] as List<dynamic>?)
+          ?.map((e) => AssessmentScoreInput.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$AssessmentUpdateToJson(AssessmentUpdate instance) =>
+    <String, dynamic>{
+      'courseId': ?instance.courseId,
+      'sessionId': ?instance.sessionId,
+      'type': ?_$AssessmentTypeEnumMap[instance.type],
+      'title': ?instance.title,
+      'surah': ?instance.surah,
+      'ayahFrom': ?instance.ayahFrom,
+      'ayahTo': ?instance.ayahTo,
+      'grade': ?_$GradeEnumMap[instance.grade],
+      'notes': ?instance.notes,
+      'sharedWithParent': ?instance.sharedWithParent,
+      'scores': ?instance.scores?.map((e) => e.toJson()).toList(),
+    };
+
+Attendance _$AttendanceFromJson(Map<String, dynamic> json) => Attendance(
+  id: json['id'] as String,
+  markazId: json['markazId'] as String,
+  sessionId: json['sessionId'] as String,
+  studentId: json['studentId'] as String,
+  status: $enumDecode(_$AttendanceStatusEnumMap, json['status']),
+  note: json['note'] as String?,
+  markedById: json['markedById'] as String,
+  markedAt: DateTime.parse(json['markedAt'] as String),
+  updatedAt: DateTime.parse(json['updatedAt'] as String),
+);
+
+Map<String, dynamic> _$AttendanceToJson(Attendance instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'markazId': instance.markazId,
+      'sessionId': instance.sessionId,
+      'studentId': instance.studentId,
+      'status': _$AttendanceStatusEnumMap[instance.status]!,
+      'note': instance.note,
+      'markedById': instance.markedById,
+      'markedAt': instance.markedAt.toIso8601String(),
+      'updatedAt': instance.updatedAt.toIso8601String(),
+    };
+
+const _$AttendanceStatusEnumMap = {
+  AttendanceStatus.present: 'PRESENT',
+  AttendanceStatus.absent: 'ABSENT',
+  AttendanceStatus.late: 'LATE',
+  AttendanceStatus.excused: 'EXCUSED',
+};
+
+AttendanceBulkUpsert _$AttendanceBulkUpsertFromJson(
+  Map<String, dynamic> json,
+) => AttendanceBulkUpsert(
+  items: (json['items'] as List<dynamic>)
+      .map((e) => AttendanceUpsertItem.fromJson(e as Map<String, dynamic>))
+      .toList(),
+);
+
+Map<String, dynamic> _$AttendanceBulkUpsertToJson(
+  AttendanceBulkUpsert instance,
+) => <String, dynamic>{'items': instance.items.map((e) => e.toJson()).toList()};
+
+AttendanceRosterEntry _$AttendanceRosterEntryFromJson(
+  Map<String, dynamic> json,
+) => AttendanceRosterEntry(
+  studentId: json['studentId'] as String,
+  student: UserSummary.fromJson(json['student'] as Map<String, dynamic>),
+  attendance: json['attendance'] == null
+      ? null
+      : Attendance.fromJson(json['attendance'] as Map<String, dynamic>),
+);
+
+Map<String, dynamic> _$AttendanceRosterEntryToJson(
+  AttendanceRosterEntry instance,
+) => <String, dynamic>{
+  'studentId': instance.studentId,
+  'student': instance.student.toJson(),
+  'attendance': instance.attendance?.toJson(),
+};
+
+AttendanceRosterPage _$AttendanceRosterPageFromJson(
+  Map<String, dynamic> json,
+) => AttendanceRosterPage(
+  items: (json['items'] as List<dynamic>)
+      .map((e) => AttendanceRosterEntry.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  nextCursor: json['nextCursor'] as String?,
+);
+
+Map<String, dynamic> _$AttendanceRosterPageToJson(
+  AttendanceRosterPage instance,
+) => <String, dynamic>{
+  'items': instance.items.map((e) => e.toJson()).toList(),
+  'nextCursor': instance.nextCursor,
+};
+
+AttendanceUpsertItem _$AttendanceUpsertItemFromJson(
+  Map<String, dynamic> json,
+) => AttendanceUpsertItem(
+  studentId: json['studentId'] as String,
+  status: $enumDecode(_$AttendanceStatusEnumMap, json['status']),
+  note: json['note'] as String?,
+);
+
+Map<String, dynamic> _$AttendanceUpsertItemToJson(
+  AttendanceUpsertItem instance,
+) => <String, dynamic>{
+  'studentId': instance.studentId,
+  'status': _$AttendanceStatusEnumMap[instance.status]!,
+  'note': ?instance.note,
+};
+
+ClassGroup _$ClassGroupFromJson(Map<String, dynamic> json) => ClassGroup(
+  id: json['id'] as String,
+  markazId: json['markazId'] as String,
+  courseId: json['courseId'] as String,
+  tutorId: json['tutorId'] as String,
+  name: json['name'] as String,
+  capacity: (json['capacity'] as num?)?.toInt(),
+  active: json['active'] as bool,
+  createdAt: DateTime.parse(json['createdAt'] as String),
+  updatedAt: DateTime.parse(json['updatedAt'] as String),
+  course: CourseSummary.fromJson(json['course'] as Map<String, dynamic>),
+  tutor: UserSummary.fromJson(json['tutor'] as Map<String, dynamic>),
+  studentCount: (json['studentCount'] as num).toInt(),
+);
+
+Map<String, dynamic> _$ClassGroupToJson(ClassGroup instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'markazId': instance.markazId,
+      'courseId': instance.courseId,
+      'tutorId': instance.tutorId,
+      'name': instance.name,
+      'capacity': instance.capacity,
+      'active': instance.active,
+      'createdAt': instance.createdAt.toIso8601String(),
+      'updatedAt': instance.updatedAt.toIso8601String(),
+      'course': instance.course.toJson(),
+      'tutor': instance.tutor.toJson(),
+      'studentCount': instance.studentCount,
+    };
+
+ClassGroupDetail _$ClassGroupDetailFromJson(Map<String, dynamic> json) =>
+    ClassGroupDetail(
+      id: json['id'] as String,
+      markazId: json['markazId'] as String,
+      courseId: json['courseId'] as String,
+      tutorId: json['tutorId'] as String,
+      name: json['name'] as String,
+      capacity: (json['capacity'] as num?)?.toInt(),
+      active: json['active'] as bool,
+      createdAt: DateTime.parse(json['createdAt'] as String),
+      updatedAt: DateTime.parse(json['updatedAt'] as String),
+      course: CourseSummary.fromJson(json['course'] as Map<String, dynamic>),
+      tutor: UserSummary.fromJson(json['tutor'] as Map<String, dynamic>),
+      studentCount: (json['studentCount'] as num).toInt(),
+      scheduleRules: (json['scheduleRules'] as List<dynamic>)
+          .map((e) => ScheduleRule.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      enrollments: (json['enrollments'] as List<dynamic>)
+          .map((e) => Enrollment.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$ClassGroupDetailToJson(ClassGroupDetail instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'markazId': instance.markazId,
+      'courseId': instance.courseId,
+      'tutorId': instance.tutorId,
+      'name': instance.name,
+      'capacity': instance.capacity,
+      'active': instance.active,
+      'createdAt': instance.createdAt.toIso8601String(),
+      'updatedAt': instance.updatedAt.toIso8601String(),
+      'course': instance.course.toJson(),
+      'tutor': instance.tutor.toJson(),
+      'studentCount': instance.studentCount,
+      'scheduleRules': instance.scheduleRules.map((e) => e.toJson()).toList(),
+      'enrollments': instance.enrollments.map((e) => e.toJson()).toList(),
+    };
+
+ClassGroupPage _$ClassGroupPageFromJson(Map<String, dynamic> json) =>
+    ClassGroupPage(
+      items: (json['items'] as List<dynamic>)
+          .map((e) => ClassGroup.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      nextCursor: json['nextCursor'] as String?,
+    );
+
+Map<String, dynamic> _$ClassGroupPageToJson(ClassGroupPage instance) =>
+    <String, dynamic>{
+      'items': instance.items.map((e) => e.toJson()).toList(),
+      'nextCursor': instance.nextCursor,
+    };
+
+ClassGroupSummary _$ClassGroupSummaryFromJson(Map<String, dynamic> json) =>
+    ClassGroupSummary(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      courseId: json['courseId'] as String,
+      course: CourseSummary.fromJson(json['course'] as Map<String, dynamic>),
+      studentCount: (json['studentCount'] as num).toInt(),
+    );
+
+Map<String, dynamic> _$ClassGroupSummaryToJson(ClassGroupSummary instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'courseId': instance.courseId,
+      'course': instance.course.toJson(),
+      'studentCount': instance.studentCount,
+    };
+
+ClassSession _$ClassSessionFromJson(Map<String, dynamic> json) => ClassSession(
+  id: json['id'] as String,
+  markazId: json['markazId'] as String,
+  classGroupId: json['classGroupId'] as String,
+  tutorId: json['tutorId'] as String,
+  scheduleRuleId: json['scheduleRuleId'] as String?,
+  lessonId: json['lessonId'] as String?,
+  topic: json['topic'] as String?,
+  startsAt: DateTime.parse(json['startsAt'] as String),
+  endsAt: DateTime.parse(json['endsAt'] as String),
+  mode: $enumDecode(_$ClassModeEnumMap, json['mode']),
+  status: $enumDecode(_$ClassStatusEnumMap, json['status']),
+  meetingUrl: json['meetingUrl'] as String?,
+  location: json['location'] as String?,
+  startedAt: json['startedAt'] == null
+      ? null
+      : DateTime.parse(json['startedAt'] as String),
+  endedAt: json['endedAt'] == null
+      ? null
+      : DateTime.parse(json['endedAt'] as String),
+  cancelReason: json['cancelReason'] as String?,
+  createdAt: DateTime.parse(json['createdAt'] as String),
+  updatedAt: DateTime.parse(json['updatedAt'] as String),
+  classGroup: ClassGroupSummary.fromJson(
+    json['classGroup'] as Map<String, dynamic>,
+  ),
+  lesson: json['lesson'] == null
+      ? null
+      : LessonSummary.fromJson(json['lesson'] as Map<String, dynamic>),
+);
+
+Map<String, dynamic> _$ClassSessionToJson(ClassSession instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'markazId': instance.markazId,
+      'classGroupId': instance.classGroupId,
+      'tutorId': instance.tutorId,
+      'scheduleRuleId': instance.scheduleRuleId,
+      'lessonId': instance.lessonId,
+      'topic': instance.topic,
+      'startsAt': instance.startsAt.toIso8601String(),
+      'endsAt': instance.endsAt.toIso8601String(),
+      'mode': _$ClassModeEnumMap[instance.mode]!,
+      'status': _$ClassStatusEnumMap[instance.status]!,
+      'meetingUrl': instance.meetingUrl,
+      'location': instance.location,
+      'startedAt': instance.startedAt?.toIso8601String(),
+      'endedAt': instance.endedAt?.toIso8601String(),
+      'cancelReason': instance.cancelReason,
+      'createdAt': instance.createdAt.toIso8601String(),
+      'updatedAt': instance.updatedAt.toIso8601String(),
+      'classGroup': instance.classGroup.toJson(),
+      'lesson': instance.lesson?.toJson(),
+    };
+
+const _$ClassModeEnumMap = {
+  ClassMode.online: 'ONLINE',
+  ClassMode.inPerson: 'IN_PERSON',
+};
+
+const _$ClassStatusEnumMap = {
+  ClassStatus.scheduled: 'SCHEDULED',
+  ClassStatus.live: 'LIVE',
+  ClassStatus.done: 'DONE',
+  ClassStatus.cancelled: 'CANCELLED',
+};
+
+ClassSessionPage _$ClassSessionPageFromJson(Map<String, dynamic> json) =>
+    ClassSessionPage(
+      items: (json['items'] as List<dynamic>)
+          .map((e) => ClassSession.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      nextCursor: json['nextCursor'] as String?,
+    );
+
+Map<String, dynamic> _$ClassSessionPageToJson(ClassSessionPage instance) =>
+    <String, dynamic>{
+      'items': instance.items.map((e) => e.toJson()).toList(),
+      'nextCursor': instance.nextCursor,
+    };
+
+CourseSummary _$CourseSummaryFromJson(Map<String, dynamic> json) =>
+    CourseSummary(
+      id: json['id'] as String,
+      title: json['title'] as String,
+      category: $enumDecode(_$CourseCategoryEnumMap, json['category']),
+      level: json['level'] as String?,
+    );
+
+Map<String, dynamic> _$CourseSummaryToJson(CourseSummary instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'title': instance.title,
+      'category': _$CourseCategoryEnumMap[instance.category]!,
+      'level': instance.level,
+    };
+
+const _$CourseCategoryEnumMap = {
+  CourseCategory.hifz: 'HIFZ',
+  CourseCategory.tajweed: 'TAJWEED',
+  CourseCategory.arabic: 'ARABIC',
+  CourseCategory.qaida: 'QAIDA',
+  CourseCategory.fiqh: 'FIQH',
+  CourseCategory.aqidah: 'AQIDAH',
+  CourseCategory.seerah: 'SEERAH',
+  CourseCategory.other: 'OTHER',
+};
+
+Enrollment _$EnrollmentFromJson(Map<String, dynamic> json) => Enrollment(
+  id: json['id'] as String,
+  markazId: json['markazId'] as String,
+  classGroupId: json['classGroupId'] as String,
+  studentId: json['studentId'] as String,
+  active: json['active'] as bool,
+  enrolledAt: DateTime.parse(json['enrolledAt'] as String),
+  endedAt: json['endedAt'] == null
+      ? null
+      : DateTime.parse(json['endedAt'] as String),
+  student: UserSummary.fromJson(json['student'] as Map<String, dynamic>),
+);
+
+Map<String, dynamic> _$EnrollmentToJson(Enrollment instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'markazId': instance.markazId,
+      'classGroupId': instance.classGroupId,
+      'studentId': instance.studentId,
+      'active': instance.active,
+      'enrolledAt': instance.enrolledAt.toIso8601String(),
+      'endedAt': instance.endedAt?.toIso8601String(),
+      'student': instance.student.toJson(),
+    };
+
+ErrorResponse _$ErrorResponseFromJson(Map<String, dynamic> json) =>
+    ErrorResponse(
+      error: ApiError.fromJson(json['error'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$ErrorResponseToJson(ErrorResponse instance) =>
+    <String, dynamic>{'error': instance.error.toJson()};
+
+Guardian _$GuardianFromJson(Map<String, dynamic> json) => Guardian(
+  id: json['id'] as String,
+  parentId: json['parentId'] as String,
+  studentId: json['studentId'] as String,
+  relation: json['relation'] as String?,
+  parent: ParentContact.fromJson(json['parent'] as Map<String, dynamic>),
+);
+
+Map<String, dynamic> _$GuardianToJson(Guardian instance) => <String, dynamic>{
+  'id': instance.id,
+  'parentId': instance.parentId,
+  'studentId': instance.studentId,
+  'relation': instance.relation,
+  'parent': instance.parent.toJson(),
+};
+
+LessonSummary _$LessonSummaryFromJson(Map<String, dynamic> json) =>
+    LessonSummary(
+      id: json['id'] as String,
+      position: (json['position'] as num).toInt(),
+      title: json['title'] as String,
+    );
+
+Map<String, dynamic> _$LessonSummaryToJson(LessonSummary instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'position': instance.position,
+      'title': instance.title,
+    };
+
+Markaz _$MarkazFromJson(Map<String, dynamic> json) => Markaz(
+  id: json['id'] as String,
+  name: json['name'] as String,
+  slug: json['slug'] as String,
+  logoUrl: json['logoUrl'] as String?,
+  description: json['description'] as String?,
+  country: json['country'] as String?,
+  timezone: json['timezone'] as String,
+  currency: json['currency'] as String,
+  status: $enumDecode(_$MarkazStatusEnumMap, json['status']),
+  createdAt: DateTime.parse(json['createdAt'] as String),
+  updatedAt: DateTime.parse(json['updatedAt'] as String),
+);
+
+Map<String, dynamic> _$MarkazToJson(Markaz instance) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'slug': instance.slug,
+  'logoUrl': instance.logoUrl,
+  'description': instance.description,
+  'country': instance.country,
+  'timezone': instance.timezone,
+  'currency': instance.currency,
+  'status': _$MarkazStatusEnumMap[instance.status]!,
+  'createdAt': instance.createdAt.toIso8601String(),
+  'updatedAt': instance.updatedAt.toIso8601String(),
+};
+
+const _$MarkazStatusEnumMap = {
+  MarkazStatus.pending: 'PENDING',
+  MarkazStatus.active: 'ACTIVE',
+  MarkazStatus.suspended: 'SUSPENDED',
+};
+
+MarkazSummary _$MarkazSummaryFromJson(Map<String, dynamic> json) =>
+    MarkazSummary(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      slug: json['slug'] as String,
+      logoUrl: json['logoUrl'] as String?,
+      timezone: json['timezone'] as String,
+    );
+
+Map<String, dynamic> _$MarkazSummaryToJson(MarkazSummary instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'slug': instance.slug,
+      'logoUrl': instance.logoUrl,
+      'timezone': instance.timezone,
+    };
+
+Membership _$MembershipFromJson(Map<String, dynamic> json) => Membership(
+  id: json['id'] as String,
+  markazId: json['markazId'] as String,
+  userId: json['userId'] as String,
+  role: $enumDecode(_$MemberRoleEnumMap, json['role']),
+  active: json['active'] as bool,
+  joinedAt: DateTime.parse(json['joinedAt'] as String),
+  markaz: MarkazSummary.fromJson(json['markaz'] as Map<String, dynamic>),
+);
+
+Map<String, dynamic> _$MembershipToJson(Membership instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'markazId': instance.markazId,
+      'userId': instance.userId,
+      'role': _$MemberRoleEnumMap[instance.role]!,
+      'active': instance.active,
+      'joinedAt': instance.joinedAt.toIso8601String(),
+      'markaz': instance.markaz.toJson(),
+    };
+
+const _$MemberRoleEnumMap = {
+  MemberRole.owner: 'OWNER',
+  MemberRole.tutor: 'TUTOR',
+  MemberRole.student: 'STUDENT',
+  MemberRole.parent: 'PARENT',
+};
+
+MeResponse _$MeResponseFromJson(Map<String, dynamic> json) => MeResponse(
+  user: User.fromJson(json['user'] as Map<String, dynamic>),
+  memberships: (json['memberships'] as List<dynamic>)
+      .map((e) => Membership.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  activeMarkaz: json['activeMarkaz'] == null
+      ? null
+      : Markaz.fromJson(json['activeMarkaz'] as Map<String, dynamic>),
+  role: $enumDecodeNullable(_$MemberRoleEnumMap, json['role']),
+);
+
+Map<String, dynamic> _$MeResponseToJson(MeResponse instance) =>
+    <String, dynamic>{
+      'user': instance.user.toJson(),
+      'memberships': instance.memberships.map((e) => e.toJson()).toList(),
+      'activeMarkaz': instance.activeMarkaz?.toJson(),
+      'role': _$MemberRoleEnumMap[instance.role],
+    };
+
+ParentContact _$ParentContactFromJson(Map<String, dynamic> json) =>
+    ParentContact(
+      id: json['id'] as String,
+      firstName: json['firstName'] as String?,
+      lastName: json['lastName'] as String?,
+      imageUrl: json['imageUrl'] as String?,
+      phone: json['phone'] as String?,
+    );
+
+Map<String, dynamic> _$ParentContactToJson(ParentContact instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'firstName': instance.firstName,
+      'lastName': instance.lastName,
+      'imageUrl': instance.imageUrl,
+      'phone': instance.phone,
+    };
+
+ScheduleRule _$ScheduleRuleFromJson(Map<String, dynamic> json) => ScheduleRule(
+  id: json['id'] as String,
+  markazId: json['markazId'] as String,
+  classGroupId: json['classGroupId'] as String,
+  weekday: (json['weekday'] as num).toInt(),
+  startTime: json['startTime'] as String,
+  durationMin: (json['durationMin'] as num).toInt(),
+  mode: $enumDecode(_$ClassModeEnumMap, json['mode']),
+  meetingUrl: json['meetingUrl'] as String?,
+  location: json['location'] as String?,
+  startsOn: json['startsOn'] as String,
+  endsOn: json['endsOn'] as String?,
+  active: json['active'] as bool,
+);
+
+Map<String, dynamic> _$ScheduleRuleToJson(ScheduleRule instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'markazId': instance.markazId,
+      'classGroupId': instance.classGroupId,
+      'weekday': instance.weekday,
+      'startTime': instance.startTime,
+      'durationMin': instance.durationMin,
+      'mode': _$ClassModeEnumMap[instance.mode]!,
+      'meetingUrl': instance.meetingUrl,
+      'location': instance.location,
+      'startsOn': instance.startsOn,
+      'endsOn': instance.endsOn,
+      'active': instance.active,
+    };
+
+Student _$StudentFromJson(Map<String, dynamic> json) => Student(
+  id: json['id'] as String,
+  firstName: json['firstName'] as String?,
+  lastName: json['lastName'] as String?,
+  imageUrl: json['imageUrl'] as String?,
+  enrollments: (json['enrollments'] as List<dynamic>)
+      .map((e) => StudentEnrollment.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  progress: (json['progress'] as List<dynamic>)
+      .map((e) => StudentProgress.fromJson(e as Map<String, dynamic>))
+      .toList(),
+);
+
+Map<String, dynamic> _$StudentToJson(Student instance) => <String, dynamic>{
+  'id': instance.id,
+  'firstName': instance.firstName,
+  'lastName': instance.lastName,
+  'imageUrl': instance.imageUrl,
+  'enrollments': instance.enrollments.map((e) => e.toJson()).toList(),
+  'progress': instance.progress.map((e) => e.toJson()).toList(),
+};
+
+StudentDetail _$StudentDetailFromJson(Map<String, dynamic> json) =>
+    StudentDetail(
+      id: json['id'] as String,
+      firstName: json['firstName'] as String?,
+      lastName: json['lastName'] as String?,
+      imageUrl: json['imageUrl'] as String?,
+      enrollments: (json['enrollments'] as List<dynamic>)
+          .map((e) => StudentEnrollment.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      progress: (json['progress'] as List<dynamic>)
+          .map((e) => StudentProgress.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      parentLinks: (json['parentLinks'] as List<dynamic>)
+          .map((e) => Guardian.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$StudentDetailToJson(StudentDetail instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'firstName': instance.firstName,
+      'lastName': instance.lastName,
+      'imageUrl': instance.imageUrl,
+      'enrollments': instance.enrollments.map((e) => e.toJson()).toList(),
+      'progress': instance.progress.map((e) => e.toJson()).toList(),
+      'parentLinks': instance.parentLinks.map((e) => e.toJson()).toList(),
+    };
+
+StudentEnrollment _$StudentEnrollmentFromJson(Map<String, dynamic> json) =>
+    StudentEnrollment(
+      id: json['id'] as String,
+      classGroupId: json['classGroupId'] as String,
+      active: json['active'] as bool,
+      enrolledAt: DateTime.parse(json['enrolledAt'] as String),
+      endedAt: json['endedAt'] == null
+          ? null
+          : DateTime.parse(json['endedAt'] as String),
+      classGroup: ClassGroupSummary.fromJson(
+        json['classGroup'] as Map<String, dynamic>,
+      ),
+    );
+
+Map<String, dynamic> _$StudentEnrollmentToJson(StudentEnrollment instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'classGroupId': instance.classGroupId,
+      'active': instance.active,
+      'enrolledAt': instance.enrolledAt.toIso8601String(),
+      'endedAt': instance.endedAt?.toIso8601String(),
+      'classGroup': instance.classGroup.toJson(),
+    };
+
+StudentPage _$StudentPageFromJson(Map<String, dynamic> json) => StudentPage(
+  items: (json['items'] as List<dynamic>)
+      .map((e) => Student.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  nextCursor: json['nextCursor'] as String?,
+);
+
+Map<String, dynamic> _$StudentPageToJson(StudentPage instance) =>
+    <String, dynamic>{
+      'items': instance.items.map((e) => e.toJson()).toList(),
+      'nextCursor': instance.nextCursor,
+    };
+
+StudentProgress _$StudentProgressFromJson(Map<String, dynamic> json) =>
+    StudentProgress(
+      id: json['id'] as String,
+      markazId: json['markazId'] as String,
+      studentId: json['studentId'] as String,
+      courseId: json['courseId'] as String,
+      percent: (json['percent'] as num).toInt(),
+      currentSurah: (json['currentSurah'] as num?)?.toInt(),
+      currentAyah: (json['currentAyah'] as num?)?.toInt(),
+      juzCompleted: (json['juzCompleted'] as num).toInt(),
+      attendanceRate: (json['attendanceRate'] as num?)?.toInt(),
+      updatedAt: DateTime.parse(json['updatedAt'] as String),
+      course: CourseSummary.fromJson(json['course'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$StudentProgressToJson(StudentProgress instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'markazId': instance.markazId,
+      'studentId': instance.studentId,
+      'courseId': instance.courseId,
+      'percent': instance.percent,
+      'currentSurah': instance.currentSurah,
+      'currentAyah': instance.currentAyah,
+      'juzCompleted': instance.juzCompleted,
+      'attendanceRate': instance.attendanceRate,
+      'updatedAt': instance.updatedAt.toIso8601String(),
+      'course': instance.course.toJson(),
+    };
+
+StudentProgressPage _$StudentProgressPageFromJson(Map<String, dynamic> json) =>
+    StudentProgressPage(
+      items: (json['items'] as List<dynamic>)
+          .map((e) => StudentProgress.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      nextCursor: json['nextCursor'] as String?,
+    );
+
+Map<String, dynamic> _$StudentProgressPageToJson(
+  StudentProgressPage instance,
+) => <String, dynamic>{
+  'items': instance.items.map((e) => e.toJson()).toList(),
+  'nextCursor': instance.nextCursor,
+};
+
+User _$UserFromJson(Map<String, dynamic> json) => User(
+  id: json['id'] as String,
+  email: json['email'] as String,
+  firstName: json['firstName'] as String?,
+  lastName: json['lastName'] as String?,
+  phone: json['phone'] as String?,
+  imageUrl: json['imageUrl'] as String?,
+  locale: json['locale'] as String,
+  platformAdmin: json['platformAdmin'] as bool,
+  createdAt: DateTime.parse(json['createdAt'] as String),
+  updatedAt: DateTime.parse(json['updatedAt'] as String),
+);
+
+Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
+  'id': instance.id,
+  'email': instance.email,
+  'firstName': instance.firstName,
+  'lastName': instance.lastName,
+  'phone': instance.phone,
+  'imageUrl': instance.imageUrl,
+  'locale': instance.locale,
+  'platformAdmin': instance.platformAdmin,
+  'createdAt': instance.createdAt.toIso8601String(),
+  'updatedAt': instance.updatedAt.toIso8601String(),
+};
+
+UserSummary _$UserSummaryFromJson(Map<String, dynamic> json) => UserSummary(
+  id: json['id'] as String,
+  firstName: json['firstName'] as String?,
+  lastName: json['lastName'] as String?,
+  imageUrl: json['imageUrl'] as String?,
+);
+
+Map<String, dynamic> _$UserSummaryToJson(UserSummary instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'firstName': instance.firstName,
+      'lastName': instance.lastName,
+      'imageUrl': instance.imageUrl,
+    };

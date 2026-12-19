@@ -23,7 +23,7 @@ flutter build appbundle --flavor prod --dart-define-from-file=config/prod.json
 flutter pub get
 flutter analyze                  # must be clean before finishing a task
 flutter test
-dart run build_runner build --delete-conflicting-outputs   # after editing freezed/json models
+node tool/generate_models.mjs && dart run build_runner build   # after editing docs/api/openapi.yaml
 ```
 
 ## Flavors and config
@@ -45,7 +45,7 @@ dart run build_runner build --delete-conflicting-outputs   # after editing freez
 |---|---|
 | State | `flutter_riverpod` (providers, `AsyncNotifier` for screens that load data) |
 | Routing | `go_router`, `StatefulShellRoute.indexedStack` for bottom tabs |
-| Models | `freezed` + `json_serializable` (add when first model is written) |
+| Models | `freezed` 4 (primary constructors) + `json_serializable`, generated from the OpenAPI spec |
 | HTTP (later) | `dio` with a Clerk bearer token interceptor |
 | Auth (later) | Clerk. `clerk_flutter` is a community beta: keep every Clerk call inside one `AuthRepository` so it can be swapped |
 | Storage (later) | `flutter_secure_storage` for tokens |
@@ -154,6 +154,15 @@ Full schema: `docs/schema.prisma` (38 tables, validated). System and database de
 - Field names = Prisma field names. Schemas say which model they mirror with `x-prisma-model`; extra fields carry `x-computed: true` (only `studentCount` so far).
 - Tutor scope: out-of-scope ids return 404, not 403. Start/end session are idempotent. `POST /assessments` takes an optional `Idempotency-Key`.
 - Checks (also in CI): `npx --yes @redocly/cli@2.96.0 lint` and `node tool/check_api_matches_prisma.mjs`.
+
+## Models and repositories
+
+- API models live in `lib/core/api/api_models.dart`, **generated** from `docs/api/openapi.yaml` by `tool/generate_models.mjs`. Never edit it (or its `.freezed.dart`/`.g.dart`) by hand: change the spec and regenerate. CI fails if they drift.
+- Optional fields are omitted from JSON when null, so in PATCH bodies null means "leave unchanged"; the app can't clear a field yet.
+- One repository per API area in `lib/features/<area>/data/`: an `abstract interface class …Repository` returning `Future<Result<T>>`, its Riverpod provider, and `Mock…Repository`. Areas: me, classes, sessions, attendance, students, assessments.
+- Mocks share one `MockDb` (`lib/core/data/mock/mock_db.dart`): Al-Noor Islamic Academy, tutor Ahmed Hassan, 2 courses, 3 class groups, 10 students, 5 parents, a Mon–Sun week of sessions around now (Markaz time), attendance for ended sessions, progress, 6 assessments. Mocks mutate it, wait `MockRepository.defaultLatency` (350 ms), and enforce the spec's rules (scope 404s, 409s, validation, idempotency).
+- Tests: `MockDb.seed(now: seedNow)` from `test/helpers/mock_data.dart` (Wed 16 Dec 2026 13:00 Nairobi) and `latency: Duration.zero`.
+- Times: `lib/core/time/markaz_time.dart` (`markazTime`, `markazToUtc`) over the IANA database from `package:timezone`.
 
 ## Planned API (mock repositories must match these shapes)
 

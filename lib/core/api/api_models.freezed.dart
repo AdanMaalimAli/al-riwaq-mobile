@@ -1,0 +1,9782 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'api_models.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+T _$identity<T>(T value) => value;
+
+/// @nodoc
+mixin _$ApiError {
+  /// Create a copy of ApiError
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $ApiErrorCopyWith<ApiError> get copyWith =>
+      _$ApiErrorCopyWithImpl<ApiError>(this as ApiError, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as ApiError;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is ApiError &&
+            (identical(other.code, _this.code) || other.code == _this.code) &&
+            (identical(other.message, _this.message) ||
+                other.message == _this.message) &&
+            const DeepCollectionEquality().equals(
+              other.details,
+              _this.details,
+            ));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as ApiError;
+    return Object.hash(
+      runtimeType,
+      _this.code,
+      _this.message,
+      const DeepCollectionEquality().hash(_this.details),
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as ApiError;
+    return 'ApiError(code: ${_this.code}, message: ${_this.message}, details: ${_this.details})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $ApiErrorCopyWith<$Res> {
+  factory $ApiErrorCopyWith(ApiError value, $Res Function(ApiError) _then) =
+      _$ApiErrorCopyWithImpl;
+  @useResult
+  $Res call({
+    String code,
+    String message,
+    @JsonKey(includeIfNull: false) List<ApiErrorDetail>? details,
+  });
+}
+
+/// @nodoc
+class _$ApiErrorCopyWithImpl<$Res> implements $ApiErrorCopyWith<$Res> {
+  _$ApiErrorCopyWithImpl(this._self, this._then);
+
+  final ApiError _self;
+  final $Res Function(ApiError) _then;
+
+  /// Create a copy of ApiError
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? code = null,
+    Object? message = null,
+    Object? details = freezed,
+  }) {
+    return _then(
+      ApiError(
+        code: null == code
+            ? _self.code
+            : code // ignore: cast_nullable_to_non_nullable
+                  as String,
+        message: null == message
+            ? _self.message
+            : message // ignore: cast_nullable_to_non_nullable
+                  as String,
+        details: freezed == details
+            ? _self.details
+            : details // ignore: cast_nullable_to_non_nullable
+                  as List<ApiErrorDetail>?,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [ApiError].
+extension ApiErrorPatterns on ApiError {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$ApiErrorDetail {
+  /// Create a copy of ApiErrorDetail
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $ApiErrorDetailCopyWith<ApiErrorDetail> get copyWith =>
+      _$ApiErrorDetailCopyWithImpl<ApiErrorDetail>(
+        this as ApiErrorDetail,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as ApiErrorDetail;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is ApiErrorDetail &&
+            (identical(other.field, _this.field) ||
+                other.field == _this.field) &&
+            (identical(other.message, _this.message) ||
+                other.message == _this.message));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as ApiErrorDetail;
+    return Object.hash(runtimeType, _this.field, _this.message);
+  }
+
+  @override
+  String toString() {
+    final _this = this as ApiErrorDetail;
+    return 'ApiErrorDetail(field: ${_this.field}, message: ${_this.message})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $ApiErrorDetailCopyWith<$Res> {
+  factory $ApiErrorDetailCopyWith(
+    ApiErrorDetail value,
+    $Res Function(ApiErrorDetail) _then,
+  ) = _$ApiErrorDetailCopyWithImpl;
+  @useResult
+  $Res call({String field, String message});
+}
+
+/// @nodoc
+class _$ApiErrorDetailCopyWithImpl<$Res>
+    implements $ApiErrorDetailCopyWith<$Res> {
+  _$ApiErrorDetailCopyWithImpl(this._self, this._then);
+
+  final ApiErrorDetail _self;
+  final $Res Function(ApiErrorDetail) _then;
+
+  /// Create a copy of ApiErrorDetail
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? field = null, Object? message = null}) {
+    return _then(
+      ApiErrorDetail(
+        field: null == field
+            ? _self.field
+            : field // ignore: cast_nullable_to_non_nullable
+                  as String,
+        message: null == message
+            ? _self.message
+            : message // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [ApiErrorDetail].
+extension ApiErrorDetailPatterns on ApiErrorDetail {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$Assessment {
+  /// Create a copy of Assessment
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $AssessmentCopyWith<Assessment> get copyWith =>
+      _$AssessmentCopyWithImpl<Assessment>(this as Assessment, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as Assessment;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is Assessment &&
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.markazId, _this.markazId) ||
+                other.markazId == _this.markazId) &&
+            (identical(other.studentId, _this.studentId) ||
+                other.studentId == _this.studentId) &&
+            (identical(other.tutorId, _this.tutorId) ||
+                other.tutorId == _this.tutorId) &&
+            (identical(other.courseId, _this.courseId) ||
+                other.courseId == _this.courseId) &&
+            (identical(other.sessionId, _this.sessionId) ||
+                other.sessionId == _this.sessionId) &&
+            (identical(other.type, _this.type) || other.type == _this.type) &&
+            (identical(other.title, _this.title) ||
+                other.title == _this.title) &&
+            (identical(other.surah, _this.surah) ||
+                other.surah == _this.surah) &&
+            (identical(other.ayahFrom, _this.ayahFrom) ||
+                other.ayahFrom == _this.ayahFrom) &&
+            (identical(other.ayahTo, _this.ayahTo) ||
+                other.ayahTo == _this.ayahTo) &&
+            (identical(other.grade, _this.grade) ||
+                other.grade == _this.grade) &&
+            (identical(other.notes, _this.notes) ||
+                other.notes == _this.notes) &&
+            (identical(other.sharedWithParent, _this.sharedWithParent) ||
+                other.sharedWithParent == _this.sharedWithParent) &&
+            (identical(other.createdAt, _this.createdAt) ||
+                other.createdAt == _this.createdAt) &&
+            (identical(other.updatedAt, _this.updatedAt) ||
+                other.updatedAt == _this.updatedAt) &&
+            (identical(other.student, _this.student) ||
+                other.student == _this.student) &&
+            (identical(other.tutor, _this.tutor) ||
+                other.tutor == _this.tutor) &&
+            const DeepCollectionEquality().equals(other.scores, _this.scores));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as Assessment;
+    return Object.hashAll([
+      runtimeType,
+      _this.id,
+      _this.markazId,
+      _this.studentId,
+      _this.tutorId,
+      _this.courseId,
+      _this.sessionId,
+      _this.type,
+      _this.title,
+      _this.surah,
+      _this.ayahFrom,
+      _this.ayahTo,
+      _this.grade,
+      _this.notes,
+      _this.sharedWithParent,
+      _this.createdAt,
+      _this.updatedAt,
+      _this.student,
+      _this.tutor,
+      const DeepCollectionEquality().hash(_this.scores),
+    ]);
+  }
+
+  @override
+  String toString() {
+    final _this = this as Assessment;
+    return 'Assessment(id: ${_this.id}, markazId: ${_this.markazId}, studentId: ${_this.studentId}, tutorId: ${_this.tutorId}, courseId: ${_this.courseId}, sessionId: ${_this.sessionId}, type: ${_this.type}, title: ${_this.title}, surah: ${_this.surah}, ayahFrom: ${_this.ayahFrom}, ayahTo: ${_this.ayahTo}, grade: ${_this.grade}, notes: ${_this.notes}, sharedWithParent: ${_this.sharedWithParent}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, student: ${_this.student}, tutor: ${_this.tutor}, scores: ${_this.scores})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $AssessmentCopyWith<$Res> {
+  factory $AssessmentCopyWith(
+    Assessment value,
+    $Res Function(Assessment) _then,
+  ) = _$AssessmentCopyWithImpl;
+  @useResult
+  $Res call({
+    String id,
+    String markazId,
+    String studentId,
+    String tutorId,
+    String? courseId,
+    String? sessionId,
+    AssessmentType type,
+    String? title,
+    int? surah,
+    int? ayahFrom,
+    int? ayahTo,
+    Grade? grade,
+    String? notes,
+    bool sharedWithParent,
+    DateTime createdAt,
+    DateTime updatedAt,
+    UserSummary student,
+    UserSummary tutor,
+    List<AssessmentScore> scores,
+  });
+
+  $UserSummaryCopyWith<$Res> get student;
+  $UserSummaryCopyWith<$Res> get tutor;
+}
+
+/// @nodoc
+class _$AssessmentCopyWithImpl<$Res> implements $AssessmentCopyWith<$Res> {
+  _$AssessmentCopyWithImpl(this._self, this._then);
+
+  final Assessment _self;
+  final $Res Function(Assessment) _then;
+
+  /// Create a copy of Assessment
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? markazId = null,
+    Object? studentId = null,
+    Object? tutorId = null,
+    Object? courseId = freezed,
+    Object? sessionId = freezed,
+    Object? type = null,
+    Object? title = freezed,
+    Object? surah = freezed,
+    Object? ayahFrom = freezed,
+    Object? ayahTo = freezed,
+    Object? grade = freezed,
+    Object? notes = freezed,
+    Object? sharedWithParent = null,
+    Object? createdAt = null,
+    Object? updatedAt = null,
+    Object? student = null,
+    Object? tutor = null,
+    Object? scores = null,
+  }) {
+    return _then(
+      Assessment(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        markazId: null == markazId
+            ? _self.markazId
+            : markazId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        studentId: null == studentId
+            ? _self.studentId
+            : studentId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        tutorId: null == tutorId
+            ? _self.tutorId
+            : tutorId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        courseId: freezed == courseId
+            ? _self.courseId
+            : courseId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        sessionId: freezed == sessionId
+            ? _self.sessionId
+            : sessionId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        type: null == type
+            ? _self.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as AssessmentType,
+        title: freezed == title
+            ? _self.title
+            : title // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        surah: freezed == surah
+            ? _self.surah
+            : surah // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        ayahFrom: freezed == ayahFrom
+            ? _self.ayahFrom
+            : ayahFrom // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        ayahTo: freezed == ayahTo
+            ? _self.ayahTo
+            : ayahTo // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        grade: freezed == grade
+            ? _self.grade
+            : grade // ignore: cast_nullable_to_non_nullable
+                  as Grade?,
+        notes: freezed == notes
+            ? _self.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        sharedWithParent: null == sharedWithParent
+            ? _self.sharedWithParent
+            : sharedWithParent // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        createdAt: null == createdAt
+            ? _self.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        updatedAt: null == updatedAt
+            ? _self.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        student: null == student
+            ? _self.student
+            : student // ignore: cast_nullable_to_non_nullable
+                  as UserSummary,
+        tutor: null == tutor
+            ? _self.tutor
+            : tutor // ignore: cast_nullable_to_non_nullable
+                  as UserSummary,
+        scores: null == scores
+            ? _self.scores
+            : scores // ignore: cast_nullable_to_non_nullable
+                  as List<AssessmentScore>,
+      ),
+    );
+  }
+
+  /// Create a copy of Assessment
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $UserSummaryCopyWith<$Res> get student {
+    return $UserSummaryCopyWith<$Res>(_self.student, (value) {
+      return _then(_self.copyWith(student: value));
+    });
+  }
+
+  /// Create a copy of Assessment
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $UserSummaryCopyWith<$Res> get tutor {
+    return $UserSummaryCopyWith<$Res>(_self.tutor, (value) {
+      return _then(_self.copyWith(tutor: value));
+    });
+  }
+}
+
+/// Adds pattern-matching-related methods to [Assessment].
+extension AssessmentPatterns on Assessment {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$AssessmentCreate {
+  /// Create a copy of AssessmentCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $AssessmentCreateCopyWith<AssessmentCreate> get copyWith =>
+      _$AssessmentCreateCopyWithImpl<AssessmentCreate>(
+        this as AssessmentCreate,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as AssessmentCreate;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is AssessmentCreate &&
+            (identical(other.studentId, _this.studentId) ||
+                other.studentId == _this.studentId) &&
+            (identical(other.type, _this.type) || other.type == _this.type) &&
+            (identical(other.courseId, _this.courseId) ||
+                other.courseId == _this.courseId) &&
+            (identical(other.sessionId, _this.sessionId) ||
+                other.sessionId == _this.sessionId) &&
+            (identical(other.title, _this.title) ||
+                other.title == _this.title) &&
+            (identical(other.surah, _this.surah) ||
+                other.surah == _this.surah) &&
+            (identical(other.ayahFrom, _this.ayahFrom) ||
+                other.ayahFrom == _this.ayahFrom) &&
+            (identical(other.ayahTo, _this.ayahTo) ||
+                other.ayahTo == _this.ayahTo) &&
+            (identical(other.grade, _this.grade) ||
+                other.grade == _this.grade) &&
+            (identical(other.notes, _this.notes) ||
+                other.notes == _this.notes) &&
+            (identical(other.sharedWithParent, _this.sharedWithParent) ||
+                other.sharedWithParent == _this.sharedWithParent) &&
+            const DeepCollectionEquality().equals(other.scores, _this.scores));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as AssessmentCreate;
+    return Object.hash(
+      runtimeType,
+      _this.studentId,
+      _this.type,
+      _this.courseId,
+      _this.sessionId,
+      _this.title,
+      _this.surah,
+      _this.ayahFrom,
+      _this.ayahTo,
+      _this.grade,
+      _this.notes,
+      _this.sharedWithParent,
+      const DeepCollectionEquality().hash(_this.scores),
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as AssessmentCreate;
+    return 'AssessmentCreate(studentId: ${_this.studentId}, type: ${_this.type}, courseId: ${_this.courseId}, sessionId: ${_this.sessionId}, title: ${_this.title}, surah: ${_this.surah}, ayahFrom: ${_this.ayahFrom}, ayahTo: ${_this.ayahTo}, grade: ${_this.grade}, notes: ${_this.notes}, sharedWithParent: ${_this.sharedWithParent}, scores: ${_this.scores})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $AssessmentCreateCopyWith<$Res> {
+  factory $AssessmentCreateCopyWith(
+    AssessmentCreate value,
+    $Res Function(AssessmentCreate) _then,
+  ) = _$AssessmentCreateCopyWithImpl;
+  @useResult
+  $Res call({
+    String studentId,
+    AssessmentType type,
+    @JsonKey(includeIfNull: false) String? courseId,
+    @JsonKey(includeIfNull: false) String? sessionId,
+    @JsonKey(includeIfNull: false) String? title,
+    @JsonKey(includeIfNull: false) int? surah,
+    @JsonKey(includeIfNull: false) int? ayahFrom,
+    @JsonKey(includeIfNull: false) int? ayahTo,
+    @JsonKey(includeIfNull: false) Grade? grade,
+    @JsonKey(includeIfNull: false) String? notes,
+    bool sharedWithParent,
+    @JsonKey(includeIfNull: false) List<AssessmentScoreInput>? scores,
+  });
+}
+
+/// @nodoc
+class _$AssessmentCreateCopyWithImpl<$Res>
+    implements $AssessmentCreateCopyWith<$Res> {
+  _$AssessmentCreateCopyWithImpl(this._self, this._then);
+
+  final AssessmentCreate _self;
+  final $Res Function(AssessmentCreate) _then;
+
+  /// Create a copy of AssessmentCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? studentId = null,
+    Object? type = null,
+    Object? courseId = freezed,
+    Object? sessionId = freezed,
+    Object? title = freezed,
+    Object? surah = freezed,
+    Object? ayahFrom = freezed,
+    Object? ayahTo = freezed,
+    Object? grade = freezed,
+    Object? notes = freezed,
+    Object? sharedWithParent = null,
+    Object? scores = freezed,
+  }) {
+    return _then(
+      AssessmentCreate(
+        studentId: null == studentId
+            ? _self.studentId
+            : studentId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        type: null == type
+            ? _self.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as AssessmentType,
+        courseId: freezed == courseId
+            ? _self.courseId
+            : courseId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        sessionId: freezed == sessionId
+            ? _self.sessionId
+            : sessionId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        title: freezed == title
+            ? _self.title
+            : title // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        surah: freezed == surah
+            ? _self.surah
+            : surah // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        ayahFrom: freezed == ayahFrom
+            ? _self.ayahFrom
+            : ayahFrom // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        ayahTo: freezed == ayahTo
+            ? _self.ayahTo
+            : ayahTo // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        grade: freezed == grade
+            ? _self.grade
+            : grade // ignore: cast_nullable_to_non_nullable
+                  as Grade?,
+        notes: freezed == notes
+            ? _self.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        sharedWithParent: null == sharedWithParent
+            ? _self.sharedWithParent
+            : sharedWithParent // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        scores: freezed == scores
+            ? _self.scores
+            : scores // ignore: cast_nullable_to_non_nullable
+                  as List<AssessmentScoreInput>?,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [AssessmentCreate].
+extension AssessmentCreatePatterns on AssessmentCreate {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$AssessmentPage {
+  /// Create a copy of AssessmentPage
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $AssessmentPageCopyWith<AssessmentPage> get copyWith =>
+      _$AssessmentPageCopyWithImpl<AssessmentPage>(
+        this as AssessmentPage,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as AssessmentPage;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is AssessmentPage &&
+            const DeepCollectionEquality().equals(other.items, _this.items) &&
+            (identical(other.nextCursor, _this.nextCursor) ||
+                other.nextCursor == _this.nextCursor));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as AssessmentPage;
+    return Object.hash(
+      runtimeType,
+      const DeepCollectionEquality().hash(_this.items),
+      _this.nextCursor,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as AssessmentPage;
+    return 'AssessmentPage(items: ${_this.items}, nextCursor: ${_this.nextCursor})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $AssessmentPageCopyWith<$Res> {
+  factory $AssessmentPageCopyWith(
+    AssessmentPage value,
+    $Res Function(AssessmentPage) _then,
+  ) = _$AssessmentPageCopyWithImpl;
+  @useResult
+  $Res call({List<Assessment> items, String? nextCursor});
+}
+
+/// @nodoc
+class _$AssessmentPageCopyWithImpl<$Res>
+    implements $AssessmentPageCopyWith<$Res> {
+  _$AssessmentPageCopyWithImpl(this._self, this._then);
+
+  final AssessmentPage _self;
+  final $Res Function(AssessmentPage) _then;
+
+  /// Create a copy of AssessmentPage
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? items = null, Object? nextCursor = freezed}) {
+    return _then(
+      AssessmentPage(
+        items: null == items
+            ? _self.items
+            : items // ignore: cast_nullable_to_non_nullable
+                  as List<Assessment>,
+        nextCursor: freezed == nextCursor
+            ? _self.nextCursor
+            : nextCursor // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [AssessmentPage].
+extension AssessmentPagePatterns on AssessmentPage {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$AssessmentScore {
+  /// Create a copy of AssessmentScore
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $AssessmentScoreCopyWith<AssessmentScore> get copyWith =>
+      _$AssessmentScoreCopyWithImpl<AssessmentScore>(
+        this as AssessmentScore,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as AssessmentScore;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is AssessmentScore &&
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.assessmentId, _this.assessmentId) ||
+                other.assessmentId == _this.assessmentId) &&
+            (identical(other.criterion, _this.criterion) ||
+                other.criterion == _this.criterion) &&
+            (identical(other.score, _this.score) ||
+                other.score == _this.score));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as AssessmentScore;
+    return Object.hash(
+      runtimeType,
+      _this.id,
+      _this.assessmentId,
+      _this.criterion,
+      _this.score,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as AssessmentScore;
+    return 'AssessmentScore(id: ${_this.id}, assessmentId: ${_this.assessmentId}, criterion: ${_this.criterion}, score: ${_this.score})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $AssessmentScoreCopyWith<$Res> {
+  factory $AssessmentScoreCopyWith(
+    AssessmentScore value,
+    $Res Function(AssessmentScore) _then,
+  ) = _$AssessmentScoreCopyWithImpl;
+  @useResult
+  $Res call({String id, String assessmentId, String criterion, int score});
+}
+
+/// @nodoc
+class _$AssessmentScoreCopyWithImpl<$Res>
+    implements $AssessmentScoreCopyWith<$Res> {
+  _$AssessmentScoreCopyWithImpl(this._self, this._then);
+
+  final AssessmentScore _self;
+  final $Res Function(AssessmentScore) _then;
+
+  /// Create a copy of AssessmentScore
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? assessmentId = null,
+    Object? criterion = null,
+    Object? score = null,
+  }) {
+    return _then(
+      AssessmentScore(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        assessmentId: null == assessmentId
+            ? _self.assessmentId
+            : assessmentId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        criterion: null == criterion
+            ? _self.criterion
+            : criterion // ignore: cast_nullable_to_non_nullable
+                  as String,
+        score: null == score
+            ? _self.score
+            : score // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [AssessmentScore].
+extension AssessmentScorePatterns on AssessmentScore {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$AssessmentScoreInput {
+  /// Create a copy of AssessmentScoreInput
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $AssessmentScoreInputCopyWith<AssessmentScoreInput> get copyWith =>
+      _$AssessmentScoreInputCopyWithImpl<AssessmentScoreInput>(
+        this as AssessmentScoreInput,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as AssessmentScoreInput;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is AssessmentScoreInput &&
+            (identical(other.criterion, _this.criterion) ||
+                other.criterion == _this.criterion) &&
+            (identical(other.score, _this.score) ||
+                other.score == _this.score));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as AssessmentScoreInput;
+    return Object.hash(runtimeType, _this.criterion, _this.score);
+  }
+
+  @override
+  String toString() {
+    final _this = this as AssessmentScoreInput;
+    return 'AssessmentScoreInput(criterion: ${_this.criterion}, score: ${_this.score})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $AssessmentScoreInputCopyWith<$Res> {
+  factory $AssessmentScoreInputCopyWith(
+    AssessmentScoreInput value,
+    $Res Function(AssessmentScoreInput) _then,
+  ) = _$AssessmentScoreInputCopyWithImpl;
+  @useResult
+  $Res call({String criterion, int score});
+}
+
+/// @nodoc
+class _$AssessmentScoreInputCopyWithImpl<$Res>
+    implements $AssessmentScoreInputCopyWith<$Res> {
+  _$AssessmentScoreInputCopyWithImpl(this._self, this._then);
+
+  final AssessmentScoreInput _self;
+  final $Res Function(AssessmentScoreInput) _then;
+
+  /// Create a copy of AssessmentScoreInput
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? criterion = null, Object? score = null}) {
+    return _then(
+      AssessmentScoreInput(
+        criterion: null == criterion
+            ? _self.criterion
+            : criterion // ignore: cast_nullable_to_non_nullable
+                  as String,
+        score: null == score
+            ? _self.score
+            : score // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [AssessmentScoreInput].
+extension AssessmentScoreInputPatterns on AssessmentScoreInput {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$AssessmentUpdate {
+  /// Create a copy of AssessmentUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $AssessmentUpdateCopyWith<AssessmentUpdate> get copyWith =>
+      _$AssessmentUpdateCopyWithImpl<AssessmentUpdate>(
+        this as AssessmentUpdate,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as AssessmentUpdate;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is AssessmentUpdate &&
+            (identical(other.courseId, _this.courseId) ||
+                other.courseId == _this.courseId) &&
+            (identical(other.sessionId, _this.sessionId) ||
+                other.sessionId == _this.sessionId) &&
+            (identical(other.type, _this.type) || other.type == _this.type) &&
+            (identical(other.title, _this.title) ||
+                other.title == _this.title) &&
+            (identical(other.surah, _this.surah) ||
+                other.surah == _this.surah) &&
+            (identical(other.ayahFrom, _this.ayahFrom) ||
+                other.ayahFrom == _this.ayahFrom) &&
+            (identical(other.ayahTo, _this.ayahTo) ||
+                other.ayahTo == _this.ayahTo) &&
+            (identical(other.grade, _this.grade) ||
+                other.grade == _this.grade) &&
+            (identical(other.notes, _this.notes) ||
+                other.notes == _this.notes) &&
+            (identical(other.sharedWithParent, _this.sharedWithParent) ||
+                other.sharedWithParent == _this.sharedWithParent) &&
+            const DeepCollectionEquality().equals(other.scores, _this.scores));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as AssessmentUpdate;
+    return Object.hash(
+      runtimeType,
+      _this.courseId,
+      _this.sessionId,
+      _this.type,
+      _this.title,
+      _this.surah,
+      _this.ayahFrom,
+      _this.ayahTo,
+      _this.grade,
+      _this.notes,
+      _this.sharedWithParent,
+      const DeepCollectionEquality().hash(_this.scores),
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as AssessmentUpdate;
+    return 'AssessmentUpdate(courseId: ${_this.courseId}, sessionId: ${_this.sessionId}, type: ${_this.type}, title: ${_this.title}, surah: ${_this.surah}, ayahFrom: ${_this.ayahFrom}, ayahTo: ${_this.ayahTo}, grade: ${_this.grade}, notes: ${_this.notes}, sharedWithParent: ${_this.sharedWithParent}, scores: ${_this.scores})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $AssessmentUpdateCopyWith<$Res> {
+  factory $AssessmentUpdateCopyWith(
+    AssessmentUpdate value,
+    $Res Function(AssessmentUpdate) _then,
+  ) = _$AssessmentUpdateCopyWithImpl;
+  @useResult
+  $Res call({
+    @JsonKey(includeIfNull: false) String? courseId,
+    @JsonKey(includeIfNull: false) String? sessionId,
+    @JsonKey(includeIfNull: false) AssessmentType? type,
+    @JsonKey(includeIfNull: false) String? title,
+    @JsonKey(includeIfNull: false) int? surah,
+    @JsonKey(includeIfNull: false) int? ayahFrom,
+    @JsonKey(includeIfNull: false) int? ayahTo,
+    @JsonKey(includeIfNull: false) Grade? grade,
+    @JsonKey(includeIfNull: false) String? notes,
+    @JsonKey(includeIfNull: false) bool? sharedWithParent,
+    @JsonKey(includeIfNull: false) List<AssessmentScoreInput>? scores,
+  });
+}
+
+/// @nodoc
+class _$AssessmentUpdateCopyWithImpl<$Res>
+    implements $AssessmentUpdateCopyWith<$Res> {
+  _$AssessmentUpdateCopyWithImpl(this._self, this._then);
+
+  final AssessmentUpdate _self;
+  final $Res Function(AssessmentUpdate) _then;
+
+  /// Create a copy of AssessmentUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? courseId = freezed,
+    Object? sessionId = freezed,
+    Object? type = freezed,
+    Object? title = freezed,
+    Object? surah = freezed,
+    Object? ayahFrom = freezed,
+    Object? ayahTo = freezed,
+    Object? grade = freezed,
+    Object? notes = freezed,
+    Object? sharedWithParent = freezed,
+    Object? scores = freezed,
+  }) {
+    return _then(
+      AssessmentUpdate(
+        courseId: freezed == courseId
+            ? _self.courseId
+            : courseId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        sessionId: freezed == sessionId
+            ? _self.sessionId
+            : sessionId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        type: freezed == type
+            ? _self.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as AssessmentType?,
+        title: freezed == title
+            ? _self.title
+            : title // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        surah: freezed == surah
+            ? _self.surah
+            : surah // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        ayahFrom: freezed == ayahFrom
+            ? _self.ayahFrom
+            : ayahFrom // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        ayahTo: freezed == ayahTo
+            ? _self.ayahTo
+            : ayahTo // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        grade: freezed == grade
+            ? _self.grade
+            : grade // ignore: cast_nullable_to_non_nullable
+                  as Grade?,
+        notes: freezed == notes
+            ? _self.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        sharedWithParent: freezed == sharedWithParent
+            ? _self.sharedWithParent
+            : sharedWithParent // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        scores: freezed == scores
+            ? _self.scores
+            : scores // ignore: cast_nullable_to_non_nullable
+                  as List<AssessmentScoreInput>?,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [AssessmentUpdate].
+extension AssessmentUpdatePatterns on AssessmentUpdate {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$Attendance {
+  /// Create a copy of Attendance
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $AttendanceCopyWith<Attendance> get copyWith =>
+      _$AttendanceCopyWithImpl<Attendance>(this as Attendance, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as Attendance;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is Attendance &&
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.markazId, _this.markazId) ||
+                other.markazId == _this.markazId) &&
+            (identical(other.sessionId, _this.sessionId) ||
+                other.sessionId == _this.sessionId) &&
+            (identical(other.studentId, _this.studentId) ||
+                other.studentId == _this.studentId) &&
+            (identical(other.status, _this.status) ||
+                other.status == _this.status) &&
+            (identical(other.note, _this.note) || other.note == _this.note) &&
+            (identical(other.markedById, _this.markedById) ||
+                other.markedById == _this.markedById) &&
+            (identical(other.markedAt, _this.markedAt) ||
+                other.markedAt == _this.markedAt) &&
+            (identical(other.updatedAt, _this.updatedAt) ||
+                other.updatedAt == _this.updatedAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as Attendance;
+    return Object.hash(
+      runtimeType,
+      _this.id,
+      _this.markazId,
+      _this.sessionId,
+      _this.studentId,
+      _this.status,
+      _this.note,
+      _this.markedById,
+      _this.markedAt,
+      _this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as Attendance;
+    return 'Attendance(id: ${_this.id}, markazId: ${_this.markazId}, sessionId: ${_this.sessionId}, studentId: ${_this.studentId}, status: ${_this.status}, note: ${_this.note}, markedById: ${_this.markedById}, markedAt: ${_this.markedAt}, updatedAt: ${_this.updatedAt})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $AttendanceCopyWith<$Res> {
+  factory $AttendanceCopyWith(
+    Attendance value,
+    $Res Function(Attendance) _then,
+  ) = _$AttendanceCopyWithImpl;
+  @useResult
+  $Res call({
+    String id,
+    String markazId,
+    String sessionId,
+    String studentId,
+    AttendanceStatus status,
+    String? note,
+    String markedById,
+    DateTime markedAt,
+    DateTime updatedAt,
+  });
+}
+
+/// @nodoc
+class _$AttendanceCopyWithImpl<$Res> implements $AttendanceCopyWith<$Res> {
+  _$AttendanceCopyWithImpl(this._self, this._then);
+
+  final Attendance _self;
+  final $Res Function(Attendance) _then;
+
+  /// Create a copy of Attendance
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? markazId = null,
+    Object? sessionId = null,
+    Object? studentId = null,
+    Object? status = null,
+    Object? note = freezed,
+    Object? markedById = null,
+    Object? markedAt = null,
+    Object? updatedAt = null,
+  }) {
+    return _then(
+      Attendance(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        markazId: null == markazId
+            ? _self.markazId
+            : markazId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        sessionId: null == sessionId
+            ? _self.sessionId
+            : sessionId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        studentId: null == studentId
+            ? _self.studentId
+            : studentId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        status: null == status
+            ? _self.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as AttendanceStatus,
+        note: freezed == note
+            ? _self.note
+            : note // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        markedById: null == markedById
+            ? _self.markedById
+            : markedById // ignore: cast_nullable_to_non_nullable
+                  as String,
+        markedAt: null == markedAt
+            ? _self.markedAt
+            : markedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        updatedAt: null == updatedAt
+            ? _self.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [Attendance].
+extension AttendancePatterns on Attendance {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$AttendanceBulkUpsert {
+  /// Create a copy of AttendanceBulkUpsert
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $AttendanceBulkUpsertCopyWith<AttendanceBulkUpsert> get copyWith =>
+      _$AttendanceBulkUpsertCopyWithImpl<AttendanceBulkUpsert>(
+        this as AttendanceBulkUpsert,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as AttendanceBulkUpsert;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is AttendanceBulkUpsert &&
+            const DeepCollectionEquality().equals(other.items, _this.items));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as AttendanceBulkUpsert;
+    return Object.hash(
+      runtimeType,
+      const DeepCollectionEquality().hash(_this.items),
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as AttendanceBulkUpsert;
+    return 'AttendanceBulkUpsert(items: ${_this.items})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $AttendanceBulkUpsertCopyWith<$Res> {
+  factory $AttendanceBulkUpsertCopyWith(
+    AttendanceBulkUpsert value,
+    $Res Function(AttendanceBulkUpsert) _then,
+  ) = _$AttendanceBulkUpsertCopyWithImpl;
+  @useResult
+  $Res call({List<AttendanceUpsertItem> items});
+}
+
+/// @nodoc
+class _$AttendanceBulkUpsertCopyWithImpl<$Res>
+    implements $AttendanceBulkUpsertCopyWith<$Res> {
+  _$AttendanceBulkUpsertCopyWithImpl(this._self, this._then);
+
+  final AttendanceBulkUpsert _self;
+  final $Res Function(AttendanceBulkUpsert) _then;
+
+  /// Create a copy of AttendanceBulkUpsert
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? items = null}) {
+    return _then(
+      AttendanceBulkUpsert(
+        items: null == items
+            ? _self.items
+            : items // ignore: cast_nullable_to_non_nullable
+                  as List<AttendanceUpsertItem>,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [AttendanceBulkUpsert].
+extension AttendanceBulkUpsertPatterns on AttendanceBulkUpsert {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$AttendanceRosterEntry {
+  /// Create a copy of AttendanceRosterEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $AttendanceRosterEntryCopyWith<AttendanceRosterEntry> get copyWith =>
+      _$AttendanceRosterEntryCopyWithImpl<AttendanceRosterEntry>(
+        this as AttendanceRosterEntry,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as AttendanceRosterEntry;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is AttendanceRosterEntry &&
+            (identical(other.studentId, _this.studentId) ||
+                other.studentId == _this.studentId) &&
+            (identical(other.student, _this.student) ||
+                other.student == _this.student) &&
+            (identical(other.attendance, _this.attendance) ||
+                other.attendance == _this.attendance));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as AttendanceRosterEntry;
+    return Object.hash(
+      runtimeType,
+      _this.studentId,
+      _this.student,
+      _this.attendance,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as AttendanceRosterEntry;
+    return 'AttendanceRosterEntry(studentId: ${_this.studentId}, student: ${_this.student}, attendance: ${_this.attendance})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $AttendanceRosterEntryCopyWith<$Res> {
+  factory $AttendanceRosterEntryCopyWith(
+    AttendanceRosterEntry value,
+    $Res Function(AttendanceRosterEntry) _then,
+  ) = _$AttendanceRosterEntryCopyWithImpl;
+  @useResult
+  $Res call({String studentId, UserSummary student, Attendance? attendance});
+
+  $UserSummaryCopyWith<$Res> get student;
+  $AttendanceCopyWith<$Res>? get attendance;
+}
+
+/// @nodoc
+class _$AttendanceRosterEntryCopyWithImpl<$Res>
+    implements $AttendanceRosterEntryCopyWith<$Res> {
+  _$AttendanceRosterEntryCopyWithImpl(this._self, this._then);
+
+  final AttendanceRosterEntry _self;
+  final $Res Function(AttendanceRosterEntry) _then;
+
+  /// Create a copy of AttendanceRosterEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? studentId = null,
+    Object? student = null,
+    Object? attendance = freezed,
+  }) {
+    return _then(
+      AttendanceRosterEntry(
+        studentId: null == studentId
+            ? _self.studentId
+            : studentId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        student: null == student
+            ? _self.student
+            : student // ignore: cast_nullable_to_non_nullable
+                  as UserSummary,
+        attendance: freezed == attendance
+            ? _self.attendance
+            : attendance // ignore: cast_nullable_to_non_nullable
+                  as Attendance?,
+      ),
+    );
+  }
+
+  /// Create a copy of AttendanceRosterEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $UserSummaryCopyWith<$Res> get student {
+    return $UserSummaryCopyWith<$Res>(_self.student, (value) {
+      return _then(_self.copyWith(student: value));
+    });
+  }
+
+  /// Create a copy of AttendanceRosterEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $AttendanceCopyWith<$Res>? get attendance {
+    if (_self.attendance == null) {
+      return null;
+    }
+
+    return $AttendanceCopyWith<$Res>(_self.attendance!, (value) {
+      return _then(_self.copyWith(attendance: value));
+    });
+  }
+}
+
+/// Adds pattern-matching-related methods to [AttendanceRosterEntry].
+extension AttendanceRosterEntryPatterns on AttendanceRosterEntry {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$AttendanceRosterPage {
+  /// Create a copy of AttendanceRosterPage
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $AttendanceRosterPageCopyWith<AttendanceRosterPage> get copyWith =>
+      _$AttendanceRosterPageCopyWithImpl<AttendanceRosterPage>(
+        this as AttendanceRosterPage,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as AttendanceRosterPage;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is AttendanceRosterPage &&
+            const DeepCollectionEquality().equals(other.items, _this.items) &&
+            (identical(other.nextCursor, _this.nextCursor) ||
+                other.nextCursor == _this.nextCursor));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as AttendanceRosterPage;
+    return Object.hash(
+      runtimeType,
+      const DeepCollectionEquality().hash(_this.items),
+      _this.nextCursor,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as AttendanceRosterPage;
+    return 'AttendanceRosterPage(items: ${_this.items}, nextCursor: ${_this.nextCursor})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $AttendanceRosterPageCopyWith<$Res> {
+  factory $AttendanceRosterPageCopyWith(
+    AttendanceRosterPage value,
+    $Res Function(AttendanceRosterPage) _then,
+  ) = _$AttendanceRosterPageCopyWithImpl;
+  @useResult
+  $Res call({List<AttendanceRosterEntry> items, String? nextCursor});
+}
+
+/// @nodoc
+class _$AttendanceRosterPageCopyWithImpl<$Res>
+    implements $AttendanceRosterPageCopyWith<$Res> {
+  _$AttendanceRosterPageCopyWithImpl(this._self, this._then);
+
+  final AttendanceRosterPage _self;
+  final $Res Function(AttendanceRosterPage) _then;
+
+  /// Create a copy of AttendanceRosterPage
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? items = null, Object? nextCursor = freezed}) {
+    return _then(
+      AttendanceRosterPage(
+        items: null == items
+            ? _self.items
+            : items // ignore: cast_nullable_to_non_nullable
+                  as List<AttendanceRosterEntry>,
+        nextCursor: freezed == nextCursor
+            ? _self.nextCursor
+            : nextCursor // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [AttendanceRosterPage].
+extension AttendanceRosterPagePatterns on AttendanceRosterPage {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$AttendanceUpsertItem {
+  /// Create a copy of AttendanceUpsertItem
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $AttendanceUpsertItemCopyWith<AttendanceUpsertItem> get copyWith =>
+      _$AttendanceUpsertItemCopyWithImpl<AttendanceUpsertItem>(
+        this as AttendanceUpsertItem,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as AttendanceUpsertItem;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is AttendanceUpsertItem &&
+            (identical(other.studentId, _this.studentId) ||
+                other.studentId == _this.studentId) &&
+            (identical(other.status, _this.status) ||
+                other.status == _this.status) &&
+            (identical(other.note, _this.note) || other.note == _this.note));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as AttendanceUpsertItem;
+    return Object.hash(runtimeType, _this.studentId, _this.status, _this.note);
+  }
+
+  @override
+  String toString() {
+    final _this = this as AttendanceUpsertItem;
+    return 'AttendanceUpsertItem(studentId: ${_this.studentId}, status: ${_this.status}, note: ${_this.note})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $AttendanceUpsertItemCopyWith<$Res> {
+  factory $AttendanceUpsertItemCopyWith(
+    AttendanceUpsertItem value,
+    $Res Function(AttendanceUpsertItem) _then,
+  ) = _$AttendanceUpsertItemCopyWithImpl;
+  @useResult
+  $Res call({
+    String studentId,
+    AttendanceStatus status,
+    @JsonKey(includeIfNull: false) String? note,
+  });
+}
+
+/// @nodoc
+class _$AttendanceUpsertItemCopyWithImpl<$Res>
+    implements $AttendanceUpsertItemCopyWith<$Res> {
+  _$AttendanceUpsertItemCopyWithImpl(this._self, this._then);
+
+  final AttendanceUpsertItem _self;
+  final $Res Function(AttendanceUpsertItem) _then;
+
+  /// Create a copy of AttendanceUpsertItem
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? studentId = null,
+    Object? status = null,
+    Object? note = freezed,
+  }) {
+    return _then(
+      AttendanceUpsertItem(
+        studentId: null == studentId
+            ? _self.studentId
+            : studentId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        status: null == status
+            ? _self.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as AttendanceStatus,
+        note: freezed == note
+            ? _self.note
+            : note // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [AttendanceUpsertItem].
+extension AttendanceUpsertItemPatterns on AttendanceUpsertItem {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$ClassGroup {
+  /// Create a copy of ClassGroup
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $ClassGroupCopyWith<ClassGroup> get copyWith =>
+      _$ClassGroupCopyWithImpl<ClassGroup>(this as ClassGroup, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as ClassGroup;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is ClassGroup &&
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.markazId, _this.markazId) ||
+                other.markazId == _this.markazId) &&
+            (identical(other.courseId, _this.courseId) ||
+                other.courseId == _this.courseId) &&
+            (identical(other.tutorId, _this.tutorId) ||
+                other.tutorId == _this.tutorId) &&
+            (identical(other.name, _this.name) || other.name == _this.name) &&
+            (identical(other.capacity, _this.capacity) ||
+                other.capacity == _this.capacity) &&
+            (identical(other.active, _this.active) ||
+                other.active == _this.active) &&
+            (identical(other.createdAt, _this.createdAt) ||
+                other.createdAt == _this.createdAt) &&
+            (identical(other.updatedAt, _this.updatedAt) ||
+                other.updatedAt == _this.updatedAt) &&
+            (identical(other.course, _this.course) ||
+                other.course == _this.course) &&
+            (identical(other.tutor, _this.tutor) ||
+                other.tutor == _this.tutor) &&
+            (identical(other.studentCount, _this.studentCount) ||
+                other.studentCount == _this.studentCount));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as ClassGroup;
+    return Object.hash(
+      runtimeType,
+      _this.id,
+      _this.markazId,
+      _this.courseId,
+      _this.tutorId,
+      _this.name,
+      _this.capacity,
+      _this.active,
+      _this.createdAt,
+      _this.updatedAt,
+      _this.course,
+      _this.tutor,
+      _this.studentCount,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as ClassGroup;
+    return 'ClassGroup(id: ${_this.id}, markazId: ${_this.markazId}, courseId: ${_this.courseId}, tutorId: ${_this.tutorId}, name: ${_this.name}, capacity: ${_this.capacity}, active: ${_this.active}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, course: ${_this.course}, tutor: ${_this.tutor}, studentCount: ${_this.studentCount})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $ClassGroupCopyWith<$Res> {
+  factory $ClassGroupCopyWith(
+    ClassGroup value,
+    $Res Function(ClassGroup) _then,
+  ) = _$ClassGroupCopyWithImpl;
+  @useResult
+  $Res call({
+    String id,
+    String markazId,
+    String courseId,
+    String tutorId,
+    String name,
+    int? capacity,
+    bool active,
+    DateTime createdAt,
+    DateTime updatedAt,
+    CourseSummary course,
+    UserSummary tutor,
+    int studentCount,
+  });
+
+  $CourseSummaryCopyWith<$Res> get course;
+  $UserSummaryCopyWith<$Res> get tutor;
+}
+
+/// @nodoc
+class _$ClassGroupCopyWithImpl<$Res> implements $ClassGroupCopyWith<$Res> {
+  _$ClassGroupCopyWithImpl(this._self, this._then);
+
+  final ClassGroup _self;
+  final $Res Function(ClassGroup) _then;
+
+  /// Create a copy of ClassGroup
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? markazId = null,
+    Object? courseId = null,
+    Object? tutorId = null,
+    Object? name = null,
+    Object? capacity = freezed,
+    Object? active = null,
+    Object? createdAt = null,
+    Object? updatedAt = null,
+    Object? course = null,
+    Object? tutor = null,
+    Object? studentCount = null,
+  }) {
+    return _then(
+      ClassGroup(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        markazId: null == markazId
+            ? _self.markazId
+            : markazId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        courseId: null == courseId
+            ? _self.courseId
+            : courseId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        tutorId: null == tutorId
+            ? _self.tutorId
+            : tutorId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _self.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        capacity: freezed == capacity
+            ? _self.capacity
+            : capacity // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        active: null == active
+            ? _self.active
+            : active // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        createdAt: null == createdAt
+            ? _self.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        updatedAt: null == updatedAt
+            ? _self.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        course: null == course
+            ? _self.course
+            : course // ignore: cast_nullable_to_non_nullable
+                  as CourseSummary,
+        tutor: null == tutor
+            ? _self.tutor
+            : tutor // ignore: cast_nullable_to_non_nullable
+                  as UserSummary,
+        studentCount: null == studentCount
+            ? _self.studentCount
+            : studentCount // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+
+  /// Create a copy of ClassGroup
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $CourseSummaryCopyWith<$Res> get course {
+    return $CourseSummaryCopyWith<$Res>(_self.course, (value) {
+      return _then(_self.copyWith(course: value));
+    });
+  }
+
+  /// Create a copy of ClassGroup
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $UserSummaryCopyWith<$Res> get tutor {
+    return $UserSummaryCopyWith<$Res>(_self.tutor, (value) {
+      return _then(_self.copyWith(tutor: value));
+    });
+  }
+}
+
+/// Adds pattern-matching-related methods to [ClassGroup].
+extension ClassGroupPatterns on ClassGroup {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$ClassGroupDetail {
+  /// Create a copy of ClassGroupDetail
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $ClassGroupDetailCopyWith<ClassGroupDetail> get copyWith =>
+      _$ClassGroupDetailCopyWithImpl<ClassGroupDetail>(
+        this as ClassGroupDetail,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as ClassGroupDetail;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is ClassGroupDetail &&
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.markazId, _this.markazId) ||
+                other.markazId == _this.markazId) &&
+            (identical(other.courseId, _this.courseId) ||
+                other.courseId == _this.courseId) &&
+            (identical(other.tutorId, _this.tutorId) ||
+                other.tutorId == _this.tutorId) &&
+            (identical(other.name, _this.name) || other.name == _this.name) &&
+            (identical(other.capacity, _this.capacity) ||
+                other.capacity == _this.capacity) &&
+            (identical(other.active, _this.active) ||
+                other.active == _this.active) &&
+            (identical(other.createdAt, _this.createdAt) ||
+                other.createdAt == _this.createdAt) &&
+            (identical(other.updatedAt, _this.updatedAt) ||
+                other.updatedAt == _this.updatedAt) &&
+            (identical(other.course, _this.course) ||
+                other.course == _this.course) &&
+            (identical(other.tutor, _this.tutor) ||
+                other.tutor == _this.tutor) &&
+            (identical(other.studentCount, _this.studentCount) ||
+                other.studentCount == _this.studentCount) &&
+            const DeepCollectionEquality().equals(
+              other.scheduleRules,
+              _this.scheduleRules,
+            ) &&
+            const DeepCollectionEquality().equals(
+              other.enrollments,
+              _this.enrollments,
+            ));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as ClassGroupDetail;
+    return Object.hash(
+      runtimeType,
+      _this.id,
+      _this.markazId,
+      _this.courseId,
+      _this.tutorId,
+      _this.name,
+      _this.capacity,
+      _this.active,
+      _this.createdAt,
+      _this.updatedAt,
+      _this.course,
+      _this.tutor,
+      _this.studentCount,
+      const DeepCollectionEquality().hash(_this.scheduleRules),
+      const DeepCollectionEquality().hash(_this.enrollments),
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as ClassGroupDetail;
+    return 'ClassGroupDetail(id: ${_this.id}, markazId: ${_this.markazId}, courseId: ${_this.courseId}, tutorId: ${_this.tutorId}, name: ${_this.name}, capacity: ${_this.capacity}, active: ${_this.active}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, course: ${_this.course}, tutor: ${_this.tutor}, studentCount: ${_this.studentCount}, scheduleRules: ${_this.scheduleRules}, enrollments: ${_this.enrollments})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $ClassGroupDetailCopyWith<$Res> {
+  factory $ClassGroupDetailCopyWith(
+    ClassGroupDetail value,
+    $Res Function(ClassGroupDetail) _then,
+  ) = _$ClassGroupDetailCopyWithImpl;
+  @useResult
+  $Res call({
+    String id,
+    String markazId,
+    String courseId,
+    String tutorId,
+    String name,
+    int? capacity,
+    bool active,
+    DateTime createdAt,
+    DateTime updatedAt,
+    CourseSummary course,
+    UserSummary tutor,
+    int studentCount,
+    List<ScheduleRule> scheduleRules,
+    List<Enrollment> enrollments,
+  });
+
+  $CourseSummaryCopyWith<$Res> get course;
+  $UserSummaryCopyWith<$Res> get tutor;
+}
+
+/// @nodoc
+class _$ClassGroupDetailCopyWithImpl<$Res>
+    implements $ClassGroupDetailCopyWith<$Res> {
+  _$ClassGroupDetailCopyWithImpl(this._self, this._then);
+
+  final ClassGroupDetail _self;
+  final $Res Function(ClassGroupDetail) _then;
+
+  /// Create a copy of ClassGroupDetail
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? markazId = null,
+    Object? courseId = null,
+    Object? tutorId = null,
+    Object? name = null,
+    Object? capacity = freezed,
+    Object? active = null,
+    Object? createdAt = null,
+    Object? updatedAt = null,
+    Object? course = null,
+    Object? tutor = null,
+    Object? studentCount = null,
+    Object? scheduleRules = null,
+    Object? enrollments = null,
+  }) {
+    return _then(
+      ClassGroupDetail(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        markazId: null == markazId
+            ? _self.markazId
+            : markazId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        courseId: null == courseId
+            ? _self.courseId
+            : courseId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        tutorId: null == tutorId
+            ? _self.tutorId
+            : tutorId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _self.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        capacity: freezed == capacity
+            ? _self.capacity
+            : capacity // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        active: null == active
+            ? _self.active
+            : active // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        createdAt: null == createdAt
+            ? _self.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        updatedAt: null == updatedAt
+            ? _self.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        course: null == course
+            ? _self.course
+            : course // ignore: cast_nullable_to_non_nullable
+                  as CourseSummary,
+        tutor: null == tutor
+            ? _self.tutor
+            : tutor // ignore: cast_nullable_to_non_nullable
+                  as UserSummary,
+        studentCount: null == studentCount
+            ? _self.studentCount
+            : studentCount // ignore: cast_nullable_to_non_nullable
+                  as int,
+        scheduleRules: null == scheduleRules
+            ? _self.scheduleRules
+            : scheduleRules // ignore: cast_nullable_to_non_nullable
+                  as List<ScheduleRule>,
+        enrollments: null == enrollments
+            ? _self.enrollments
+            : enrollments // ignore: cast_nullable_to_non_nullable
+                  as List<Enrollment>,
+      ),
+    );
+  }
+
+  /// Create a copy of ClassGroupDetail
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $CourseSummaryCopyWith<$Res> get course {
+    return $CourseSummaryCopyWith<$Res>(_self.course, (value) {
+      return _then(_self.copyWith(course: value));
+    });
+  }
+
+  /// Create a copy of ClassGroupDetail
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $UserSummaryCopyWith<$Res> get tutor {
+    return $UserSummaryCopyWith<$Res>(_self.tutor, (value) {
+      return _then(_self.copyWith(tutor: value));
+    });
+  }
+}
+
+/// Adds pattern-matching-related methods to [ClassGroupDetail].
+extension ClassGroupDetailPatterns on ClassGroupDetail {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$ClassGroupPage {
+  /// Create a copy of ClassGroupPage
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $ClassGroupPageCopyWith<ClassGroupPage> get copyWith =>
+      _$ClassGroupPageCopyWithImpl<ClassGroupPage>(
+        this as ClassGroupPage,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as ClassGroupPage;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is ClassGroupPage &&
+            const DeepCollectionEquality().equals(other.items, _this.items) &&
+            (identical(other.nextCursor, _this.nextCursor) ||
+                other.nextCursor == _this.nextCursor));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as ClassGroupPage;
+    return Object.hash(
+      runtimeType,
+      const DeepCollectionEquality().hash(_this.items),
+      _this.nextCursor,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as ClassGroupPage;
+    return 'ClassGroupPage(items: ${_this.items}, nextCursor: ${_this.nextCursor})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $ClassGroupPageCopyWith<$Res> {
+  factory $ClassGroupPageCopyWith(
+    ClassGroupPage value,
+    $Res Function(ClassGroupPage) _then,
+  ) = _$ClassGroupPageCopyWithImpl;
+  @useResult
+  $Res call({List<ClassGroup> items, String? nextCursor});
+}
+
+/// @nodoc
+class _$ClassGroupPageCopyWithImpl<$Res>
+    implements $ClassGroupPageCopyWith<$Res> {
+  _$ClassGroupPageCopyWithImpl(this._self, this._then);
+
+  final ClassGroupPage _self;
+  final $Res Function(ClassGroupPage) _then;
+
+  /// Create a copy of ClassGroupPage
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? items = null, Object? nextCursor = freezed}) {
+    return _then(
+      ClassGroupPage(
+        items: null == items
+            ? _self.items
+            : items // ignore: cast_nullable_to_non_nullable
+                  as List<ClassGroup>,
+        nextCursor: freezed == nextCursor
+            ? _self.nextCursor
+            : nextCursor // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [ClassGroupPage].
+extension ClassGroupPagePatterns on ClassGroupPage {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$ClassGroupSummary {
+  /// Create a copy of ClassGroupSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $ClassGroupSummaryCopyWith<ClassGroupSummary> get copyWith =>
+      _$ClassGroupSummaryCopyWithImpl<ClassGroupSummary>(
+        this as ClassGroupSummary,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as ClassGroupSummary;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is ClassGroupSummary &&
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.name, _this.name) || other.name == _this.name) &&
+            (identical(other.courseId, _this.courseId) ||
+                other.courseId == _this.courseId) &&
+            (identical(other.course, _this.course) ||
+                other.course == _this.course) &&
+            (identical(other.studentCount, _this.studentCount) ||
+                other.studentCount == _this.studentCount));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as ClassGroupSummary;
+    return Object.hash(
+      runtimeType,
+      _this.id,
+      _this.name,
+      _this.courseId,
+      _this.course,
+      _this.studentCount,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as ClassGroupSummary;
+    return 'ClassGroupSummary(id: ${_this.id}, name: ${_this.name}, courseId: ${_this.courseId}, course: ${_this.course}, studentCount: ${_this.studentCount})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $ClassGroupSummaryCopyWith<$Res> {
+  factory $ClassGroupSummaryCopyWith(
+    ClassGroupSummary value,
+    $Res Function(ClassGroupSummary) _then,
+  ) = _$ClassGroupSummaryCopyWithImpl;
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String courseId,
+    CourseSummary course,
+    int studentCount,
+  });
+
+  $CourseSummaryCopyWith<$Res> get course;
+}
+
+/// @nodoc
+class _$ClassGroupSummaryCopyWithImpl<$Res>
+    implements $ClassGroupSummaryCopyWith<$Res> {
+  _$ClassGroupSummaryCopyWithImpl(this._self, this._then);
+
+  final ClassGroupSummary _self;
+  final $Res Function(ClassGroupSummary) _then;
+
+  /// Create a copy of ClassGroupSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? courseId = null,
+    Object? course = null,
+    Object? studentCount = null,
+  }) {
+    return _then(
+      ClassGroupSummary(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _self.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        courseId: null == courseId
+            ? _self.courseId
+            : courseId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        course: null == course
+            ? _self.course
+            : course // ignore: cast_nullable_to_non_nullable
+                  as CourseSummary,
+        studentCount: null == studentCount
+            ? _self.studentCount
+            : studentCount // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+
+  /// Create a copy of ClassGroupSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $CourseSummaryCopyWith<$Res> get course {
+    return $CourseSummaryCopyWith<$Res>(_self.course, (value) {
+      return _then(_self.copyWith(course: value));
+    });
+  }
+}
+
+/// Adds pattern-matching-related methods to [ClassGroupSummary].
+extension ClassGroupSummaryPatterns on ClassGroupSummary {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$ClassSession {
+  /// Create a copy of ClassSession
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $ClassSessionCopyWith<ClassSession> get copyWith =>
+      _$ClassSessionCopyWithImpl<ClassSession>(
+        this as ClassSession,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as ClassSession;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is ClassSession &&
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.markazId, _this.markazId) ||
+                other.markazId == _this.markazId) &&
+            (identical(other.classGroupId, _this.classGroupId) ||
+                other.classGroupId == _this.classGroupId) &&
+            (identical(other.tutorId, _this.tutorId) ||
+                other.tutorId == _this.tutorId) &&
+            (identical(other.scheduleRuleId, _this.scheduleRuleId) ||
+                other.scheduleRuleId == _this.scheduleRuleId) &&
+            (identical(other.lessonId, _this.lessonId) ||
+                other.lessonId == _this.lessonId) &&
+            (identical(other.topic, _this.topic) ||
+                other.topic == _this.topic) &&
+            (identical(other.startsAt, _this.startsAt) ||
+                other.startsAt == _this.startsAt) &&
+            (identical(other.endsAt, _this.endsAt) ||
+                other.endsAt == _this.endsAt) &&
+            (identical(other.mode, _this.mode) || other.mode == _this.mode) &&
+            (identical(other.status, _this.status) ||
+                other.status == _this.status) &&
+            (identical(other.meetingUrl, _this.meetingUrl) ||
+                other.meetingUrl == _this.meetingUrl) &&
+            (identical(other.location, _this.location) ||
+                other.location == _this.location) &&
+            (identical(other.startedAt, _this.startedAt) ||
+                other.startedAt == _this.startedAt) &&
+            (identical(other.endedAt, _this.endedAt) ||
+                other.endedAt == _this.endedAt) &&
+            (identical(other.cancelReason, _this.cancelReason) ||
+                other.cancelReason == _this.cancelReason) &&
+            (identical(other.createdAt, _this.createdAt) ||
+                other.createdAt == _this.createdAt) &&
+            (identical(other.updatedAt, _this.updatedAt) ||
+                other.updatedAt == _this.updatedAt) &&
+            (identical(other.classGroup, _this.classGroup) ||
+                other.classGroup == _this.classGroup) &&
+            (identical(other.lesson, _this.lesson) ||
+                other.lesson == _this.lesson));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as ClassSession;
+    return Object.hashAll([
+      runtimeType,
+      _this.id,
+      _this.markazId,
+      _this.classGroupId,
+      _this.tutorId,
+      _this.scheduleRuleId,
+      _this.lessonId,
+      _this.topic,
+      _this.startsAt,
+      _this.endsAt,
+      _this.mode,
+      _this.status,
+      _this.meetingUrl,
+      _this.location,
+      _this.startedAt,
+      _this.endedAt,
+      _this.cancelReason,
+      _this.createdAt,
+      _this.updatedAt,
+      _this.classGroup,
+      _this.lesson,
+    ]);
+  }
+
+  @override
+  String toString() {
+    final _this = this as ClassSession;
+    return 'ClassSession(id: ${_this.id}, markazId: ${_this.markazId}, classGroupId: ${_this.classGroupId}, tutorId: ${_this.tutorId}, scheduleRuleId: ${_this.scheduleRuleId}, lessonId: ${_this.lessonId}, topic: ${_this.topic}, startsAt: ${_this.startsAt}, endsAt: ${_this.endsAt}, mode: ${_this.mode}, status: ${_this.status}, meetingUrl: ${_this.meetingUrl}, location: ${_this.location}, startedAt: ${_this.startedAt}, endedAt: ${_this.endedAt}, cancelReason: ${_this.cancelReason}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, classGroup: ${_this.classGroup}, lesson: ${_this.lesson})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $ClassSessionCopyWith<$Res> {
+  factory $ClassSessionCopyWith(
+    ClassSession value,
+    $Res Function(ClassSession) _then,
+  ) = _$ClassSessionCopyWithImpl;
+  @useResult
+  $Res call({
+    String id,
+    String markazId,
+    String classGroupId,
+    String tutorId,
+    String? scheduleRuleId,
+    String? lessonId,
+    String? topic,
+    DateTime startsAt,
+    DateTime endsAt,
+    ClassMode mode,
+    ClassStatus status,
+    String? meetingUrl,
+    String? location,
+    DateTime? startedAt,
+    DateTime? endedAt,
+    String? cancelReason,
+    DateTime createdAt,
+    DateTime updatedAt,
+    ClassGroupSummary classGroup,
+    LessonSummary? lesson,
+  });
+
+  $ClassGroupSummaryCopyWith<$Res> get classGroup;
+  $LessonSummaryCopyWith<$Res>? get lesson;
+}
+
+/// @nodoc
+class _$ClassSessionCopyWithImpl<$Res> implements $ClassSessionCopyWith<$Res> {
+  _$ClassSessionCopyWithImpl(this._self, this._then);
+
+  final ClassSession _self;
+  final $Res Function(ClassSession) _then;
+
+  /// Create a copy of ClassSession
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? markazId = null,
+    Object? classGroupId = null,
+    Object? tutorId = null,
+    Object? scheduleRuleId = freezed,
+    Object? lessonId = freezed,
+    Object? topic = freezed,
+    Object? startsAt = null,
+    Object? endsAt = null,
+    Object? mode = null,
+    Object? status = null,
+    Object? meetingUrl = freezed,
+    Object? location = freezed,
+    Object? startedAt = freezed,
+    Object? endedAt = freezed,
+    Object? cancelReason = freezed,
+    Object? createdAt = null,
+    Object? updatedAt = null,
+    Object? classGroup = null,
+    Object? lesson = freezed,
+  }) {
+    return _then(
+      ClassSession(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        markazId: null == markazId
+            ? _self.markazId
+            : markazId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        classGroupId: null == classGroupId
+            ? _self.classGroupId
+            : classGroupId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        tutorId: null == tutorId
+            ? _self.tutorId
+            : tutorId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        scheduleRuleId: freezed == scheduleRuleId
+            ? _self.scheduleRuleId
+            : scheduleRuleId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        lessonId: freezed == lessonId
+            ? _self.lessonId
+            : lessonId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        topic: freezed == topic
+            ? _self.topic
+            : topic // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        startsAt: null == startsAt
+            ? _self.startsAt
+            : startsAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        endsAt: null == endsAt
+            ? _self.endsAt
+            : endsAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        mode: null == mode
+            ? _self.mode
+            : mode // ignore: cast_nullable_to_non_nullable
+                  as ClassMode,
+        status: null == status
+            ? _self.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as ClassStatus,
+        meetingUrl: freezed == meetingUrl
+            ? _self.meetingUrl
+            : meetingUrl // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        location: freezed == location
+            ? _self.location
+            : location // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        startedAt: freezed == startedAt
+            ? _self.startedAt
+            : startedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        endedAt: freezed == endedAt
+            ? _self.endedAt
+            : endedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        cancelReason: freezed == cancelReason
+            ? _self.cancelReason
+            : cancelReason // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        createdAt: null == createdAt
+            ? _self.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        updatedAt: null == updatedAt
+            ? _self.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        classGroup: null == classGroup
+            ? _self.classGroup
+            : classGroup // ignore: cast_nullable_to_non_nullable
+                  as ClassGroupSummary,
+        lesson: freezed == lesson
+            ? _self.lesson
+            : lesson // ignore: cast_nullable_to_non_nullable
+                  as LessonSummary?,
+      ),
+    );
+  }
+
+  /// Create a copy of ClassSession
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $ClassGroupSummaryCopyWith<$Res> get classGroup {
+    return $ClassGroupSummaryCopyWith<$Res>(_self.classGroup, (value) {
+      return _then(_self.copyWith(classGroup: value));
+    });
+  }
+
+  /// Create a copy of ClassSession
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $LessonSummaryCopyWith<$Res>? get lesson {
+    if (_self.lesson == null) {
+      return null;
+    }
+
+    return $LessonSummaryCopyWith<$Res>(_self.lesson!, (value) {
+      return _then(_self.copyWith(lesson: value));
+    });
+  }
+}
+
+/// Adds pattern-matching-related methods to [ClassSession].
+extension ClassSessionPatterns on ClassSession {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$ClassSessionPage {
+  /// Create a copy of ClassSessionPage
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $ClassSessionPageCopyWith<ClassSessionPage> get copyWith =>
+      _$ClassSessionPageCopyWithImpl<ClassSessionPage>(
+        this as ClassSessionPage,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as ClassSessionPage;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is ClassSessionPage &&
+            const DeepCollectionEquality().equals(other.items, _this.items) &&
+            (identical(other.nextCursor, _this.nextCursor) ||
+                other.nextCursor == _this.nextCursor));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as ClassSessionPage;
+    return Object.hash(
+      runtimeType,
+      const DeepCollectionEquality().hash(_this.items),
+      _this.nextCursor,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as ClassSessionPage;
+    return 'ClassSessionPage(items: ${_this.items}, nextCursor: ${_this.nextCursor})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $ClassSessionPageCopyWith<$Res> {
+  factory $ClassSessionPageCopyWith(
+    ClassSessionPage value,
+    $Res Function(ClassSessionPage) _then,
+  ) = _$ClassSessionPageCopyWithImpl;
+  @useResult
+  $Res call({List<ClassSession> items, String? nextCursor});
+}
+
+/// @nodoc
+class _$ClassSessionPageCopyWithImpl<$Res>
+    implements $ClassSessionPageCopyWith<$Res> {
+  _$ClassSessionPageCopyWithImpl(this._self, this._then);
+
+  final ClassSessionPage _self;
+  final $Res Function(ClassSessionPage) _then;
+
+  /// Create a copy of ClassSessionPage
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? items = null, Object? nextCursor = freezed}) {
+    return _then(
+      ClassSessionPage(
+        items: null == items
+            ? _self.items
+            : items // ignore: cast_nullable_to_non_nullable
+                  as List<ClassSession>,
+        nextCursor: freezed == nextCursor
+            ? _self.nextCursor
+            : nextCursor // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [ClassSessionPage].
+extension ClassSessionPagePatterns on ClassSessionPage {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$CourseSummary {
+  /// Create a copy of CourseSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $CourseSummaryCopyWith<CourseSummary> get copyWith =>
+      _$CourseSummaryCopyWithImpl<CourseSummary>(
+        this as CourseSummary,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as CourseSummary;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is CourseSummary &&
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.title, _this.title) ||
+                other.title == _this.title) &&
+            (identical(other.category, _this.category) ||
+                other.category == _this.category) &&
+            (identical(other.level, _this.level) ||
+                other.level == _this.level));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as CourseSummary;
+    return Object.hash(
+      runtimeType,
+      _this.id,
+      _this.title,
+      _this.category,
+      _this.level,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as CourseSummary;
+    return 'CourseSummary(id: ${_this.id}, title: ${_this.title}, category: ${_this.category}, level: ${_this.level})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $CourseSummaryCopyWith<$Res> {
+  factory $CourseSummaryCopyWith(
+    CourseSummary value,
+    $Res Function(CourseSummary) _then,
+  ) = _$CourseSummaryCopyWithImpl;
+  @useResult
+  $Res call({String id, String title, CourseCategory category, String? level});
+}
+
+/// @nodoc
+class _$CourseSummaryCopyWithImpl<$Res>
+    implements $CourseSummaryCopyWith<$Res> {
+  _$CourseSummaryCopyWithImpl(this._self, this._then);
+
+  final CourseSummary _self;
+  final $Res Function(CourseSummary) _then;
+
+  /// Create a copy of CourseSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? title = null,
+    Object? category = null,
+    Object? level = freezed,
+  }) {
+    return _then(
+      CourseSummary(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        title: null == title
+            ? _self.title
+            : title // ignore: cast_nullable_to_non_nullable
+                  as String,
+        category: null == category
+            ? _self.category
+            : category // ignore: cast_nullable_to_non_nullable
+                  as CourseCategory,
+        level: freezed == level
+            ? _self.level
+            : level // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [CourseSummary].
+extension CourseSummaryPatterns on CourseSummary {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$Enrollment {
+  /// Create a copy of Enrollment
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $EnrollmentCopyWith<Enrollment> get copyWith =>
+      _$EnrollmentCopyWithImpl<Enrollment>(this as Enrollment, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as Enrollment;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is Enrollment &&
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.markazId, _this.markazId) ||
+                other.markazId == _this.markazId) &&
+            (identical(other.classGroupId, _this.classGroupId) ||
+                other.classGroupId == _this.classGroupId) &&
+            (identical(other.studentId, _this.studentId) ||
+                other.studentId == _this.studentId) &&
+            (identical(other.active, _this.active) ||
+                other.active == _this.active) &&
+            (identical(other.enrolledAt, _this.enrolledAt) ||
+                other.enrolledAt == _this.enrolledAt) &&
+            (identical(other.endedAt, _this.endedAt) ||
+                other.endedAt == _this.endedAt) &&
+            (identical(other.student, _this.student) ||
+                other.student == _this.student));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as Enrollment;
+    return Object.hash(
+      runtimeType,
+      _this.id,
+      _this.markazId,
+      _this.classGroupId,
+      _this.studentId,
+      _this.active,
+      _this.enrolledAt,
+      _this.endedAt,
+      _this.student,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as Enrollment;
+    return 'Enrollment(id: ${_this.id}, markazId: ${_this.markazId}, classGroupId: ${_this.classGroupId}, studentId: ${_this.studentId}, active: ${_this.active}, enrolledAt: ${_this.enrolledAt}, endedAt: ${_this.endedAt}, student: ${_this.student})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $EnrollmentCopyWith<$Res> {
+  factory $EnrollmentCopyWith(
+    Enrollment value,
+    $Res Function(Enrollment) _then,
+  ) = _$EnrollmentCopyWithImpl;
+  @useResult
+  $Res call({
+    String id,
+    String markazId,
+    String classGroupId,
+    String studentId,
+    bool active,
+    DateTime enrolledAt,
+    DateTime? endedAt,
+    UserSummary student,
+  });
+
+  $UserSummaryCopyWith<$Res> get student;
+}
+
+/// @nodoc
+class _$EnrollmentCopyWithImpl<$Res> implements $EnrollmentCopyWith<$Res> {
+  _$EnrollmentCopyWithImpl(this._self, this._then);
+
+  final Enrollment _self;
+  final $Res Function(Enrollment) _then;
+
+  /// Create a copy of Enrollment
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? markazId = null,
+    Object? classGroupId = null,
+    Object? studentId = null,
+    Object? active = null,
+    Object? enrolledAt = null,
+    Object? endedAt = freezed,
+    Object? student = null,
+  }) {
+    return _then(
+      Enrollment(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        markazId: null == markazId
+            ? _self.markazId
+            : markazId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        classGroupId: null == classGroupId
+            ? _self.classGroupId
+            : classGroupId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        studentId: null == studentId
+            ? _self.studentId
+            : studentId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        active: null == active
+            ? _self.active
+            : active // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        enrolledAt: null == enrolledAt
+            ? _self.enrolledAt
+            : enrolledAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        endedAt: freezed == endedAt
+            ? _self.endedAt
+            : endedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        student: null == student
+            ? _self.student
+            : student // ignore: cast_nullable_to_non_nullable
+                  as UserSummary,
+      ),
+    );
+  }
+
+  /// Create a copy of Enrollment
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $UserSummaryCopyWith<$Res> get student {
+    return $UserSummaryCopyWith<$Res>(_self.student, (value) {
+      return _then(_self.copyWith(student: value));
+    });
+  }
+}
+
+/// Adds pattern-matching-related methods to [Enrollment].
+extension EnrollmentPatterns on Enrollment {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$ErrorResponse {
+  /// Create a copy of ErrorResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $ErrorResponseCopyWith<ErrorResponse> get copyWith =>
+      _$ErrorResponseCopyWithImpl<ErrorResponse>(
+        this as ErrorResponse,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as ErrorResponse;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is ErrorResponse &&
+            (identical(other.error, _this.error) ||
+                other.error == _this.error));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as ErrorResponse;
+    return Object.hash(runtimeType, _this.error);
+  }
+
+  @override
+  String toString() {
+    final _this = this as ErrorResponse;
+    return 'ErrorResponse(error: ${_this.error})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $ErrorResponseCopyWith<$Res> {
+  factory $ErrorResponseCopyWith(
+    ErrorResponse value,
+    $Res Function(ErrorResponse) _then,
+  ) = _$ErrorResponseCopyWithImpl;
+  @useResult
+  $Res call({ApiError error});
+
+  $ApiErrorCopyWith<$Res> get error;
+}
+
+/// @nodoc
+class _$ErrorResponseCopyWithImpl<$Res>
+    implements $ErrorResponseCopyWith<$Res> {
+  _$ErrorResponseCopyWithImpl(this._self, this._then);
+
+  final ErrorResponse _self;
+  final $Res Function(ErrorResponse) _then;
+
+  /// Create a copy of ErrorResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? error = null}) {
+    return _then(
+      ErrorResponse(
+        error: null == error
+            ? _self.error
+            : error // ignore: cast_nullable_to_non_nullable
+                  as ApiError,
+      ),
+    );
+  }
+
+  /// Create a copy of ErrorResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $ApiErrorCopyWith<$Res> get error {
+    return $ApiErrorCopyWith<$Res>(_self.error, (value) {
+      return _then(_self.copyWith(error: value));
+    });
+  }
+}
+
+/// Adds pattern-matching-related methods to [ErrorResponse].
+extension ErrorResponsePatterns on ErrorResponse {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$Guardian {
+  /// Create a copy of Guardian
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $GuardianCopyWith<Guardian> get copyWith =>
+      _$GuardianCopyWithImpl<Guardian>(this as Guardian, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as Guardian;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is Guardian &&
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.parentId, _this.parentId) ||
+                other.parentId == _this.parentId) &&
+            (identical(other.studentId, _this.studentId) ||
+                other.studentId == _this.studentId) &&
+            (identical(other.relation, _this.relation) ||
+                other.relation == _this.relation) &&
+            (identical(other.parent, _this.parent) ||
+                other.parent == _this.parent));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as Guardian;
+    return Object.hash(
+      runtimeType,
+      _this.id,
+      _this.parentId,
+      _this.studentId,
+      _this.relation,
+      _this.parent,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as Guardian;
+    return 'Guardian(id: ${_this.id}, parentId: ${_this.parentId}, studentId: ${_this.studentId}, relation: ${_this.relation}, parent: ${_this.parent})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $GuardianCopyWith<$Res> {
+  factory $GuardianCopyWith(Guardian value, $Res Function(Guardian) _then) =
+      _$GuardianCopyWithImpl;
+  @useResult
+  $Res call({
+    String id,
+    String parentId,
+    String studentId,
+    String? relation,
+    ParentContact parent,
+  });
+
+  $ParentContactCopyWith<$Res> get parent;
+}
+
+/// @nodoc
+class _$GuardianCopyWithImpl<$Res> implements $GuardianCopyWith<$Res> {
+  _$GuardianCopyWithImpl(this._self, this._then);
+
+  final Guardian _self;
+  final $Res Function(Guardian) _then;
+
+  /// Create a copy of Guardian
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? parentId = null,
+    Object? studentId = null,
+    Object? relation = freezed,
+    Object? parent = null,
+  }) {
+    return _then(
+      Guardian(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        parentId: null == parentId
+            ? _self.parentId
+            : parentId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        studentId: null == studentId
+            ? _self.studentId
+            : studentId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        relation: freezed == relation
+            ? _self.relation
+            : relation // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        parent: null == parent
+            ? _self.parent
+            : parent // ignore: cast_nullable_to_non_nullable
+                  as ParentContact,
+      ),
+    );
+  }
+
+  /// Create a copy of Guardian
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $ParentContactCopyWith<$Res> get parent {
+    return $ParentContactCopyWith<$Res>(_self.parent, (value) {
+      return _then(_self.copyWith(parent: value));
+    });
+  }
+}
+
+/// Adds pattern-matching-related methods to [Guardian].
+extension GuardianPatterns on Guardian {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$LessonSummary {
+  /// Create a copy of LessonSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $LessonSummaryCopyWith<LessonSummary> get copyWith =>
+      _$LessonSummaryCopyWithImpl<LessonSummary>(
+        this as LessonSummary,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as LessonSummary;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is LessonSummary &&
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.position, _this.position) ||
+                other.position == _this.position) &&
+            (identical(other.title, _this.title) ||
+                other.title == _this.title));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as LessonSummary;
+    return Object.hash(runtimeType, _this.id, _this.position, _this.title);
+  }
+
+  @override
+  String toString() {
+    final _this = this as LessonSummary;
+    return 'LessonSummary(id: ${_this.id}, position: ${_this.position}, title: ${_this.title})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $LessonSummaryCopyWith<$Res> {
+  factory $LessonSummaryCopyWith(
+    LessonSummary value,
+    $Res Function(LessonSummary) _then,
+  ) = _$LessonSummaryCopyWithImpl;
+  @useResult
+  $Res call({String id, int position, String title});
+}
+
+/// @nodoc
+class _$LessonSummaryCopyWithImpl<$Res>
+    implements $LessonSummaryCopyWith<$Res> {
+  _$LessonSummaryCopyWithImpl(this._self, this._then);
+
+  final LessonSummary _self;
+  final $Res Function(LessonSummary) _then;
+
+  /// Create a copy of LessonSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? position = null,
+    Object? title = null,
+  }) {
+    return _then(
+      LessonSummary(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        position: null == position
+            ? _self.position
+            : position // ignore: cast_nullable_to_non_nullable
+                  as int,
+        title: null == title
+            ? _self.title
+            : title // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [LessonSummary].
+extension LessonSummaryPatterns on LessonSummary {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$Markaz {
+  /// Create a copy of Markaz
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $MarkazCopyWith<Markaz> get copyWith =>
+      _$MarkazCopyWithImpl<Markaz>(this as Markaz, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as Markaz;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is Markaz &&
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.name, _this.name) || other.name == _this.name) &&
+            (identical(other.slug, _this.slug) || other.slug == _this.slug) &&
+            (identical(other.logoUrl, _this.logoUrl) ||
+                other.logoUrl == _this.logoUrl) &&
+            (identical(other.description, _this.description) ||
+                other.description == _this.description) &&
+            (identical(other.country, _this.country) ||
+                other.country == _this.country) &&
+            (identical(other.timezone, _this.timezone) ||
+                other.timezone == _this.timezone) &&
+            (identical(other.currency, _this.currency) ||
+                other.currency == _this.currency) &&
+            (identical(other.status, _this.status) ||
+                other.status == _this.status) &&
+            (identical(other.createdAt, _this.createdAt) ||
+                other.createdAt == _this.createdAt) &&
+            (identical(other.updatedAt, _this.updatedAt) ||
+                other.updatedAt == _this.updatedAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as Markaz;
+    return Object.hash(
+      runtimeType,
+      _this.id,
+      _this.name,
+      _this.slug,
+      _this.logoUrl,
+      _this.description,
+      _this.country,
+      _this.timezone,
+      _this.currency,
+      _this.status,
+      _this.createdAt,
+      _this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as Markaz;
+    return 'Markaz(id: ${_this.id}, name: ${_this.name}, slug: ${_this.slug}, logoUrl: ${_this.logoUrl}, description: ${_this.description}, country: ${_this.country}, timezone: ${_this.timezone}, currency: ${_this.currency}, status: ${_this.status}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $MarkazCopyWith<$Res> {
+  factory $MarkazCopyWith(Markaz value, $Res Function(Markaz) _then) =
+      _$MarkazCopyWithImpl;
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String slug,
+    String? logoUrl,
+    String? description,
+    String? country,
+    String timezone,
+    String currency,
+    MarkazStatus status,
+    DateTime createdAt,
+    DateTime updatedAt,
+  });
+}
+
+/// @nodoc
+class _$MarkazCopyWithImpl<$Res> implements $MarkazCopyWith<$Res> {
+  _$MarkazCopyWithImpl(this._self, this._then);
+
+  final Markaz _self;
+  final $Res Function(Markaz) _then;
+
+  /// Create a copy of Markaz
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? slug = null,
+    Object? logoUrl = freezed,
+    Object? description = freezed,
+    Object? country = freezed,
+    Object? timezone = null,
+    Object? currency = null,
+    Object? status = null,
+    Object? createdAt = null,
+    Object? updatedAt = null,
+  }) {
+    return _then(
+      Markaz(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _self.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        slug: null == slug
+            ? _self.slug
+            : slug // ignore: cast_nullable_to_non_nullable
+                  as String,
+        logoUrl: freezed == logoUrl
+            ? _self.logoUrl
+            : logoUrl // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        description: freezed == description
+            ? _self.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        country: freezed == country
+            ? _self.country
+            : country // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        timezone: null == timezone
+            ? _self.timezone
+            : timezone // ignore: cast_nullable_to_non_nullable
+                  as String,
+        currency: null == currency
+            ? _self.currency
+            : currency // ignore: cast_nullable_to_non_nullable
+                  as String,
+        status: null == status
+            ? _self.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as MarkazStatus,
+        createdAt: null == createdAt
+            ? _self.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        updatedAt: null == updatedAt
+            ? _self.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [Markaz].
+extension MarkazPatterns on Markaz {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$MarkazSummary {
+  /// Create a copy of MarkazSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $MarkazSummaryCopyWith<MarkazSummary> get copyWith =>
+      _$MarkazSummaryCopyWithImpl<MarkazSummary>(
+        this as MarkazSummary,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as MarkazSummary;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is MarkazSummary &&
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.name, _this.name) || other.name == _this.name) &&
+            (identical(other.slug, _this.slug) || other.slug == _this.slug) &&
+            (identical(other.logoUrl, _this.logoUrl) ||
+                other.logoUrl == _this.logoUrl) &&
+            (identical(other.timezone, _this.timezone) ||
+                other.timezone == _this.timezone));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as MarkazSummary;
+    return Object.hash(
+      runtimeType,
+      _this.id,
+      _this.name,
+      _this.slug,
+      _this.logoUrl,
+      _this.timezone,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as MarkazSummary;
+    return 'MarkazSummary(id: ${_this.id}, name: ${_this.name}, slug: ${_this.slug}, logoUrl: ${_this.logoUrl}, timezone: ${_this.timezone})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $MarkazSummaryCopyWith<$Res> {
+  factory $MarkazSummaryCopyWith(
+    MarkazSummary value,
+    $Res Function(MarkazSummary) _then,
+  ) = _$MarkazSummaryCopyWithImpl;
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String slug,
+    String? logoUrl,
+    String timezone,
+  });
+}
+
+/// @nodoc
+class _$MarkazSummaryCopyWithImpl<$Res>
+    implements $MarkazSummaryCopyWith<$Res> {
+  _$MarkazSummaryCopyWithImpl(this._self, this._then);
+
+  final MarkazSummary _self;
+  final $Res Function(MarkazSummary) _then;
+
+  /// Create a copy of MarkazSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? slug = null,
+    Object? logoUrl = freezed,
+    Object? timezone = null,
+  }) {
+    return _then(
+      MarkazSummary(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _self.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        slug: null == slug
+            ? _self.slug
+            : slug // ignore: cast_nullable_to_non_nullable
+                  as String,
+        logoUrl: freezed == logoUrl
+            ? _self.logoUrl
+            : logoUrl // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        timezone: null == timezone
+            ? _self.timezone
+            : timezone // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [MarkazSummary].
+extension MarkazSummaryPatterns on MarkazSummary {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$Membership {
+  /// Create a copy of Membership
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $MembershipCopyWith<Membership> get copyWith =>
+      _$MembershipCopyWithImpl<Membership>(this as Membership, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as Membership;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is Membership &&
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.markazId, _this.markazId) ||
+                other.markazId == _this.markazId) &&
+            (identical(other.userId, _this.userId) ||
+                other.userId == _this.userId) &&
+            (identical(other.role, _this.role) || other.role == _this.role) &&
+            (identical(other.active, _this.active) ||
+                other.active == _this.active) &&
+            (identical(other.joinedAt, _this.joinedAt) ||
+                other.joinedAt == _this.joinedAt) &&
+            (identical(other.markaz, _this.markaz) ||
+                other.markaz == _this.markaz));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as Membership;
+    return Object.hash(
+      runtimeType,
+      _this.id,
+      _this.markazId,
+      _this.userId,
+      _this.role,
+      _this.active,
+      _this.joinedAt,
+      _this.markaz,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as Membership;
+    return 'Membership(id: ${_this.id}, markazId: ${_this.markazId}, userId: ${_this.userId}, role: ${_this.role}, active: ${_this.active}, joinedAt: ${_this.joinedAt}, markaz: ${_this.markaz})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $MembershipCopyWith<$Res> {
+  factory $MembershipCopyWith(
+    Membership value,
+    $Res Function(Membership) _then,
+  ) = _$MembershipCopyWithImpl;
+  @useResult
+  $Res call({
+    String id,
+    String markazId,
+    String userId,
+    MemberRole role,
+    bool active,
+    DateTime joinedAt,
+    MarkazSummary markaz,
+  });
+
+  $MarkazSummaryCopyWith<$Res> get markaz;
+}
+
+/// @nodoc
+class _$MembershipCopyWithImpl<$Res> implements $MembershipCopyWith<$Res> {
+  _$MembershipCopyWithImpl(this._self, this._then);
+
+  final Membership _self;
+  final $Res Function(Membership) _then;
+
+  /// Create a copy of Membership
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? markazId = null,
+    Object? userId = null,
+    Object? role = null,
+    Object? active = null,
+    Object? joinedAt = null,
+    Object? markaz = null,
+  }) {
+    return _then(
+      Membership(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        markazId: null == markazId
+            ? _self.markazId
+            : markazId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        userId: null == userId
+            ? _self.userId
+            : userId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        role: null == role
+            ? _self.role
+            : role // ignore: cast_nullable_to_non_nullable
+                  as MemberRole,
+        active: null == active
+            ? _self.active
+            : active // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        joinedAt: null == joinedAt
+            ? _self.joinedAt
+            : joinedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        markaz: null == markaz
+            ? _self.markaz
+            : markaz // ignore: cast_nullable_to_non_nullable
+                  as MarkazSummary,
+      ),
+    );
+  }
+
+  /// Create a copy of Membership
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $MarkazSummaryCopyWith<$Res> get markaz {
+    return $MarkazSummaryCopyWith<$Res>(_self.markaz, (value) {
+      return _then(_self.copyWith(markaz: value));
+    });
+  }
+}
+
+/// Adds pattern-matching-related methods to [Membership].
+extension MembershipPatterns on Membership {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$MeResponse {
+  /// Create a copy of MeResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $MeResponseCopyWith<MeResponse> get copyWith =>
+      _$MeResponseCopyWithImpl<MeResponse>(this as MeResponse, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as MeResponse;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is MeResponse &&
+            (identical(other.user, _this.user) || other.user == _this.user) &&
+            const DeepCollectionEquality().equals(
+              other.memberships,
+              _this.memberships,
+            ) &&
+            (identical(other.activeMarkaz, _this.activeMarkaz) ||
+                other.activeMarkaz == _this.activeMarkaz) &&
+            (identical(other.role, _this.role) || other.role == _this.role));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as MeResponse;
+    return Object.hash(
+      runtimeType,
+      _this.user,
+      const DeepCollectionEquality().hash(_this.memberships),
+      _this.activeMarkaz,
+      _this.role,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as MeResponse;
+    return 'MeResponse(user: ${_this.user}, memberships: ${_this.memberships}, activeMarkaz: ${_this.activeMarkaz}, role: ${_this.role})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $MeResponseCopyWith<$Res> {
+  factory $MeResponseCopyWith(
+    MeResponse value,
+    $Res Function(MeResponse) _then,
+  ) = _$MeResponseCopyWithImpl;
+  @useResult
+  $Res call({
+    User user,
+    List<Membership> memberships,
+    Markaz? activeMarkaz,
+    MemberRole? role,
+  });
+
+  $UserCopyWith<$Res> get user;
+  $MarkazCopyWith<$Res>? get activeMarkaz;
+}
+
+/// @nodoc
+class _$MeResponseCopyWithImpl<$Res> implements $MeResponseCopyWith<$Res> {
+  _$MeResponseCopyWithImpl(this._self, this._then);
+
+  final MeResponse _self;
+  final $Res Function(MeResponse) _then;
+
+  /// Create a copy of MeResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? user = null,
+    Object? memberships = null,
+    Object? activeMarkaz = freezed,
+    Object? role = freezed,
+  }) {
+    return _then(
+      MeResponse(
+        user: null == user
+            ? _self.user
+            : user // ignore: cast_nullable_to_non_nullable
+                  as User,
+        memberships: null == memberships
+            ? _self.memberships
+            : memberships // ignore: cast_nullable_to_non_nullable
+                  as List<Membership>,
+        activeMarkaz: freezed == activeMarkaz
+            ? _self.activeMarkaz
+            : activeMarkaz // ignore: cast_nullable_to_non_nullable
+                  as Markaz?,
+        role: freezed == role
+            ? _self.role
+            : role // ignore: cast_nullable_to_non_nullable
+                  as MemberRole?,
+      ),
+    );
+  }
+
+  /// Create a copy of MeResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $UserCopyWith<$Res> get user {
+    return $UserCopyWith<$Res>(_self.user, (value) {
+      return _then(_self.copyWith(user: value));
+    });
+  }
+
+  /// Create a copy of MeResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $MarkazCopyWith<$Res>? get activeMarkaz {
+    if (_self.activeMarkaz == null) {
+      return null;
+    }
+
+    return $MarkazCopyWith<$Res>(_self.activeMarkaz!, (value) {
+      return _then(_self.copyWith(activeMarkaz: value));
+    });
+  }
+}
+
+/// Adds pattern-matching-related methods to [MeResponse].
+extension MeResponsePatterns on MeResponse {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$ParentContact {
+  /// Create a copy of ParentContact
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $ParentContactCopyWith<ParentContact> get copyWith =>
+      _$ParentContactCopyWithImpl<ParentContact>(
+        this as ParentContact,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as ParentContact;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is ParentContact &&
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.firstName, _this.firstName) ||
+                other.firstName == _this.firstName) &&
+            (identical(other.lastName, _this.lastName) ||
+                other.lastName == _this.lastName) &&
+            (identical(other.imageUrl, _this.imageUrl) ||
+                other.imageUrl == _this.imageUrl) &&
+            (identical(other.phone, _this.phone) ||
+                other.phone == _this.phone));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as ParentContact;
+    return Object.hash(
+      runtimeType,
+      _this.id,
+      _this.firstName,
+      _this.lastName,
+      _this.imageUrl,
+      _this.phone,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as ParentContact;
+    return 'ParentContact(id: ${_this.id}, firstName: ${_this.firstName}, lastName: ${_this.lastName}, imageUrl: ${_this.imageUrl}, phone: ${_this.phone})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $ParentContactCopyWith<$Res> {
+  factory $ParentContactCopyWith(
+    ParentContact value,
+    $Res Function(ParentContact) _then,
+  ) = _$ParentContactCopyWithImpl;
+  @useResult
+  $Res call({
+    String id,
+    String? firstName,
+    String? lastName,
+    String? imageUrl,
+    String? phone,
+  });
+}
+
+/// @nodoc
+class _$ParentContactCopyWithImpl<$Res>
+    implements $ParentContactCopyWith<$Res> {
+  _$ParentContactCopyWithImpl(this._self, this._then);
+
+  final ParentContact _self;
+  final $Res Function(ParentContact) _then;
+
+  /// Create a copy of ParentContact
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? firstName = freezed,
+    Object? lastName = freezed,
+    Object? imageUrl = freezed,
+    Object? phone = freezed,
+  }) {
+    return _then(
+      ParentContact(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        firstName: freezed == firstName
+            ? _self.firstName
+            : firstName // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        lastName: freezed == lastName
+            ? _self.lastName
+            : lastName // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        imageUrl: freezed == imageUrl
+            ? _self.imageUrl
+            : imageUrl // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        phone: freezed == phone
+            ? _self.phone
+            : phone // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [ParentContact].
+extension ParentContactPatterns on ParentContact {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$ScheduleRule {
+  /// Create a copy of ScheduleRule
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $ScheduleRuleCopyWith<ScheduleRule> get copyWith =>
+      _$ScheduleRuleCopyWithImpl<ScheduleRule>(
+        this as ScheduleRule,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as ScheduleRule;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is ScheduleRule &&
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.markazId, _this.markazId) ||
+                other.markazId == _this.markazId) &&
+            (identical(other.classGroupId, _this.classGroupId) ||
+                other.classGroupId == _this.classGroupId) &&
+            (identical(other.weekday, _this.weekday) ||
+                other.weekday == _this.weekday) &&
+            (identical(other.startTime, _this.startTime) ||
+                other.startTime == _this.startTime) &&
+            (identical(other.durationMin, _this.durationMin) ||
+                other.durationMin == _this.durationMin) &&
+            (identical(other.mode, _this.mode) || other.mode == _this.mode) &&
+            (identical(other.meetingUrl, _this.meetingUrl) ||
+                other.meetingUrl == _this.meetingUrl) &&
+            (identical(other.location, _this.location) ||
+                other.location == _this.location) &&
+            (identical(other.startsOn, _this.startsOn) ||
+                other.startsOn == _this.startsOn) &&
+            (identical(other.endsOn, _this.endsOn) ||
+                other.endsOn == _this.endsOn) &&
+            (identical(other.active, _this.active) ||
+                other.active == _this.active));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as ScheduleRule;
+    return Object.hash(
+      runtimeType,
+      _this.id,
+      _this.markazId,
+      _this.classGroupId,
+      _this.weekday,
+      _this.startTime,
+      _this.durationMin,
+      _this.mode,
+      _this.meetingUrl,
+      _this.location,
+      _this.startsOn,
+      _this.endsOn,
+      _this.active,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as ScheduleRule;
+    return 'ScheduleRule(id: ${_this.id}, markazId: ${_this.markazId}, classGroupId: ${_this.classGroupId}, weekday: ${_this.weekday}, startTime: ${_this.startTime}, durationMin: ${_this.durationMin}, mode: ${_this.mode}, meetingUrl: ${_this.meetingUrl}, location: ${_this.location}, startsOn: ${_this.startsOn}, endsOn: ${_this.endsOn}, active: ${_this.active})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $ScheduleRuleCopyWith<$Res> {
+  factory $ScheduleRuleCopyWith(
+    ScheduleRule value,
+    $Res Function(ScheduleRule) _then,
+  ) = _$ScheduleRuleCopyWithImpl;
+  @useResult
+  $Res call({
+    String id,
+    String markazId,
+    String classGroupId,
+    int weekday,
+    String startTime,
+    int durationMin,
+    ClassMode mode,
+    String? meetingUrl,
+    String? location,
+    String startsOn,
+    String? endsOn,
+    bool active,
+  });
+}
+
+/// @nodoc
+class _$ScheduleRuleCopyWithImpl<$Res> implements $ScheduleRuleCopyWith<$Res> {
+  _$ScheduleRuleCopyWithImpl(this._self, this._then);
+
+  final ScheduleRule _self;
+  final $Res Function(ScheduleRule) _then;
+
+  /// Create a copy of ScheduleRule
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? markazId = null,
+    Object? classGroupId = null,
+    Object? weekday = null,
+    Object? startTime = null,
+    Object? durationMin = null,
+    Object? mode = null,
+    Object? meetingUrl = freezed,
+    Object? location = freezed,
+    Object? startsOn = null,
+    Object? endsOn = freezed,
+    Object? active = null,
+  }) {
+    return _then(
+      ScheduleRule(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        markazId: null == markazId
+            ? _self.markazId
+            : markazId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        classGroupId: null == classGroupId
+            ? _self.classGroupId
+            : classGroupId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        weekday: null == weekday
+            ? _self.weekday
+            : weekday // ignore: cast_nullable_to_non_nullable
+                  as int,
+        startTime: null == startTime
+            ? _self.startTime
+            : startTime // ignore: cast_nullable_to_non_nullable
+                  as String,
+        durationMin: null == durationMin
+            ? _self.durationMin
+            : durationMin // ignore: cast_nullable_to_non_nullable
+                  as int,
+        mode: null == mode
+            ? _self.mode
+            : mode // ignore: cast_nullable_to_non_nullable
+                  as ClassMode,
+        meetingUrl: freezed == meetingUrl
+            ? _self.meetingUrl
+            : meetingUrl // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        location: freezed == location
+            ? _self.location
+            : location // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        startsOn: null == startsOn
+            ? _self.startsOn
+            : startsOn // ignore: cast_nullable_to_non_nullable
+                  as String,
+        endsOn: freezed == endsOn
+            ? _self.endsOn
+            : endsOn // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        active: null == active
+            ? _self.active
+            : active // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [ScheduleRule].
+extension ScheduleRulePatterns on ScheduleRule {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$Student {
+  /// Create a copy of Student
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $StudentCopyWith<Student> get copyWith =>
+      _$StudentCopyWithImpl<Student>(this as Student, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as Student;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is Student &&
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.firstName, _this.firstName) ||
+                other.firstName == _this.firstName) &&
+            (identical(other.lastName, _this.lastName) ||
+                other.lastName == _this.lastName) &&
+            (identical(other.imageUrl, _this.imageUrl) ||
+                other.imageUrl == _this.imageUrl) &&
+            const DeepCollectionEquality().equals(
+              other.enrollments,
+              _this.enrollments,
+            ) &&
+            const DeepCollectionEquality().equals(
+              other.progress,
+              _this.progress,
+            ));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as Student;
+    return Object.hash(
+      runtimeType,
+      _this.id,
+      _this.firstName,
+      _this.lastName,
+      _this.imageUrl,
+      const DeepCollectionEquality().hash(_this.enrollments),
+      const DeepCollectionEquality().hash(_this.progress),
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as Student;
+    return 'Student(id: ${_this.id}, firstName: ${_this.firstName}, lastName: ${_this.lastName}, imageUrl: ${_this.imageUrl}, enrollments: ${_this.enrollments}, progress: ${_this.progress})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $StudentCopyWith<$Res> {
+  factory $StudentCopyWith(Student value, $Res Function(Student) _then) =
+      _$StudentCopyWithImpl;
+  @useResult
+  $Res call({
+    String id,
+    String? firstName,
+    String? lastName,
+    String? imageUrl,
+    List<StudentEnrollment> enrollments,
+    List<StudentProgress> progress,
+  });
+}
+
+/// @nodoc
+class _$StudentCopyWithImpl<$Res> implements $StudentCopyWith<$Res> {
+  _$StudentCopyWithImpl(this._self, this._then);
+
+  final Student _self;
+  final $Res Function(Student) _then;
+
+  /// Create a copy of Student
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? firstName = freezed,
+    Object? lastName = freezed,
+    Object? imageUrl = freezed,
+    Object? enrollments = null,
+    Object? progress = null,
+  }) {
+    return _then(
+      Student(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        firstName: freezed == firstName
+            ? _self.firstName
+            : firstName // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        lastName: freezed == lastName
+            ? _self.lastName
+            : lastName // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        imageUrl: freezed == imageUrl
+            ? _self.imageUrl
+            : imageUrl // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        enrollments: null == enrollments
+            ? _self.enrollments
+            : enrollments // ignore: cast_nullable_to_non_nullable
+                  as List<StudentEnrollment>,
+        progress: null == progress
+            ? _self.progress
+            : progress // ignore: cast_nullable_to_non_nullable
+                  as List<StudentProgress>,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [Student].
+extension StudentPatterns on Student {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$StudentDetail {
+  /// Create a copy of StudentDetail
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $StudentDetailCopyWith<StudentDetail> get copyWith =>
+      _$StudentDetailCopyWithImpl<StudentDetail>(
+        this as StudentDetail,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as StudentDetail;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is StudentDetail &&
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.firstName, _this.firstName) ||
+                other.firstName == _this.firstName) &&
+            (identical(other.lastName, _this.lastName) ||
+                other.lastName == _this.lastName) &&
+            (identical(other.imageUrl, _this.imageUrl) ||
+                other.imageUrl == _this.imageUrl) &&
+            const DeepCollectionEquality().equals(
+              other.enrollments,
+              _this.enrollments,
+            ) &&
+            const DeepCollectionEquality().equals(
+              other.progress,
+              _this.progress,
+            ) &&
+            const DeepCollectionEquality().equals(
+              other.parentLinks,
+              _this.parentLinks,
+            ));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as StudentDetail;
+    return Object.hash(
+      runtimeType,
+      _this.id,
+      _this.firstName,
+      _this.lastName,
+      _this.imageUrl,
+      const DeepCollectionEquality().hash(_this.enrollments),
+      const DeepCollectionEquality().hash(_this.progress),
+      const DeepCollectionEquality().hash(_this.parentLinks),
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as StudentDetail;
+    return 'StudentDetail(id: ${_this.id}, firstName: ${_this.firstName}, lastName: ${_this.lastName}, imageUrl: ${_this.imageUrl}, enrollments: ${_this.enrollments}, progress: ${_this.progress}, parentLinks: ${_this.parentLinks})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $StudentDetailCopyWith<$Res> {
+  factory $StudentDetailCopyWith(
+    StudentDetail value,
+    $Res Function(StudentDetail) _then,
+  ) = _$StudentDetailCopyWithImpl;
+  @useResult
+  $Res call({
+    String id,
+    String? firstName,
+    String? lastName,
+    String? imageUrl,
+    List<StudentEnrollment> enrollments,
+    List<StudentProgress> progress,
+    List<Guardian> parentLinks,
+  });
+}
+
+/// @nodoc
+class _$StudentDetailCopyWithImpl<$Res>
+    implements $StudentDetailCopyWith<$Res> {
+  _$StudentDetailCopyWithImpl(this._self, this._then);
+
+  final StudentDetail _self;
+  final $Res Function(StudentDetail) _then;
+
+  /// Create a copy of StudentDetail
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? firstName = freezed,
+    Object? lastName = freezed,
+    Object? imageUrl = freezed,
+    Object? enrollments = null,
+    Object? progress = null,
+    Object? parentLinks = null,
+  }) {
+    return _then(
+      StudentDetail(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        firstName: freezed == firstName
+            ? _self.firstName
+            : firstName // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        lastName: freezed == lastName
+            ? _self.lastName
+            : lastName // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        imageUrl: freezed == imageUrl
+            ? _self.imageUrl
+            : imageUrl // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        enrollments: null == enrollments
+            ? _self.enrollments
+            : enrollments // ignore: cast_nullable_to_non_nullable
+                  as List<StudentEnrollment>,
+        progress: null == progress
+            ? _self.progress
+            : progress // ignore: cast_nullable_to_non_nullable
+                  as List<StudentProgress>,
+        parentLinks: null == parentLinks
+            ? _self.parentLinks
+            : parentLinks // ignore: cast_nullable_to_non_nullable
+                  as List<Guardian>,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [StudentDetail].
+extension StudentDetailPatterns on StudentDetail {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$StudentEnrollment {
+  /// Create a copy of StudentEnrollment
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $StudentEnrollmentCopyWith<StudentEnrollment> get copyWith =>
+      _$StudentEnrollmentCopyWithImpl<StudentEnrollment>(
+        this as StudentEnrollment,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as StudentEnrollment;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is StudentEnrollment &&
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.classGroupId, _this.classGroupId) ||
+                other.classGroupId == _this.classGroupId) &&
+            (identical(other.active, _this.active) ||
+                other.active == _this.active) &&
+            (identical(other.enrolledAt, _this.enrolledAt) ||
+                other.enrolledAt == _this.enrolledAt) &&
+            (identical(other.endedAt, _this.endedAt) ||
+                other.endedAt == _this.endedAt) &&
+            (identical(other.classGroup, _this.classGroup) ||
+                other.classGroup == _this.classGroup));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as StudentEnrollment;
+    return Object.hash(
+      runtimeType,
+      _this.id,
+      _this.classGroupId,
+      _this.active,
+      _this.enrolledAt,
+      _this.endedAt,
+      _this.classGroup,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as StudentEnrollment;
+    return 'StudentEnrollment(id: ${_this.id}, classGroupId: ${_this.classGroupId}, active: ${_this.active}, enrolledAt: ${_this.enrolledAt}, endedAt: ${_this.endedAt}, classGroup: ${_this.classGroup})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $StudentEnrollmentCopyWith<$Res> {
+  factory $StudentEnrollmentCopyWith(
+    StudentEnrollment value,
+    $Res Function(StudentEnrollment) _then,
+  ) = _$StudentEnrollmentCopyWithImpl;
+  @useResult
+  $Res call({
+    String id,
+    String classGroupId,
+    bool active,
+    DateTime enrolledAt,
+    DateTime? endedAt,
+    ClassGroupSummary classGroup,
+  });
+
+  $ClassGroupSummaryCopyWith<$Res> get classGroup;
+}
+
+/// @nodoc
+class _$StudentEnrollmentCopyWithImpl<$Res>
+    implements $StudentEnrollmentCopyWith<$Res> {
+  _$StudentEnrollmentCopyWithImpl(this._self, this._then);
+
+  final StudentEnrollment _self;
+  final $Res Function(StudentEnrollment) _then;
+
+  /// Create a copy of StudentEnrollment
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? classGroupId = null,
+    Object? active = null,
+    Object? enrolledAt = null,
+    Object? endedAt = freezed,
+    Object? classGroup = null,
+  }) {
+    return _then(
+      StudentEnrollment(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        classGroupId: null == classGroupId
+            ? _self.classGroupId
+            : classGroupId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        active: null == active
+            ? _self.active
+            : active // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        enrolledAt: null == enrolledAt
+            ? _self.enrolledAt
+            : enrolledAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        endedAt: freezed == endedAt
+            ? _self.endedAt
+            : endedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        classGroup: null == classGroup
+            ? _self.classGroup
+            : classGroup // ignore: cast_nullable_to_non_nullable
+                  as ClassGroupSummary,
+      ),
+    );
+  }
+
+  /// Create a copy of StudentEnrollment
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $ClassGroupSummaryCopyWith<$Res> get classGroup {
+    return $ClassGroupSummaryCopyWith<$Res>(_self.classGroup, (value) {
+      return _then(_self.copyWith(classGroup: value));
+    });
+  }
+}
+
+/// Adds pattern-matching-related methods to [StudentEnrollment].
+extension StudentEnrollmentPatterns on StudentEnrollment {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$StudentPage {
+  /// Create a copy of StudentPage
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $StudentPageCopyWith<StudentPage> get copyWith =>
+      _$StudentPageCopyWithImpl<StudentPage>(this as StudentPage, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as StudentPage;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is StudentPage &&
+            const DeepCollectionEquality().equals(other.items, _this.items) &&
+            (identical(other.nextCursor, _this.nextCursor) ||
+                other.nextCursor == _this.nextCursor));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as StudentPage;
+    return Object.hash(
+      runtimeType,
+      const DeepCollectionEquality().hash(_this.items),
+      _this.nextCursor,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as StudentPage;
+    return 'StudentPage(items: ${_this.items}, nextCursor: ${_this.nextCursor})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $StudentPageCopyWith<$Res> {
+  factory $StudentPageCopyWith(
+    StudentPage value,
+    $Res Function(StudentPage) _then,
+  ) = _$StudentPageCopyWithImpl;
+  @useResult
+  $Res call({List<Student> items, String? nextCursor});
+}
+
+/// @nodoc
+class _$StudentPageCopyWithImpl<$Res> implements $StudentPageCopyWith<$Res> {
+  _$StudentPageCopyWithImpl(this._self, this._then);
+
+  final StudentPage _self;
+  final $Res Function(StudentPage) _then;
+
+  /// Create a copy of StudentPage
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? items = null, Object? nextCursor = freezed}) {
+    return _then(
+      StudentPage(
+        items: null == items
+            ? _self.items
+            : items // ignore: cast_nullable_to_non_nullable
+                  as List<Student>,
+        nextCursor: freezed == nextCursor
+            ? _self.nextCursor
+            : nextCursor // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [StudentPage].
+extension StudentPagePatterns on StudentPage {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$StudentProgress {
+  /// Create a copy of StudentProgress
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $StudentProgressCopyWith<StudentProgress> get copyWith =>
+      _$StudentProgressCopyWithImpl<StudentProgress>(
+        this as StudentProgress,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as StudentProgress;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is StudentProgress &&
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.markazId, _this.markazId) ||
+                other.markazId == _this.markazId) &&
+            (identical(other.studentId, _this.studentId) ||
+                other.studentId == _this.studentId) &&
+            (identical(other.courseId, _this.courseId) ||
+                other.courseId == _this.courseId) &&
+            (identical(other.percent, _this.percent) ||
+                other.percent == _this.percent) &&
+            (identical(other.currentSurah, _this.currentSurah) ||
+                other.currentSurah == _this.currentSurah) &&
+            (identical(other.currentAyah, _this.currentAyah) ||
+                other.currentAyah == _this.currentAyah) &&
+            (identical(other.juzCompleted, _this.juzCompleted) ||
+                other.juzCompleted == _this.juzCompleted) &&
+            (identical(other.attendanceRate, _this.attendanceRate) ||
+                other.attendanceRate == _this.attendanceRate) &&
+            (identical(other.updatedAt, _this.updatedAt) ||
+                other.updatedAt == _this.updatedAt) &&
+            (identical(other.course, _this.course) ||
+                other.course == _this.course));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as StudentProgress;
+    return Object.hash(
+      runtimeType,
+      _this.id,
+      _this.markazId,
+      _this.studentId,
+      _this.courseId,
+      _this.percent,
+      _this.currentSurah,
+      _this.currentAyah,
+      _this.juzCompleted,
+      _this.attendanceRate,
+      _this.updatedAt,
+      _this.course,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as StudentProgress;
+    return 'StudentProgress(id: ${_this.id}, markazId: ${_this.markazId}, studentId: ${_this.studentId}, courseId: ${_this.courseId}, percent: ${_this.percent}, currentSurah: ${_this.currentSurah}, currentAyah: ${_this.currentAyah}, juzCompleted: ${_this.juzCompleted}, attendanceRate: ${_this.attendanceRate}, updatedAt: ${_this.updatedAt}, course: ${_this.course})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $StudentProgressCopyWith<$Res> {
+  factory $StudentProgressCopyWith(
+    StudentProgress value,
+    $Res Function(StudentProgress) _then,
+  ) = _$StudentProgressCopyWithImpl;
+  @useResult
+  $Res call({
+    String id,
+    String markazId,
+    String studentId,
+    String courseId,
+    int percent,
+    int? currentSurah,
+    int? currentAyah,
+    int juzCompleted,
+    int? attendanceRate,
+    DateTime updatedAt,
+    CourseSummary course,
+  });
+
+  $CourseSummaryCopyWith<$Res> get course;
+}
+
+/// @nodoc
+class _$StudentProgressCopyWithImpl<$Res>
+    implements $StudentProgressCopyWith<$Res> {
+  _$StudentProgressCopyWithImpl(this._self, this._then);
+
+  final StudentProgress _self;
+  final $Res Function(StudentProgress) _then;
+
+  /// Create a copy of StudentProgress
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? markazId = null,
+    Object? studentId = null,
+    Object? courseId = null,
+    Object? percent = null,
+    Object? currentSurah = freezed,
+    Object? currentAyah = freezed,
+    Object? juzCompleted = null,
+    Object? attendanceRate = freezed,
+    Object? updatedAt = null,
+    Object? course = null,
+  }) {
+    return _then(
+      StudentProgress(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        markazId: null == markazId
+            ? _self.markazId
+            : markazId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        studentId: null == studentId
+            ? _self.studentId
+            : studentId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        courseId: null == courseId
+            ? _self.courseId
+            : courseId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        percent: null == percent
+            ? _self.percent
+            : percent // ignore: cast_nullable_to_non_nullable
+                  as int,
+        currentSurah: freezed == currentSurah
+            ? _self.currentSurah
+            : currentSurah // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        currentAyah: freezed == currentAyah
+            ? _self.currentAyah
+            : currentAyah // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        juzCompleted: null == juzCompleted
+            ? _self.juzCompleted
+            : juzCompleted // ignore: cast_nullable_to_non_nullable
+                  as int,
+        attendanceRate: freezed == attendanceRate
+            ? _self.attendanceRate
+            : attendanceRate // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        updatedAt: null == updatedAt
+            ? _self.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        course: null == course
+            ? _self.course
+            : course // ignore: cast_nullable_to_non_nullable
+                  as CourseSummary,
+      ),
+    );
+  }
+
+  /// Create a copy of StudentProgress
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $CourseSummaryCopyWith<$Res> get course {
+    return $CourseSummaryCopyWith<$Res>(_self.course, (value) {
+      return _then(_self.copyWith(course: value));
+    });
+  }
+}
+
+/// Adds pattern-matching-related methods to [StudentProgress].
+extension StudentProgressPatterns on StudentProgress {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$StudentProgressPage {
+  /// Create a copy of StudentProgressPage
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $StudentProgressPageCopyWith<StudentProgressPage> get copyWith =>
+      _$StudentProgressPageCopyWithImpl<StudentProgressPage>(
+        this as StudentProgressPage,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as StudentProgressPage;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is StudentProgressPage &&
+            const DeepCollectionEquality().equals(other.items, _this.items) &&
+            (identical(other.nextCursor, _this.nextCursor) ||
+                other.nextCursor == _this.nextCursor));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as StudentProgressPage;
+    return Object.hash(
+      runtimeType,
+      const DeepCollectionEquality().hash(_this.items),
+      _this.nextCursor,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as StudentProgressPage;
+    return 'StudentProgressPage(items: ${_this.items}, nextCursor: ${_this.nextCursor})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $StudentProgressPageCopyWith<$Res> {
+  factory $StudentProgressPageCopyWith(
+    StudentProgressPage value,
+    $Res Function(StudentProgressPage) _then,
+  ) = _$StudentProgressPageCopyWithImpl;
+  @useResult
+  $Res call({List<StudentProgress> items, String? nextCursor});
+}
+
+/// @nodoc
+class _$StudentProgressPageCopyWithImpl<$Res>
+    implements $StudentProgressPageCopyWith<$Res> {
+  _$StudentProgressPageCopyWithImpl(this._self, this._then);
+
+  final StudentProgressPage _self;
+  final $Res Function(StudentProgressPage) _then;
+
+  /// Create a copy of StudentProgressPage
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? items = null, Object? nextCursor = freezed}) {
+    return _then(
+      StudentProgressPage(
+        items: null == items
+            ? _self.items
+            : items // ignore: cast_nullable_to_non_nullable
+                  as List<StudentProgress>,
+        nextCursor: freezed == nextCursor
+            ? _self.nextCursor
+            : nextCursor // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [StudentProgressPage].
+extension StudentProgressPagePatterns on StudentProgressPage {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$User {
+  /// Create a copy of User
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $UserCopyWith<User> get copyWith =>
+      _$UserCopyWithImpl<User>(this as User, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as User;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is User &&
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.email, _this.email) ||
+                other.email == _this.email) &&
+            (identical(other.firstName, _this.firstName) ||
+                other.firstName == _this.firstName) &&
+            (identical(other.lastName, _this.lastName) ||
+                other.lastName == _this.lastName) &&
+            (identical(other.phone, _this.phone) ||
+                other.phone == _this.phone) &&
+            (identical(other.imageUrl, _this.imageUrl) ||
+                other.imageUrl == _this.imageUrl) &&
+            (identical(other.locale, _this.locale) ||
+                other.locale == _this.locale) &&
+            (identical(other.platformAdmin, _this.platformAdmin) ||
+                other.platformAdmin == _this.platformAdmin) &&
+            (identical(other.createdAt, _this.createdAt) ||
+                other.createdAt == _this.createdAt) &&
+            (identical(other.updatedAt, _this.updatedAt) ||
+                other.updatedAt == _this.updatedAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as User;
+    return Object.hash(
+      runtimeType,
+      _this.id,
+      _this.email,
+      _this.firstName,
+      _this.lastName,
+      _this.phone,
+      _this.imageUrl,
+      _this.locale,
+      _this.platformAdmin,
+      _this.createdAt,
+      _this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as User;
+    return 'User(id: ${_this.id}, email: ${_this.email}, firstName: ${_this.firstName}, lastName: ${_this.lastName}, phone: ${_this.phone}, imageUrl: ${_this.imageUrl}, locale: ${_this.locale}, platformAdmin: ${_this.platformAdmin}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $UserCopyWith<$Res> {
+  factory $UserCopyWith(User value, $Res Function(User) _then) =
+      _$UserCopyWithImpl;
+  @useResult
+  $Res call({
+    String id,
+    String email,
+    String? firstName,
+    String? lastName,
+    String? phone,
+    String? imageUrl,
+    String locale,
+    bool platformAdmin,
+    DateTime createdAt,
+    DateTime updatedAt,
+  });
+}
+
+/// @nodoc
+class _$UserCopyWithImpl<$Res> implements $UserCopyWith<$Res> {
+  _$UserCopyWithImpl(this._self, this._then);
+
+  final User _self;
+  final $Res Function(User) _then;
+
+  /// Create a copy of User
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? email = null,
+    Object? firstName = freezed,
+    Object? lastName = freezed,
+    Object? phone = freezed,
+    Object? imageUrl = freezed,
+    Object? locale = null,
+    Object? platformAdmin = null,
+    Object? createdAt = null,
+    Object? updatedAt = null,
+  }) {
+    return _then(
+      User(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        email: null == email
+            ? _self.email
+            : email // ignore: cast_nullable_to_non_nullable
+                  as String,
+        firstName: freezed == firstName
+            ? _self.firstName
+            : firstName // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        lastName: freezed == lastName
+            ? _self.lastName
+            : lastName // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        phone: freezed == phone
+            ? _self.phone
+            : phone // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        imageUrl: freezed == imageUrl
+            ? _self.imageUrl
+            : imageUrl // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        locale: null == locale
+            ? _self.locale
+            : locale // ignore: cast_nullable_to_non_nullable
+                  as String,
+        platformAdmin: null == platformAdmin
+            ? _self.platformAdmin
+            : platformAdmin // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        createdAt: null == createdAt
+            ? _self.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        updatedAt: null == updatedAt
+            ? _self.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [User].
+extension UserPatterns on User {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$UserSummary {
+  /// Create a copy of UserSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $UserSummaryCopyWith<UserSummary> get copyWith =>
+      _$UserSummaryCopyWithImpl<UserSummary>(this as UserSummary, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as UserSummary;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is UserSummary &&
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.firstName, _this.firstName) ||
+                other.firstName == _this.firstName) &&
+            (identical(other.lastName, _this.lastName) ||
+                other.lastName == _this.lastName) &&
+            (identical(other.imageUrl, _this.imageUrl) ||
+                other.imageUrl == _this.imageUrl));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as UserSummary;
+    return Object.hash(
+      runtimeType,
+      _this.id,
+      _this.firstName,
+      _this.lastName,
+      _this.imageUrl,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as UserSummary;
+    return 'UserSummary(id: ${_this.id}, firstName: ${_this.firstName}, lastName: ${_this.lastName}, imageUrl: ${_this.imageUrl})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $UserSummaryCopyWith<$Res> {
+  factory $UserSummaryCopyWith(
+    UserSummary value,
+    $Res Function(UserSummary) _then,
+  ) = _$UserSummaryCopyWithImpl;
+  @useResult
+  $Res call({String id, String? firstName, String? lastName, String? imageUrl});
+}
+
+/// @nodoc
+class _$UserSummaryCopyWithImpl<$Res> implements $UserSummaryCopyWith<$Res> {
+  _$UserSummaryCopyWithImpl(this._self, this._then);
+
+  final UserSummary _self;
+  final $Res Function(UserSummary) _then;
+
+  /// Create a copy of UserSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? firstName = freezed,
+    Object? lastName = freezed,
+    Object? imageUrl = freezed,
+  }) {
+    return _then(
+      UserSummary(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        firstName: freezed == firstName
+            ? _self.firstName
+            : firstName // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        lastName: freezed == lastName
+            ? _self.lastName
+            : lastName // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        imageUrl: freezed == imageUrl
+            ? _self.imageUrl
+            : imageUrl // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [UserSummary].
+extension UserSummaryPatterns on UserSummary {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}

@@ -51,6 +51,12 @@ jobs:
           flutter gen-l10n
           git diff --exit-code lib/l10n/gen
 
+      - name: Generated API models match docs/api/openapi.yaml
+        run: |
+          node tool/generate_models.mjs
+          dart run build_runner build
+          git diff --exit-code lib/core/api
+
       - name: Formatting
         run: dart format --output=none --set-exit-if-changed lib test
 

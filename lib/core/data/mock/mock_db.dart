@@ -1,0 +1,602 @@
+import 'package:al_riwaq/core/api/api_models.dart';
+import 'package:al_riwaq/core/time/markaz_time.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+/// In-memory data behind every mock repository, shaped like the API.
+///
+/// Seeded with Al-Noor Islamic Academy: tutor Ahmed Hassan, 2 courses,
+/// 3 class groups, 10 students, 5 parents, and one week (Mon–Sun, Markaz
+/// time) of sessions around [now]. Sessions that have ended are DONE with
+/// attendance; later ones are SCHEDULED. Repositories mutate it, so a
+/// started session or saved attendance shows up everywhere.
+class MockDb {
+  new seed({DateTime? now}) : now = (now ?? DateTime.now()).toUtc() {
+    initTimeZones();
+    _seed();
+  }
+
+  /// The moment the data was seeded for, in UTC.
+  final DateTime now;
+
+  static const markazId = 'org_alnoor';
+  static const tutorId = 'user_ahmed';
+  static const timezone = 'Africa/Nairobi';
+
+  late final Markaz markaz;
+  late final Membership membership;
+  final users = <String, User>{};
+  final courses = <String, CourseSummary>{};
+  final lessons = <String, LessonSummary>{};
+  final classGroups = <String, ClassGroup>{};
+  final scheduleRules = <ScheduleRule>[];
+  final enrollments = <Enrollment>[];
+  final sessions = <String, ClassSession>{};
+
+  /// sessionId → studentId → row.
+  final attendance = <String, Map<String, Attendance>>{};
+  final progress = <StudentProgress>[];
+  final guardians = <Guardian>[];
+  final assessments = <String, Assessment>{};
+
+  /// Idempotency-Key → id of the assessment it created.
+  final idempotencyKeys = <String, String>{};
+
+  int _nextId = 1;
+
+  /// A fresh id, like the API's cuid().
+  String newId(String prefix) => '${prefix}_${_nextId++}';
+
+  /// "Now" for the repositories: the seed time, fixed so results are
+  /// deterministic (a started class is stamped with it).
+  DateTime clock() => now;
+
+  // ── Views ────────────────────────────────────────────────────────────
+
+  UserSummary userSummary(String id) {
+    final u = users[id]!;
+    return UserSummary(
+      id: u.id,
+      firstName: u.firstName,
+      lastName: u.lastName,
+      imageUrl: u.imageUrl,
+    );
+  }
+
+  ClassGroupSummary classGroupSummary(String id) {
+    final g = classGroups[id]!;
+    return ClassGroupSummary(
+      id: g.id,
+      name: g.name,
+      courseId: g.courseId,
+      course: g.course,
+      studentCount: g.studentCount,
+    );
+  }
+
+  /// Active enrollments in [classGroupId].
+  List<Enrollment> enrollmentsOf(String classGroupId) => enrollments
+      .where((e) => e.classGroupId == classGroupId && e.active)
+      .toList();
+
+  /// Class groups taught by [tutorId].
+  Iterable<ClassGroup> classGroupsOf(String tutorId) =>
+      classGroups.values.where((g) => g.tutorId == tutorId);
+
+  /// Students actively enrolled in any class group of [tutorId].
+  Set<String> studentIdsOf(String tutorId) {
+    final groups = classGroupsOf(tutorId).map((g) => g.id).toSet();
+    return {
+      for (final e in enrollments)
+        if (e.active && groups.contains(e.classGroupId)) e.studentId,
+    };
+  }
+
+  // ── Seed ─────────────────────────────────────────────────────────────
+
+  DateTime get _created => DateTime.utc(2026, 3);
+
+  void _seed() {
+    markaz = Markaz(
+      id: markazId,
+      name: 'Al-Noor Islamic Academy',
+      slug: 'al-noor',
+      logoUrl: null,
+      description:
+          'Qur’an, Tajweed and Arabic for all ages, in Garissa '
+          'and online.',
+      country: 'KE',
+      timezone: timezone,
+      currency: 'KES',
+      status: MarkazStatus.active,
+      createdAt: DateTime.utc(2026, 2),
+      updatedAt: DateTime.utc(2026, 2),
+    );
+    membership = Membership(
+      id: 'mem_ahmed',
+      markazId: markazId,
+      userId: tutorId,
+      role: MemberRole.tutor,
+      active: true,
+      joinedAt: _created,
+      markaz: MarkazSummary(
+        id: markaz.id,
+        name: markaz.name,
+        slug: markaz.slug,
+        logoUrl: markaz.logoUrl,
+        timezone: markaz.timezone,
+      ),
+    );
+
+    _person(tutorId, 'Ahmed', 'Hassan', '+254 700 100 001');
+    const students = [
+      ('user_yusuf', 'Yusuf', 'Ali'),
+      ('user_maryam', 'Maryam', 'Abdi'),
+      ('user_ibrahim', 'Ibrahim', 'Noor'),
+      ('user_hafsa', 'Hafsa', 'Omar'),
+      ('user_zakaria', 'Zakaria', 'Hussein'),
+      ('user_aisha', 'Aisha', 'Mohamed'),
+      ('user_bilal', 'Bilal', 'Yusuf'),
+      ('user_khadija', 'Khadija', 'Farah'),
+      ('user_abdirahman', 'Abdirahman', 'Said'),
+      ('user_sumaya', 'Sumaya', 'Ahmed'),
+    ];
+    for (final (id, first, last) in students) {
+      _person(id, first, last, null);
+    }
+    const parents = [
+      ('user_ali_hassan', 'Ali', 'Hassan', 'user_yusuf', 'father'),
+      ('user_fatuma_abdi', 'Fatuma', 'Abdi', 'user_maryam', 'mother'),
+      ('user_noor_ibrahim', 'Noor', 'Ibrahim', 'user_ibrahim', 'father'),
+      ('user_halima_omar', 'Halima', 'Omar', 'user_hafsa', 'mother'),
+      ('user_said_abdi', 'Said', 'Abdi', 'user_abdirahman', 'guardian'),
+    ];
+    for (final (i, (id, first, last, studentId, relation)) in parents.indexed) {
+      _person(id, first, last, '+254 711 200 0${i + 10}');
+      final parent = users[id]!;
+      guardians.add(
+        Guardian(
+          id: 'guardian_${i + 1}',
+          parentId: id,
+          studentId: studentId,
+          relation: relation,
+          parent: ParentContact(
+            id: id,
+            firstName: parent.firstName,
+            lastName: parent.lastName,
+            imageUrl: null,
+            phone: parent.phone,
+          ),
+        ),
+      );
+    }
+
+    courses['course_hifz30'] = CourseSummary(
+      id: 'course_hifz30',
+      title: 'Hifz Juz 30',
+      category: CourseCategory.hifz,
+      level: 'Juz 30',
+    );
+    courses['course_tajweed2'] = CourseSummary(
+      id: 'course_tajweed2',
+      title: 'Tajweed Level 2',
+      category: CourseCategory.tajweed,
+      level: 'Level 2',
+    );
+    const tajweedLessons = [
+      'Noon saakin and tanween: izhar',
+      'Noon saakin and tanween: idgham',
+      'Ikhfa and iqlab',
+    ];
+    for (final (i, title) in tajweedLessons.indexed) {
+      lessons['lesson_tajweed_${i + 1}'] = LessonSummary(
+        id: 'lesson_tajweed_${i + 1}',
+        position: i + 1,
+        title: title,
+      );
+    }
+
+    // name, course, students, weekly slots (Prisma weekday 0 = Sun,
+    // "HH:mm" Markaz time), minutes, mode
+    const groups = [
+      (
+        'class_tajweed_a',
+        'Tajweed Level 2 · Group A',
+        'course_tajweed2',
+        [
+          'user_yusuf',
+          'user_maryam',
+          'user_ibrahim',
+          'user_hafsa',
+          'user_zakaria',
+          'user_aisha',
+        ],
+        [1, 3, 5],
+        '16:30',
+        45,
+        ClassMode.online,
+      ),
+      (
+        'class_hifz_a',
+        'Hifz Juz 30 · Group A',
+        'course_hifz30',
+        ['user_yusuf', 'user_bilal', 'user_khadija', 'user_abdirahman'],
+        [0, 2, 4, 6],
+        '06:30',
+        60,
+        ClassMode.inPerson,
+      ),
+      (
+        'class_hifz_b',
+        'Hifz Juz 30 · Group B',
+        'course_hifz30',
+        ['user_sumaya', 'user_aisha', 'user_maryam', 'user_zakaria'],
+        [0, 1, 2, 3, 4],
+        '18:00',
+        45,
+        ClassMode.online,
+      ),
+    ];
+
+    for (final (id, name, courseId, members, days, time, minutes, mode)
+        in groups) {
+      classGroups[id] = ClassGroup(
+        id: id,
+        markazId: markazId,
+        courseId: courseId,
+        tutorId: tutorId,
+        name: name,
+        capacity: 12,
+        active: true,
+        createdAt: _created,
+        updatedAt: _created,
+        course: courses[courseId]!,
+        tutor: userSummary(tutorId),
+        studentCount: members.length,
+      );
+      for (final studentId in members) {
+        enrollments.add(
+          Enrollment(
+            id: 'enr_${id}_$studentId',
+            markazId: markazId,
+            classGroupId: id,
+            studentId: studentId,
+            active: true,
+            enrolledAt: _created,
+            endedAt: null,
+            student: userSummary(studentId),
+          ),
+        );
+      }
+      for (final day in days) {
+        scheduleRules.add(
+          ScheduleRule(
+            id: 'rule_${id}_$day',
+            markazId: markazId,
+            classGroupId: id,
+            weekday: day,
+            startTime: time,
+            durationMin: minutes,
+            mode: mode,
+            meetingUrl: mode == ClassMode.online
+                ? 'https://meet.example.com/${id.replaceAll('_', '-')}'
+                : null,
+            location: mode == ClassMode.inPerson
+                ? 'Al-Noor Centre, Garissa'
+                : null,
+            startsOn: '2026-03-01',
+            endsOn: null,
+            active: true,
+          ),
+        );
+      }
+    }
+
+    _seedWeekOfSessions();
+    _seedProgress();
+    _seedAssessments();
+  }
+
+  void _person(String id, String first, String last, String? phone) {
+    users[id] = User(
+      id: id,
+      email: '${first.toLowerCase()}.${last.toLowerCase()}@example.com',
+      firstName: first,
+      lastName: last,
+      phone: phone,
+      imageUrl: null,
+      locale: 'en',
+      platformAdmin: false,
+      createdAt: _created,
+      updatedAt: _created,
+    );
+  }
+
+  void _seedWeekOfSessions() {
+    final local = markazTime(now, timezone);
+    // Monday of this week, Markaz time.
+    final monday = DateTime(
+      local.year,
+      local.month,
+      local.day,
+    ).subtract(Duration(days: local.weekday - DateTime.monday));
+    const hifzTopics = [
+      'An-Naba 1–20',
+      'An-Naba 21–40',
+      "An-Nazi'at 1–26",
+      "An-Nazi'at 27–46",
+      'Abasa 1–42',
+    ];
+    var tajweedLesson = 0;
+    var hifzTopic = 0;
+
+    for (var d = 0; d < 7; d++) {
+      final day = DateTime(monday.year, monday.month, monday.day + d);
+      final prismaWeekday = day.weekday % 7; // Dart Mon=1..Sun=7 → Sun=0
+      final rules = scheduleRules.where((r) => r.weekday == prismaWeekday);
+      for (final rule in rules) {
+        final [hh, mm] = rule.startTime.split(':').map(int.parse).toList();
+        final startsAt = markazToUtc(
+          timezone,
+          day.year,
+          day.month,
+          day.day,
+          hh,
+          mm,
+        );
+        final endsAt = startsAt.add(Duration(minutes: rule.durationMin));
+        final isTajweed = rule.classGroupId == 'class_tajweed_a';
+        final lesson = isTajweed
+            ? lessons['lesson_tajweed_${tajweedLesson++ % 3 + 1}']
+            : null;
+        final topic =
+            lesson?.title ?? hifzTopics[hifzTopic++ % hifzTopics.length];
+        final done = !endsAt.isAfter(now);
+        final id =
+            'session_${rule.classGroupId}_'
+            '${day.year}${_two(day.month)}${_two(day.day)}';
+        sessions[id] = ClassSession(
+          id: id,
+          markazId: markazId,
+          classGroupId: rule.classGroupId,
+          tutorId: tutorId,
+          scheduleRuleId: rule.id,
+          lessonId: lesson?.id,
+          topic: topic,
+          startsAt: startsAt,
+          endsAt: endsAt,
+          mode: rule.mode,
+          status: done ? ClassStatus.done : ClassStatus.scheduled,
+          meetingUrl: rule.meetingUrl,
+          location: rule.location,
+          startedAt: done ? startsAt.add(const Duration(minutes: 2)) : null,
+          endedAt: done ? endsAt : null,
+          cancelReason: null,
+          createdAt: _created,
+          updatedAt: done ? endsAt : _created,
+          classGroup: classGroupSummary(rule.classGroupId),
+          lesson: lesson,
+        );
+        if (done) _seedAttendance(sessions[id]!);
+      }
+    }
+  }
+
+  void _seedAttendance(ClassSession session) {
+    final rows = <String, Attendance>{};
+    for (final (i, e) in enrollmentsOf(session.classGroupId).indexed) {
+      // Deterministic mix: mostly present, some late, the odd absence.
+      final pick = (session.startsAt.day + i) % 9;
+      final status = switch (pick) {
+        0 => AttendanceStatus.absent,
+        4 => AttendanceStatus.late,
+        _ => AttendanceStatus.present,
+      };
+      rows[e.studentId] = Attendance(
+        id: 'att_${session.id}_${e.studentId}',
+        markazId: markazId,
+        sessionId: session.id,
+        studentId: e.studentId,
+        status: status,
+        note: status == AttendanceStatus.late ? 'Joined 10 minutes late' : null,
+        markedById: tutorId,
+        markedAt: session.endsAt,
+        updatedAt: session.endsAt,
+      );
+    }
+    attendance[session.id] = rows;
+  }
+
+  void _seedProgress() {
+    // studentId: (percent, surah, ayah, attendanceRate)
+    const hifz = {
+      'user_yusuf': (64, 80, 12, 92),
+      'user_bilal': (41, 86, 5, 88),
+      'user_khadija': (78, 79, 30, 100),
+      'user_abdirahman': (22, 89, 14, 75),
+      'user_sumaya': (55, 83, 20, 95),
+      'user_aisha': (35, 87, 9, 90),
+      'user_maryam': (70, 80, 1, 96),
+      'user_zakaria': (18, 90, 7, 70),
+    };
+    const tajweed = {
+      'user_yusuf': (60, 92),
+      'user_maryam': (75, 96),
+      'user_ibrahim': (45, 83),
+      'user_hafsa': (80, 100),
+      'user_zakaria': (30, 70),
+      'user_aisha': (50, 90),
+    };
+    for (final MapEntry(key: id, value: (pct, surah, ayah, rate))
+        in hifz.entries) {
+      progress.add(
+        StudentProgress(
+          id: 'progress_${id}_hifz30',
+          markazId: markazId,
+          studentId: id,
+          courseId: 'course_hifz30',
+          percent: pct,
+          currentSurah: surah,
+          currentAyah: ayah,
+          juzCompleted: 0,
+          attendanceRate: rate,
+          updatedAt: now,
+          course: courses['course_hifz30']!,
+        ),
+      );
+    }
+    for (final MapEntry(key: id, value: (pct, rate)) in tajweed.entries) {
+      progress.add(
+        StudentProgress(
+          id: 'progress_${id}_tajweed2',
+          markazId: markazId,
+          studentId: id,
+          courseId: 'course_tajweed2',
+          percent: pct,
+          currentSurah: null,
+          currentAyah: null,
+          juzCompleted: 0,
+          attendanceRate: rate,
+          updatedAt: now,
+          course: courses['course_tajweed2']!,
+        ),
+      );
+    }
+  }
+
+  void _seedAssessments() {
+    // student, course, type, title, surah, from, to, grade, scores, shared,
+    // days ago
+    const rows = [
+      (
+        'user_yusuf',
+        'course_hifz30',
+        AssessmentType.memorisation,
+        'An-Naba revision',
+        78,
+        1,
+        40,
+        Grade.excellent,
+        {'accuracy': 5, 'fluency': 4},
+        true,
+        2,
+      ),
+      (
+        'user_yusuf',
+        'course_tajweed2',
+        AssessmentType.recitation,
+        'Izhar halqi',
+        78,
+        1,
+        16,
+        Grade.good,
+        {'tajweed': 4, 'makharij': 4, 'fluency': 4},
+        true,
+        6,
+      ),
+      (
+        'user_maryam',
+        'course_tajweed2',
+        AssessmentType.recitation,
+        'Idgham with ghunnah',
+        79,
+        1,
+        14,
+        Grade.excellent,
+        {'tajweed': 5, 'makharij': 5, 'fluency': 4},
+        false,
+        3,
+      ),
+      (
+        'user_bilal',
+        'course_hifz30',
+        AssessmentType.memorisation,
+        "An-Nazi'at 1–26",
+        79,
+        1,
+        26,
+        Grade.needsWork,
+        {'accuracy': 2, 'fluency': 3},
+        true,
+        1,
+      ),
+      (
+        'user_khadija',
+        'course_hifz30',
+        AssessmentType.memorisation,
+        'Abasa',
+        80,
+        1,
+        42,
+        Grade.excellent,
+        {'accuracy': 5, 'fluency': 5},
+        true,
+        4,
+      ),
+      (
+        'user_hafsa',
+        'course_tajweed2',
+        AssessmentType.oral,
+        'Rules of noon saakin',
+        null,
+        null,
+        null,
+        Grade.good,
+        <String, int>{},
+        false,
+        5,
+      ),
+    ];
+    for (final (
+          student,
+          course,
+          type,
+          title,
+          surah,
+          from,
+          to,
+          grade,
+          scores,
+          shared,
+          daysAgo,
+        )
+        in rows) {
+      final id = newId('assessment');
+      final at = now.subtract(Duration(days: daysAgo));
+      assessments[id] = Assessment(
+        id: id,
+        markazId: markazId,
+        studentId: student,
+        tutorId: tutorId,
+        courseId: course,
+        sessionId: null,
+        type: type,
+        title: title,
+        surah: surah,
+        ayahFrom: from,
+        ayahTo: to,
+        grade: grade,
+        notes: null,
+        sharedWithParent: shared,
+        createdAt: at,
+        updatedAt: at,
+        student: userSummary(student),
+        tutor: userSummary(tutorId),
+        scores: [
+          for (final MapEntry(key: criterion, value: score) in scores.entries)
+            AssessmentScore(
+              id: newId('score'),
+              assessmentId: id,
+              criterion: criterion,
+              score: score,
+            ),
+        ],
+      );
+    }
+  }
+
+  static String _two(int n) => n.toString().padLeft(2, '0');
+}
+
+/// One shared mock database for the app session. Override in tests with a
+/// fixed seed time: `mockDbProvider.overrideWithValue(MockDb.seed(now: …))`.
+final mockDbProvider = Provider<MockDb>((ref) => MockDb.seed());
