@@ -1,0 +1,34 @@
+name: Update goldens
+
+# Run by hand (Actions → Update goldens → Run workflow) after an intended
+# visual change. Renders the Linux golden images CI compares against and
+# uploads them as the `linux-goldens` artifact: unzip it into test/ and
+# commit. It never pushes by itself.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  goldens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      - run: flutter test --update-goldens
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: linux-goldens
+          # Paths are kept relative to test/, so unzip into test/.
+          path: test/**/goldens/linux/

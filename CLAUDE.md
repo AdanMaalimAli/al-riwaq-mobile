@@ -23,7 +23,7 @@ flutter build appbundle --flavor prod --dart-define-from-file=config/prod.json
 flutter pub get
 flutter analyze                  # must be clean before finishing a task
 flutter test
-flutter test --update-goldens test/features/home   # after an intended visual change; look at the PNGs
+flutter test --update-goldens test/features/home   # Windows goldens, after an intended visual change; look at the PNGs
 dart format lib test             # CI fails on unformatted code
 node tool/generate_models.mjs && dart run build_runner build   # after editing docs/api/openapi.yaml
 ```
@@ -138,7 +138,7 @@ Reference screens (design canvas): https://claude.ai/artifact/3E3k6WjPRqNQvYDzeg
 - Navigation: tabs `context.go(AppRoutes.x)`, detail screens `context.push(AppRoutes.classDetail(id))` (no tab bar). Routes in `lib/core/router/app_router.dart`; the router is `routerProvider`.
 - Home "To assess" = students in today's (not cancelled) classes with no assessment in the last 7 days. Confirm with Adan.
 - Notifications are ahead of the spec: `NotificationsRepository.getUnreadCount()` (mock) drives the bell dot; add `GET /notifications` to the OpenAPI spec in step 11.
-- Tests: `test/helpers/app_overrides.dart` (`mockOverrides`, `pumpFullApp`, `mondayNow` = Mon 14 Dec 2026 16:05 Nairobi). Goldens use the test font (boxes) and allow 0.5% pixel difference (Windows vs Linux CI).
+- Tests: `test/helpers/app_overrides.dart` (`mockOverrides`, `pumpFullApp`, `mondayNow` = Mon 14 Dec 2026 16:05 Nairobi). Goldens use the test font (boxes) and are per platform (`goldens/windows/`, `goldens/linux/`, via `golden()` in `test/helpers/golden.dart`): rendering differs 1–2% between them. CI compares the Linux set; after a visual change update both: `--update-goldens` locally, and the Linux set with Actions → "Update goldens" → download the `linux-goldens` artifact into `test/` and commit. A failed CI run uploads diffs as `golden-failures`.
 
 ## Roles
 

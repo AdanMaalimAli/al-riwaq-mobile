@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/app_overrides.dart';
+import '../../../helpers/golden.dart';
 import '../../../helpers/pump_app.dart';
 
 void main() {
@@ -239,7 +240,7 @@ void main() {
 
       await expectLater(
         find.byType(MaterialApp),
-        matchesGoldenFile('goldens/home_data_en.png'),
+        matchesGoldenFile(golden('home_data_en')),
       );
     });
 
@@ -249,7 +250,7 @@ void main() {
 
       await expectLater(
         find.byType(MaterialApp),
-        matchesGoldenFile('goldens/home_data_ar.png'),
+        matchesGoldenFile(golden('home_data_ar')),
       );
     });
   });
