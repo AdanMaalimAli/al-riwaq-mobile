@@ -24,10 +24,10 @@ void main() {
       ok(await repo.listSessions(from: weekFrom, to: weekTo, limit: 50)).items;
 
   group('listSessions', () {
-    test('seeds a week of 12 sessions, every day has a class', () async {
+    test('seeds a week of 13 sessions, every day has a class', () async {
       final sessions = await week();
 
-      expect(sessions, hasLength(12));
+      expect(sessions, hasLength(13));
       final days = sessions
           .map((s) => markazTime(s.startsAt, MockDb.timezone).weekday)
           .toSet();
@@ -57,7 +57,7 @@ void main() {
           reason: s.id,
         );
       }
-      expect(sessions.where((s) => s.status == ClassStatus.done), hasLength(4));
+      expect(sessions.where((s) => s.status == ClassStatus.done), hasLength(5));
     });
 
     test('filters by class group and status', () async {

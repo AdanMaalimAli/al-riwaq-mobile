@@ -1,13 +1,12 @@
-import 'package:al_riwaq/main.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:al_riwaq/core/data/mock/mock_db.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'helpers/app_overrides.dart';
+
 void main() {
-  Future<void> pumpApp(WidgetTester tester) async {
-    await tester.pumpWidget(const ProviderScope(child: AlRiwaqApp()));
-    await tester.pumpAndSettle();
-  }
+  Future<void> pumpApp(WidgetTester tester) =>
+      tester.pumpFullApp(mockOverrides(MockDb.seed(now: mondayNow)));
 
   testWidgets('opens on Home with five tabs, tapping a tab switches screen', (
     tester,
@@ -15,7 +14,7 @@ void main() {
     await pumpApp(tester);
 
     expect(find.byType(NavigationDestination), findsNWidgets(5));
-    expect(find.text('Assalamu alaikum'), findsOneWidget);
+    expect(find.text('Ustadh Ahmed'), findsOneWidget);
 
     await tester.tap(find.text('Schedule'));
     await tester.pumpAndSettle();

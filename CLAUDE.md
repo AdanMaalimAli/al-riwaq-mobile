@@ -102,13 +102,17 @@ Palette (`lib/core/theme/app_colors.dart`):
 | deepGreen | #032F27 | dark headers, sign-in background |
 | gold | #D6AD58 | accent CTA (e.g. "Start class" on emerald) |
 | goldLight | #F3E5C3 | tab indicator, soft highlights |
+| goldDark | #86641B | gold text/numbers on light surfaces (5.4:1) |
+| goldTint | #FBF6E9 | highlighted row (next session) |
 | background | #F7F5EF | scaffold |
 | surface | #FFFFFF | cards |
 | border | #E8E5DC | card and input borders |
+| neutralBg | #F0EEE8 | neutral chips, skeletons |
 | text | #1B2924 | body |
 | textSecondary | #5F6B64 | secondary text (use this, not #77827B, which fails contrast) |
 | success / successBg | #16A06A / #E3F3EA | present, active |
 | danger / dangerBg | #D8483A / #FBE5E2 | absent, failed |
+| dangerText | #B23A2E | small danger text on dangerBg (danger is only 3.5:1 there) |
 
 Rules: cards = white, 1px border, radius 14; buttons radius 12, height 48; touch targets ≥ 44px; 16px screen padding; Inter; no gradients, shadows or emoji; icons are outline style. The app must render RTL correctly (Arabic names, surah names).
 

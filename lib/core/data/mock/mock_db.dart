@@ -6,7 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 ///
 /// Seeded with Al-Noor Islamic Academy: tutor Ahmed Hassan, 2 courses,
 /// 3 class groups, 10 students, 5 parents, and one week (Mon–Sun, Markaz
-/// time) of sessions around [now]. Sessions that have ended are DONE with
+/// time) of 13 sessions around [now]; Monday has a morning Hifz, Tajweed at
+/// 16:30 and Hifz at 18:00. Sessions that have ended are DONE with
 /// attendance; later ones are SCHEDULED. Repositories mutate it, so a
 /// started session or saved attendance shows up everywhere.
 class MockDb {
@@ -37,6 +38,9 @@ class MockDb {
   final progress = <StudentProgress>[];
   final guardians = <Guardian>[];
   final assessments = <String, Assessment>{};
+
+  /// Unread notifications for the tutor (the bell dot on Home).
+  int unreadNotifications = 2;
 
   /// Idempotency-Key → id of the assessment it created.
   final idempotencyKeys = <String, String>{};
@@ -220,7 +224,7 @@ class MockDb {
         'Hifz Juz 30 · Group A',
         'course_hifz30',
         ['user_yusuf', 'user_bilal', 'user_khadija', 'user_abdirahman'],
-        [0, 2, 4, 6],
+        [0, 1, 2, 4, 6],
         '06:30',
         60,
         ClassMode.inPerson,

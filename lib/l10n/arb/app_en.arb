@@ -24,13 +24,9 @@
   "@tabMore": {
     "description": "Bottom tab label."
   },
-  "homeGreeting": "Assalamu alaikum",
+  "homeGreeting": "Assalamu alaikum,",
   "@homeGreeting": {
     "description": "Islamic greeting at the top of Home."
-  },
-  "homeEmpty": "Today's classes will appear here",
-  "@homeEmpty": {
-    "description": "Placeholder on Home before data exists."
   },
   "scheduleTitle": "Schedule",
   "@scheduleTitle": {
@@ -95,5 +91,178 @@
   "errorRetry": "Try again",
   "@errorRetry": {
     "description": "Button under an error message."
+  },
+  "homeTutorName": "Ustadh {name}",
+  "@homeTutorName": {
+    "description": "Tutor's title and first name under the greeting.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNotifications": "Notifications",
+  "@homeNotifications": {
+    "description": "Bell icon label for screen readers."
+  },
+  "homeNotificationsUnread": "Notifications, unread",
+  "@homeNotificationsUnread": {
+    "description": "Bell icon label when there are unread notifications."
+  },
+  "homeNextClassInMinutes": "NEXT CLASS · IN {minutes} MIN",
+  "@homeNextClassInMinutes": {
+    "description": "Label on the next-class card, under an hour away.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "homeNextClassInHours": "NEXT CLASS · IN {hours} H {minutes} MIN",
+  "@homeNextClassInHours": {
+    "description": "Label on the next-class card, an hour or more away.",
+    "placeholders": {
+      "hours": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "minutes": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "homeNextClassNow": "NEXT CLASS · NOW",
+  "@homeNextClassNow": {
+    "description": "Label on the next-class card when it starts now or should have started."
+  },
+  "homeLiveNow": "LIVE NOW",
+  "@homeLiveNow": {
+    "description": "Label on the next-class card when the class is live."
+  },
+  "classModeOnline": "Online",
+  "@classModeOnline": {
+    "description": "ClassMode ONLINE."
+  },
+  "classModeInPerson": "In person",
+  "@classModeInPerson": {
+    "description": "ClassMode IN_PERSON."
+  },
+  "studentCount": "{count, plural, =0{No students} =1{1 student} other{{count} students}}",
+  "@studentCount": {
+    "description": "Number of students in a class.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "durationMinutes": "{minutes} min",
+  "@durationMinutes": {
+    "description": "Class length.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "homeStartClass": "Start class",
+  "@homeStartClass": {
+    "description": "Button on the next-class card (class not started)."
+  },
+  "homeOpenClass": "Open class",
+  "@homeOpenClass": {
+    "description": "Button on the next-class card (class is live)."
+  },
+  "homeAttendance": "Attendance",
+  "@homeAttendance": {
+    "description": "Button on the next-class card."
+  },
+  "homeStatClassesToday": "Classes today",
+  "@homeStatClassesToday": {
+    "description": "Stat tile label."
+  },
+  "homeStatStudents": "Students",
+  "@homeStatStudents": {
+    "description": "Stat tile label."
+  },
+  "homeStatToAssess": "To assess",
+  "@homeStatToAssess": {
+    "description": "Stat tile: students in today's classes not assessed in the last 7 days."
+  },
+  "homeTodaySchedule": "Today's schedule",
+  "@homeTodaySchedule": {
+    "description": "Section title."
+  },
+  "homeSeeAll": "See all",
+  "@homeSeeAll": {
+    "description": "Opens the Schedule tab."
+  },
+  "homeNoClassesToday": "No classes today",
+  "@homeNoClassesToday": {
+    "description": "Empty state when today has no sessions."
+  },
+  "homeQuickActions": "Quick actions",
+  "@homeQuickActions": {
+    "description": "Section title."
+  },
+  "homeLoading": "Loading",
+  "@homeLoading": {
+    "description": "Screen reader label for the loading skeleton."
+  },
+  "sessionDone": "Done",
+  "@sessionDone": {
+    "description": "Status chip: session ended."
+  },
+  "sessionNext": "Next",
+  "@sessionNext": {
+    "description": "Status chip: the next session today."
+  },
+  "sessionLater": "Later",
+  "@sessionLater": {
+    "description": "Status chip: later today."
+  },
+  "sessionLive": "Live",
+  "@sessionLive": {
+    "description": "Status chip: class in progress."
+  },
+  "sessionCancelled": "Cancelled",
+  "@sessionCancelled": {
+    "description": "Status chip: cancelled."
+  },
+  "sessionNotStarted": "Not started",
+  "@sessionNotStarted": {
+    "description": "Status chip: time has passed but the class was never started."
+  },
+  "quickAttendance": "Attendance",
+  "@quickAttendance": {
+    "description": "Quick action."
+  },
+  "quickAssess": "Assess",
+  "@quickAssess": {
+    "description": "Quick action."
+  },
+  "quickParents": "Parents",
+  "@quickParents": {
+    "description": "Quick action: chats with parents."
+  },
+  "quickWhiteboard": "Whiteboard",
+  "@quickWhiteboard": {
+    "description": "Quick action."
+  },
+  "classDetailTitle": "Class",
+  "@classDetailTitle": {
+    "description": "Class detail screen title."
+  },
+  "attendanceTitle": "Attendance",
+  "@attendanceTitle": {
+    "description": "Attendance screen title."
+  },
+  "screenComingSoon": "This screen is coming soon",
+  "@screenComingSoon": {
+    "description": "Body of screens not built yet."
   }
 }

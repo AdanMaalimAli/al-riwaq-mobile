@@ -1,14 +1,32 @@
 import 'package:al_riwaq/core/widgets/main_shell.dart';
+import 'package:al_riwaq/features/attendance/ui/attendance_screen.dart';
 import 'package:al_riwaq/features/chats/chats_screen.dart';
-import 'package:al_riwaq/features/home/home_screen.dart';
+import 'package:al_riwaq/features/home/ui/home_screen.dart';
 import 'package:al_riwaq/features/more/more_screen.dart';
 import 'package:al_riwaq/features/schedule/schedule_screen.dart';
+import 'package:al_riwaq/features/sessions/ui/class_detail_screen.dart';
 import 'package:al_riwaq/features/students/students_screen.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-/// Tutor app: five tabs, each keeps its own navigation stack.
-final appRouter = GoRouter(
-  initialLocation: '/home',
+/// Route paths. Tabs use `context.go`; detail screens use `context.push`
+/// so they sit on top of the tabs with a back arrow and no tab bar.
+abstract final class AppRoutes {
+  static const home = '/home';
+  static const schedule = '/schedule';
+  static const students = '/students';
+  static const chats = '/chats';
+  static const more = '/more';
+
+  static String classDetail(String sessionId) => '/sessions/$sessionId';
+  static String attendance(String sessionId) =>
+      '/sessions/$sessionId/attendance';
+}
+
+/// Tutor app: five tabs, each keeps its own navigation stack, plus detail
+/// screens pushed over them.
+GoRouter createRouter() => GoRouter(
+  initialLocation: AppRoutes.home,
   routes: [
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) =>
@@ -17,7 +35,7 @@ final appRouter = GoRouter(
         StatefulShellBranch(
           routes: [
             GoRoute(
-              path: '/home',
+              path: AppRoutes.home,
               builder: (context, state) => const HomeScreen(),
             ),
           ],
@@ -25,7 +43,7 @@ final appRouter = GoRouter(
         StatefulShellBranch(
           routes: [
             GoRoute(
-              path: '/schedule',
+              path: AppRoutes.schedule,
               builder: (context, state) => const ScheduleScreen(),
             ),
           ],
@@ -33,7 +51,7 @@ final appRouter = GoRouter(
         StatefulShellBranch(
           routes: [
             GoRoute(
-              path: '/students',
+              path: AppRoutes.students,
               builder: (context, state) => const StudentsScreen(),
             ),
           ],
@@ -41,7 +59,7 @@ final appRouter = GoRouter(
         StatefulShellBranch(
           routes: [
             GoRoute(
-              path: '/chats',
+              path: AppRoutes.chats,
               builder: (context, state) => const ChatsScreen(),
             ),
           ],
@@ -49,12 +67,31 @@ final appRouter = GoRouter(
         StatefulShellBranch(
           routes: [
             GoRoute(
-              path: '/more',
+              path: AppRoutes.more,
               builder: (context, state) => const MoreScreen(),
             ),
           ],
         ),
       ],
     ),
+    GoRoute(
+      path: '/sessions/:sessionId',
+      builder: (context, state) =>
+          ClassDetailScreen(sessionId: state.pathParameters['sessionId']!),
+      routes: [
+        GoRoute(
+          path: 'attendance',
+          builder: (context, state) =>
+              AttendanceScreen(sessionId: state.pathParameters['sessionId']!),
+        ),
+      ],
+    ),
   ],
 );
+
+/// One router per ProviderScope, so tests each get a fresh one.
+final routerProvider = Provider<GoRouter>((ref) {
+  final router = createRouter();
+  ref.onDispose(router.dispose);
+  return router;
+});

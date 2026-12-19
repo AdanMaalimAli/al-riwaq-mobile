@@ -28,10 +28,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabMore => 'More';
 
   @override
-  String get homeGreeting => 'Assalamu alaikum';
-
-  @override
-  String get homeEmpty => 'Today\'s classes will appear here';
+  String get homeGreeting => 'Assalamu alaikum,';
 
   @override
   String get scheduleTitle => 'Schedule';
@@ -81,4 +78,145 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorRetry => 'Try again';
+
+  @override
+  String homeTutorName(String name) {
+    return 'Ustadh $name';
+  }
+
+  @override
+  String get homeNotifications => 'Notifications';
+
+  @override
+  String get homeNotificationsUnread => 'Notifications, unread';
+
+  @override
+  String homeNextClassInMinutes(int minutes) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return 'NEXT CLASS · IN $minutesString MIN';
+  }
+
+  @override
+  String homeNextClassInHours(int hours, int minutes) {
+    final intl.NumberFormat hoursNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String hoursString = hoursNumberFormat.format(hours);
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return 'NEXT CLASS · IN $hoursString H $minutesString MIN';
+  }
+
+  @override
+  String get homeNextClassNow => 'NEXT CLASS · NOW';
+
+  @override
+  String get homeLiveNow => 'LIVE NOW';
+
+  @override
+  String get classModeOnline => 'Online';
+
+  @override
+  String get classModeInPerson => 'In person';
+
+  @override
+  String studentCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString students',
+      one: '1 student',
+      zero: 'No students',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String durationMinutes(int minutes) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return '$minutesString min';
+  }
+
+  @override
+  String get homeStartClass => 'Start class';
+
+  @override
+  String get homeOpenClass => 'Open class';
+
+  @override
+  String get homeAttendance => 'Attendance';
+
+  @override
+  String get homeStatClassesToday => 'Classes today';
+
+  @override
+  String get homeStatStudents => 'Students';
+
+  @override
+  String get homeStatToAssess => 'To assess';
+
+  @override
+  String get homeTodaySchedule => 'Today\'s schedule';
+
+  @override
+  String get homeSeeAll => 'See all';
+
+  @override
+  String get homeNoClassesToday => 'No classes today';
+
+  @override
+  String get homeQuickActions => 'Quick actions';
+
+  @override
+  String get homeLoading => 'Loading';
+
+  @override
+  String get sessionDone => 'Done';
+
+  @override
+  String get sessionNext => 'Next';
+
+  @override
+  String get sessionLater => 'Later';
+
+  @override
+  String get sessionLive => 'Live';
+
+  @override
+  String get sessionCancelled => 'Cancelled';
+
+  @override
+  String get sessionNotStarted => 'Not started';
+
+  @override
+  String get quickAttendance => 'Attendance';
+
+  @override
+  String get quickAssess => 'Assess';
+
+  @override
+  String get quickParents => 'Parents';
+
+  @override
+  String get quickWhiteboard => 'Whiteboard';
+
+  @override
+  String get classDetailTitle => 'Class';
+
+  @override
+  String get attendanceTitle => 'Attendance';
+
+  @override
+  String get screenComingSoon => 'This screen is coming soon';
 }

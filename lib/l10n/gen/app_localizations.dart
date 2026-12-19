@@ -134,14 +134,8 @@ abstract class AppLocalizations {
   /// Islamic greeting at the top of Home.
   ///
   /// In en, this message translates to:
-  /// **'Assalamu alaikum'**
+  /// **'Assalamu alaikum,'**
   String get homeGreeting;
-
-  /// Placeholder on Home before data exists.
-  ///
-  /// In en, this message translates to:
-  /// **'Today\'s classes will appear here'**
-  String get homeEmpty;
 
   /// Schedule screen title.
   ///
@@ -238,6 +232,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get errorRetry;
+
+  /// Tutor's title and first name under the greeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Ustadh {name}'**
+  String homeTutorName(String name);
+
+  /// Bell icon label for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get homeNotifications;
+
+  /// Bell icon label when there are unread notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications, unread'**
+  String get homeNotificationsUnread;
+
+  /// Label on the next-class card, under an hour away.
+  ///
+  /// In en, this message translates to:
+  /// **'NEXT CLASS · IN {minutes} MIN'**
+  String homeNextClassInMinutes(int minutes);
+
+  /// Label on the next-class card, an hour or more away.
+  ///
+  /// In en, this message translates to:
+  /// **'NEXT CLASS · IN {hours} H {minutes} MIN'**
+  String homeNextClassInHours(int hours, int minutes);
+
+  /// Label on the next-class card when it starts now or should have started.
+  ///
+  /// In en, this message translates to:
+  /// **'NEXT CLASS · NOW'**
+  String get homeNextClassNow;
+
+  /// Label on the next-class card when the class is live.
+  ///
+  /// In en, this message translates to:
+  /// **'LIVE NOW'**
+  String get homeLiveNow;
+
+  /// ClassMode ONLINE.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get classModeOnline;
+
+  /// ClassMode IN_PERSON.
+  ///
+  /// In en, this message translates to:
+  /// **'In person'**
+  String get classModeInPerson;
+
+  /// Number of students in a class.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No students} =1{1 student} other{{count} students}}'**
+  String studentCount(int count);
+
+  /// Class length.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String durationMinutes(int minutes);
+
+  /// Button on the next-class card (class not started).
+  ///
+  /// In en, this message translates to:
+  /// **'Start class'**
+  String get homeStartClass;
+
+  /// Button on the next-class card (class is live).
+  ///
+  /// In en, this message translates to:
+  /// **'Open class'**
+  String get homeOpenClass;
+
+  /// Button on the next-class card.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance'**
+  String get homeAttendance;
+
+  /// Stat tile label.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes today'**
+  String get homeStatClassesToday;
+
+  /// Stat tile label.
+  ///
+  /// In en, this message translates to:
+  /// **'Students'**
+  String get homeStatStudents;
+
+  /// Stat tile: students in today's classes not assessed in the last 7 days.
+  ///
+  /// In en, this message translates to:
+  /// **'To assess'**
+  String get homeStatToAssess;
+
+  /// Section title.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s schedule'**
+  String get homeTodaySchedule;
+
+  /// Opens the Schedule tab.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get homeSeeAll;
+
+  /// Empty state when today has no sessions.
+  ///
+  /// In en, this message translates to:
+  /// **'No classes today'**
+  String get homeNoClassesToday;
+
+  /// Section title.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick actions'**
+  String get homeQuickActions;
+
+  /// Screen reader label for the loading skeleton.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get homeLoading;
+
+  /// Status chip: session ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get sessionDone;
+
+  /// Status chip: the next session today.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get sessionNext;
+
+  /// Status chip: later today.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get sessionLater;
+
+  /// Status chip: class in progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get sessionLive;
+
+  /// Status chip: cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get sessionCancelled;
+
+  /// Status chip: time has passed but the class was never started.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get sessionNotStarted;
+
+  /// Quick action.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance'**
+  String get quickAttendance;
+
+  /// Quick action.
+  ///
+  /// In en, this message translates to:
+  /// **'Assess'**
+  String get quickAssess;
+
+  /// Quick action: chats with parents.
+  ///
+  /// In en, this message translates to:
+  /// **'Parents'**
+  String get quickParents;
+
+  /// Quick action.
+  ///
+  /// In en, this message translates to:
+  /// **'Whiteboard'**
+  String get quickWhiteboard;
+
+  /// Class detail screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get classDetailTitle;
+
+  /// Attendance screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance'**
+  String get attendanceTitle;
+
+  /// Body of screens not built yet.
+  ///
+  /// In en, this message translates to:
+  /// **'This screen is coming soon'**
+  String get screenComingSoon;
 }
 
 class _AppLocalizationsDelegate

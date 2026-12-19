@@ -3,7 +3,7 @@ import 'package:al_riwaq/core/data/result.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Wednesday 16 Dec 2026, 13:00 in Nairobi. The seeded week is
-/// Mon 14 – Sun 20 Dec; Monday's and Tuesday's sessions are DONE.
+/// Mon 14 – Sun 20 Dec; Monday's 3 and Tuesday's 2 sessions are DONE.
 final seedNow = DateTime.utc(2026, 12, 16, 10);
 
 MockDb seededDb() => MockDb.seed(now: seedNow);

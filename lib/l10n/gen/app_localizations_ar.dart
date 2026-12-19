@@ -28,10 +28,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tabMore => 'المزيد';
 
   @override
-  String get homeGreeting => 'السلام عليكم';
-
-  @override
-  String get homeEmpty => 'ستظهر حصص اليوم هنا';
+  String get homeGreeting => 'السلام عليكم،';
 
   @override
   String get scheduleTitle => 'الجدول';
@@ -81,4 +78,148 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errorRetry => 'حاول مرة أخرى';
+
+  @override
+  String homeTutorName(String name) {
+    return 'الأستاذ $name';
+  }
+
+  @override
+  String get homeNotifications => 'الإشعارات';
+
+  @override
+  String get homeNotificationsUnread => 'الإشعارات، توجد رسائل غير مقروءة';
+
+  @override
+  String homeNextClassInMinutes(int minutes) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return 'الحصة التالية · بعد $minutesString د';
+  }
+
+  @override
+  String homeNextClassInHours(int hours, int minutes) {
+    final intl.NumberFormat hoursNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String hoursString = hoursNumberFormat.format(hours);
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return 'الحصة التالية · بعد $hoursString س $minutesString د';
+  }
+
+  @override
+  String get homeNextClassNow => 'الحصة التالية · الآن';
+
+  @override
+  String get homeLiveNow => 'مباشر الآن';
+
+  @override
+  String get classModeOnline => 'عبر الإنترنت';
+
+  @override
+  String get classModeInPerson => 'حضوري';
+
+  @override
+  String studentCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString طالب',
+      many: '$countString طالبًا',
+      few: '$countString طلاب',
+      two: 'طالبان',
+      one: 'طالب واحد',
+      zero: 'لا طلاب',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String durationMinutes(int minutes) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return '$minutesString د';
+  }
+
+  @override
+  String get homeStartClass => 'ابدأ الحصة';
+
+  @override
+  String get homeOpenClass => 'افتح الحصة';
+
+  @override
+  String get homeAttendance => 'الحضور';
+
+  @override
+  String get homeStatClassesToday => 'حصص اليوم';
+
+  @override
+  String get homeStatStudents => 'الطلاب';
+
+  @override
+  String get homeStatToAssess => 'للتقييم';
+
+  @override
+  String get homeTodaySchedule => 'جدول اليوم';
+
+  @override
+  String get homeSeeAll => 'عرض الكل';
+
+  @override
+  String get homeNoClassesToday => 'لا توجد حصص اليوم';
+
+  @override
+  String get homeQuickActions => 'إجراءات سريعة';
+
+  @override
+  String get homeLoading => 'جارٍ التحميل';
+
+  @override
+  String get sessionDone => 'انتهت';
+
+  @override
+  String get sessionNext => 'التالية';
+
+  @override
+  String get sessionLater => 'لاحقًا';
+
+  @override
+  String get sessionLive => 'مباشر';
+
+  @override
+  String get sessionCancelled => 'أُلغيت';
+
+  @override
+  String get sessionNotStarted => 'لم تبدأ';
+
+  @override
+  String get quickAttendance => 'الحضور';
+
+  @override
+  String get quickAssess => 'تقييم';
+
+  @override
+  String get quickParents => 'أولياء الأمور';
+
+  @override
+  String get quickWhiteboard => 'السبورة';
+
+  @override
+  String get classDetailTitle => 'الحصة';
+
+  @override
+  String get attendanceTitle => 'الحضور';
+
+  @override
+  String get screenComingSoon => 'هذه الشاشة قيد الإنشاء';
 }
