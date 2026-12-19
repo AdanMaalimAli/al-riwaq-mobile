@@ -80,15 +80,27 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errorRetry => 'حاول مرة أخرى';
 
   @override
-  String homeTutorName(String name) {
+  String userTitleUstadh(String name) {
     return 'الأستاذ $name';
   }
 
   @override
-  String get homeNotifications => 'الإشعارات';
+  String userTitleUstadha(String name) {
+    return 'الأستاذة $name';
+  }
 
   @override
-  String get homeNotificationsUnread => 'الإشعارات، توجد رسائل غير مقروءة';
+  String userTitleSheikh(String name) {
+    return 'الشيخ $name';
+  }
+
+  @override
+  String userTitleShaykha(String name) {
+    return 'الشيخة $name';
+  }
+
+  @override
+  String get homeNotifications => 'الإشعارات';
 
   @override
   String homeNextClassInMinutes(int minutes) {
@@ -206,13 +218,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get quickAttendance => 'الحضور';
 
   @override
-  String get quickAssess => 'تقييم';
-
-  @override
   String get quickParents => 'أولياء الأمور';
-
-  @override
-  String get quickWhiteboard => 'السبورة';
 
   @override
   String get classDetailTitle => 'الحصة';

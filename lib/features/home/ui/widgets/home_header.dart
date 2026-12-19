@@ -1,6 +1,8 @@
+import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/widgets/initials_avatar.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
+import 'package:al_riwaq/l10n/user_title.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Avatar, greeting with the tutor's name, and the notification bell.
@@ -8,13 +10,13 @@ class HomeHeader extends StatelessWidget {
   const new({
     required this.firstName,
     required this.lastName,
-    required this.hasUnread,
+    required this.title,
     super.key,
   });
 
   final String? firstName;
   final String? lastName;
-  final bool hasUnread;
+  final UserTitle? title;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +37,7 @@ class HomeHeader extends StatelessWidget {
                 ),
               ),
               Text(
-                l10n.homeTutorName(firstName ?? ''),
+                l10n.titledName(title, firstName ?? ''),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
@@ -47,11 +49,10 @@ class HomeHeader extends StatelessWidget {
             ],
           ),
         ),
-        // Not tappable until the notifications screen exists (step 11).
+        // Not tappable, and no unread dot, until notifications are built
+        // (step 11).
         Semantics(
-          label: hasUnread
-              ? l10n.homeNotificationsUnread
-              : l10n.homeNotifications,
+          label: l10n.homeNotifications,
           child: Container(
             key: const Key('home-bell'),
             width: 44,
@@ -61,31 +62,10 @@ class HomeHeader extends StatelessWidget {
               shape: BoxShape.circle,
               border: Border.all(color: AppColors.border),
             ),
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                const Icon(
-                  Icons.notifications_none,
-                  color: AppColors.text,
-                  size: 22,
-                ),
-                if (hasUnread)
-                  const PositionedDirectional(
-                    top: 10,
-                    end: 11,
-                    child: SizedBox(
-                      key: Key('home-unread-dot'),
-                      width: 8,
-                      height: 8,
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: AppColors.danger,
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-                    ),
-                  ),
-              ],
+            child: const Icon(
+              Icons.notifications_none,
+              color: AppColors.text,
+              size: 22,
             ),
           ),
         ),

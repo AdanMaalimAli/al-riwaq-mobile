@@ -4,7 +4,6 @@ import 'package:al_riwaq/core/time/clock.dart';
 import 'package:al_riwaq/core/time/markaz_time.dart';
 import 'package:al_riwaq/features/assessments/data/assessments_repository.dart';
 import 'package:al_riwaq/features/me/data/me_repository.dart';
-import 'package:al_riwaq/features/notifications/data/notifications_repository.dart';
 import 'package:al_riwaq/features/sessions/data/sessions_repository.dart';
 import 'package:al_riwaq/features/students/data/students_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -42,6 +41,7 @@ class HomeState {
   const new({
     required this.tutorFirstName,
     required this.tutorLastName,
+    required this.tutorTitle,
     required this.timezone,
     required this.today,
     required this.next,
@@ -49,11 +49,13 @@ class HomeState {
     required this.classesToday,
     required this.studentCount,
     required this.toAssessCount,
-    required this.unreadNotifications,
   });
 
   final String? tutorFirstName;
   final String? tutorLastName;
+
+  /// Shown before the first name; null shows the name alone.
+  final UserTitle? tutorTitle;
 
   /// Markaz timezone; every time on Home is shown in it.
   final String timezone;
@@ -77,8 +79,6 @@ class HomeState {
   /// Students in today's classes with no assessment in the last 7 days.
   final int toAssessCount;
 
-  final int unreadNotifications;
-
   bool get isEmpty => today.isEmpty;
 }
 
@@ -98,7 +98,6 @@ class HomeNotifier extends AsyncNotifier<HomeState> {
     final sessionsRepo = ref.watch(sessionsRepositoryProvider);
     final studentsRepo = ref.watch(studentsRepositoryProvider);
     final assessmentsRepo = ref.watch(assessmentsRepositoryProvider);
-    final notificationsRepo = ref.watch(notificationsRepositoryProvider);
 
     final me = (await meRepo.getMe()).getOrThrow();
     final timezone = me.activeMarkaz?.timezone ?? _defaultTimezone;
@@ -111,18 +110,16 @@ class HomeNotifier extends AsyncNotifier<HomeState> {
       local.day + 1,
     );
 
-    // Start all four requests before awaiting any. Results never throw, so
+    // Start all three requests before awaiting any. Results never throw, so
     // there are no unawaited errors; getOrThrow() turns a failure into the
     // provider's AsyncError.
     final sessionsF = _todaySessions(sessionsRepo, dayStart, dayEnd);
     final studentsF = _allStudents(studentsRepo);
     final assessedF = _recentlyAssessedStudentIds(assessmentsRepo, now);
-    final unreadF = notificationsRepo.getUnreadCount();
 
     final sessions = (await sessionsF).getOrThrow();
     final students = (await studentsF).getOrThrow();
     final assessed = (await assessedF).getOrThrow();
-    final unread = (await unreadF).getOrThrow();
 
     final today = _classify(sessions, now);
     final next = today
@@ -148,6 +145,7 @@ class HomeNotifier extends AsyncNotifier<HomeState> {
     return HomeState(
       tutorFirstName: me.user.firstName,
       tutorLastName: me.user.lastName,
+      tutorTitle: me.user.title,
       timezone: timezone,
       today: today,
       next: next,
@@ -159,7 +157,6 @@ class HomeNotifier extends AsyncNotifier<HomeState> {
           .length,
       studentCount: students.length,
       toAssessCount: toAssess,
-      unreadNotifications: unread,
     );
   }
 

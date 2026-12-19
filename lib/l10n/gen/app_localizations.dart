@@ -233,23 +233,35 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get errorRetry;
 
-  /// Tutor's title and first name under the greeting.
+  /// A man's name with the title Ustadh (teacher). {name} is the first name.
   ///
   /// In en, this message translates to:
   /// **'Ustadh {name}'**
-  String homeTutorName(String name);
+  String userTitleUstadh(String name);
+
+  /// A woman's name with the title Ustadha (teacher).
+  ///
+  /// In en, this message translates to:
+  /// **'Ustadha {name}'**
+  String userTitleUstadha(String name);
+
+  /// A man's name with the title Sheikh.
+  ///
+  /// In en, this message translates to:
+  /// **'Sheikh {name}'**
+  String userTitleSheikh(String name);
+
+  /// A woman's name with the title Shaykha.
+  ///
+  /// In en, this message translates to:
+  /// **'Shaykha {name}'**
+  String userTitleShaykha(String name);
 
   /// Bell icon label for screen readers.
   ///
   /// In en, this message translates to:
   /// **'Notifications'**
   String get homeNotifications;
-
-  /// Bell icon label when there are unread notifications.
-  ///
-  /// In en, this message translates to:
-  /// **'Notifications, unread'**
-  String get homeNotificationsUnread;
 
   /// Label on the next-class card, under an hour away.
   ///
@@ -407,23 +419,11 @@ abstract class AppLocalizations {
   /// **'Attendance'**
   String get quickAttendance;
 
-  /// Quick action.
-  ///
-  /// In en, this message translates to:
-  /// **'Assess'**
-  String get quickAssess;
-
   /// Quick action: chats with parents.
   ///
   /// In en, this message translates to:
   /// **'Parents'**
   String get quickParents;
-
-  /// Quick action.
-  ///
-  /// In en, this message translates to:
-  /// **'Whiteboard'**
-  String get quickWhiteboard;
 
   /// Class detail screen title.
   ///

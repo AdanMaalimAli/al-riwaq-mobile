@@ -66,7 +66,7 @@ class _HomeContent extends StatelessWidget {
         HomeHeader(
           firstName: state.tutorFirstName,
           lastName: state.tutorLastName,
-          hasUnread: state.unreadNotifications > 0,
+          title: state.tutorTitle,
         ),
         const SizedBox(height: 16),
         if (next != null) ...[
@@ -103,10 +103,7 @@ class _HomeContent extends StatelessWidget {
           onAttendance: next == null
               ? null
               : () => openAttendance(next.session.id),
-          // Assess (step 8) and Whiteboard aren't built yet.
-          onAssess: null,
           onParents: () => context.go(AppRoutes.chats),
-          onWhiteboard: null,
         ),
       ],
     );

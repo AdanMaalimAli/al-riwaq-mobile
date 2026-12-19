@@ -852,6 +852,7 @@ User _$UserFromJson(Map<String, dynamic> json) => User(
   email: json['email'] as String,
   firstName: json['firstName'] as String?,
   lastName: json['lastName'] as String?,
+  title: $enumDecodeNullable(_$UserTitleEnumMap, json['title']),
   phone: json['phone'] as String?,
   imageUrl: json['imageUrl'] as String?,
   locale: json['locale'] as String,
@@ -865,12 +866,20 @@ Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
   'email': instance.email,
   'firstName': instance.firstName,
   'lastName': instance.lastName,
+  'title': _$UserTitleEnumMap[instance.title],
   'phone': instance.phone,
   'imageUrl': instance.imageUrl,
   'locale': instance.locale,
   'platformAdmin': instance.platformAdmin,
   'createdAt': instance.createdAt.toIso8601String(),
   'updatedAt': instance.updatedAt.toIso8601String(),
+};
+
+const _$UserTitleEnumMap = {
+  UserTitle.ustadh: 'USTADH',
+  UserTitle.ustadha: 'USTADHA',
+  UserTitle.sheikh: 'SHEIKH',
+  UserTitle.shaykha: 'SHAYKHA',
 };
 
 UserSummary _$UserSummaryFromJson(Map<String, dynamic> json) => UserSummary(

@@ -70,6 +70,7 @@ paths:
                   email: ahmed.hassan@example.com
                   firstName: Ahmed
                   lastName: Hassan
+                  title: USTADH
                   phone: '+254700000001'
                   imageUrl: null
                   locale: en
@@ -748,6 +749,10 @@ components:
       description: Pass as `cursor` to get the next page. `null` when this is the last page.
 
     # ── Enums (identical to schema.prisma) ────────────────────
+    UserTitle:
+      type: string
+      description: Honorific shown before the first name. Null means the name alone.
+      enum: [USTADH, USTADHA, SHEIKH, SHAYKHA]
     MarkazStatus:
       type: string
       enum: [PENDING, ACTIVE, SUSPENDED]
@@ -789,7 +794,7 @@ components:
       description: The signed-in user. `deletedAt` is never returned.
       type: object
       additionalProperties: false
-      required: [id, email, firstName, lastName, phone, imageUrl, locale, platformAdmin, createdAt, updatedAt]
+      required: [id, email, firstName, lastName, title, phone, imageUrl, locale, platformAdmin, createdAt, updatedAt]
       properties:
         id:
           type: string
@@ -801,6 +806,10 @@ components:
           type: [string, 'null']
         lastName:
           type: [string, 'null']
+        title:
+          oneOf:
+            - $ref: '#/components/schemas/UserTitle'
+            - type: 'null'
         phone:
           type: [string, 'null']
         imageUrl:

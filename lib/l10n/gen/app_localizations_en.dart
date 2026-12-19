@@ -80,15 +80,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorRetry => 'Try again';
 
   @override
-  String homeTutorName(String name) {
+  String userTitleUstadh(String name) {
     return 'Ustadh $name';
   }
 
   @override
-  String get homeNotifications => 'Notifications';
+  String userTitleUstadha(String name) {
+    return 'Ustadha $name';
+  }
 
   @override
-  String get homeNotificationsUnread => 'Notifications, unread';
+  String userTitleSheikh(String name) {
+    return 'Sheikh $name';
+  }
+
+  @override
+  String userTitleShaykha(String name) {
+    return 'Shaykha $name';
+  }
+
+  @override
+  String get homeNotifications => 'Notifications';
 
   @override
   String homeNextClassInMinutes(int minutes) {
@@ -203,13 +215,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quickAttendance => 'Attendance';
 
   @override
-  String get quickAssess => 'Assess';
-
-  @override
   String get quickParents => 'Parents';
-
-  @override
-  String get quickWhiteboard => 'Whiteboard';
 
   @override
   String get classDetailTitle => 'Class';

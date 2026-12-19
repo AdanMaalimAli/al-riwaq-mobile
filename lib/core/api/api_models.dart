@@ -95,6 +95,18 @@ enum MemberRole {
   parent,
 }
 
+/// Honorific shown before the first name. Null means the name alone.
+enum UserTitle {
+  @JsonValue('USTADH')
+  ustadh,
+  @JsonValue('USTADHA')
+  ustadha,
+  @JsonValue('SHEIKH')
+  sheikh,
+  @JsonValue('SHAYKHA')
+  shaykha,
+}
+
 @freezed
 @JsonSerializable()
 class ApiError({
@@ -672,6 +684,7 @@ class User({
   required final String email,
   required final String? firstName,
   required final String? lastName,
+  required final UserTitle? title,
   required final String? phone,
   required final String? imageUrl,
   required final String locale,

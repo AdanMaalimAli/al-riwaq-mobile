@@ -16,6 +16,15 @@ datasource db {
 
 // ═══ Enums ═══════════════════════════════════════════════
 
+// Honorific shown before a user's first name ("Ustadh Ahmed"). Optional:
+// without one the app shows the name alone.
+enum UserTitle {
+  USTADH
+  USTADHA
+  SHEIKH
+  SHAYKHA
+}
+
 enum MarkazStatus {
   PENDING
   ACTIVE
@@ -166,6 +175,7 @@ model User {
   email         String   @unique
   firstName     String?
   lastName      String?
+  title         UserTitle?
   phone         String?
   imageUrl      String?
   locale        String   @default("en")

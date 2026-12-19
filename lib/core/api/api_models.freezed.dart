@@ -9296,6 +9296,8 @@ mixin _$User {
                 other.firstName == _this.firstName) &&
             (identical(other.lastName, _this.lastName) ||
                 other.lastName == _this.lastName) &&
+            (identical(other.title, _this.title) ||
+                other.title == _this.title) &&
             (identical(other.phone, _this.phone) ||
                 other.phone == _this.phone) &&
             (identical(other.imageUrl, _this.imageUrl) ||
@@ -9320,6 +9322,7 @@ mixin _$User {
       _this.email,
       _this.firstName,
       _this.lastName,
+      _this.title,
       _this.phone,
       _this.imageUrl,
       _this.locale,
@@ -9332,7 +9335,7 @@ mixin _$User {
   @override
   String toString() {
     final _this = this as User;
-    return 'User(id: ${_this.id}, email: ${_this.email}, firstName: ${_this.firstName}, lastName: ${_this.lastName}, phone: ${_this.phone}, imageUrl: ${_this.imageUrl}, locale: ${_this.locale}, platformAdmin: ${_this.platformAdmin}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt})';
+    return 'User(id: ${_this.id}, email: ${_this.email}, firstName: ${_this.firstName}, lastName: ${_this.lastName}, title: ${_this.title}, phone: ${_this.phone}, imageUrl: ${_this.imageUrl}, locale: ${_this.locale}, platformAdmin: ${_this.platformAdmin}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt})';
   }
 }
 
@@ -9346,6 +9349,7 @@ abstract mixin class $UserCopyWith<$Res> {
     String email,
     String? firstName,
     String? lastName,
+    UserTitle? title,
     String? phone,
     String? imageUrl,
     String locale,
@@ -9371,6 +9375,7 @@ class _$UserCopyWithImpl<$Res> implements $UserCopyWith<$Res> {
     Object? email = null,
     Object? firstName = freezed,
     Object? lastName = freezed,
+    Object? title = freezed,
     Object? phone = freezed,
     Object? imageUrl = freezed,
     Object? locale = null,
@@ -9396,6 +9401,10 @@ class _$UserCopyWithImpl<$Res> implements $UserCopyWith<$Res> {
             ? _self.lastName
             : lastName // ignore: cast_nullable_to_non_nullable
                   as String?,
+        title: freezed == title
+            ? _self.title
+            : title // ignore: cast_nullable_to_non_nullable
+                  as UserTitle?,
         phone: freezed == phone
             ? _self.phone
             : phone // ignore: cast_nullable_to_non_nullable

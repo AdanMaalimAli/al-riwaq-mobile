@@ -46,7 +46,8 @@ void main() {
       expect(find.text('Assalamu alaikum,'), findsOneWidget);
       expect(find.text('Ustadh Ahmed'), findsOneWidget);
       expect(find.text('AH'), findsOneWidget);
-      expect(find.byKey(const Key('home-unread-dot')), findsOneWidget);
+      // The seed has 2 unread notifications; the dot waits for step 11.
+      expect(find.byKey(const Key('home-unread-dot')), findsNothing);
 
       // Next class card
       final card = find.byKey(const Key('home-next-class'));
@@ -91,8 +92,11 @@ void main() {
       expect(find.text('4:30'), findsOneWidget);
       expect(find.text('6:00'), findsOneWidget);
 
-      await tester.scrollUntilVisible(find.text('Whiteboard'), 200);
+      await tester.scrollUntilVisible(find.text('Parents'), 200);
       expect(find.text('Quick actions'), findsOneWidget);
+      // Not built yet, so not shown.
+      expect(find.text('Assess'), findsNothing);
+      expect(find.text('Whiteboard'), findsNothing);
     });
 
     testWidgets('a live class shows LIVE NOW and Open class', (tester) async {
@@ -105,12 +109,25 @@ void main() {
       expect(find.text('Open class'), findsOneWidget);
     });
 
-    testWidgets('no unread notifications: no dot', (tester) async {
-      db.unreadNotifications = 0;
+    testWidgets('a tutor without a title is greeted by name', (tester) async {
+      db.users[MockDb.tutorId] = db.users[MockDb.tutorId]!.copyWith(
+        title: null,
+      );
 
       await tester.pumpFullApp(mockOverrides(db));
 
-      expect(find.byKey(const Key('home-unread-dot')), findsNothing);
+      expect(find.text('Ahmed'), findsOneWidget);
+      expect(find.textContaining('Ustadh'), findsNothing);
+    });
+
+    testWidgets('the greeting uses the tutor title', (tester) async {
+      db.users[MockDb.tutorId] = db.users[MockDb.tutorId]!.copyWith(
+        title: UserTitle.sheikh,
+      );
+
+      await tester.pumpFullApp(mockOverrides(db));
+
+      expect(find.text('Sheikh Ahmed'), findsOneWidget);
     });
 
     testWidgets('pull to refresh reloads the data', (tester) async {

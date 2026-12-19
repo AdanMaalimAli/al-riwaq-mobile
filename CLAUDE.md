@@ -134,10 +134,12 @@ Reference screens (design canvas): https://claude.ai/artifact/3E3k6WjPRqNQvYDzeg
 - States: loading → skeleton (`SkeletonBox`), empty → `EmptyState`, error → `ErrorRetryView` with `ref.invalidate`, data → `RefreshIndicator` calling the notifier's `refresh()`.
 - Retry: the app's `ProviderScope(retry: appRetry)` auto-retries only `NetworkFailure` (3×); other failures show the error state at once.
 - "Now" comes from `clockProvider`; "today" is the Markaz day (`markazTime`), never the device's. Format times with `MarkazTimeFormat`.
-- Digits are Western (0–9) in every locale for now; Arabic date data defaults to Arabic-Indic, which mixed both on one line. Revisit with the Arabic reviewer.
+- Digits are Western (0–9) in every locale for now; Arabic date data defaults to Arabic-Indic, which mixed both on one line. Confirmed by Adan.
 - Navigation: tabs `context.go(AppRoutes.x)`, detail screens `context.push(AppRoutes.classDetail(id))` (no tab bar). Routes in `lib/core/router/app_router.dart`; the router is `routerProvider`.
-- Home "To assess" = students in today's (not cancelled) classes with no assessment in the last 7 days. Confirm with Adan.
-- Notifications are ahead of the spec: `NotificationsRepository.getUnreadCount()` (mock) drives the bell dot; add `GET /notifications` to the OpenAPI spec in step 11.
+- Home "To assess" = students in today's (not cancelled) classes with no assessment in the last 7 days (confirmed by Adan).
+- Notifications: the bell shows no unread dot and isn't tappable until step 11. `NotificationsRepository.getUnreadCount()` (mock, not used yet) is ahead of the spec; add `GET /notifications` to the OpenAPI spec then.
+- Quick actions show only actions whose screens exist (Attendance, Parents); add Assess in step 8 and Whiteboard later, removing the spacer that keeps the four-column grid.
+- Names with titles: `User.title` (USTADH, USTADHA, SHEIKH, SHAYKHA, or null) via `l10n.titledName(title, firstName)` (`lib/l10n/user_title.dart`); null shows the first name alone.
 - Tests: `test/helpers/app_overrides.dart` (`mockOverrides`, `pumpFullApp`, `mondayNow` = Mon 14 Dec 2026 16:05 Nairobi). Goldens use the test font (boxes) and are per platform (`goldens/windows/`, `goldens/linux/`, via `golden()` in `test/helpers/golden.dart`): rendering differs 1–2% between them. CI compares the Linux set; after a visual change update both: `--update-goldens` locally, and the Linux set with Actions → "Update goldens" → download the `linux-goldens` artifact into `test/` and commit. A failed CI run uploads diffs as `golden-failures`.
 
 ## Roles

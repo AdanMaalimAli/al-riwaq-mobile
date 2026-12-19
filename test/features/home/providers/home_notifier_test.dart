@@ -43,11 +43,12 @@ void main() {
       expect(state.next?.session.id, 'session_class_tajweed_a_20261214');
       expect(state.minutesUntilNext, 25);
       expect(state.tutorFirstName, 'Ahmed');
+      expect(state.tutorTitle, UserTitle.ustadh);
       expect(state.timezone, 'Africa/Nairobi');
     },
   );
 
-  test('stats: classes today, students, to assess, unread', () async {
+  test('stats: classes today, students, to assess', () async {
     final state = await load(MockDb.seed(now: mondayNow));
 
     expect(state.classesToday, 3);
@@ -55,7 +56,6 @@ void main() {
     // All 10 students have a class on Monday; Yusuf, Maryam, Bilal,
     // Khadija and Hafsa were assessed in the last 7 days.
     expect(state.toAssessCount, 5);
-    expect(state.unreadNotifications, 2);
   });
 
   test('a live class becomes the card, with no countdown', () async {

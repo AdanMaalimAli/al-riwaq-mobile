@@ -131,7 +131,13 @@ class MockDb {
       ),
     );
 
-    _person(tutorId, 'Ahmed', 'Hassan', '+254 700 100 001');
+    _person(
+      tutorId,
+      'Ahmed',
+      'Hassan',
+      '+254 700 100 001',
+      title: UserTitle.ustadh,
+    );
     const students = [
       ('user_yusuf', 'Yusuf', 'Ali'),
       ('user_maryam', 'Maryam', 'Abdi'),
@@ -300,12 +306,19 @@ class MockDb {
     _seedAssessments();
   }
 
-  void _person(String id, String first, String last, String? phone) {
+  void _person(
+    String id,
+    String first,
+    String last,
+    String? phone, {
+    UserTitle? title,
+  }) {
     users[id] = User(
       id: id,
       email: '${first.toLowerCase()}.${last.toLowerCase()}@example.com',
       firstName: first,
       lastName: last,
+      title: title,
       phone: phone,
       imageUrl: null,
       locale: 'en',

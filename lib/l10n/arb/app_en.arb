@@ -92,9 +92,36 @@
   "@errorRetry": {
     "description": "Button under an error message."
   },
-  "homeTutorName": "Ustadh {name}",
-  "@homeTutorName": {
-    "description": "Tutor's title and first name under the greeting.",
+  "userTitleUstadh": "Ustadh {name}",
+  "@userTitleUstadh": {
+    "description": "A man's name with the title Ustadh (teacher). {name} is the first name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "userTitleUstadha": "Ustadha {name}",
+  "@userTitleUstadha": {
+    "description": "A woman's name with the title Ustadha (teacher).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "userTitleSheikh": "Sheikh {name}",
+  "@userTitleSheikh": {
+    "description": "A man's name with the title Sheikh.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "userTitleShaykha": "Shaykha {name}",
+  "@userTitleShaykha": {
+    "description": "A woman's name with the title Shaykha.",
     "placeholders": {
       "name": {
         "type": "String"
@@ -104,10 +131,6 @@
   "homeNotifications": "Notifications",
   "@homeNotifications": {
     "description": "Bell icon label for screen readers."
-  },
-  "homeNotificationsUnread": "Notifications, unread",
-  "@homeNotificationsUnread": {
-    "description": "Bell icon label when there are unread notifications."
   },
   "homeNextClassInMinutes": "NEXT CLASS · IN {minutes} MIN",
   "@homeNextClassInMinutes": {
@@ -241,17 +264,9 @@
   "@quickAttendance": {
     "description": "Quick action."
   },
-  "quickAssess": "Assess",
-  "@quickAssess": {
-    "description": "Quick action."
-  },
   "quickParents": "Parents",
   "@quickParents": {
     "description": "Quick action: chats with parents."
-  },
-  "quickWhiteboard": "Whiteboard",
-  "@quickWhiteboard": {
-    "description": "Quick action."
   },
   "classDetailTitle": "Class",
   "@classDetailTitle": {
