@@ -33,6 +33,8 @@ migrate_working_dir/
 .pub/
 /build/
 /coverage/
+# Golden test failure output (flutter test writes it next to the test)
+**/failures/
 **/doc/api/
 **/ios/Flutter/.last_build_id
 .widget_preview/

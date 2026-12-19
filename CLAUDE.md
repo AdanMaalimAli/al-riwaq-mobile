@@ -23,6 +23,8 @@ flutter build appbundle --flavor prod --dart-define-from-file=config/prod.json
 flutter pub get
 flutter analyze                  # must be clean before finishing a task
 flutter test
+flutter test --update-goldens test/features/home   # after an intended visual change; look at the PNGs
+dart format lib test             # CI fails on unformatted code
 node tool/generate_models.mjs && dart run build_runner build   # after editing docs/api/openapi.yaml
 ```
 
@@ -126,6 +128,18 @@ Rules: cards = white, 1px border, radius 14; buttons radius 12, height 48; touch
 
 Reference screens (design canvas): https://claude.ai/artifact/3E3k6WjPRqNQvYDzegMDpy — see `docs/screens.md` for the specs in text.
 
+## Screen conventions (from Home)
+
+- Data: one `AsyncNotifier` per screen in `features/<area>/providers/` builds a ready-to-render state (statuses, counts, next item). Widgets only lay it out and call navigation. Watch every repository before the first `await` in `build()`.
+- States: loading → skeleton (`SkeletonBox`), empty → `EmptyState`, error → `ErrorRetryView` with `ref.invalidate`, data → `RefreshIndicator` calling the notifier's `refresh()`.
+- Retry: the app's `ProviderScope(retry: appRetry)` auto-retries only `NetworkFailure` (3×); other failures show the error state at once.
+- "Now" comes from `clockProvider`; "today" is the Markaz day (`markazTime`), never the device's. Format times with `MarkazTimeFormat`.
+- Digits are Western (0–9) in every locale for now; Arabic date data defaults to Arabic-Indic, which mixed both on one line. Revisit with the Arabic reviewer.
+- Navigation: tabs `context.go(AppRoutes.x)`, detail screens `context.push(AppRoutes.classDetail(id))` (no tab bar). Routes in `lib/core/router/app_router.dart`; the router is `routerProvider`.
+- Home "To assess" = students in today's (not cancelled) classes with no assessment in the last 7 days. Confirm with Adan.
+- Notifications are ahead of the spec: `NotificationsRepository.getUnreadCount()` (mock) drives the bell dot; add `GET /notifications` to the OpenAPI spec in step 11.
+- Tests: `test/helpers/app_overrides.dart` (`mockOverrides`, `pumpFullApp`, `mondayNow` = Mon 14 Dec 2026 16:05 Nairobi). Goldens use the test font (boxes) and allow 0.5% pixel difference (Windows vs Linux CI).
+
 ## Roles
 
 | Role | Scope | Mobile app |
@@ -187,8 +201,8 @@ Lists return `{ items, nextCursor }`; errors return `{ error: { code, message } 
 ## Tutor app — build order
 
 1. ✅ Theme, router, 5 tabs (Home, Schedule, Students, Chats, More)
-2. Mock data layer: models (User, ClassGroup, ClassSession, Enrollment, Attendance) + mock repositories with realistic sample data (Markaz "Al-Noor Islamic Academy", tutor "Ahmed Hassan", students Yusuf Ali, Maryam Abdi, Ibrahim Noor, Hafsa Omar, Zakaria Hussein, Aisha Mohamed…)
-3. Home: greeting, next-class card (Start class / Attendance), today stats, today's schedule, quick actions
+2. ✅ API contract (`docs/api/openapi.yaml`) and mock data layer: models (User, ClassGroup, ClassSession, Enrollment, Attendance) + mock repositories with realistic sample data (Markaz "Al-Noor Islamic Academy", tutor "Ahmed Hassan", students Yusuf Ali, Maryam Abdi, Ibrahim Noor, Hafsa Omar, Zakaria Hussein, Aisha Mohamed…)
+3. ✅ Home: greeting, next-class card (Start class / Attendance), today stats, today's schedule, quick actions
 4. Schedule: week strip day picker, day's sessions, highlight next session
 5. Class detail → Start class (status LIVE) → End class
 6. Attendance: per-student Present/Absent/Late, counts, mark all present, save
