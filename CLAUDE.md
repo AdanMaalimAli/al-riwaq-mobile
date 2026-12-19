@@ -40,6 +40,7 @@ node tool/generate_models.mjs && dart run build_runner build   # after editing d
 - Env files are compiled into the app: no secrets in them. Keys: `APP_ENV`, `API_BASE_URL`, `USE_MOCK_DATA`, `SENTRY_DSN`.
 - Staging/prod `API_BASE_URL` are placeholders until the API is deployed. Dev points at `10.0.2.2:3000` (the host machine from the Android emulator).
 - iOS flavors (Xcode schemes) not set up yet; needs a Mac.
+- Installing on a phone: `flutter run --flavor dev --dart-define-from-file=config/dev.json -d <device>` (`flutter devices` lists ids), or `flutter build apk --debug --flavor dev --dart-define-from-file=config/dev.json` and install `app-dev-debug.apk`. There are no `abiFilters`: built APKs carry arm64-v8a, armeabi-v7a and x86_64. `flutter run` builds only the target device's ABI, so an APK left over from an emulator run is x86_64-only and fails on a phone with `INSTALL_FAILED_NO_MATCHING_ABIS`. Never install an unflavored `app-debug.apk` (stale, pre-flavors). If `flutter clean` can't delete `build/`, a `flutter run` session or Gradle daemon is holding it: quit it (`q`) or use `flutter clean --stop-gradle`.
 
 ## Stack
 
