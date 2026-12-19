@@ -362,6 +362,8 @@ class ClassGroupPage({
 @JsonSerializable()
 class ClassGroupSummary({
   required final String id,
+
+  /// Short group name only; clients show it with the course title.
   required final String name,
   required final String courseId,
   required final CourseSummary course,

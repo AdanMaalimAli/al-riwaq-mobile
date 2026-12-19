@@ -190,7 +190,8 @@ void main() {
   group('empty', () {
     testWidgets('a day without classes says so', (tester) async {
       await tester.pumpFullApp(
-        mockOverrides(db, now: DateTime.utc(2026, 12, 21, 13)),
+        // Two weeks on: only last, this and next week are seeded.
+        mockOverrides(db, now: DateTime.utc(2026, 12, 28, 13)),
       );
 
       expect(find.text('No classes today'), findsOneWidget);

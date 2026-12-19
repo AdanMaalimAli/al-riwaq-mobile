@@ -10,13 +10,14 @@ void main() {
   setUp(() => repo = MockClassesRepository(seededDb(), latency: Duration.zero));
 
   group('listClasses', () {
-    test("returns the tutor's 3 class groups, sorted by name", () async {
+    test("returns the tutor's 3 class groups, by course then name", () async {
       final page = ok(await repo.listClasses(mine: true));
 
-      expect(page.items.map((c) => c.name), [
-        'Hifz Juz 30 · Group A',
-        'Hifz Juz 30 · Group B',
-        'Tajweed Level 2 · Group A',
+      // Short group names; Omar's Group C is not Ahmed's.
+      expect(page.items.map((c) => (c.course.title, c.name)), [
+        ('Hifz Juz 30', 'Group A'),
+        ('Hifz Juz 30', 'Group B'),
+        ('Tajweed Level 2', 'Group A'),
       ]);
       expect(page.nextCursor, isNull);
       expect(page.items.map((c) => c.studentCount), [4, 4, 6]);

@@ -2,6 +2,7 @@ import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/time/time_format.dart';
 import 'package:al_riwaq/core/widgets/status_chip.dart';
+import 'package:al_riwaq/features/classes/domain/class_group_name.dart';
 import 'package:al_riwaq/features/sessions/domain/session_timeline.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
@@ -107,7 +108,7 @@ class SessionCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      s.classGroup.name,
+                      s.classGroup.displayName,
                       // Two lines: the next-session pill leaves less room.
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,

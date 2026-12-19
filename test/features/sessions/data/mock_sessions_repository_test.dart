@@ -24,10 +24,11 @@ void main() {
       ok(await repo.listSessions(from: weekFrom, to: weekTo, limit: 50)).items;
 
   group('listSessions', () {
-    test('seeds a week of 13 sessions, every day has a class', () async {
+    test('seeds this week: 13 own sessions plus one substitution', () async {
       final sessions = await week();
 
-      expect(sessions, hasLength(13));
+      expect(sessions, hasLength(14));
+      expect(sessions.every((s) => s.tutorId == MockDb.tutorId), isTrue);
       final days = sessions
           .map((s) => markazTime(s.startsAt, MockDb.timezone).weekday)
           .toSet();
@@ -48,8 +49,53 @@ void main() {
       expect(mondayTajweed.lesson?.title, isNotNull);
     });
 
+    test('last and next week have 13 sessions each', () async {
+      const week = Duration(days: 7);
+      final last = ok(
+        await repo.listSessions(
+          from: weekFrom.subtract(week),
+          to: weekFrom,
+          limit: 50,
+        ),
+      ).items;
+      final next = ok(
+        await repo.listSessions(from: weekTo, to: weekTo.add(week), limit: 50),
+      ).items;
+
+      expect(last, hasLength(13));
+      expect(last.every((s) => s.status == ClassStatus.done), isTrue);
+      expect(next, hasLength(13));
+      expect(next.every((s) => s.status == ClassStatus.scheduled), isTrue);
+    });
+
+    test("Ahmed covers Omar's Thursday class this week only", () async {
+      final groupC = (await week())
+          .where((s) => s.classGroupId == 'class_hifz_c')
+          .toList();
+
+      expect(groupC.map((s) => s.id), ['session_class_hifz_c_20261217']);
+      // Omar still teaches Tuesday; it's in the data, not in Ahmed's list.
+      expect(
+        db.sessions['session_class_hifz_c_20261215']!.tutorId,
+        MockDb.otherTutorId,
+      );
+      expect(db.classGroups['class_hifz_c']!.tutorId, MockDb.otherTutorId);
+    });
+
+    test("Friday's Tajweed is cancelled, with a reason", () async {
+      final cancelled = (await week())
+          .where((s) => s.status == ClassStatus.cancelled)
+          .toList();
+
+      expect(cancelled.map((s) => s.id), ['session_class_tajweed_a_20261218']);
+      expect(cancelled.single.cancelReason, isNotNull);
+      expect(cancelled.single.startedAt, isNull);
+    });
+
     test('ended sessions are DONE, later ones SCHEDULED', () async {
-      final sessions = await week();
+      final sessions = (await week()).where(
+        (s) => s.status != ClassStatus.cancelled,
+      );
       for (final s in sessions) {
         expect(
           s.status,

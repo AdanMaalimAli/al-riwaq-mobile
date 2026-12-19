@@ -435,7 +435,7 @@ model ClassGroup {
   markazId  String
   courseId  String
   tutorId   String // assigned by the owner
-  name      String // Tajweed Level 2 · Group A
+  name      String // short group name, e.g. "Group A"; the UI adds the course
   capacity  Int?
   active    Boolean  @default(true)
   createdAt DateTime @default(now())

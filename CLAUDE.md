@@ -162,7 +162,7 @@ A user can have different roles in different Markaz (one account, many `Membersh
 
 - **Markaz** — one academy (tenant). `Markaz.id` = Clerk organization id.
 - **Course** — subject the owner offers (e.g. Tajweed Level 2). Categories: HIFZ, TAJWEED, ARABIC, QAIDA, FIQH, AQIDAH, SEERAH, OTHER.
-- **ClassGroup** — one teaching group of a course ("Group A") with exactly one assigned tutor and enrolled students. "My classes" for a tutor = ClassGroups where `tutorId` = me.
+- **ClassGroup** — one teaching group of a course ("Group A") with exactly one assigned tutor and enrolled students. "My classes" for a tutor = ClassGroups where `tutorId` = me. `ClassGroup.name` holds only the short group name ("Group A"); the UI always shows "Course · Group" ("Tajweed Level 2 · Group A") through the one shared helper, `displayName` in `lib/features/classes/domain/class_group_name.dart` (cards, headers, Home). Never render `name` alone or build the string elsewhere.
 - **ScheduleRule** — weekly slot (weekday 0=Sun…6=Sat, `startTime` "16:30" in Markaz timezone, `durationMin`).
 - **ClassSession** — one dated occurrence generated from a rule. Status: SCHEDULED, LIVE, DONE, CANCELLED. `tutorId` may differ when substituting.
 - **Attendance** — one row per student per session: PRESENT, ABSENT, LATE, EXCUSED.
@@ -184,7 +184,7 @@ Full schema: `docs/schema.prisma` (38 tables, validated). System and database de
 - API models live in `lib/core/api/api_models.dart`, **generated** from `docs/api/openapi.yaml` by `tool/generate_models.mjs`. Never edit it (or its `.freezed.dart`/`.g.dart`) by hand: change the spec and regenerate. CI fails if they drift.
 - Optional fields are omitted from JSON when null, so in PATCH bodies null means "leave unchanged"; the app can't clear a field yet.
 - One repository per API area in `lib/features/<area>/data/`: an `abstract interface class …Repository` returning `Future<Result<T>>`, its Riverpod provider, and `Mock…Repository`. Areas: me, classes, sessions, attendance, students, assessments.
-- Mocks share one `MockDb` (`lib/core/data/mock/mock_db.dart`): Al-Noor Islamic Academy, tutor Ahmed Hassan, 2 courses, 3 class groups, 10 students, 5 parents, a Mon–Sun week of sessions around now (Markaz time), attendance for ended sessions, progress, 6 assessments. Mocks mutate it, wait `MockRepository.defaultLatency` (350 ms), and enforce the spec's rules (scope 404s, 409s, validation, idempotency).
+- Mocks share one `MockDb` (`lib/core/data/mock/mock_db.dart`): Al-Noor Islamic Academy, tutor Ahmed Hassan (signed in) and tutor Omar Farah, 2 courses, 4 class groups with short names (Ahmed: Tajweed Level 2 Group A, Hifz Juz 30 Groups A and B; Omar: Hifz Juz 30 Group C), 10 students, 5 parents, three Mon–Sun weeks of sessions (last, current, next; Markaz time; 13 of Ahmed's a week), attendance for ended sessions, progress, 6 assessments. The current week also has one CANCELLED session (Friday's Tajweed) and one substitution (Ahmed teaches Omar's Group C on Thursday 10:00), so every session state shows. Two weeks out is empty (use it for empty-state tests). Mocks mutate it, wait `MockRepository.defaultLatency` (350 ms), and enforce the spec's rules (scope 404s, 409s, validation, idempotency).
 - Tests: `MockDb.seed(now: seedNow)` from `test/helpers/mock_data.dart` (Wed 16 Dec 2026 13:00 Nairobi) and `latency: Duration.zero`.
 - Times: `lib/core/time/markaz_time.dart` (`markazTime`, `markazToUtc`) over the IANA database from `package:timezone`.
 
@@ -205,6 +205,8 @@ Full schema: `docs/schema.prisma` (38 tables, validated). System and database de
 Lists return `{ items, nextCursor }`; errors return `{ error: { code, message } }`.
 
 ## Tutor app — build order
+
+This list is the source of truth for step numbers: refer to steps (in code comments, commits and conversation) by these numbers.
 
 1. ✅ Theme, router, 5 tabs (Home, Schedule, Students, Chats, More)
 2. ✅ API contract (`docs/api/openapi.yaml`) and mock data layer: models (User, ClassGroup, ClassSession, Enrollment, Attendance) + mock repositories with realistic sample data (Markaz "Al-Noor Islamic Academy", tutor "Ahmed Hassan", students Yusuf Ali, Maryam Abdi, Ibrahim Noor, Hafsa Omar, Zakaria Hussein, Aisha Mohamed…)

@@ -1,6 +1,7 @@
 import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/time/time_format.dart';
+import 'package:al_riwaq/features/classes/domain/class_group_name.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -70,7 +71,7 @@ class NextClassCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            session.classGroup.name,
+            session.classGroup.displayName,
             style: const TextStyle(
               color: Colors.white,
               fontSize: 20,

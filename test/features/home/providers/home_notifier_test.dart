@@ -116,7 +116,8 @@ void main() {
   test('a day without sessions is empty', () async {
     final state = await load(
       MockDb.seed(now: mondayNow),
-      now: DateTime.utc(2026, 12, 21, 13), // next Monday: not seeded
+      // Two weeks on: only last, this and next week are seeded.
+      now: DateTime.utc(2026, 12, 28, 13),
     );
 
     expect(state.isEmpty, isTrue);

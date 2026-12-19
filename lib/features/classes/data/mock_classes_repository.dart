@@ -23,7 +23,11 @@ class MockClassesRepository extends MockRepository
             .classGroupsOf(MockDb.tutorId)
             .where((g) => active == null || g.active == active)
             .toList()
-          ..sort((a, b) => a.name.compareTo(b.name));
+          // As shown: by course, then group ("Hifz Juz 30 · Group A" …).
+          ..sort((a, b) {
+            final byCourse = a.course.title.compareTo(b.course.title);
+            return byCourse != 0 ? byCourse : a.name.compareTo(b.name);
+          });
     final page = paginate(all, cursor: cursor, limit: limit);
     return ClassGroupPage(items: page.items, nextCursor: page.nextCursor);
   });

@@ -68,7 +68,11 @@ void main() {
 
       for (var d = 14; d <= 20; d++) {
         expect(dayButton(d), findsOneWidget);
-        expect(find.byKey(Key('schedule-dot-2026-12-$d')), findsOneWidget);
+        // Friday's only class is cancelled: no dot.
+        expect(
+          find.byKey(Key('schedule-dot-2026-12-$d')),
+          d == 18 ? findsNothing : findsOneWidget,
+        );
       }
       expect(text('Mon'), findsOneWidget);
       expect(text('Sun'), findsOneWidget);
@@ -136,6 +140,47 @@ void main() {
     });
   });
 
+  group('seeded states', () {
+    testWidgets('a cancelled class is grey, struck through and labelled', (
+      tester,
+    ) async {
+      await openSchedule(tester, mockOverrides(db));
+      await tester.tap(dayButton(18));
+      await tester.pumpAndSettle();
+
+      expect(text('Cancelled'), findsOneWidget);
+      expect(
+        styleOf(tester, 'Tajweed Level 2 · Group A').decoration,
+        TextDecoration.lineThrough,
+      );
+      expect(find.byKey(const Key('schedule-day-summary')), findsNothing);
+    });
+
+    testWidgets('a substitution shows the other class', (tester) async {
+      await openSchedule(tester, mockOverrides(db));
+      await tester.tap(dayButton(17));
+      await tester.pumpAndSettle();
+
+      expect(text('Hifz Juz 30 · Group C'), findsOneWidget);
+      expect(text('3 classes · 2h 45m'), findsOneWidget);
+    });
+
+    testWidgets('last week is all done', (tester) async {
+      await openSchedule(tester, mockOverrides(db));
+      await tester.tap(find.byKey(const Key('schedule-previous-week')));
+      await tester.pumpAndSettle();
+
+      expect(text('Monday 7 Dec'), findsOneWidget);
+      for (final name in [
+        'Hifz Juz 30 · Group A',
+        'Tajweed Level 2 · Group A',
+        'Hifz Juz 30 · Group B',
+      ]) {
+        expect(styleOf(tester, name).decoration, TextDecoration.lineThrough);
+      }
+    });
+  });
+
   group('day selection', () {
     testWidgets('tapping a day shows it; Today comes back', (tester) async {
       await openSchedule(tester, mockOverrides(db));
@@ -162,15 +207,26 @@ void main() {
     ) async {
       await openSchedule(tester, mockOverrides(db));
 
-      await tester.tap(find.byKey(const Key('schedule-next-week')));
+      final nextWeek = find.byKey(const Key('schedule-next-week'));
+      await tester.tap(nextWeek);
       await tester.pumpAndSettle();
 
       expect(text('Monday 21 Dec'), findsOneWidget);
+      expect(text('3 classes · 2h 30m'), findsOneWidget);
+
+      // Two weeks on is not seeded.
+      await tester.tap(nextWeek);
+      await tester.pumpAndSettle();
+
+      expect(text('Monday 28 Dec'), findsOneWidget);
       expect(text('No classes on this day'), findsOneWidget);
       expect(find.byKey(const Key('schedule-day-summary')), findsNothing);
-      expect(find.byKey(const Key('schedule-dot-2026-12-21')), findsNothing);
+      expect(find.byKey(const Key('schedule-dot-2026-12-28')), findsNothing);
 
-      await tester.tap(find.byKey(const Key('schedule-previous-week')));
+      final previousWeek = find.byKey(const Key('schedule-previous-week'));
+      await tester.tap(previousWeek);
+      await tester.pumpAndSettle();
+      await tester.tap(previousWeek);
       await tester.pumpAndSettle();
 
       expect(text('Today · Monday 14 Dec'), findsOneWidget);

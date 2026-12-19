@@ -4,10 +4,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// In-memory data behind every mock repository, shaped like the API.
 ///
-/// Seeded with Al-Noor Islamic Academy: tutor Ahmed Hassan, 2 courses,
-/// 3 class groups, 10 students, 5 parents, and one week (Mon–Sun, Markaz
-/// time) of 13 sessions around [now]; Monday has a morning Hifz, Tajweed at
-/// 16:30 and Hifz at 18:00. Sessions that have ended are DONE with
+/// Seeded with Al-Noor Islamic Academy: tutor Ahmed Hassan (signed in),
+/// tutor Omar Farah, 2 courses, 4 class groups (3 Ahmed's, Hifz Group C
+/// Omar's), 10 students, 5 parents, and three weeks (last, this, next;
+/// Mon–Sun, Markaz time) of sessions around [now]. Each week Ahmed has 13
+/// sessions; Monday has a morning Hifz, Tajweed at 16:30 and Hifz at 18:00.
+/// This week, Ahmed substitutes for Omar on Thursday (Group C, 10:00) and
+/// Friday's Tajweed is CANCELLED. Sessions that have ended are DONE with
 /// attendance; later ones are SCHEDULED. Repositories mutate it, so a
 /// started session or saved attendance shows up everywhere.
 class MockDb {
@@ -21,6 +24,9 @@ class MockDb {
 
   static const markazId = 'org_alnoor';
   static const tutorId = 'user_ahmed';
+
+  /// Teaches Hifz Group C; Ahmed covers one of his sessions this week.
+  static const otherTutorId = 'user_omar';
   static const timezone = 'Africa/Nairobi';
 
   late final Markaz markaz;
@@ -138,6 +144,13 @@ class MockDb {
       '+254 700 100 001',
       title: UserTitle.ustadh,
     );
+    _person(
+      otherTutorId,
+      'Omar',
+      'Farah',
+      '+254 700 100 002',
+      title: UserTitle.ustadh,
+    );
     const students = [
       ('user_yusuf', 'Yusuf', 'Ali'),
       ('user_maryam', 'Maryam', 'Abdi'),
@@ -205,12 +218,13 @@ class MockDb {
       );
     }
 
-    // name, course, students, weekly slots (Prisma weekday 0 = Sun,
-    // "HH:mm" Markaz time), minutes, mode
+    // name (the short group name: the UI adds the course), course,
+    // students, weekly slots (Prisma weekday 0 = Sun, "HH:mm" Markaz time),
+    // minutes, mode, tutor
     const groups = [
       (
         'class_tajweed_a',
-        'Tajweed Level 2 · Group A',
+        'Group A',
         'course_tajweed2',
         [
           'user_yusuf',
@@ -224,43 +238,57 @@ class MockDb {
         '16:30',
         45,
         ClassMode.online,
+        tutorId,
       ),
       (
         'class_hifz_a',
-        'Hifz Juz 30 · Group A',
+        'Group A',
         'course_hifz30',
         ['user_yusuf', 'user_bilal', 'user_khadija', 'user_abdirahman'],
         [0, 1, 2, 4, 6],
         '06:30',
         60,
         ClassMode.inPerson,
+        tutorId,
       ),
       (
         'class_hifz_b',
-        'Hifz Juz 30 · Group B',
+        'Group B',
         'course_hifz30',
         ['user_sumaya', 'user_aisha', 'user_maryam', 'user_zakaria'],
         [0, 1, 2, 3, 4],
         '18:00',
         45,
         ClassMode.online,
+        tutorId,
+      ),
+      (
+        'class_hifz_c',
+        'Group C',
+        'course_hifz30',
+        ['user_bilal', 'user_ibrahim', 'user_hafsa'],
+        [2, 4],
+        '10:00',
+        60,
+        ClassMode.inPerson,
+        otherTutorId,
       ),
     ];
 
-    for (final (id, name, courseId, members, days, time, minutes, mode)
+    for (final (id, name, courseId, members, days, time, minutes, mode, tutor)
         in groups) {
       classGroups[id] = ClassGroup(
         id: id,
         markazId: markazId,
         courseId: courseId,
-        tutorId: tutorId,
+        tutorId: tutor,
         name: name,
         capacity: 12,
         active: true,
         createdAt: _created,
         updatedAt: _created,
         course: courses[courseId]!,
-        tutor: userSummary(tutorId),
+        tutor: userSummary(tutor),
         studentCount: members.length,
       );
       for (final studentId in members) {
@@ -301,7 +329,7 @@ class MockDb {
       }
     }
 
-    _seedWeekOfSessions();
+    _seedSessions();
     _seedProgress();
     _seedAssessments();
   }
@@ -328,10 +356,12 @@ class MockDb {
     );
   }
 
-  void _seedWeekOfSessions() {
+  /// Last, this and next week. This week also gets a substitution (Ahmed
+  /// covers Omar's Thursday class) and a cancellation (Friday's Tajweed).
+  void _seedSessions() {
     final local = markazTime(now, timezone);
     // Monday of this week, Markaz time.
-    final monday = DateTime(
+    final thisMonday = DateTime(
       local.year,
       local.month,
       local.day,
@@ -346,8 +376,13 @@ class MockDb {
     var tajweedLesson = 0;
     var hifzTopic = 0;
 
-    for (var d = 0; d < 7; d++) {
-      final day = DateTime(monday.year, monday.month, monday.day + d);
+    for (var d = -7; d < 14; d++) {
+      final thisWeek = d >= 0 && d < 7;
+      final day = DateTime(
+        thisMonday.year,
+        thisMonday.month,
+        thisMonday.day + d,
+      );
       final prismaWeekday = day.weekday % 7; // Dart Mon=1..Sun=7 → Sun=0
       final rules = scheduleRules.where((r) => r.weekday == prismaWeekday);
       for (final rule in rules) {
@@ -367,7 +402,16 @@ class MockDb {
             : null;
         final topic =
             lesson?.title ?? hifzTopics[hifzTopic++ % hifzTopics.length];
-        final done = !endsAt.isAfter(now);
+        final group = classGroups[rule.classGroupId]!;
+        // This week: Ahmed covers Omar's Thursday class; Friday's Tajweed
+        // is called off.
+        final substitute =
+            thisWeek &&
+            group.tutorId == otherTutorId &&
+            day.weekday == DateTime.thursday;
+        final cancelled =
+            thisWeek && isTajweed && day.weekday == DateTime.friday;
+        final done = !cancelled && !endsAt.isAfter(now);
         final id =
             'session_${rule.classGroupId}_'
             '${day.year}${_two(day.month)}${_two(day.day)}';
@@ -375,19 +419,23 @@ class MockDb {
           id: id,
           markazId: markazId,
           classGroupId: rule.classGroupId,
-          tutorId: tutorId,
+          tutorId: substitute ? tutorId : group.tutorId,
           scheduleRuleId: rule.id,
           lessonId: lesson?.id,
           topic: topic,
           startsAt: startsAt,
           endsAt: endsAt,
           mode: rule.mode,
-          status: done ? ClassStatus.done : ClassStatus.scheduled,
+          status: cancelled
+              ? ClassStatus.cancelled
+              : done
+              ? ClassStatus.done
+              : ClassStatus.scheduled,
           meetingUrl: rule.meetingUrl,
           location: rule.location,
           startedAt: done ? startsAt.add(const Duration(minutes: 2)) : null,
           endedAt: done ? endsAt : null,
-          cancelReason: null,
+          cancelReason: cancelled ? 'Tutor travelling' : null,
           createdAt: _created,
           updatedAt: done ? endsAt : _created,
           classGroup: classGroupSummary(rule.classGroupId),
