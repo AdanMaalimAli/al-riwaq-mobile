@@ -119,14 +119,16 @@ Palette (`lib/core/theme/app_colors.dart`):
 | danger / dangerBg | #D8483A / #FBE5E2 | absent, failed |
 | dangerText | #B23A2E | small danger text on dangerBg (danger is only 3.5:1 there) |
 
-Rules: cards = white, 1px border, radius 14; buttons radius 12, height 48; touch targets ≥ 44px; 16px screen padding; Inter; no gradients, shadows or emoji; icons are outline style. The app must render RTL correctly (Arabic names, surah names).
+Rules: cards = white, 1px border, radius 14; buttons radius 12, height 48; touch targets ≥ 44px; 16px screen padding; Inter; no gradients, shadows or emoji; icons are outline style.
+
+Arabic layout (decided by Adan, Dec 2026): Arabic translates the words only; the layout stays left-to-right as in English, so icons, the tab bar, arrows and the week strip don't move. One setting controls it: `mirrorLayoutForRtl` in `lib/core/config/layout_direction.dart` (default false). `AppLayoutDirection`, the `MaterialApp` builder, forces `TextDirection.ltr` app-wide when it is false; true gives the normal RTL mirror. Read direction from `Directionality.of(context)` and use start/end (`EdgeInsetsDirectional`, `AlignmentDirectional`), never the locale, so both settings work; one schedule test keeps the mirrored layout covered. Text must not be cut off: Arabic runs longer than English, so labels, names and paragraphs wrap (no `maxLines`/ellipsis on translated text or names, no fixed heights around text); Arabic screen tests call `expectNoTruncatedText`.
 
 ## Localization
 
 - Every user-facing string lives in `lib/l10n/arb/app_en.arb` (template, with `@key` descriptions) and `app_ar.arb`. No string literals in widgets; use `context.l10n.key` (`import 'package:al_riwaq/l10n/l10n.dart'`).
 - Classes are generated into `lib/l10n/gen/` by `flutter gen-l10n` (also runs on `flutter pub get` / `flutter run`). Generated files are committed.
 - `test/l10n_test.dart` fails if `app_ar.arb` is missing a key or has extra ones.
-- Debug builds have an "Arabic / RTL (debug)" switch at the bottom of More. It forces the Arabic locale (RTL) through `debugLocaleProvider`; release builds compile it out and follow the device language.
+- Debug builds have an "Arabic" switch at the bottom of More. It forces the Arabic locale through `debugLocaleProvider`; release builds compile it out and follow the device language.
 - Arabic copy is a first draft: have a native speaker review it before release. Somali/Swahili come later (add `app_so.arb`, `app_sw.arb`).
 
 Reference screens (design canvas): https://claude.ai/artifact/3E3k6WjPRqNQvYDzegMDpy — see `docs/screens.md` for the specs in text.
