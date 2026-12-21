@@ -432,4 +432,121 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get newAssessmentTitle => 'New assessment';
+
+  @override
+  String get attendanceLoading => 'Loading attendance';
+
+  @override
+  String get attendancePresent => 'Present';
+
+  @override
+  String get attendanceAbsent => 'Absent';
+
+  @override
+  String get attendanceLate => 'Late';
+
+  @override
+  String attendanceCountPresent(int count) {
+    return 'Present $count';
+  }
+
+  @override
+  String attendanceCountAbsent(int count) {
+    return 'Absent $count';
+  }
+
+  @override
+  String attendanceCountLate(int count) {
+    return 'Late $count';
+  }
+
+  @override
+  String attendanceCountNotMarked(int count) {
+    return 'Not marked $count';
+  }
+
+  @override
+  String attendanceCountExcused(int count) {
+    return 'Excused $count';
+  }
+
+  @override
+  String get attendanceToggleP => 'P';
+
+  @override
+  String get attendanceToggleA => 'A';
+
+  @override
+  String get attendanceToggleL => 'L';
+
+  @override
+  String get attendanceMarkAllPresent => 'Mark all present';
+
+  @override
+  String get attendanceSearchHint => 'Search students';
+
+  @override
+  String get attendanceNoMatches => 'No students match';
+
+  @override
+  String get attendanceNoStudents => 'No students in this class';
+
+  @override
+  String get attendanceSave => 'Save attendance';
+
+  @override
+  String get attendanceSaved => 'Saved';
+
+  @override
+  String get attendanceSavedOffline => 'Saved offline, will sync';
+
+  @override
+  String get attendanceSaveFailed => 'Couldn\'t save attendance.';
+
+  @override
+  String get attendanceReadOnlyCancelled =>
+      'This class was cancelled, so attendance can\'t be marked.';
+
+  @override
+  String get attendanceReadOnlyNotYours =>
+      'View only: the tutor teaching this class or an owner marks attendance.';
+
+  @override
+  String attendanceReadOnlyWindow(int days) {
+    return 'View only: attendance can be changed up to $days days after the class.';
+  }
+
+  @override
+  String attendanceNoteTitle(String name) {
+    return 'Note for $name';
+  }
+
+  @override
+  String get attendanceNoteHint => 'e.g. Joined 10 minutes late';
+
+  @override
+  String get attendanceNoteSave => 'Save note';
+
+  @override
+  String get attendanceNoteClear => 'Clear';
+
+  @override
+  String get attendanceNoteNeedsMark =>
+      'Mark the student first, then add a note.';
+
+  @override
+  String get attendanceAddNote => 'add a note';
+
+  @override
+  String get attendanceDiscardTitle => 'Discard changes?';
+
+  @override
+  String get attendanceDiscardBody =>
+      'Your attendance changes haven\'t been saved.';
+
+  @override
+  String get attendanceKeepEditing => 'Keep editing';
+
+  @override
+  String get attendanceDiscard => 'Discard';
 }

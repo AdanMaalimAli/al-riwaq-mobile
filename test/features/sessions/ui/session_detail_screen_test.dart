@@ -411,7 +411,9 @@ void main() {
 
       expect(text('Omar Farah is covering this class'), findsOneWidget);
       expect(key('session-start'), findsNothing);
-      expect(key('session-tool-attendance'), findsNothing);
+      // Attendance to look at, nothing to change.
+      expect(key('session-tool-attendance'), findsOneWidget);
+      expect(key('session-tool-assessment'), findsNothing);
       expect(key('session-students'), findsOneWidget);
     });
   });

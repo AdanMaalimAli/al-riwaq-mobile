@@ -1,3 +1,4 @@
+import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/data/failure.dart';
 import 'package:al_riwaq/core/platform/open_url.dart';
 import 'package:al_riwaq/core/router/app_router.dart';
@@ -68,13 +69,21 @@ class SessionDetailScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 12),
             StudentsCard(students: state.students),
-            if (state.showTools) ...[
+            if (state.showAttendance) ...[
               const SizedBox(height: 12),
               SessionTools(
                 onAttendance: () =>
                     context.push(AppRoutes.attendance(sessionId)),
-                onNewAssessment: () =>
-                    context.push(AppRoutes.newAssessment(sessionId)),
+                // Read-only viewers get only Attendance (to look).
+                onNewAssessment: state.showTools
+                    ? () => context.push(AppRoutes.newAssessment(sessionId))
+                    : null,
+                // After the class the bottom bar shows the counts instead.
+                attendanceNote: switch (state.attendance) {
+                  final a? when a.taken && state.status != ClassStatus.done =>
+                    l10n.sessionAttendanceSummary(a.attended, a.total),
+                  _ => null,
+                },
               ),
             ],
           ],

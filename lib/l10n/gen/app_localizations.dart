@@ -718,6 +718,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New assessment'**
   String get newAssessmentTitle;
+
+  /// Screen reader label while attendance loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading attendance'**
+  String get attendanceLoading;
+
+  /// Attendance status; also the P toggle label for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Present'**
+  String get attendancePresent;
+
+  /// Attendance status; also the A toggle label for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Absent'**
+  String get attendanceAbsent;
+
+  /// Attendance status; also the L toggle label for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get attendanceLate;
+
+  /// Summary chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Present {count}'**
+  String attendanceCountPresent(int count);
+
+  /// Summary chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Absent {count}'**
+  String attendanceCountAbsent(int count);
+
+  /// Summary chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Late {count}'**
+  String attendanceCountLate(int count);
+
+  /// Summary chip: students with no mark yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not marked {count}'**
+  String attendanceCountNotMarked(int count);
+
+  /// Summary chip, shown only when someone is EXCUSED (set on the web).
+  ///
+  /// In en, this message translates to:
+  /// **'Excused {count}'**
+  String attendanceCountExcused(int count);
+
+  /// One-letter toggle for Present.
+  ///
+  /// In en, this message translates to:
+  /// **'P'**
+  String get attendanceToggleP;
+
+  /// One-letter toggle for Absent.
+  ///
+  /// In en, this message translates to:
+  /// **'A'**
+  String get attendanceToggleA;
+
+  /// One-letter toggle for Late.
+  ///
+  /// In en, this message translates to:
+  /// **'L'**
+  String get attendanceToggleL;
+
+  /// Button that marks every student present.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all present'**
+  String get attendanceMarkAllPresent;
+
+  /// Search field, shown for classes over 15 students.
+  ///
+  /// In en, this message translates to:
+  /// **'Search students'**
+  String get attendanceSearchHint;
+
+  /// Search found nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No students match'**
+  String get attendanceNoMatches;
+
+  /// Empty roster.
+  ///
+  /// In en, this message translates to:
+  /// **'No students in this class'**
+  String get attendanceNoStudents;
+
+  /// Sticky save button.
+  ///
+  /// In en, this message translates to:
+  /// **'Save attendance'**
+  String get attendanceSave;
+
+  /// Save button after a successful save, with a check icon.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get attendanceSaved;
+
+  /// Banner while attendance is queued on the device.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved offline, will sync'**
+  String get attendanceSavedOffline;
+
+  /// Snackbar prefix when saving fails; the reason follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save attendance.'**
+  String get attendanceSaveFailed;
+
+  /// Read-only notice.
+  ///
+  /// In en, this message translates to:
+  /// **'This class was cancelled, so attendance can\'t be marked.'**
+  String get attendanceReadOnlyCancelled;
+
+  /// Read-only notice for someone who can see but not mark.
+  ///
+  /// In en, this message translates to:
+  /// **'View only: the tutor teaching this class or an owner marks attendance.'**
+  String get attendanceReadOnlyNotYours;
+
+  /// Read-only notice once the edit window has passed.
+  ///
+  /// In en, this message translates to:
+  /// **'View only: attendance can be changed up to {days} days after the class.'**
+  String attendanceReadOnlyWindow(int days);
+
+  /// Title of the note sheet (long-press a student).
+  ///
+  /// In en, this message translates to:
+  /// **'Note for {name}'**
+  String attendanceNoteTitle(String name);
+
+  /// Placeholder in the note field.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Joined 10 minutes late'**
+  String get attendanceNoteHint;
+
+  /// Keeps the note (saved with the attendance).
+  ///
+  /// In en, this message translates to:
+  /// **'Save note'**
+  String get attendanceNoteSave;
+
+  /// Removes the note.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get attendanceNoteClear;
+
+  /// Snackbar when long-pressing an unmarked student.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark the student first, then add a note.'**
+  String get attendanceNoteNeedsMark;
+
+  /// Screen reader hint for long-press on a student row.
+  ///
+  /// In en, this message translates to:
+  /// **'add a note'**
+  String get attendanceAddNote;
+
+  /// Dialog when leaving with unsaved attendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get attendanceDiscardTitle;
+
+  /// Dialog body.
+  ///
+  /// In en, this message translates to:
+  /// **'Your attendance changes haven\'t been saved.'**
+  String get attendanceDiscardBody;
+
+  /// Dialog button: stay.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get attendanceKeepEditing;
+
+  /// Dialog button: leave without saving.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get attendanceDiscard;
 }
 
 class _AppLocalizationsDelegate

@@ -1,4 +1,5 @@
 import 'package:al_riwaq/core/api/api_models.dart';
+import 'package:al_riwaq/core/data/failure.dart';
 import 'package:al_riwaq/core/time/markaz_time.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -107,6 +108,31 @@ class MockDb {
           .toList(),
       enrollments: enrollmentsOf(g.id),
     );
+  }
+
+  // ── Access (the API's rules for the signed-in tutor) ─────────────────
+
+  bool get isOwner => membership.role == MemberRole.owner;
+
+  /// A session its tutor (a substitute too), its class group's tutor or an
+  /// owner may see; for anyone else it doesn't exist (404).
+  ClassSession visibleSession(String id) {
+    final s = sessions[id];
+    if (s == null) throw const NotFoundFailure();
+    final groupTutor = classGroups[s.classGroupId]!.tutorId;
+    final visible = isOwner || s.tutorId == tutorId || groupTutor == tutorId;
+    if (!visible) throw const NotFoundFailure();
+    return s;
+  }
+
+  /// Start, end and mark attendance: the session's tutor or an owner.
+  bool canManage(ClassSession s) => isOwner || s.tutorId == tutorId;
+
+  /// [visibleSession], and 403 unless the caller [canManage] it.
+  ClassSession manageableSession(String id) {
+    final s = visibleSession(id);
+    if (!canManage(s)) throw const ForbiddenFailure();
+    return s;
   }
 
   /// Active enrollments in [classGroupId].

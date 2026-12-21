@@ -1,6 +1,7 @@
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/time/time_format.dart';
 import 'package:al_riwaq/core/widgets/status_chip.dart';
+import 'package:al_riwaq/features/attendance/domain/attendance_rules.dart';
 import 'package:al_riwaq/features/classes/domain/class_group_name.dart';
 import 'package:al_riwaq/features/sessions/domain/session_timeline.dart';
 import 'package:al_riwaq/l10n/bidi.dart';
@@ -11,6 +12,7 @@ import 'package:material_ui/material_ui.dart';
 class TodaySchedule extends StatelessWidget {
   const new({
     required this.sessions,
+    required this.attendance,
     required this.timeFormat,
     required this.onSeeAll,
     required this.onOpen,
@@ -18,6 +20,9 @@ class TodaySchedule extends StatelessWidget {
   });
 
   final List<TimedSession> sessions;
+
+  /// Counts by session id: a marked class shows "Attended 10 of 12".
+  final Map<String, AttendanceSummary> attendance;
   final MarkazTimeFormat timeFormat;
   final VoidCallback onSeeAll;
   final ValueChanged<String> onOpen;
@@ -59,6 +64,7 @@ class TodaySchedule extends StatelessWidget {
                 if (i > 0) const Divider(height: 1),
                 _ScheduleRow(
                   item: item,
+                  attendance: attendance[item.session.id],
                   timeFormat: timeFormat,
                   onTap: () => onOpen(item.session.id),
                 ),
@@ -74,11 +80,13 @@ class TodaySchedule extends StatelessWidget {
 class _ScheduleRow extends StatelessWidget {
   const new({
     required this.item,
+    required this.attendance,
     required this.timeFormat,
     required this.onTap,
   });
 
   final TimedSession item;
+  final AttendanceSummary? attendance;
   final MarkazTimeFormat timeFormat;
   final VoidCallback onTap;
 
@@ -155,7 +163,14 @@ class _ScheduleRow extends StatelessWidget {
                       const SizedBox(height: 2),
                       Text(
                         l10n.join([
-                          l10n.studentCount(s.classGroup.studentCount),
+                          switch (attendance) {
+                            final a? when a.taken =>
+                              l10n.sessionAttendanceSummary(
+                                a.attended,
+                                a.total,
+                              ),
+                            _ => l10n.studentCount(s.classGroup.studentCount),
+                          },
                           l10n.durationMinutes(minutes),
                         ]),
                         style: const TextStyle(

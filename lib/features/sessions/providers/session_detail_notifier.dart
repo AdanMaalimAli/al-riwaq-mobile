@@ -5,6 +5,8 @@ import 'package:al_riwaq/core/data/result.dart';
 import 'package:al_riwaq/core/time/clock.dart';
 import 'package:al_riwaq/core/time/markaz_time.dart';
 import 'package:al_riwaq/features/attendance/data/attendance_repository.dart';
+import 'package:al_riwaq/features/attendance/domain/attendance_rules.dart';
+import 'package:al_riwaq/features/attendance/providers/attendance_updates.dart';
 import 'package:al_riwaq/features/me/data/me_repository.dart';
 import 'package:al_riwaq/features/sessions/data/sessions_repository.dart';
 import 'package:al_riwaq/features/sessions/providers/session_updates.dart';
@@ -36,18 +38,6 @@ class CoverInfo {
   final String classTutorName;
 }
 
-/// Attendance after the class.
-class AttendanceSummary {
-  const new({required this.attended, required this.total, required this.taken});
-
-  /// Present or late.
-  final int attended;
-  final int total;
-
-  /// False when no one was marked.
-  final bool taken;
-}
-
 /// Everything the class screen shows, already decided.
 class SessionDetailState {
   const new({
@@ -60,6 +50,7 @@ class SessionDetailState {
     required this.canEnd,
     required this.meetingUrl,
     required this.showTools,
+    required this.showAttendance,
     required this.attendance,
     required this.pending,
   });
@@ -91,7 +82,12 @@ class SessionDetailState {
   /// cancelled.
   final bool showTools;
 
-  /// After the class; null before, or if it couldn't load.
+  /// The attendance tool, read-only unless [showTools]: anyone who can see
+  /// a class that isn't cancelled.
+  final bool showAttendance;
+
+  /// Once the class has started, or after a save in this run; null before,
+  /// or if it couldn't load.
   final AttendanceSummary? attendance;
 
   /// Start or end in flight (already shown optimistically).
@@ -134,6 +130,13 @@ class SessionDetailNotifier extends AsyncNotifier<SessionDetailState> {
     final meRepo = ref.watch(meRepositoryProvider);
     final sessionsRepo = ref.watch(sessionsRepositoryProvider);
     final attendanceRepo = ref.watch(attendanceRepositoryProvider);
+    // Attendance saved in this run (here or offline) shows at once.
+    ref.listen(attendanceUpdatesProvider, (_, updates) {
+      if (updates[sessionId] case final summary?) {
+        _attendance = summary;
+        if (_detail != null && state.hasValue) _emit();
+      }
+    });
 
     final (meResult, detailResult) = await (
       meRepo.getMe(),
@@ -145,9 +148,13 @@ class SessionDetailNotifier extends AsyncNotifier<SessionDetailState> {
     _timezone = me.activeMarkaz?.timezone ?? _defaultTimezone;
     _detail = detail;
     _pending = false;
-    _attendance = detail.status == ClassStatus.done
-        ? await _loadAttendance(attendanceRepo)
-        : null;
+    _attendance =
+        ref.read(attendanceUpdatesProvider)[sessionId] ??
+        switch (detail.status) {
+          ClassStatus.live ||
+          ClassStatus.done => await _loadAttendance(attendanceRepo),
+          _ => null,
+        };
 
     final snapshot = _snapshot();
     _scheduleWindowOpening(snapshot);
@@ -206,7 +213,9 @@ class SessionDetailNotifier extends AsyncNotifier<SessionDetailState> {
           updatedAt: value.updatedAt,
         );
         if (value.status == ClassStatus.done) {
-          _attendance = await _loadAttendance(attendanceRepo);
+          _attendance =
+              ref.read(attendanceUpdatesProvider)[sessionId] ??
+              await _loadAttendance(attendanceRepo);
           if (!ref.mounted) return null;
         }
         _pending = false;
@@ -251,6 +260,7 @@ class SessionDetailNotifier extends AsyncNotifier<SessionDetailState> {
           ? Uri.tryParse(url)
           : null,
       showTools: d.canManage && d.status != ClassStatus.cancelled,
+      showAttendance: d.status != ClassStatus.cancelled,
       attendance: _attendance,
       pending: _pending,
     );
@@ -288,23 +298,10 @@ class SessionDetailNotifier extends AsyncNotifier<SessionDetailState> {
   Future<AttendanceSummary?> _loadAttendance(AttendanceRepository repo) async {
     final result = await repo.getAttendance(sessionId);
     // The summary is extra: without it the screen still works.
-    if (result case Ok(:final value)) {
-      final marked = [
-        for (final r in value.items)
-          if (r.attendance case final a?) a.status,
-      ];
-      return AttendanceSummary(
-        attended: marked
-            .where(
-              (st) =>
-                  st == AttendanceStatus.present || st == AttendanceStatus.late,
-            )
-            .length,
-        total: value.items.length,
-        taken: marked.isNotEmpty,
-      );
-    }
-    return null;
+    return switch (result) {
+      Ok(:final value) => AttendanceSummary.fromRoster(value.items),
+      Err() => null,
+    };
   }
 }
 

@@ -27,7 +27,8 @@ void main() {
       expect(find.byType(HomeSkeleton), findsOneWidget);
       expect(find.bySemanticsLabel('Loading'), findsOneWidget);
 
-      await tester.pump(const Duration(milliseconds: 700));
+      // Me, then sessions, then today's rosters: three round trips.
+      await tester.pump(const Duration(milliseconds: 1000));
       await tester.pumpAndSettle();
 
       expect(find.byType(HomeSkeleton), findsNothing);

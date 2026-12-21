@@ -437,4 +437,121 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get newAssessmentTitle => '⁧تقييم جديد⁩';
+
+  @override
+  String get attendanceLoading => '⁧جارٍ تحميل الحضور⁩';
+
+  @override
+  String get attendancePresent => '⁧حاضر⁩';
+
+  @override
+  String get attendanceAbsent => '⁧غائب⁩';
+
+  @override
+  String get attendanceLate => '⁧متأخر⁩';
+
+  @override
+  String attendanceCountPresent(int count) {
+    return '⁧حاضر $count⁩';
+  }
+
+  @override
+  String attendanceCountAbsent(int count) {
+    return '⁧غائب $count⁩';
+  }
+
+  @override
+  String attendanceCountLate(int count) {
+    return '⁧متأخر $count⁩';
+  }
+
+  @override
+  String attendanceCountNotMarked(int count) {
+    return '⁧لم يُسجَّل $count⁩';
+  }
+
+  @override
+  String attendanceCountExcused(int count) {
+    return '⁧بعذر $count⁩';
+  }
+
+  @override
+  String get attendanceToggleP => '⁧ح⁩';
+
+  @override
+  String get attendanceToggleA => '⁧غ⁩';
+
+  @override
+  String get attendanceToggleL => '⁧م⁩';
+
+  @override
+  String get attendanceMarkAllPresent => '⁧تسجيل الجميع حاضرين⁩';
+
+  @override
+  String get attendanceSearchHint => '⁧ابحث عن طالب⁩';
+
+  @override
+  String get attendanceNoMatches => '⁧لا يوجد طالب مطابق⁩';
+
+  @override
+  String get attendanceNoStudents => '⁧لا يوجد طلاب في هذه الحصة⁩';
+
+  @override
+  String get attendanceSave => '⁧حفظ الحضور⁩';
+
+  @override
+  String get attendanceSaved => '⁧تم الحفظ⁩';
+
+  @override
+  String get attendanceSavedOffline =>
+      '⁧حُفظ دون اتصال، وستتم المزامنة لاحقًا⁩';
+
+  @override
+  String get attendanceSaveFailed => '⁧تعذّر حفظ الحضور.⁩';
+
+  @override
+  String get attendanceReadOnlyCancelled =>
+      '⁧أُلغيت هذه الحصة، فلا يمكن تسجيل الحضور.⁩';
+
+  @override
+  String get attendanceReadOnlyNotYours =>
+      '⁧للعرض فقط: يسجّل الحضورَ أستاذُ الحصة أو المالك.⁩';
+
+  @override
+  String attendanceReadOnlyWindow(int days) {
+    return '⁧للعرض فقط: يمكن تعديل الحضور خلال $days أيام بعد الحصة.⁩';
+  }
+
+  @override
+  String attendanceNoteTitle(String name) {
+    return '⁧ملاحظة عن $name⁩';
+  }
+
+  @override
+  String get attendanceNoteHint => '⁧مثلًا: تأخر 10 دقائق⁩';
+
+  @override
+  String get attendanceNoteSave => '⁧حفظ الملاحظة⁩';
+
+  @override
+  String get attendanceNoteClear => '⁧مسح⁩';
+
+  @override
+  String get attendanceNoteNeedsMark =>
+      '⁧سجّل حضور الطالب أولًا، ثم أضف ملاحظة.⁩';
+
+  @override
+  String get attendanceAddNote => '⁧إضافة ملاحظة⁩';
+
+  @override
+  String get attendanceDiscardTitle => '⁧تجاهل التغييرات؟⁩';
+
+  @override
+  String get attendanceDiscardBody => '⁧لم تُحفظ تغييرات الحضور.⁩';
+
+  @override
+  String get attendanceKeepEditing => '⁧متابعة التعديل⁩';
+
+  @override
+  String get attendanceDiscard => '⁧تجاهل⁩';
 }

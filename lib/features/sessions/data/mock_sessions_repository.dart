@@ -111,25 +111,9 @@ class MockSessionsRepository extends MockRepository
     }
   });
 
-  bool get _isOwner => db.membership.role == MemberRole.owner;
+  ClassSession _visibleSession(String id) => db.visibleSession(id);
 
-  /// Its tutor (the substitute, if any), its class group's tutor, or an
-  /// owner may see it; for anyone else it doesn't exist.
-  ClassSession _visibleSession(String id) {
-    final s = db.sessions[id];
-    if (s == null) throw const NotFoundFailure();
-    final groupTutor = db.classGroups[s.classGroupId]!.tutorId;
-    final visible =
-        _isOwner || s.tutorId == MockDb.tutorId || groupTutor == MockDb.tutorId;
-    if (!visible) throw const NotFoundFailure();
-    return s;
-  }
+  bool _canManage(ClassSession s) => db.canManage(s);
 
-  bool _canManage(ClassSession s) => _isOwner || s.tutorId == MockDb.tutorId;
-
-  ClassSession _manageableSession(String id) {
-    final s = _visibleSession(id);
-    if (!_canManage(s)) throw const ForbiddenFailure();
-    return s;
-  }
+  ClassSession _manageableSession(String id) => db.manageableSession(id);
 }

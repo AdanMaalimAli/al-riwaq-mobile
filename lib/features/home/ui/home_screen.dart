@@ -95,6 +95,7 @@ class _HomeContent extends StatelessWidget {
         else
           TodaySchedule(
             sessions: state.today,
+            attendance: state.attendance,
             timeFormat: timeFormat,
             onSeeAll: () => context.go(AppRoutes.schedule),
             onOpen: openClass,

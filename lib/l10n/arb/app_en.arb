@@ -554,5 +554,172 @@
   "newAssessmentTitle": "New assessment",
   "@newAssessmentTitle": {
     "description": "Title of the new assessment screen."
+  },
+  "attendanceLoading": "Loading attendance",
+  "@attendanceLoading": {
+    "description": "Screen reader label while attendance loads."
+  },
+  "attendancePresent": "Present",
+  "@attendancePresent": {
+    "description": "Attendance status; also the P toggle label for screen readers."
+  },
+  "attendanceAbsent": "Absent",
+  "@attendanceAbsent": {
+    "description": "Attendance status; also the A toggle label for screen readers."
+  },
+  "attendanceLate": "Late",
+  "@attendanceLate": {
+    "description": "Attendance status; also the L toggle label for screen readers."
+  },
+  "attendanceCountPresent": "Present {count}",
+  "@attendanceCountPresent": {
+    "description": "Summary chip.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attendanceCountAbsent": "Absent {count}",
+  "@attendanceCountAbsent": {
+    "description": "Summary chip.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attendanceCountLate": "Late {count}",
+  "@attendanceCountLate": {
+    "description": "Summary chip.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attendanceCountNotMarked": "Not marked {count}",
+  "@attendanceCountNotMarked": {
+    "description": "Summary chip: students with no mark yet.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attendanceCountExcused": "Excused {count}",
+  "@attendanceCountExcused": {
+    "description": "Summary chip, shown only when someone is EXCUSED (set on the web).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attendanceToggleP": "P",
+  "@attendanceToggleP": {
+    "description": "One-letter toggle for Present."
+  },
+  "attendanceToggleA": "A",
+  "@attendanceToggleA": {
+    "description": "One-letter toggle for Absent."
+  },
+  "attendanceToggleL": "L",
+  "@attendanceToggleL": {
+    "description": "One-letter toggle for Late."
+  },
+  "attendanceMarkAllPresent": "Mark all present",
+  "@attendanceMarkAllPresent": {
+    "description": "Button that marks every student present."
+  },
+  "attendanceSearchHint": "Search students",
+  "@attendanceSearchHint": {
+    "description": "Search field, shown for classes over 15 students."
+  },
+  "attendanceNoMatches": "No students match",
+  "@attendanceNoMatches": {
+    "description": "Search found nothing."
+  },
+  "attendanceNoStudents": "No students in this class",
+  "@attendanceNoStudents": {
+    "description": "Empty roster."
+  },
+  "attendanceSave": "Save attendance",
+  "@attendanceSave": {
+    "description": "Sticky save button."
+  },
+  "attendanceSaved": "Saved",
+  "@attendanceSaved": {
+    "description": "Save button after a successful save, with a check icon."
+  },
+  "attendanceSavedOffline": "Saved offline, will sync",
+  "@attendanceSavedOffline": {
+    "description": "Banner while attendance is queued on the device."
+  },
+  "attendanceSaveFailed": "Couldn't save attendance.",
+  "@attendanceSaveFailed": {
+    "description": "Snackbar prefix when saving fails; the reason follows."
+  },
+  "attendanceReadOnlyCancelled": "This class was cancelled, so attendance can't be marked.",
+  "@attendanceReadOnlyCancelled": {
+    "description": "Read-only notice."
+  },
+  "attendanceReadOnlyNotYours": "View only: the tutor teaching this class or an owner marks attendance.",
+  "@attendanceReadOnlyNotYours": {
+    "description": "Read-only notice for someone who can see but not mark."
+  },
+  "attendanceReadOnlyWindow": "View only: attendance can be changed up to {days} days after the class.",
+  "@attendanceReadOnlyWindow": {
+    "description": "Read-only notice once the edit window has passed.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "attendanceNoteTitle": "Note for {name}",
+  "@attendanceNoteTitle": {
+    "description": "Title of the note sheet (long-press a student).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attendanceNoteHint": "e.g. Joined 10 minutes late",
+  "@attendanceNoteHint": {
+    "description": "Placeholder in the note field."
+  },
+  "attendanceNoteSave": "Save note",
+  "@attendanceNoteSave": {
+    "description": "Keeps the note (saved with the attendance)."
+  },
+  "attendanceNoteClear": "Clear",
+  "@attendanceNoteClear": {
+    "description": "Removes the note."
+  },
+  "attendanceNoteNeedsMark": "Mark the student first, then add a note.",
+  "@attendanceNoteNeedsMark": {
+    "description": "Snackbar when long-pressing an unmarked student."
+  },
+  "attendanceAddNote": "add a note",
+  "@attendanceAddNote": {
+    "description": "Screen reader hint for long-press on a student row."
+  },
+  "attendanceDiscardTitle": "Discard changes?",
+  "@attendanceDiscardTitle": {
+    "description": "Dialog when leaving with unsaved attendance."
+  },
+  "attendanceDiscardBody": "Your attendance changes haven't been saved.",
+  "@attendanceDiscardBody": {
+    "description": "Dialog body."
+  },
+  "attendanceKeepEditing": "Keep editing",
+  "@attendanceKeepEditing": {
+    "description": "Dialog button: stay."
+  },
+  "attendanceDiscard": "Discard",
+  "@attendanceDiscard": {
+    "description": "Dialog button: leave without saving."
   }
 }

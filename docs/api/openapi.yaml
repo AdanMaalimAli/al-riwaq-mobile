@@ -322,6 +322,8 @@ paths:
         One entry per student actively enrolled in the session's class group,
         ordered by first name. `attendance` is null until marked. Bounded by
         class size, so never paginated: `nextCursor` is always null.
+        Visible to whoever can see the session (`GET /sessions/{sessionId}`);
+        404 otherwise.
       responses:
         '200':
           description: The roster.
@@ -344,7 +346,12 @@ paths:
         setting `markedById` to the caller. Students not in the body are
         left as they are. All items succeed or none do. Every `studentId`
         must be enrolled in the class group (else 400 with `details`).
-        Not allowed on a CANCELLED session (409). Returns the full roster.
+        Only the session's tutor (a substitute too) or an OWNER (403 for
+        others who can see it). Not allowed on a CANCELLED session, nor more
+        than 7 days after `endsAt` (409). An omitted `note` leaves the
+        stored note as it is; an empty one clears it. Upserts are
+        idempotent, so the app may resend a body queued while offline.
+        Returns the full roster.
       requestBody:
         required: true
         content:

@@ -2,17 +2,22 @@ import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Attendance, New assessment, and Whiteboard (not built yet: disabled,
-/// "Coming soon").
+/// Attendance (with its counts once taken), New assessment, and Whiteboard
+/// (not built yet: disabled, "Coming soon"). Without [onNewAssessment]
+/// (a viewer who can't manage the class), Attendance alone.
 class SessionTools extends StatelessWidget {
   const new({
     required this.onAttendance,
     required this.onNewAssessment,
+    this.attendanceNote,
     super.key,
   });
 
   final VoidCallback onAttendance;
-  final VoidCallback onNewAssessment;
+  final VoidCallback? onNewAssessment;
+
+  /// "Attended 10 of 12", under the Attendance label.
+  final String? attendanceNote;
 
   @override
   Widget build(BuildContext context) {
@@ -25,21 +30,24 @@ class SessionTools extends StatelessWidget {
           icon: Icons.fact_check_outlined,
           label: l10n.quickAttendance,
           onTap: onAttendance,
+          note: attendanceNote,
         ),
-        const SizedBox(width: 10),
-        _Tile(
-          key: const Key('session-tool-assessment'),
-          icon: Icons.grading_outlined,
-          label: l10n.sessionNewAssessment,
-          onTap: onNewAssessment,
-        ),
-        const SizedBox(width: 10),
-        _Tile(
-          key: const Key('session-tool-whiteboard'),
-          icon: Icons.draw_outlined,
-          label: l10n.sessionWhiteboard,
-          note: l10n.comingSoon,
-        ),
+        if (onNewAssessment case final onNewAssessment?) ...[
+          const SizedBox(width: 10),
+          _Tile(
+            key: const Key('session-tool-assessment'),
+            icon: Icons.grading_outlined,
+            label: l10n.sessionNewAssessment,
+            onTap: onNewAssessment,
+          ),
+          const SizedBox(width: 10),
+          _Tile(
+            key: const Key('session-tool-whiteboard'),
+            icon: Icons.draw_outlined,
+            label: l10n.sessionWhiteboard,
+            note: l10n.comingSoon,
+          ),
+        ],
       ],
     );
   }

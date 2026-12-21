@@ -5,6 +5,7 @@ import 'package:al_riwaq/features/assessments/data/assessments_repository.dart';
 import 'package:al_riwaq/features/assessments/data/mock_assessments_repository.dart';
 import 'package:al_riwaq/features/attendance/data/attendance_repository.dart';
 import 'package:al_riwaq/features/attendance/data/mock_attendance_repository.dart';
+import 'package:al_riwaq/features/attendance/data/pending_attendance_store.dart';
 import 'package:al_riwaq/features/classes/data/classes_repository.dart';
 import 'package:al_riwaq/features/classes/data/mock_classes_repository.dart';
 import 'package:al_riwaq/features/me/data/me_repository.dart';
@@ -36,6 +37,8 @@ List<Override> mockOverrides(
   Duration latency = Duration.zero,
   SessionsRepository? sessions,
   StudentsRepository? students,
+  AttendanceRepository? attendance,
+  PendingAttendanceStore? pendingAttendance,
 }) => [
   mockDbProvider.overrideWithValue(db),
   clockProvider.overrideWithValue(clock ?? () => now ?? db.now),
@@ -49,7 +52,10 @@ List<Override> mockOverrides(
     sessions ?? MockSessionsRepository(db, latency: latency),
   ),
   attendanceRepositoryProvider.overrideWithValue(
-    MockAttendanceRepository(db, latency: latency),
+    attendance ?? MockAttendanceRepository(db, latency: latency),
+  ),
+  pendingAttendanceStoreProvider.overrideWithValue(
+    pendingAttendance ?? InMemoryPendingAttendanceStore(),
   ),
   studentsRepositoryProvider.overrideWithValue(
     students ?? MockStudentsRepository(db, latency: latency),
