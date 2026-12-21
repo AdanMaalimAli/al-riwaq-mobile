@@ -9,8 +9,9 @@ Owner of the project: Adan (Garissa, Kenya). Prefers decisive output, minimal an
 - Flutter 3.50.3 stable, Dart 3.14, Windows 11, Android emulator `Pixel_8` (API 36).
 - `android/app/build.gradle.kts` uses `ndkVersion = "30.0.16248370"` (NDK 28.2 auto-install fails on this machine).
 - Android label is set per flavor in `android/app/build.gradle.kts` (`appLabel` placeholder). Project name `al_riwaq`, org `com.alriwaq`.
-- Done: theme (`lib/core/theme`), router with 5 tutor tabs (`lib/core/router`, `lib/core/widgets/main_shell.dart`), placeholder screens.
-- Not yet on GitHub. Commit locally with clear messages.
+- Done: build steps 1–5 (theme and tabs, API contract and mocks, Home, Schedule, class screen with Start/End). Next: step 6, Attendance.
+- Targets Android and iOS only: there are no `linux/`, `macos/`, `windows/` or `web/` folders. Don't recreate them (`flutter create` without `--platforms=android,ios` would).
+- On GitHub: `AdanMaalimAli/al-riwaq-mobile` (`origin`). Work on a branch, merge to `main`, push.
 
 ## Commands
 
@@ -240,3 +241,4 @@ This list is the source of truth for step numbers: refer to steps (in code comme
 - Small, reviewable steps; one feature per commit.
 - Explain new Flutter concepts briefly when introducing them (Adan is new to Flutter, strong in React/Node/SQL).
 - Don't add packages without saying why.
+- After pushing, don't wait for CI: report the push and move on. Check the run only when asked.
