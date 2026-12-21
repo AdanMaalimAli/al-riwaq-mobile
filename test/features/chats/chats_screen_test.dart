@@ -17,8 +17,14 @@ void main() {
     testWidgets('shows Arabic text, layout left to right', (tester) async {
       await tester.pumpLocalized(const ChatsScreen(), locale: ar);
 
-      expect(find.widgetWithText(AppBar, 'المحادثات'), findsOneWidget);
-      expect(find.text('ستظهر المحادثات هنا'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(AppBar),
+          matching: findText('المحادثات'),
+        ),
+        findsOneWidget,
+      );
+      expect(findText('ستظهر المحادثات هنا'), findsOneWidget);
       expect(directionOf(tester, find.byType(ChatsScreen)), TextDirection.ltr);
     });
   });

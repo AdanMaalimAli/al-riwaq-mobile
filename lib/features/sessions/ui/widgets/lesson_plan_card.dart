@@ -1,5 +1,6 @@
 import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
+import 'package:al_riwaq/l10n/bidi.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -35,7 +36,7 @@ class LessonPlanCard extends StatelessWidget {
             if (topic case final topic?) ...[
               const SizedBox(height: 6),
               Text(
-                topic,
+                bidiText(topic),
                 style: const TextStyle(
                   color: AppColors.text,
                   fontSize: 16,
@@ -55,7 +56,7 @@ class LessonPlanCard extends StatelessWidget {
             else ...[
               if (notes != null && notes.trim().isNotEmpty)
                 Text(
-                  notes,
+                  bidiText(notes),
                   style: const TextStyle(color: AppColors.text, fontSize: 14),
                 ),
               if (material != null) ...[
@@ -98,7 +99,7 @@ class _Material extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              item.title,
+              bidiText(item.title),
               style: const TextStyle(
                 color: AppColors.text,
                 fontSize: 14,

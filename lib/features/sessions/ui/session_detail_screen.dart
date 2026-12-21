@@ -10,6 +10,7 @@ import 'package:al_riwaq/features/sessions/ui/widgets/session_action_bar.dart';
 import 'package:al_riwaq/features/sessions/ui/widgets/session_header.dart';
 import 'package:al_riwaq/features/sessions/ui/widgets/session_tools.dart';
 import 'package:al_riwaq/features/sessions/ui/widgets/students_card.dart';
+import 'package:al_riwaq/l10n/bidi.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -38,7 +39,13 @@ class SessionDetailScreen extends ConsumerWidget {
     ) async {
       final failure = await action();
       if (failure != null && context.mounted) {
-        _snack(context, '$failedPrefix ${failureMessage(l10n, failure)}');
+        _snack(
+          context,
+          l10n.join([
+            failedPrefix,
+            failureMessage(l10n, failure),
+          ], separator: ' '),
+        );
       }
     }
 

@@ -1,6 +1,7 @@
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/time/time_format.dart';
 import 'package:al_riwaq/features/schedule/providers/schedule_notifier.dart';
+import 'package:al_riwaq/l10n/bidi.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -38,8 +39,10 @@ class DayHeader extends StatelessWidget {
         ),
         if (day.hasClasses)
           Text(
-            '${l10n.scheduleClassCount(day.classCount)}'
-            ' · ${_duration(l10n, day.totalMinutes)}',
+            l10n.join([
+              l10n.scheduleClassCount(day.classCount),
+              _duration(l10n, day.totalMinutes),
+            ]),
             key: const Key('schedule-day-summary'),
             style: const TextStyle(
               color: AppColors.textSecondary,

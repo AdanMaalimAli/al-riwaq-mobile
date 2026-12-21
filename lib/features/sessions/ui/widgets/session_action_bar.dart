@@ -3,6 +3,7 @@ import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/time/time_format.dart';
 import 'package:al_riwaq/features/sessions/providers/session_detail_notifier.dart';
 import 'package:al_riwaq/features/sessions/ui/widgets/elapsed_time.dart';
+import 'package:al_riwaq/l10n/bidi.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -82,7 +83,7 @@ Widget? sessionActionBar({
     ClassStatus.done => [
       _Hint(
         key: const Key('session-summary'),
-        text: (l10n) => [
+        text: (l10n) => l10n.join([
           if ((d.startedAt, d.endedAt) case (final s?, final e?)) ...[
             timeFormat.range(s, e),
             l10n.durationMinutes(e.difference(s).inMinutes),
@@ -92,7 +93,7 @@ Widget? sessionActionBar({
               l10n.sessionAttendanceSummary(a.attended, a.total)
             else
               l10n.sessionAttendanceNotTaken,
-        ].join(' · '),
+        ]),
       ),
       Builder(
         builder: (context) => FilledButton.icon(

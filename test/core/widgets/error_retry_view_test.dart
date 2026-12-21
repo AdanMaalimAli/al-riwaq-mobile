@@ -65,6 +65,6 @@ void main() {
       ),
       locale: ar,
     );
-    expect(find.text('حاول مرة أخرى'), findsOneWidget);
+    expect(findText('حاول مرة أخرى'), findsOneWidget);
   });
 }

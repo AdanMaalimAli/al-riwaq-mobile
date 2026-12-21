@@ -128,6 +128,7 @@ Arabic layout (decided by Adan, Dec 2026): Arabic translates the words only; the
 - Every user-facing string lives in `lib/l10n/arb/app_en.arb` (template, with `@key` descriptions) and `app_ar.arb`. No string literals in widgets; use `context.l10n.key` (`import 'package:al_riwaq/l10n/l10n.dart'`).
 - Classes are generated into `lib/l10n/gen/` by `flutter gen-l10n` (also runs on `flutter pub get` / `flutter run`). Generated files are committed.
 - `test/l10n_test.dart` fails if `app_ar.arb` is missing a key or has extra ones.
+- Bidi (because the layout stays LTR in Arabic): every `app_ar.arb` value is wrapped in `\u2067…\u2069` (a right-to-left isolate; `test/l10n_test.dart` fails otherwise), so numbers, names and punctuation read in the right order. In code (`lib/l10n/bidi.dart`): show API text (names, topics, notes, titles, places, reasons) through `bidiText()` (isolates it when its first letter is Arabic); join translated parts with `l10n.join([...])`, never `' · '` by hand; `MarkazTimeFormat`/`MarkazDateFormat` already isolate in Arabic. Tests match Arabic with `findText()` (`test/helpers/pump_app.dart`), which ignores the marks.
 - Debug builds have an "Arabic" switch at the bottom of More. It forces the Arabic locale through `debugLocaleProvider`; release builds compile it out and follow the device language.
 - Arabic copy is a first draft: have a native speaker review it before release. Somali/Swahili come later (add `app_so.arb`, `app_sw.arb`).
 

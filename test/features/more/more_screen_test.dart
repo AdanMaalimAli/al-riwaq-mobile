@@ -19,8 +19,11 @@ void main() {
     testWidgets('shows Arabic text, layout left to right', (tester) async {
       await tester.pumpLocalized(const MoreScreen(), locale: ar);
 
-      expect(find.widgetWithText(AppBar, 'المزيد'), findsOneWidget);
-      expect(find.text('الملف الشخصي والمكتبة والإعدادات'), findsOneWidget);
+      expect(
+        find.descendant(of: find.byType(AppBar), matching: findText('المزيد')),
+        findsOneWidget,
+      );
+      expect(findText('الملف الشخصي والمكتبة والإعدادات'), findsOneWidget);
       expect(directionOf(tester, find.byType(MoreScreen)), TextDirection.ltr);
     });
 

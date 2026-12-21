@@ -1,6 +1,7 @@
 import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/widgets/initials_avatar.dart';
+import 'package:al_riwaq/l10n/bidi.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -129,7 +130,9 @@ class StudentsCard extends StatelessWidget {
                   size: 40,
                 ),
                 title: Text(
-                  [s.firstName, s.lastName].whereType<String>().join(' '),
+                  bidiText(
+                    [s.firstName, s.lastName].whereType<String>().join(' '),
+                  ),
                 ),
               ),
           ],

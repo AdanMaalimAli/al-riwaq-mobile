@@ -1,4 +1,5 @@
 import 'package:al_riwaq/core/config/layout_direction.dart';
+import 'package:al_riwaq/l10n/bidi.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -41,3 +42,14 @@ void expectNoTruncatedText(WidgetTester tester) {
   ];
   expect(cut, isEmpty, reason: 'Truncated text');
 }
+
+/// Like `find.text`, ignoring the right-to-left isolate marks that wrap
+/// Arabic text (`bidi.dart`): `findText('ابدأ الحصة')`.
+Finder findText(String text) => find.byWidgetPredicate(
+  (w) => switch (w) {
+    Text(:final data?) => stripBidiMarks(data) == text,
+    Text(:final textSpan?) => stripBidiMarks(textSpan.toPlainText()) == text,
+    _ => false,
+  },
+  description: 'text "$text" (ignoring bidi marks)',
+);

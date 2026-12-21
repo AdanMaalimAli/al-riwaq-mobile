@@ -230,9 +230,10 @@ void main() {
         directionOf(tester, find.byKey(const Key('home-next-class'))),
         TextDirection.ltr,
       );
-      expect(find.text('السلام عليكم،'), findsOneWidget);
-      expect(find.text('الأستاذ Ahmed'), findsOneWidget);
-      expect(find.text('ابدأ الحصة'), findsOneWidget);
+      // Translated text is isolated right to left (bidi.dart).
+      expect(find.text('\u2067السلام عليكم،\u2069'), findsOneWidget);
+      expect(findText('الأستاذ Ahmed'), findsOneWidget);
+      expect(findText('ابدأ الحصة'), findsOneWidget);
 
       // Avatar on the left, bell on the right, as in English.
       final avatar = tester.getCenter(find.byType(InitialsAvatar));
@@ -243,12 +244,12 @@ void main() {
       // Times in Arabic, still Nairobi time.
       final arTime = MarkazTimeFormat(timezone: MockDb.timezone, locale: 'ar');
       final tajweedStart = DateTime.utc(2026, 12, 14, 13, 30);
-      await tester.scrollUntilVisible(find.text('جدول اليوم'), 200);
+      await tester.scrollUntilVisible(findText('جدول اليوم'), 200);
       await tester.scrollUntilVisible(
         find.text(arTime.hourMinute(tajweedStart)),
         200,
       );
-      expect(find.text('التالية'), findsOneWidget);
+      expect(findText('التالية'), findsOneWidget);
     });
   });
 

@@ -5,6 +5,7 @@ import 'package:al_riwaq/core/time/time_format.dart';
 import 'package:al_riwaq/core/widgets/status_chip.dart';
 import 'package:al_riwaq/features/classes/domain/class_group_name.dart';
 import 'package:al_riwaq/features/sessions/providers/session_detail_notifier.dart';
+import 'package:al_riwaq/l10n/bidi.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -66,14 +67,14 @@ class SessionHeader extends StatelessWidget {
         const SizedBox(height: 10),
         _InfoRow(
           icon: Icons.calendar_today_outlined,
-          text: '$date · ${timeFormat.range(d.startsAt, d.endsAt)}',
+          text: l10n.join([date, timeFormat.range(d.startsAt, d.endsAt)]),
         ),
         const SizedBox(height: 6),
         _InfoRow(
           icon: d.mode == ClassMode.online
               ? Icons.videocam_outlined
               : Icons.place_outlined,
-          text: place == null ? mode : '$mode · $place',
+          text: place == null ? mode : l10n.join([mode, bidiText(place)]),
         ),
         if (state.cover case final cover?) ...[
           const SizedBox(height: 14),
@@ -82,14 +83,14 @@ class SessionHeader extends StatelessWidget {
             icon: Icons.swap_horiz,
             text: switch (cover.viewer) {
               CoverViewer.substitute => l10n.sessionCoveringFor(
-                cover.classTutorName,
+                bidiText(cover.classTutorName),
               ),
               CoverViewer.classTutor => l10n.sessionCoveredBy(
-                cover.substituteName,
+                bidiText(cover.substituteName),
               ),
               CoverViewer.other => l10n.sessionCoverOther(
-                cover.substituteName,
-                cover.classTutorName,
+                bidiText(cover.substituteName),
+                bidiText(cover.classTutorName),
               ),
             },
             background: AppColors.goldTint,
@@ -103,7 +104,7 @@ class SessionHeader extends StatelessWidget {
             icon: Icons.event_busy_outlined,
             text: switch (d.cancelReason) {
               final reason? when reason.trim().isNotEmpty =>
-                l10n.sessionCancelledReason(reason),
+                l10n.sessionCancelledReason(bidiText(reason)),
               _ => l10n.sessionCancelledNoReason,
             },
             background: AppColors.dangerBg,

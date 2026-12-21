@@ -10,55 +10,55 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appTitle => 'الرواق';
+  String get appTitle => '⁧الرواق⁩';
 
   @override
-  String get tabHome => 'الرئيسية';
+  String get tabHome => '⁧الرئيسية⁩';
 
   @override
-  String get tabSchedule => 'الجدول';
+  String get tabSchedule => '⁧الجدول⁩';
 
   @override
-  String get tabStudents => 'الطلاب';
+  String get tabStudents => '⁧الطلاب⁩';
 
   @override
-  String get tabChats => 'المحادثات';
+  String get tabChats => '⁧المحادثات⁩';
 
   @override
-  String get tabMore => 'المزيد';
+  String get tabMore => '⁧المزيد⁩';
 
   @override
-  String get homeGreeting => 'السلام عليكم،';
+  String get homeGreeting => '⁧السلام عليكم،⁩';
 
   @override
-  String get scheduleTitle => 'الجدول';
+  String get scheduleTitle => '⁧الجدول⁩';
 
   @override
-  String get scheduleToday => 'اليوم';
+  String get scheduleToday => '⁧اليوم⁩';
 
   @override
   String scheduleTodayDate(String date) {
-    return 'اليوم · $date';
+    return '⁧اليوم · $date⁩';
   }
 
   @override
-  String get schedulePreviousWeek => 'الأسبوع السابق';
+  String get schedulePreviousWeek => '⁧الأسبوع السابق⁩';
 
   @override
-  String get scheduleNextWeek => 'الأسبوع التالي';
+  String get scheduleNextWeek => '⁧الأسبوع التالي⁩';
 
   @override
-  String get scheduleAddClass => 'إضافة حصة';
+  String get scheduleAddClass => '⁧إضافة حصة⁩';
 
   @override
-  String get scheduleNoClasses => 'لا حصص في هذا اليوم';
+  String get scheduleNoClasses => '⁧لا حصص في هذا اليوم⁩';
 
   @override
-  String get scheduleLoading => 'جارٍ تحميل الجدول';
+  String get scheduleLoading => '⁧جارٍ تحميل الجدول⁩';
 
   @override
   String scheduleDayHasClasses(String date) {
-    return '$date، فيه حصص';
+    return '⁧$date، فيه حصص⁩';
   }
 
   @override
@@ -77,7 +77,7 @@ class AppLocalizationsAr extends AppLocalizations {
       one: 'حصة واحدة',
       zero: 'لا حصص',
     );
-    return '$_temp0';
+    return '⁧$_temp0⁩';
   }
 
   @override
@@ -86,7 +86,7 @@ class AppLocalizationsAr extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String hoursString = hoursNumberFormat.format(hours);
 
-    return '$hoursString س';
+    return '⁧$hoursString س⁩';
   }
 
   @override
@@ -98,7 +98,7 @@ class AppLocalizationsAr extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String minutesString = minutesNumberFormat.format(minutes);
 
-    return '$hoursString س $minutesString د';
+    return '⁧$hoursString س $minutesString د⁩';
   }
 
   @override
@@ -107,7 +107,7 @@ class AppLocalizationsAr extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String minutesString = minutesNumberFormat.format(minutes);
 
-    return 'بعد $minutesString د';
+    return '⁧بعد $minutesString د⁩';
   }
 
   @override
@@ -119,77 +119,77 @@ class AppLocalizationsAr extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String minutesString = minutesNumberFormat.format(minutes);
 
-    return 'بعد $hoursString س $minutesString د';
+    return '⁧بعد $hoursString س $minutesString د⁩';
   }
 
   @override
-  String get sessionNow => 'الآن';
+  String get sessionNow => '⁧الآن⁩';
 
   @override
-  String get studentsTitle => 'طلابي';
+  String get studentsTitle => '⁧طلابي⁩';
 
   @override
-  String get studentsEmpty => 'سيظهر طلاب حصصك هنا';
+  String get studentsEmpty => '⁧سيظهر طلاب حصصك هنا⁩';
 
   @override
-  String get chatsTitle => 'المحادثات';
+  String get chatsTitle => '⁧المحادثات⁩';
 
   @override
-  String get chatsEmpty => 'ستظهر المحادثات هنا';
+  String get chatsEmpty => '⁧ستظهر المحادثات هنا⁩';
 
   @override
-  String get moreTitle => 'المزيد';
+  String get moreTitle => '⁧المزيد⁩';
 
   @override
-  String get moreEmpty => 'الملف الشخصي والمكتبة والإعدادات';
+  String get moreEmpty => '⁧الملف الشخصي والمكتبة والإعدادات⁩';
 
   @override
-  String get debugArabicSwitch => 'العربية';
+  String get debugArabicSwitch => '⁧العربية⁩';
 
   @override
-  String get errorNetwork => 'تعذّر الوصول إلى الرواق. تحقّق من اتصالك.';
+  String get errorNetwork => '⁧تعذّر الوصول إلى الرواق. تحقّق من اتصالك.⁩';
 
   @override
-  String get errorUnauthorized => 'انتهت جلستك. سجّل الدخول مرة أخرى.';
+  String get errorUnauthorized => '⁧انتهت جلستك. سجّل الدخول مرة أخرى.⁩';
 
   @override
-  String get errorForbidden => 'ليست لديك صلاحية للوصول إلى هذا.';
+  String get errorForbidden => '⁧ليست لديك صلاحية للوصول إلى هذا.⁩';
 
   @override
-  String get errorNotFound => 'هذا العنصر لم يعد موجودًا.';
+  String get errorNotFound => '⁧هذا العنصر لم يعد موجودًا.⁩';
 
   @override
   String get errorServer =>
-      'تعذّر على الخادم إتمام الطلب. حاول مرة أخرى بعد قليل.';
+      '⁧تعذّر على الخادم إتمام الطلب. حاول مرة أخرى بعد قليل.⁩';
 
   @override
-  String get errorUnexpected => 'حدث خطأ ما.';
+  String get errorUnexpected => '⁧حدث خطأ ما.⁩';
 
   @override
-  String get errorRetry => 'حاول مرة أخرى';
+  String get errorRetry => '⁧حاول مرة أخرى⁩';
 
   @override
   String userTitleUstadh(String name) {
-    return 'الأستاذ $name';
+    return '⁧الأستاذ $name⁩';
   }
 
   @override
   String userTitleUstadha(String name) {
-    return 'الأستاذة $name';
+    return '⁧الأستاذة $name⁩';
   }
 
   @override
   String userTitleSheikh(String name) {
-    return 'الشيخ $name';
+    return '⁧الشيخ $name⁩';
   }
 
   @override
   String userTitleShaykha(String name) {
-    return 'الشيخة $name';
+    return '⁧الشيخة $name⁩';
   }
 
   @override
-  String get homeNotifications => 'الإشعارات';
+  String get homeNotifications => '⁧الإشعارات⁩';
 
   @override
   String homeNextClassInMinutes(int minutes) {
@@ -197,7 +197,7 @@ class AppLocalizationsAr extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String minutesString = minutesNumberFormat.format(minutes);
 
-    return 'الحصة التالية · بعد $minutesString د';
+    return '⁧الحصة التالية · بعد $minutesString د⁩';
   }
 
   @override
@@ -209,20 +209,20 @@ class AppLocalizationsAr extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String minutesString = minutesNumberFormat.format(minutes);
 
-    return 'الحصة التالية · بعد $hoursString س $minutesString د';
+    return '⁧الحصة التالية · بعد $hoursString س $minutesString د⁩';
   }
 
   @override
-  String get homeNextClassNow => 'الحصة التالية · الآن';
+  String get homeNextClassNow => '⁧الحصة التالية · الآن⁩';
 
   @override
-  String get homeLiveNow => 'مباشر الآن';
+  String get homeLiveNow => '⁧مباشر الآن⁩';
 
   @override
-  String get classModeOnline => 'عبر الإنترنت';
+  String get classModeOnline => '⁧عبر الإنترنت⁩';
 
   @override
-  String get classModeInPerson => 'حضوري';
+  String get classModeInPerson => '⁧حضوري⁩';
 
   @override
   String studentCount(int count) {
@@ -240,7 +240,7 @@ class AppLocalizationsAr extends AppLocalizations {
       one: 'طالب واحد',
       zero: 'لا طلاب',
     );
-    return '$_temp0';
+    return '⁧$_temp0⁩';
   }
 
   @override
@@ -249,173 +249,173 @@ class AppLocalizationsAr extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String minutesString = minutesNumberFormat.format(minutes);
 
-    return '$minutesString د';
+    return '⁧$minutesString د⁩';
   }
 
   @override
-  String get homeStartClass => 'ابدأ الحصة';
+  String get homeStartClass => '⁧ابدأ الحصة⁩';
 
   @override
-  String get homeOpenClass => 'افتح الحصة';
+  String get homeOpenClass => '⁧افتح الحصة⁩';
 
   @override
-  String get homeAttendance => 'الحضور';
+  String get homeAttendance => '⁧الحضور⁩';
 
   @override
-  String get homeStatClassesToday => 'حصص اليوم';
+  String get homeStatClassesToday => '⁧حصص اليوم⁩';
 
   @override
-  String get homeStatStudents => 'الطلاب';
+  String get homeStatStudents => '⁧الطلاب⁩';
 
   @override
-  String get homeStatToAssess => 'للتقييم';
+  String get homeStatToAssess => '⁧للتقييم⁩';
 
   @override
-  String get homeTodaySchedule => 'جدول اليوم';
+  String get homeTodaySchedule => '⁧جدول اليوم⁩';
 
   @override
-  String get homeSeeAll => 'عرض الكل';
+  String get homeSeeAll => '⁧عرض الكل⁩';
 
   @override
-  String get homeNoClassesToday => 'لا توجد حصص اليوم';
+  String get homeNoClassesToday => '⁧لا توجد حصص اليوم⁩';
 
   @override
-  String get homeQuickActions => 'إجراءات سريعة';
+  String get homeQuickActions => '⁧إجراءات سريعة⁩';
 
   @override
-  String get homeLoading => 'جارٍ التحميل';
+  String get homeLoading => '⁧جارٍ التحميل⁩';
 
   @override
-  String get sessionDone => 'انتهت';
+  String get sessionDone => '⁧انتهت⁩';
 
   @override
-  String get sessionNext => 'التالية';
+  String get sessionNext => '⁧التالية⁩';
 
   @override
-  String get sessionLater => 'لاحقًا';
+  String get sessionLater => '⁧لاحقًا⁩';
 
   @override
-  String get sessionLive => 'مباشر';
+  String get sessionLive => '⁧مباشر⁩';
 
   @override
-  String get sessionCancelled => 'أُلغيت';
+  String get sessionCancelled => '⁧أُلغيت⁩';
 
   @override
-  String get sessionNotStarted => 'لم تبدأ';
+  String get sessionNotStarted => '⁧لم تبدأ⁩';
 
   @override
-  String get quickAttendance => 'الحضور';
+  String get quickAttendance => '⁧الحضور⁩';
 
   @override
-  String get quickParents => 'أولياء الأمور';
+  String get quickParents => '⁧أولياء الأمور⁩';
 
   @override
-  String get classDetailTitle => 'الحصة';
+  String get classDetailTitle => '⁧الحصة⁩';
 
   @override
-  String get attendanceTitle => 'الحضور';
+  String get attendanceTitle => '⁧الحضور⁩';
 
   @override
-  String get screenComingSoon => 'هذه الشاشة قيد الإنشاء';
+  String get screenComingSoon => '⁧هذه الشاشة قيد الإنشاء⁩';
 
   @override
-  String get sessionScheduled => 'مجدولة';
+  String get sessionScheduled => '⁧مجدولة⁩';
 
   @override
   String sessionCoveringFor(String name) {
-    return 'أنت تنوب عن $name';
+    return '⁧أنت تنوب عن $name⁩';
   }
 
   @override
   String sessionCoveredBy(String name) {
-    return '$name ينوب في هذه الحصة';
+    return '⁧$name ينوب في هذه الحصة⁩';
   }
 
   @override
   String sessionCoverOther(String substitute, String tutor) {
-    return '$substitute ينوب عن $tutor';
+    return '⁧$substitute ينوب عن $tutor⁩';
   }
 
   @override
   String sessionCancelledReason(String reason) {
-    return 'أُلغيت: $reason';
+    return '⁧أُلغيت: $reason⁩';
   }
 
   @override
-  String get sessionCancelledNoReason => 'أُلغيت هذه الحصة.';
+  String get sessionCancelledNoReason => '⁧أُلغيت هذه الحصة.⁩';
 
   @override
-  String get sessionLessonPlan => 'خطة الدرس';
+  String get sessionLessonPlan => '⁧خطة الدرس⁩';
 
   @override
-  String get sessionNoLesson => 'لا يوجد درس مرتبط';
+  String get sessionNoLesson => '⁧لا يوجد درس مرتبط⁩';
 
   @override
-  String get libraryPdf => 'PDF';
+  String get libraryPdf => '⁧PDF⁩';
 
   @override
-  String get libraryAudio => 'صوت';
+  String get libraryAudio => '⁧صوت⁩';
 
   @override
-  String get libraryVideo => 'فيديو';
+  String get libraryVideo => '⁧فيديو⁩';
 
   @override
-  String get libraryImage => 'صورة';
+  String get libraryImage => '⁧صورة⁩';
 
   @override
-  String get libraryLink => 'رابط';
+  String get libraryLink => '⁧رابط⁩';
 
   @override
-  String get sessionStudents => 'الطلاب';
+  String get sessionStudents => '⁧الطلاب⁩';
 
   @override
-  String get sessionNewAssessment => 'تقييم جديد';
+  String get sessionNewAssessment => '⁧تقييم جديد⁩';
 
   @override
-  String get sessionWhiteboard => 'السبورة';
+  String get sessionWhiteboard => '⁧السبورة⁩';
 
   @override
-  String get comingSoon => 'قريبًا';
+  String get comingSoon => '⁧قريبًا⁩';
 
   @override
-  String get sessionStart => 'ابدأ الحصة';
+  String get sessionStart => '⁧ابدأ الحصة⁩';
 
   @override
-  String get sessionEnd => 'إنهاء الحصة';
+  String get sessionEnd => '⁧إنهاء الحصة⁩';
 
   @override
-  String get sessionEnded => 'انتهت الحصة';
+  String get sessionEnded => '⁧انتهت الحصة⁩';
 
   @override
   String sessionStartOpensAt(String time) {
-    return 'يمكنك البدء من $time';
+    return '⁧يمكنك البدء من $time⁩';
   }
 
   @override
   String sessionElapsed(String time) {
-    return 'مباشر · $time';
+    return '⁧مباشر · $time⁩';
   }
 
   @override
-  String get sessionOpenMeeting => 'فتح رابط الاجتماع';
+  String get sessionOpenMeeting => '⁧فتح رابط الاجتماع⁩';
 
   @override
-  String get sessionOpenLinkFailed => 'تعذّر فتح الرابط.';
+  String get sessionOpenLinkFailed => '⁧تعذّر فتح الرابط.⁩';
 
   @override
-  String get sessionEndConfirmTitle => 'إنهاء الحصة؟';
+  String get sessionEndConfirmTitle => '⁧إنهاء الحصة؟⁩';
 
   @override
-  String get sessionEndConfirmBody => 'ستُعلَّم الحصة كمنتهية للجميع.';
+  String get sessionEndConfirmBody => '⁧ستُعلَّم الحصة كمنتهية للجميع.⁩';
 
   @override
-  String get actionCancel => 'إلغاء';
+  String get actionCancel => '⁧إلغاء⁩';
 
   @override
-  String get sessionStartFailed => 'تعذّر بدء الحصة.';
+  String get sessionStartFailed => '⁧تعذّر بدء الحصة.⁩';
 
   @override
-  String get sessionEndFailed => 'تعذّر إنهاء الحصة.';
+  String get sessionEndFailed => '⁧تعذّر إنهاء الحصة.⁩';
 
   @override
   String sessionAttendanceSummary(int attended, int total) {
@@ -426,15 +426,15 @@ class AppLocalizationsAr extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String totalString = totalNumberFormat.format(total);
 
-    return 'حضر $attendedString من $totalString';
+    return '⁧حضر $attendedString من $totalString⁩';
   }
 
   @override
-  String get sessionAttendanceNotTaken => 'لم يُسجَّل الحضور';
+  String get sessionAttendanceNotTaken => '⁧لم يُسجَّل الحضور⁩';
 
   @override
-  String get sessionLoading => 'جارٍ تحميل الحصة';
+  String get sessionLoading => '⁧جارٍ تحميل الحصة⁩';
 
   @override
-  String get newAssessmentTitle => 'تقييم جديد';
+  String get newAssessmentTitle => '⁧تقييم جديد⁩';
 }

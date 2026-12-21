@@ -26,13 +26,13 @@ void main() {
   }) async {
     tester.usePhoneSize();
     await tester.pumpFullApp(overrides, locale: locale);
-    await tester.tap(find.text(locale == ar ? 'الجدول' : 'Schedule').last);
+    await tester.tap(findText(locale == ar ? 'الجدول' : 'Schedule').last);
     if (settle) await tester.pumpAndSettle();
   }
 
   Finder dayButton(int d) => find.byKey(Key('schedule-day-2026-12-$d'));
   Finder session(String id) => find.byKey(Key('schedule-session-$id'));
-  Finder text(String t) => find.text(t);
+  Finder text(String t) => findText(t);
   TextStyle styleOf(WidgetTester tester, String t) =>
       tester.widget<Text>(text(t)).style!;
 
@@ -277,6 +277,11 @@ void main() {
 
       expect(text('اليوم · الاثنين 14 ديسمبر'), findsOneWidget);
       expect(text('3 حصص · 2 س 30 د'), findsOneWidget);
+      // Joined parts are isolated as one line, each part on its own.
+      expect(
+        find.text('\u2067\u20673 حصص\u2069 · \u20672 س 30 د\u2069\u2069'),
+        findsOneWidget,
+      );
 
       double x(Finder f) => tester.getCenter(f).dx;
       // Monday on the left, Sunday on the right.

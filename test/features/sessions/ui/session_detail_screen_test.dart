@@ -60,7 +60,7 @@ void main() {
   }
 
   Finder key(String k) => find.byKey(Key(k));
-  Finder text(String t) => find.text(t);
+  Finder text(String t) => findText(t);
   bool enabled(WidgetTester tester, Finder button) =>
       tester
           .widget<ButtonStyleButton>(
