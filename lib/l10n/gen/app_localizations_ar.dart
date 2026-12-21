@@ -144,7 +144,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get moreEmpty => 'الملف الشخصي والمكتبة والإعدادات';
 
   @override
-  String get debugArabicSwitch => 'العربية / من اليمين لليسار (تصحيح)';
+  String get debugArabicSwitch => 'العربية';
 
   @override
   String get errorNetwork => 'تعذّر الوصول إلى الرواق. تحقّق من اتصالك.';

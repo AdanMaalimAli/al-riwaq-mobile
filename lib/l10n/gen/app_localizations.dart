@@ -266,7 +266,7 @@ abstract class AppLocalizations {
   /// Debug-only switch that forces the Arabic locale. Never shown in release builds.
   ///
   /// In en, this message translates to:
-  /// **'Arabic / RTL (debug)'**
+  /// **'Arabic'**
   String get debugArabicSwitch;
 
   /// No connection or timeout.

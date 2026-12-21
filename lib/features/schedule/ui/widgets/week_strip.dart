@@ -4,8 +4,9 @@ import 'package:al_riwaq/features/schedule/providers/schedule_notifier.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Seven day buttons. Swipe towards the end of the reading direction for the
-/// next week (left in English, right in Arabic).
+/// Seven day buttons. Swipe towards the start of the layout direction for
+/// the next week: left, or right when the layout is mirrored
+/// (`mirrorLayoutForRtl`).
 class WeekStrip extends StatelessWidget {
   const new({
     required this.days,
@@ -102,9 +103,12 @@ class _DayButton extends StatelessWidget {
         child: InkWell(
           key: Key('schedule-day-${_iso(day.date)}'),
           onTap: onTap,
-          child: SizedBox(
-            height: 66,
+          child: ConstrainedBox(
+            // At least 66; taller if the font needs it (Arabic falls back
+            // to a taller font than Inter).
+            constraints: const BoxConstraints(minHeight: 66),
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 // Arabic short weekday names are whole words: shrink them

@@ -221,23 +221,24 @@ void main() {
     });
   });
 
-  group('RTL', () {
-    testWidgets('Arabic lays Home out right to left', (tester) async {
+  group('Arabic', () {
+    testWidgets('translates Home, layout stays left to right', (tester) async {
       tester.usePhoneSize();
       await tester.pumpFullApp(mockOverrides(db), locale: ar);
 
       expect(
         directionOf(tester, find.byKey(const Key('home-next-class'))),
-        TextDirection.rtl,
+        TextDirection.ltr,
       );
       expect(find.text('السلام عليكم،'), findsOneWidget);
       expect(find.text('الأستاذ Ahmed'), findsOneWidget);
       expect(find.text('ابدأ الحصة'), findsOneWidget);
 
-      // Avatar on the right, bell on the left.
+      // Avatar on the left, bell on the right, as in English.
       final avatar = tester.getCenter(find.byType(InitialsAvatar));
       final bell = tester.getCenter(find.byKey(const Key('home-bell')));
-      expect(avatar.dx, greaterThan(bell.dx));
+      expect(avatar.dx, lessThan(bell.dx));
+      expectNoTruncatedText(tester);
 
       // Times in Arabic, still Nairobi time.
       final arTime = MarkazTimeFormat(timezone: MockDb.timezone, locale: 'ar');
@@ -262,7 +263,7 @@ void main() {
       );
     });
 
-    testWidgets('data state, Arabic (RTL)', (tester) async {
+    testWidgets('data state, Arabic', (tester) async {
       tester.usePhoneSize();
       await tester.pumpFullApp(mockOverrides(db), locale: ar);
 

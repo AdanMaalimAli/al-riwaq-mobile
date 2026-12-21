@@ -141,7 +141,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moreEmpty => 'Profile, library and settings';
 
   @override
-  String get debugArabicSwitch => 'Arabic / RTL (debug)';
+  String get debugArabicSwitch => 'Arabic';
 
   @override
   String get errorNetwork => 'Can\'t reach Al-Riwaq. Check your connection.';

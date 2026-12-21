@@ -425,7 +425,7 @@ void main() {
     expect(text('Try again'), findsOneWidget);
   });
 
-  testWidgets('Arabic: RTL, Arabic labels', (tester) async {
+  testWidgets('Arabic: Arabic labels, layout left to right', (tester) async {
     await openSession(
       tester,
       overridesFor(MockDb.seed(now: inWindow)),
@@ -435,15 +435,16 @@ void main() {
 
     expect(
       Directionality.of(tester.element(key('session-title'))),
-      TextDirection.rtl,
+      TextDirection.ltr,
     );
     expect(text('ابدأ الحصة'), findsOneWidget);
     expect(text('خطة الدرس'), findsOneWidget);
-    // Start is at the right edge in RTL: the title starts on the right.
+    // Back arrow on the left, as in English.
     expect(
-      tester.getTopRight(key('session-title')).dx,
-      greaterThan(tester.getTopLeft(key('session-title')).dx),
+      tester.getCenter(find.byType(BackButton)).dx,
+      lessThan(tester.getCenter(find.byType(AppBar)).dx),
     );
+    expectNoTruncatedText(tester);
   });
 
   group('golden', () {
@@ -459,7 +460,7 @@ void main() {
       );
     });
 
-    testWidgets('scheduled, Arabic (RTL)', (tester) async {
+    testWidgets('scheduled, Arabic', (tester) async {
       await openSession(
         tester,
         overridesFor(MockDb.seed(now: mondayNow)),

@@ -145,8 +145,6 @@ class _ScheduleRow extends StatelessWidget {
                     children: [
                       Text(
                         s.classGroup.displayName,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           color: AppColors.text,
                           fontSize: 14,

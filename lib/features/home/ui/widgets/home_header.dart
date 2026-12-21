@@ -38,8 +38,6 @@ class HomeHeader extends StatelessWidget {
               ),
               Text(
                 l10n.titledName(title, firstName ?? ''),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
                   color: AppColors.text,
                   fontSize: 20,

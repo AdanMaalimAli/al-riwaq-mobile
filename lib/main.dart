@@ -1,4 +1,5 @@
 import 'package:al_riwaq/core/config/app_config.dart';
+import 'package:al_riwaq/core/config/layout_direction.dart';
 import 'package:al_riwaq/core/data/retry.dart';
 import 'package:al_riwaq/core/observability/error_reporting.dart';
 import 'package:al_riwaq/core/router/app_router.dart';
@@ -35,8 +36,11 @@ class AlRiwaqApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       routerConfig: ref.watch(routerProvider),
-      // Arabic switches Directionality to RTL automatically.
       locale: ref.watch(debugLocaleProvider),
+      // Arabic translates the words; the layout stays LTR unless
+      // mirrorLayoutForRtl is on.
+      builder: (context, child) =>
+          AppLayoutDirection(child: child ?? const SizedBox.shrink()),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
     );

@@ -82,7 +82,6 @@ class _Action extends StatelessWidget {
                 Text(
                   label,
                   textAlign: TextAlign.center,
-                  maxLines: 2,
                   style: const TextStyle(color: AppColors.text, fontSize: 12),
                 ),
               ],

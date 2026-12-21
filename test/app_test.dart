@@ -22,7 +22,7 @@ void main() {
     expect(find.text('Today · Monday 14 Dec'), findsOneWidget);
   });
 
-  testWidgets('debug switch on More flips the app to Arabic and RTL', (
+  testWidgets('debug switch on More translates to Arabic, layout stays LTR', (
     tester,
   ) async {
     await pumpApp(tester);
@@ -35,7 +35,12 @@ void main() {
     expect(find.text('المزيد'), findsWidgets);
     expect(
       Directionality.of(tester.element(find.byType(NavigationBar))),
-      TextDirection.rtl,
+      TextDirection.ltr,
+    );
+    // Tabs keep their English order: Home on the left, More on the right.
+    expect(
+      tester.getCenter(find.text('الرئيسية')).dx,
+      lessThan(tester.getCenter(find.text('المزيد').last).dx),
     );
 
     await tester.tap(find.byType(SwitchListTile));

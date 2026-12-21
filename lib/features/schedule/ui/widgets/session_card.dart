@@ -109,9 +109,6 @@ class SessionCard extends StatelessWidget {
                   children: [
                     Text(
                       s.classGroup.displayName,
-                      // Two lines: the next-session pill leaves less room.
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: mainColor,
                         fontSize: 15,

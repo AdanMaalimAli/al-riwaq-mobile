@@ -1,4 +1,5 @@
 import 'package:al_riwaq/core/api/api_models.dart';
+import 'package:al_riwaq/core/config/layout_direction.dart';
 import 'package:al_riwaq/core/data/mock/mock_db.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
 import 'package:al_riwaq/features/schedule/ui/widgets/schedule_skeleton.dart';
@@ -268,9 +269,45 @@ void main() {
     expect(text('Today · Monday 14 Dec'), findsOneWidget);
   });
 
-  group('RTL', () {
-    testWidgets('week strip and arrows mirror', (tester) async {
+  group('Arabic', () {
+    testWidgets('week strip and arrows keep the English layout', (
+      tester,
+    ) async {
       await openSchedule(tester, mockOverrides(db), locale: ar);
+
+      expect(text('اليوم · الاثنين 14 ديسمبر'), findsOneWidget);
+      expect(text('3 حصص · 2 س 30 د'), findsOneWidget);
+
+      double x(Finder f) => tester.getCenter(f).dx;
+      // Monday on the left, Sunday on the right.
+      expect(x(dayButton(14)), lessThan(x(dayButton(20))));
+      final prev = find.byKey(const Key('schedule-previous-week'));
+      final next = find.byKey(const Key('schedule-next-week'));
+      expect(x(prev), lessThan(x(next)));
+      expect(Directionality.of(tester.element(prev)), TextDirection.ltr);
+      expectNoTruncatedText(tester);
+    });
+
+    testWidgets('swiping left shows the next week', (tester) async {
+      await openSchedule(tester, mockOverrides(db), locale: ar);
+
+      await tester.fling(
+        find.byKey(const Key('schedule-week-strip')),
+        const Offset(-300, 0),
+        1000,
+      );
+      await tester.pumpAndSettle();
+
+      expect(text('الاثنين 21 ديسمبر'), findsOneWidget);
+    });
+
+    testWidgets('with mirrorLayoutForRtl on, week strip and arrows mirror', (
+      tester,
+    ) async {
+      await openSchedule(tester, [
+        ...mockOverrides(db),
+        mirrorLayoutForRtlProvider.overrideWithValue(true),
+      ], locale: ar);
 
       expect(text('اليوم · الاثنين 14 ديسمبر'), findsOneWidget);
       expect(text('3 حصص · 2 س 30 د'), findsOneWidget);
@@ -283,18 +320,13 @@ void main() {
       final next = find.byKey(const Key('schedule-next-week'));
       expect(x(prev), greaterThan(x(next)));
       expect(Directionality.of(tester.element(prev)), TextDirection.rtl);
-    });
-
-    testWidgets('swiping right shows the next week', (tester) async {
-      await openSchedule(tester, mockOverrides(db), locale: ar);
-
+      // Swiping right is forward in a mirrored layout.
       await tester.fling(
         find.byKey(const Key('schedule-week-strip')),
         const Offset(300, 0),
         1000,
       );
       await tester.pumpAndSettle();
-
       expect(text('الاثنين 21 ديسمبر'), findsOneWidget);
     });
   });
@@ -309,7 +341,7 @@ void main() {
       );
     });
 
-    testWidgets('data state, Arabic (RTL)', (tester) async {
+    testWidgets('data state, Arabic', (tester) async {
       await openSchedule(tester, mockOverrides(db), locale: ar);
 
       await expectLater(

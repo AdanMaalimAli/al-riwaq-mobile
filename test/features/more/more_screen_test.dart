@@ -16,12 +16,12 @@ void main() {
       expect(directionOf(tester, find.byType(MoreScreen)), TextDirection.ltr);
     });
 
-    testWidgets('shows Arabic text right to left', (tester) async {
+    testWidgets('shows Arabic text, layout left to right', (tester) async {
       await tester.pumpLocalized(const MoreScreen(), locale: ar);
 
       expect(find.widgetWithText(AppBar, 'المزيد'), findsOneWidget);
       expect(find.text('الملف الشخصي والمكتبة والإعدادات'), findsOneWidget);
-      expect(directionOf(tester, find.byType(MoreScreen)), TextDirection.rtl);
+      expect(directionOf(tester, find.byType(MoreScreen)), TextDirection.ltr);
     });
 
     testWidgets('debug switch sets and clears the Arabic override', (
@@ -32,7 +32,7 @@ void main() {
         tester.element(find.byType(MoreScreen)),
       );
 
-      expect(find.text('Arabic / RTL (debug)'), findsOneWidget);
+      expect(find.text('Arabic'), findsOneWidget);
       expect(container.read(debugLocaleProvider), isNull);
 
       await tester.tap(find.byType(SwitchListTile));

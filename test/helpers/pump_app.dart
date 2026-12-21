@@ -1,4 +1,6 @@
+import 'package:al_riwaq/core/config/layout_direction.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,6 +18,8 @@ extension PumpApp on WidgetTester {
           locale: locale,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
+          builder: (context, child) =>
+              AppLayoutDirection(child: child ?? const SizedBox.shrink()),
           home: child,
         ),
       ),
@@ -27,3 +31,13 @@ extension PumpApp on WidgetTester {
 /// Text direction where [finder] sits.
 TextDirection directionOf(WidgetTester tester, Finder finder) =>
     Directionality.of(tester.element(finder));
+
+/// Fails if any text on screen is cut short (ellipsis or maxLines). Arabic
+/// runs longer than English and must wrap instead.
+void expectNoTruncatedText(WidgetTester tester) {
+  final cut = [
+    for (final p in tester.allRenderObjects.whereType<RenderParagraph>())
+      if (p.didExceedMaxLines) p.text.toPlainText(),
+  ];
+  expect(cut, isEmpty, reason: 'Truncated text');
+}

@@ -160,7 +160,7 @@
   "@moreEmpty": {
     "description": "Placeholder on More."
   },
-  "debugArabicSwitch": "Arabic / RTL (debug)",
+  "debugArabicSwitch": "Arabic",
   "@debugArabicSwitch": {
     "description": "Debug-only switch that forces the Arabic locale. Never shown in release builds."
   },

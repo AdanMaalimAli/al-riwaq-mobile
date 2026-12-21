@@ -22,30 +22,34 @@ class HomeStats extends StatelessWidget {
     final number = NumberFormat.decimalPattern(
       Localizations.localeOf(context).toLanguageTag(),
     );
-    return Row(
-      children: [
-        Expanded(
-          child: _StatTile(
-            value: number.format(classesToday),
-            label: l10n.homeStatClassesToday,
+    // Labels wrap (Arabic runs longer); every tile takes the tallest height.
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: _StatTile(
+              value: number.format(classesToday),
+              label: l10n.homeStatClassesToday,
+            ),
           ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: _StatTile(
-            value: number.format(students),
-            label: l10n.homeStatStudents,
+          const SizedBox(width: 12),
+          Expanded(
+            child: _StatTile(
+              value: number.format(students),
+              label: l10n.homeStatStudents,
+            ),
           ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: _StatTile(
-            value: number.format(toAssess),
-            label: l10n.homeStatToAssess,
-            valueColor: AppColors.goldDark,
+          const SizedBox(width: 12),
+          Expanded(
+            child: _StatTile(
+              value: number.format(toAssess),
+              label: l10n.homeStatToAssess,
+              valueColor: AppColors.goldDark,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -81,8 +85,6 @@ class _StatTile extends StatelessWidget {
               const SizedBox(height: 2),
               Text(
                 label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
                   color: AppColors.textSecondary,
                   fontSize: 12,

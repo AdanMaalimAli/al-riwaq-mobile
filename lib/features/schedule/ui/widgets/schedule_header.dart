@@ -61,8 +61,8 @@ class ScheduleHeader extends StatelessWidget {
             ),
             child: Text(l10n.scheduleToday),
           ),
-        // Chevrons mirror in RTL, and the Row reverses: "previous" sits on
-        // the leading side and points that way in both directions.
+        // In a mirrored (RTL) layout the chevrons flip and the Row reverses:
+        // "previous" sits on the leading side and points that way.
         IconButton(
           key: const Key('schedule-previous-week'),
           tooltip: l10n.schedulePreviousWeek,
