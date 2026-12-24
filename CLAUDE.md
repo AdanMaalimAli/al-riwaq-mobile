@@ -154,7 +154,7 @@ Reference screens (design canvas): https://claude.ai/artifact/3E3k6WjPRqNQvYDzeg
 - Start/End are optimistic: `sessionUpdatesProvider` (`features/sessions/providers/session_updates.dart`) holds sessions changed in this run; Home and Schedule lay them over what they fetched (`applySessionUpdates`) and recompute without refetching. A refused call rolls back everywhere and the screen shows a snackbar. Any new screen listing sessions must apply the same overlay.
 - Attendance (`/sessions/:id/attendance`, `AttendanceScreen`, `attendanceProvider(id)`): loads the session, the roster and anything queued offline. Who edits: the session's tutor (a substitute too) or an owner, while the class isn't cancelled and up to `attendanceEditWindow` (7 days, `features/attendance/domain/attendance_rules.dart`) after `endsAt`; others who can see the session get it read-only with a notice (the class screen shows them the Attendance tile alone). Save sends only changed students in one `PUT`; an omitted `note` is unchanged, `""` clears it. A `NetworkFailure` queues the body in `PendingAttendanceStore` (drift on the device, `InMemoryPendingAttendanceStore` in tests; one merged entry per session) and `AttendanceSync` sends it on start, on resume, every 30 s and on `sync()`; any other failure drops the entry (the API refused it). Search shows above `AttendanceState.searchThreshold` (15) students. Leaving with unsaved changes asks first (`PopScope`).
 - Attendance counts: `attendanceUpdatesProvider` holds counts saved in this run (to the API or queued); Home (today's started classes, "10 of 12 attended") and the class screen lay them over what they fetched, like `sessionUpdatesProvider`.
-- Tests: `test/helpers/app_overrides.dart` (`mockOverrides`, `pumpFullApp`, `mondayNow` = Mon 14 Dec 2026 16:05 Nairobi). Goldens use the test font (boxes) and are per platform (`goldens/windows/`, `goldens/linux/`, via `golden()` in `test/helpers/golden.dart`): rendering differs 1–2% between them. CI compares the Linux set; after a visual change update both: `--update-goldens` locally, and the Linux set with Actions → "Update goldens" → download the `linux-goldens` artifact into `test/` and commit. A failed CI run uploads diffs as `golden-failures`.
+- Tests: `test/helpers/app_overrides.dart` (`mockOverrides`, `pumpFullApp`, `mondayNow` = Mon 14 Dec 2026 16:05 Nairobi). Goldens use the test font (boxes) and are per platform (`goldens/windows/`, `goldens/linux/`, via `golden()` in `test/helpers/golden.dart`): rendering differs 1–2% between them. CI compares the Linux set; after a visual change update both: `--update-goldens` locally, and, only when Adan asks, the Linux set with Actions → "Update goldens" → download the `linux-goldens` artifact into `test/` and commit. A failed CI run uploads diffs as `golden-failures`.
 
 ## Roles
 
@@ -240,6 +240,16 @@ This list is the source of truth for step numbers: refer to steps (in code comme
 - Live class: external meeting link (current) or built-in video (LiveKit/Agora)
 - Under-13 chat restrictions (needs date of birth on User)
 - Launch languages: English, Arabic, Somali, Swahili
+
+## Speed rules
+
+- Plan briefly (max 5 bullets), then build. Don't explore files you don't need.
+- While working, run only the tests for the files you changed. Run the full `flutter test` once, at the end.
+- Update goldens only for screens whose UI changed. Never trigger the Linux golden workflow unless Adan asks.
+- Don't run scratch experiments or layout probes unless something is actually broken.
+- One commit per step. Merge to `main` and push; never wait for CI.
+- If a command runs longer than 5 minutes, stop it and tell Adan why.
+- Keep the final summary short (max 10 lines): what changed, what to check, any decision needed.
 
 ## Working agreements
 
