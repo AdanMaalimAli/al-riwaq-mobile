@@ -58,6 +58,15 @@ tags:
     description: Daily memorisation and revision log.
   - name: assessments
     description: Recitation, memorisation, written and oral assessments.
+  - name: chats
+    description: |
+      Conversations and messages. A TUTOR chats only with students actively
+      enrolled in their classes, those students' parents, and their own class
+      groups (OWNER: anyone in the Markaz). A conversation that falls out of
+      that scope is no longer listed and returns 404.
+
+      Socket.IO events to every member: `message.new` (a `Message`) and
+      `conversation.read` (`{ conversationId, readUpTo }`).
 
 paths:
   /me:
@@ -809,6 +818,185 @@ paths:
         '500':
           $ref: '#/components/responses/InternalError'
 
+  /conversations:
+    get:
+      tags: [chats]
+      operationId: listConversations
+      summary: The caller's conversations, latest first
+      description: |
+        Ordered by `lastMessageAt` (`createdAt` when there is none) desc.
+        Only conversations the caller may take part in now (see the tag).
+        Every class of the caller has a CLASS conversation; DIRECT ones are
+        listed once they have a message.
+      parameters:
+        - name: segment
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/ConversationSegment'
+        - name: q
+          in: query
+          description: Part of the person's name, or of the course or group name.
+          schema:
+            type: string
+            maxLength: 100
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: A page of conversations.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConversationPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    post:
+      tags: [chats]
+      operationId: openConversation
+      summary: Open the direct conversation with someone
+      description: |
+        Returns the existing DIRECT conversation with `userId`, or creates
+        it. 404 when the caller may not chat with them.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConversationCreate'
+      responses:
+        '200':
+          description: The conversation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Conversation'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /conversations/{conversationId}:
+    parameters:
+      - $ref: '#/components/parameters/ConversationId'
+    get:
+      tags: [chats]
+      operationId: getConversation
+      summary: One conversation
+      responses:
+        '200':
+          description: The conversation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Conversation'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /conversations/{conversationId}/messages:
+    parameters:
+      - $ref: '#/components/parameters/ConversationId'
+    get:
+      tags: [chats]
+      operationId: listMessages
+      summary: Messages, newest first
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: A page of messages.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessagePage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    post:
+      tags: [chats]
+      operationId: sendMessage
+      summary: Send a message
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MessageCreate'
+      responses:
+        '201':
+          description: Sent.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /conversations/{conversationId}/read:
+    parameters:
+      - $ref: '#/components/parameters/ConversationId'
+    post:
+      tags: [chats]
+      operationId: markConversationRead
+      summary: Mark every message as read
+      responses:
+        '200':
+          description: The conversation, with nothing unread.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Conversation'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /messages/unread-count:
+    get:
+      tags: [chats]
+      operationId: getUnreadMessageCount
+      summary: Unread messages in all the caller's conversations
+      responses:
+        '200':
+          description: The count.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnreadCount'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+
 components:
   securitySchemes:
     bearerAuth:
@@ -870,6 +1058,12 @@ components:
         type: string
     HifzRecordId:
       name: hifzRecordId
+      in: path
+      required: true
+      schema:
+        type: string
+    ConversationId:
+      name: conversationId
       in: path
       required: true
       schema:
@@ -1818,6 +2012,143 @@ components:
           type: integer
           minimum: 0
           description: Sessions of the last 30 days with an attendance row for this student, any status (same scope).
+
+    # ── Chats ─────────────────────────────────────────────────
+    ConversationType:
+      type: string
+      enum: [DIRECT, GROUP, CLASS]
+      x-dart-names: {CLASS: classGroup}
+    ConversationSegment:
+      type: string
+      description: Part of the Chats list. GROUPS holds the CLASS conversations.
+      enum: [PARENTS, STUDENTS, GROUPS]
+    Conversation:
+      x-prisma-model: Conversation
+      type: object
+      additionalProperties: false
+      required: [id, markazId, type, classGroupId, lastMessageAt, createdAt, classGroup, segment, otherUser, lastMessage, unreadCount, readUpTo]
+      properties:
+        id:
+          type: string
+        markazId:
+          type: string
+        type:
+          $ref: '#/components/schemas/ConversationType'
+        classGroupId:
+          type: [string, 'null']
+        lastMessageAt:
+          type: [string, 'null']
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+        classGroup:
+          description: Set for CLASS.
+          oneOf:
+            - $ref: '#/components/schemas/ClassGroupSummary'
+            - type: 'null'
+        segment:
+          x-computed: true
+          $ref: '#/components/schemas/ConversationSegment'
+        otherUser:
+          x-computed: true
+          description: The other person in a DIRECT conversation.
+          oneOf:
+            - $ref: '#/components/schemas/UserSummary'
+            - type: 'null'
+        lastMessage:
+          x-computed: true
+          oneOf:
+            - $ref: '#/components/schemas/Message'
+            - type: 'null'
+        unreadCount:
+          x-computed: true
+          type: integer
+          minimum: 0
+          description: Messages from others after the caller's `lastReadAt`.
+        readUpTo:
+          x-computed: true
+          type: [string, 'null']
+          format: date-time
+          description: Every other member has read up to here (their earliest `lastReadAt`). Null when one has read nothing.
+    ConversationPage:
+      type: object
+      additionalProperties: false
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Conversation'
+        nextCursor:
+          $ref: '#/components/schemas/NextCursor'
+    ConversationCreate:
+      type: object
+      additionalProperties: false
+      required: [userId]
+      properties:
+        userId:
+          type: string
+          description: A student in the caller's classes, or a parent of one.
+    Message:
+      x-prisma-model: Message
+      type: object
+      additionalProperties: false
+      required: [id, conversationId, senderId, body, fileKey, fileType, createdAt, editedAt, deletedAt, sender]
+      properties:
+        id:
+          type: string
+        conversationId:
+          type: string
+        senderId:
+          type: string
+        body:
+          type: [string, 'null']
+          description: Null for a file without text, and once deleted.
+        fileKey:
+          type: [string, 'null']
+        fileType:
+          type: [string, 'null']
+        createdAt:
+          type: string
+          format: date-time
+        editedAt:
+          type: [string, 'null']
+          format: date-time
+        deletedAt:
+          type: [string, 'null']
+          format: date-time
+        sender:
+          $ref: '#/components/schemas/UserSummary'
+    MessagePage:
+      type: object
+      additionalProperties: false
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Message'
+        nextCursor:
+          $ref: '#/components/schemas/NextCursor'
+    MessageCreate:
+      x-prisma-model: Message
+      type: object
+      additionalProperties: false
+      required: [body]
+      properties:
+        body:
+          type: string
+          minLength: 1
+          maxLength: 4000
+    UnreadCount:
+      type: object
+      additionalProperties: false
+      required: [count]
+      properties:
+        count:
+          type: integer
+          minimum: 0
 
     # ── Hifz ──────────────────────────────────────────────────
     HifzType:

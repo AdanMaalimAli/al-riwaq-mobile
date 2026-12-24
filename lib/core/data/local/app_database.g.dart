@@ -1021,6 +1021,324 @@ class PendingHifzRowsCompanion extends UpdateCompanion<PendingHifzRow> {
   }
 }
 
+class $PendingMessageRowsTable extends PendingMessageRows
+    with TableInfo<$PendingMessageRowsTable, PendingMessageRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PendingMessageRowsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _keyMeta = const VerificationMeta('key');
+  @override
+  late final GeneratedColumn<String> key = GeneratedColumn<String>(
+    'key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _conversationIdMeta = const VerificationMeta(
+    'conversationId',
+  );
+  @override
+  late final GeneratedColumn<String> conversationId = GeneratedColumn<String>(
+    'conversation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _bodyMeta = const VerificationMeta('body');
+  @override
+  late final GeneratedColumn<String> body = GeneratedColumn<String>(
+    'body',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _queuedAtMeta = const VerificationMeta(
+    'queuedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> queuedAt = GeneratedColumn<DateTime>(
+    'queued_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [key, conversationId, body, queuedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'pending_message_rows';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PendingMessageRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('key')) {
+      context.handle(
+        _keyMeta,
+        key.isAcceptableOrUnknown(data['key']!, _keyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_keyMeta);
+    }
+    if (data.containsKey('conversation_id')) {
+      context.handle(
+        _conversationIdMeta,
+        conversationId.isAcceptableOrUnknown(
+          data['conversation_id']!,
+          _conversationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_conversationIdMeta);
+    }
+    if (data.containsKey('body')) {
+      context.handle(
+        _bodyMeta,
+        body.isAcceptableOrUnknown(data['body']!, _bodyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_bodyMeta);
+    }
+    if (data.containsKey('queued_at')) {
+      context.handle(
+        _queuedAtMeta,
+        queuedAt.isAcceptableOrUnknown(data['queued_at']!, _queuedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_queuedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {key};
+  @override
+  PendingMessageRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PendingMessageRow(
+      key: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}key'],
+      )!,
+      conversationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}conversation_id'],
+      )!,
+      body: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}body'],
+      )!,
+      queuedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}queued_at'],
+      )!,
+    );
+  }
+
+  @override
+  $PendingMessageRowsTable createAlias(String alias) {
+    return $PendingMessageRowsTable(attachedDatabase, alias);
+  }
+}
+
+class PendingMessageRow extends DataClass
+    implements Insertable<PendingMessageRow> {
+  /// The idempotency key.
+  final String key;
+  final String conversationId;
+  final String body;
+  final DateTime queuedAt;
+  const PendingMessageRow({
+    required this.key,
+    required this.conversationId,
+    required this.body,
+    required this.queuedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['key'] = Variable<String>(key);
+    map['conversation_id'] = Variable<String>(conversationId);
+    map['body'] = Variable<String>(body);
+    map['queued_at'] = Variable<DateTime>(queuedAt);
+    return map;
+  }
+
+  PendingMessageRowsCompanion toCompanion(bool nullToAbsent) {
+    return PendingMessageRowsCompanion(
+      key: Value(key),
+      conversationId: Value(conversationId),
+      body: Value(body),
+      queuedAt: Value(queuedAt),
+    );
+  }
+
+  factory PendingMessageRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PendingMessageRow(
+      key: serializer.fromJson<String>(json['key']),
+      conversationId: serializer.fromJson<String>(json['conversationId']),
+      body: serializer.fromJson<String>(json['body']),
+      queuedAt: serializer.fromJson<DateTime>(json['queuedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'key': serializer.toJson<String>(key),
+      'conversationId': serializer.toJson<String>(conversationId),
+      'body': serializer.toJson<String>(body),
+      'queuedAt': serializer.toJson<DateTime>(queuedAt),
+    };
+  }
+
+  PendingMessageRow copyWith({
+    String? key,
+    String? conversationId,
+    String? body,
+    DateTime? queuedAt,
+  }) => PendingMessageRow(
+    key: key ?? this.key,
+    conversationId: conversationId ?? this.conversationId,
+    body: body ?? this.body,
+    queuedAt: queuedAt ?? this.queuedAt,
+  );
+  PendingMessageRow copyWithCompanion(PendingMessageRowsCompanion data) {
+    return PendingMessageRow(
+      key: data.key.present ? data.key.value : this.key,
+      conversationId: data.conversationId.present
+          ? data.conversationId.value
+          : this.conversationId,
+      body: data.body.present ? data.body.value : this.body,
+      queuedAt: data.queuedAt.present ? data.queuedAt.value : this.queuedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PendingMessageRow(')
+          ..write('key: $key, ')
+          ..write('conversationId: $conversationId, ')
+          ..write('body: $body, ')
+          ..write('queuedAt: $queuedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(key, conversationId, body, queuedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PendingMessageRow &&
+          other.key == this.key &&
+          other.conversationId == this.conversationId &&
+          other.body == this.body &&
+          other.queuedAt == this.queuedAt);
+}
+
+class PendingMessageRowsCompanion extends UpdateCompanion<PendingMessageRow> {
+  final Value<String> key;
+  final Value<String> conversationId;
+  final Value<String> body;
+  final Value<DateTime> queuedAt;
+  final Value<int> rowid;
+  const PendingMessageRowsCompanion({
+    this.key = const Value.absent(),
+    this.conversationId = const Value.absent(),
+    this.body = const Value.absent(),
+    this.queuedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PendingMessageRowsCompanion.insert({
+    required String key,
+    required String conversationId,
+    required String body,
+    required DateTime queuedAt,
+    this.rowid = const Value.absent(),
+  }) : key = Value(key),
+       conversationId = Value(conversationId),
+       body = Value(body),
+       queuedAt = Value(queuedAt);
+  static Insertable<PendingMessageRow> custom({
+    Expression<String>? key,
+    Expression<String>? conversationId,
+    Expression<String>? body,
+    Expression<DateTime>? queuedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (key != null) 'key': key,
+      if (conversationId != null) 'conversation_id': conversationId,
+      if (body != null) 'body': body,
+      if (queuedAt != null) 'queued_at': queuedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PendingMessageRowsCompanion copyWith({
+    Value<String>? key,
+    Value<String>? conversationId,
+    Value<String>? body,
+    Value<DateTime>? queuedAt,
+    Value<int>? rowid,
+  }) {
+    return PendingMessageRowsCompanion(
+      key: key ?? this.key,
+      conversationId: conversationId ?? this.conversationId,
+      body: body ?? this.body,
+      queuedAt: queuedAt ?? this.queuedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (key.present) {
+      map['key'] = Variable<String>(key.value);
+    }
+    if (conversationId.present) {
+      map['conversation_id'] = Variable<String>(conversationId.value);
+    }
+    if (body.present) {
+      map['body'] = Variable<String>(body.value);
+    }
+    if (queuedAt.present) {
+      map['queued_at'] = Variable<DateTime>(queuedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PendingMessageRowsCompanion(')
+          ..write('key: $key, ')
+          ..write('conversationId: $conversationId, ')
+          ..write('body: $body, ')
+          ..write('queuedAt: $queuedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1031,6 +1349,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $PendingHifzRowsTable pendingHifzRows = $PendingHifzRowsTable(
     this,
   );
+  late final $PendingMessageRowsTable pendingMessageRows =
+      $PendingMessageRowsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1039,6 +1359,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     pendingAttendanceRows,
     pendingAssessmentRows,
     pendingHifzRows,
+    pendingMessageRows,
   ];
 }
 
@@ -1683,6 +2004,213 @@ typedef $$PendingHifzRowsTableProcessedTableManager =
       PendingHifzRow,
       PrefetchHooks Function()
     >;
+typedef $$PendingMessageRowsTableCreateCompanionBuilder =
+    PendingMessageRowsCompanion Function({
+      required String key,
+      required String conversationId,
+      required String body,
+      required DateTime queuedAt,
+      Value<int> rowid,
+    });
+typedef $$PendingMessageRowsTableUpdateCompanionBuilder =
+    PendingMessageRowsCompanion Function({
+      Value<String> key,
+      Value<String> conversationId,
+      Value<String> body,
+      Value<DateTime> queuedAt,
+      Value<int> rowid,
+    });
+
+class $$PendingMessageRowsTableFilterComposer
+    extends Composer<_$AppDatabase, $PendingMessageRowsTable> {
+  $$PendingMessageRowsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get conversationId => $composableBuilder(
+    column: $table.conversationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get body => $composableBuilder(
+    column: $table.body,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get queuedAt => $composableBuilder(
+    column: $table.queuedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PendingMessageRowsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PendingMessageRowsTable> {
+  $$PendingMessageRowsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get conversationId => $composableBuilder(
+    column: $table.conversationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get body => $composableBuilder(
+    column: $table.body,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get queuedAt => $composableBuilder(
+    column: $table.queuedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PendingMessageRowsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PendingMessageRowsTable> {
+  $$PendingMessageRowsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get key =>
+      $composableBuilder(column: $table.key, builder: (column) => column);
+
+  GeneratedColumn<String> get conversationId => $composableBuilder(
+    column: $table.conversationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get body =>
+      $composableBuilder(column: $table.body, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get queuedAt =>
+      $composableBuilder(column: $table.queuedAt, builder: (column) => column);
+}
+
+class $$PendingMessageRowsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PendingMessageRowsTable,
+          PendingMessageRow,
+          $$PendingMessageRowsTableFilterComposer,
+          $$PendingMessageRowsTableOrderingComposer,
+          $$PendingMessageRowsTableAnnotationComposer,
+          $$PendingMessageRowsTableCreateCompanionBuilder,
+          $$PendingMessageRowsTableUpdateCompanionBuilder,
+          (
+            PendingMessageRow,
+            BaseReferences<
+              _$AppDatabase,
+              $PendingMessageRowsTable,
+              PendingMessageRow
+            >,
+          ),
+          PendingMessageRow,
+          PrefetchHooks Function()
+        > {
+  $$PendingMessageRowsTableTableManager(
+    _$AppDatabase db,
+    $PendingMessageRowsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PendingMessageRowsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PendingMessageRowsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PendingMessageRowsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> key = const Value.absent(),
+                Value<String> conversationId = const Value.absent(),
+                Value<String> body = const Value.absent(),
+                Value<DateTime> queuedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PendingMessageRowsCompanion(
+                key: key,
+                conversationId: conversationId,
+                body: body,
+                queuedAt: queuedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String key,
+                required String conversationId,
+                required String body,
+                required DateTime queuedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => PendingMessageRowsCompanion.insert(
+                key: key,
+                conversationId: conversationId,
+                body: body,
+                queuedAt: queuedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PendingMessageRowsTable, PendingMessageRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $PendingMessageRowsTable,
+                    PendingMessageRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PendingMessageRowsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PendingMessageRowsTable,
+      PendingMessageRow,
+      $$PendingMessageRowsTableFilterComposer,
+      $$PendingMessageRowsTableOrderingComposer,
+      $$PendingMessageRowsTableAnnotationComposer,
+      $$PendingMessageRowsTableCreateCompanionBuilder,
+      $$PendingMessageRowsTableUpdateCompanionBuilder,
+      (
+        PendingMessageRow,
+        BaseReferences<
+          _$AppDatabase,
+          $PendingMessageRowsTable,
+          PendingMessageRow
+        >,
+      ),
+      PendingMessageRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -1693,4 +2221,6 @@ class $AppDatabaseManager {
       $$PendingAssessmentRowsTableTableManager(_db, _db.pendingAssessmentRows);
   $$PendingHifzRowsTableTableManager get pendingHifzRows =>
       $$PendingHifzRowsTableTableManager(_db, _db.pendingHifzRows);
+  $$PendingMessageRowsTableTableManager get pendingMessageRows =>
+      $$PendingMessageRowsTableTableManager(_db, _db.pendingMessageRows);
 }

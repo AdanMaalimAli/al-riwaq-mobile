@@ -1185,5 +1185,110 @@
   "hifzReadOnlyFuture": "Entries can be added on the day of the class.",
   "@hifzReadOnlyFuture": {
     "description": "Notice on the Hifz list of a class still to come."
+  },
+  "chatsParents": "Parents",
+  "@chatsParents": {
+    "description": "Chats segment."
+  },
+  "chatsStudents": "Students",
+  "@chatsStudents": {
+    "description": "Chats segment."
+  },
+  "chatsGroups": "Groups",
+  "@chatsGroups": {
+    "description": "Chats segment: class groups."
+  },
+  "chatsSearchHint": "Search chats",
+  "@chatsSearchHint": {
+    "description": "Hint in the search field."
+  },
+  "chatsNoMatches": "No chats found",
+  "@chatsNoMatches": {
+    "description": "Search without results."
+  },
+  "chatsLoading": "Loading chats",
+  "@chatsLoading": {
+    "description": "Screen reader label."
+  },
+  "chatsLoadMoreFailed": "Couldn't load more chats.",
+  "@chatsLoadMoreFailed": {
+    "description": "Under the list when the next page failed."
+  },
+  "chatsUnread": "{count, plural, =1{1 unread message} other{{count} unread messages}}",
+  "@chatsUnread": {
+    "description": "Screen reader label of unread badges.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatsNoMessages": "No messages yet",
+  "@chatsNoMessages": {
+    "description": "Class chat without messages."
+  },
+  "chatsYesterday": "Yesterday",
+  "@chatsYesterday": {
+    "description": "Time of a chat and day heading."
+  },
+  "chatPreview": "{name}: {text}",
+  "@chatPreview": {
+    "description": "Last message with who wrote it.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "chatYou": "You",
+  "@chatYou": {
+    "description": "The signed-in user, before their message in a preview."
+  },
+  "chatDeleted": "Message deleted",
+  "@chatDeleted": {
+    "description": "In place of a deleted message."
+  },
+  "chatAttachment": "Attachment",
+  "@chatAttachment": {
+    "description": "In place of a file, until files are supported."
+  },
+  "chatInputHint": "Message",
+  "@chatInputHint": {
+    "description": "Hint in the message field."
+  },
+  "chatSend": "Send",
+  "@chatSend": {
+    "description": "Tooltip of the send button."
+  },
+  "chatStatusPending": "Waiting to be sent",
+  "@chatStatusPending": {
+    "description": "Clock icon on a message."
+  },
+  "chatStatusSent": "Sent",
+  "@chatStatusSent": {
+    "description": "One tick on a message."
+  },
+  "chatStatusRead": "Read",
+  "@chatStatusRead": {
+    "description": "Two ticks on a message."
+  },
+  "chatSendFailed": "Couldn't send the message.",
+  "@chatSendFailed": {
+    "description": "Snackbar, followed by the reason."
+  },
+  "chatOpenFailed": "Couldn't open the chat.",
+  "@chatOpenFailed": {
+    "description": "Snackbar, followed by the reason."
+  },
+  "chatLoadMoreFailed": "Couldn't load older messages.",
+  "@chatLoadMoreFailed": {
+    "description": "Above the messages when a page failed."
+  },
+  "chatChooseParent": "Message which parent?",
+  "@chatChooseParent": {
+    "description": "Sheet title when a student has several parents."
   }
 }

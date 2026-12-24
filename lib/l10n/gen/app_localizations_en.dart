@@ -884,4 +884,83 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get hifzReadOnlyFuture =>
       'Entries can be added on the day of the class.';
+
+  @override
+  String get chatsParents => 'Parents';
+
+  @override
+  String get chatsStudents => 'Students';
+
+  @override
+  String get chatsGroups => 'Groups';
+
+  @override
+  String get chatsSearchHint => 'Search chats';
+
+  @override
+  String get chatsNoMatches => 'No chats found';
+
+  @override
+  String get chatsLoading => 'Loading chats';
+
+  @override
+  String get chatsLoadMoreFailed => 'Couldn\'t load more chats.';
+
+  @override
+  String chatsUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count unread messages',
+      one: '1 unread message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatsNoMessages => 'No messages yet';
+
+  @override
+  String get chatsYesterday => 'Yesterday';
+
+  @override
+  String chatPreview(String name, String text) {
+    return '$name: $text';
+  }
+
+  @override
+  String get chatYou => 'You';
+
+  @override
+  String get chatDeleted => 'Message deleted';
+
+  @override
+  String get chatAttachment => 'Attachment';
+
+  @override
+  String get chatInputHint => 'Message';
+
+  @override
+  String get chatSend => 'Send';
+
+  @override
+  String get chatStatusPending => 'Waiting to be sent';
+
+  @override
+  String get chatStatusSent => 'Sent';
+
+  @override
+  String get chatStatusRead => 'Read';
+
+  @override
+  String get chatSendFailed => 'Couldn\'t send the message.';
+
+  @override
+  String get chatOpenFailed => 'Couldn\'t open the chat.';
+
+  @override
+  String get chatLoadMoreFailed => 'Couldn\'t load older messages.';
+
+  @override
+  String get chatChooseParent => 'Message which parent?';
 }

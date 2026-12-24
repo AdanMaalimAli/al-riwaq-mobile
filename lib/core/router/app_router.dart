@@ -1,7 +1,8 @@
 import 'package:al_riwaq/core/widgets/main_shell.dart';
 import 'package:al_riwaq/features/assessments/ui/assessment_form_screen.dart';
 import 'package:al_riwaq/features/attendance/ui/attendance_screen.dart';
-import 'package:al_riwaq/features/chats/chats_screen.dart';
+import 'package:al_riwaq/features/chats/ui/chats_screen.dart';
+import 'package:al_riwaq/features/chats/ui/conversation_screen.dart';
 import 'package:al_riwaq/features/hifz/ui/hifz_form_screen.dart';
 import 'package:al_riwaq/features/hifz/ui/hifz_history_screen.dart';
 import 'package:al_riwaq/features/hifz/ui/session_hifz_screen.dart';
@@ -27,6 +28,8 @@ abstract final class AppRoutes {
 
   /// Owner only.
   static const newSession = '/schedule/new';
+
+  static String conversation(String conversationId) => '/chats/$conversationId';
 
   static String classDetail(String sessionId) => '/sessions/$sessionId';
   static String attendance(String sessionId) =>
@@ -135,6 +138,13 @@ GoRouter createRouter() => GoRouter(
     GoRoute(
       path: AppRoutes.newSession,
       builder: (context, state) => const NewSessionScreen(),
+    ),
+    // Beside the tabs, so it covers the tab bar.
+    GoRoute(
+      path: '/chats/:conversationId',
+      builder: (context, state) => ConversationScreen(
+        conversationId: state.pathParameters['conversationId']!,
+      ),
     ),
     GoRoute(
       path: '/students/:studentId',

@@ -7,6 +7,8 @@ import 'package:al_riwaq/core/theme/app_theme.dart';
 import 'package:al_riwaq/core/time/markaz_time.dart';
 import 'package:al_riwaq/features/assessments/providers/assessment_sync.dart';
 import 'package:al_riwaq/features/attendance/providers/attendance_sync.dart';
+import 'package:al_riwaq/features/chats/providers/chat_live.dart';
+import 'package:al_riwaq/features/chats/providers/chat_sync.dart';
 import 'package:al_riwaq/features/hifz/providers/hifz_sync.dart';
 import 'package:al_riwaq/l10n/debug_locale.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
@@ -38,7 +40,10 @@ class AlRiwaqApp extends ConsumerWidget {
     ref
       ..listen(attendanceSyncProvider, (_, _) {})
       ..listen(assessmentSyncProvider, (_, _) {})
-      ..listen(hifzSyncProvider, (_, _) {});
+      ..listen(hifzSyncProvider, (_, _) {})
+      ..listen(chatSyncProvider, (_, _) {})
+      // Incoming messages, for the badges on every screen.
+      ..listen(chatLiveProvider, (_, _) {});
     return MaterialApp.router(
       onGenerateTitle: (context) => context.l10n.appTitle,
       debugShowCheckedModeBanner: false,

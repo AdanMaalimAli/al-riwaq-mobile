@@ -3,7 +3,7 @@ import 'package:al_riwaq/core/data/mock/mock_db.dart';
 import 'package:al_riwaq/core/platform/open_url.dart';
 import 'package:al_riwaq/core/router/app_router.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
-import 'package:al_riwaq/features/chats/chats_screen.dart';
+import 'package:al_riwaq/features/chats/ui/conversation_screen.dart';
 import 'package:al_riwaq/features/students/ui/student_assessments_screen.dart';
 import 'package:al_riwaq/features/students/ui/widgets/assessments_card.dart';
 import 'package:al_riwaq/main.dart';
@@ -122,11 +122,12 @@ void main() {
     expect(findText("Couldn't open the phone app."), findsOneWidget);
   });
 
-  testWidgets('Message parent opens Chats', (tester) async {
+  testWidgets('Message parent opens the chat with that parent', (tester) async {
     await openProfile(tester, 'user_yusuf');
     await tester.tap(find.byKey(const Key('student-message-parent')));
     await tester.pumpAndSettle();
-    expect(find.byType(ChatsScreen), findsOneWidget);
+    expect(find.byType(ConversationScreen), findsOneWidget);
+    expect(findText('Ali Hassan'), findsOneWidget);
   });
 
   testWidgets('no parent: no contact buttons', (tester) async {

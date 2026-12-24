@@ -891,4 +891,86 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get hifzReadOnlyFuture => '⁧يمكن إضافة السجلات في يوم الحصة.⁩';
+
+  @override
+  String get chatsParents => '⁧أولياء الأمور⁩';
+
+  @override
+  String get chatsStudents => '⁧الطلاب⁩';
+
+  @override
+  String get chatsGroups => '⁧الحلقات⁩';
+
+  @override
+  String get chatsSearchHint => '⁧ابحث في المحادثات⁩';
+
+  @override
+  String get chatsNoMatches => '⁧لا توجد محادثات مطابقة⁩';
+
+  @override
+  String get chatsLoading => '⁧جارٍ تحميل المحادثات⁩';
+
+  @override
+  String get chatsLoadMoreFailed => '⁧تعذّر تحميل المزيد من المحادثات.⁩';
+
+  @override
+  String chatsUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count رسالة غير مقروءة',
+      many: '$count رسالة غير مقروءة',
+      few: '$count رسائل غير مقروءة',
+      two: 'رسالتان غير مقروءتين',
+      one: 'رسالة واحدة غير مقروءة',
+    );
+    return '⁧$_temp0⁩';
+  }
+
+  @override
+  String get chatsNoMessages => '⁧لا توجد رسائل بعد⁩';
+
+  @override
+  String get chatsYesterday => '⁧أمس⁩';
+
+  @override
+  String chatPreview(String name, String text) {
+    return '⁧$name: $text⁩';
+  }
+
+  @override
+  String get chatYou => '⁧أنت⁩';
+
+  @override
+  String get chatDeleted => '⁧حُذفت الرسالة⁩';
+
+  @override
+  String get chatAttachment => '⁧مرفق⁩';
+
+  @override
+  String get chatInputHint => '⁧اكتب رسالة⁩';
+
+  @override
+  String get chatSend => '⁧إرسال⁩';
+
+  @override
+  String get chatStatusPending => '⁧في انتظار الإرسال⁩';
+
+  @override
+  String get chatStatusSent => '⁧أُرسلت⁩';
+
+  @override
+  String get chatStatusRead => '⁧قُرئت⁩';
+
+  @override
+  String get chatSendFailed => '⁧تعذّر إرسال الرسالة.⁩';
+
+  @override
+  String get chatOpenFailed => '⁧تعذّر فتح المحادثة.⁩';
+
+  @override
+  String get chatLoadMoreFailed => '⁧تعذّر تحميل الرسائل الأقدم.⁩';
+
+  @override
+  String get chatChooseParent => '⁧إلى أيّ وليّ أمر؟⁩';
 }

@@ -1528,6 +1528,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Entries can be added on the day of the class.'**
   String get hifzReadOnlyFuture;
+
+  /// Chats segment.
+  ///
+  /// In en, this message translates to:
+  /// **'Parents'**
+  String get chatsParents;
+
+  /// Chats segment.
+  ///
+  /// In en, this message translates to:
+  /// **'Students'**
+  String get chatsStudents;
+
+  /// Chats segment: class groups.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups'**
+  String get chatsGroups;
+
+  /// Hint in the search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Search chats'**
+  String get chatsSearchHint;
+
+  /// Search without results.
+  ///
+  /// In en, this message translates to:
+  /// **'No chats found'**
+  String get chatsNoMatches;
+
+  /// Screen reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading chats'**
+  String get chatsLoading;
+
+  /// Under the list when the next page failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load more chats.'**
+  String get chatsLoadMoreFailed;
+
+  /// Screen reader label of unread badges.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 unread message} other{{count} unread messages}}'**
+  String chatsUnread(int count);
+
+  /// Class chat without messages.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet'**
+  String get chatsNoMessages;
+
+  /// Time of a chat and day heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get chatsYesterday;
+
+  /// Last message with who wrote it.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {text}'**
+  String chatPreview(String name, String text);
+
+  /// The signed-in user, before their message in a preview.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get chatYou;
+
+  /// In place of a deleted message.
+  ///
+  /// In en, this message translates to:
+  /// **'Message deleted'**
+  String get chatDeleted;
+
+  /// In place of a file, until files are supported.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment'**
+  String get chatAttachment;
+
+  /// Hint in the message field.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get chatInputHint;
+
+  /// Tooltip of the send button.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get chatSend;
+
+  /// Clock icon on a message.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to be sent'**
+  String get chatStatusPending;
+
+  /// One tick on a message.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get chatStatusSent;
+
+  /// Two ticks on a message.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get chatStatusRead;
+
+  /// Snackbar, followed by the reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send the message.'**
+  String get chatSendFailed;
+
+  /// Snackbar, followed by the reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the chat.'**
+  String get chatOpenFailed;
+
+  /// Above the messages when a page failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load older messages.'**
+  String get chatLoadMoreFailed;
+
+  /// Sheet title when a student has several parents.
+  ///
+  /// In en, this message translates to:
+  /// **'Message which parent?'**
+  String get chatChooseParent;
 }
 
 class _AppLocalizationsDelegate

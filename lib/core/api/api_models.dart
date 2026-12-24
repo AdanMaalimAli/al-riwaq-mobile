@@ -47,6 +47,25 @@ enum ClassStatus {
   cancelled,
 }
 
+/// Part of the Chats list. GROUPS holds the CLASS conversations.
+enum ConversationSegment {
+  @JsonValue('PARENTS')
+  parents,
+  @JsonValue('STUDENTS')
+  students,
+  @JsonValue('GROUPS')
+  groups,
+}
+
+enum ConversationType {
+  @JsonValue('DIRECT')
+  direct,
+  @JsonValue('GROUP')
+  group,
+  @JsonValue('CLASS')
+  classGroup,
+}
+
 enum CourseCategory {
   @JsonValue('HIFZ')
   hifz,
@@ -484,6 +503,57 @@ class ClassSessionPage({
 
 @freezed
 @JsonSerializable()
+class Conversation({
+  required final String id,
+  required final String markazId,
+  required final ConversationType type,
+  required final String? classGroupId,
+  required final DateTime? lastMessageAt,
+  required final DateTime createdAt,
+
+  /// Set for CLASS.
+  required final ClassGroupSummary? classGroup,
+  required final ConversationSegment segment,
+
+  /// The other person in a DIRECT conversation.
+  required final UserSummary? otherUser,
+  required final Message? lastMessage,
+
+  /// Messages from others after the caller's `lastReadAt`.
+  required final int unreadCount,
+
+  /// Every other member has read up to here (their earliest `lastReadAt`). Null
+  /// when one has read nothing.
+  required final DateTime? readUpTo,
+}) with _$Conversation {
+  factory fromJson(Map<String, dynamic> json) => _$ConversationFromJson(json);
+  Map<String, dynamic> toJson() => _$ConversationToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class ConversationCreate({
+  /// A student in the caller's classes, or a parent of one.
+  required final String userId,
+}) with _$ConversationCreate {
+  factory fromJson(Map<String, dynamic> json) =>
+      _$ConversationCreateFromJson(json);
+  Map<String, dynamic> toJson() => _$ConversationCreateToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class ConversationPage({
+  required final List<Conversation> items,
+  required final String? nextCursor,
+}) with _$ConversationPage {
+  factory fromJson(Map<String, dynamic> json) =>
+      _$ConversationPageFromJson(json);
+  Map<String, dynamic> toJson() => _$ConversationPageToJson(this);
+}
+
+@freezed
+@JsonSerializable()
 class CourseSummary({
   required final String id,
   required final String title,
@@ -730,6 +800,43 @@ class MeResponse({
   Map<String, dynamic> toJson() => _$MeResponseToJson(this);
 }
 
+@freezed
+@JsonSerializable()
+class Message({
+  required final String id,
+  required final String conversationId,
+  required final String senderId,
+
+  /// Null for a file without text, and once deleted.
+  required final String? body,
+  required final String? fileKey,
+  required final String? fileType,
+  required final DateTime createdAt,
+  required final DateTime? editedAt,
+  required final DateTime? deletedAt,
+  required final UserSummary sender,
+}) with _$Message {
+  factory fromJson(Map<String, dynamic> json) => _$MessageFromJson(json);
+  Map<String, dynamic> toJson() => _$MessageToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class MessageCreate({required final String body}) with _$MessageCreate {
+  factory fromJson(Map<String, dynamic> json) => _$MessageCreateFromJson(json);
+  Map<String, dynamic> toJson() => _$MessageCreateToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class MessagePage({
+  required final List<Message> items,
+  required final String? nextCursor,
+}) with _$MessagePage {
+  factory fromJson(Map<String, dynamic> json) => _$MessagePageFromJson(json);
+  Map<String, dynamic> toJson() => _$MessagePageToJson(this);
+}
+
 /// A parent as their child's tutor sees them; includes phone for "Call parent".
 @freezed
 @JsonSerializable()
@@ -883,6 +990,13 @@ class StudentProgressPage({
   factory fromJson(Map<String, dynamic> json) =>
       _$StudentProgressPageFromJson(json);
   Map<String, dynamic> toJson() => _$StudentProgressPageToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class UnreadCount({required final int count}) with _$UnreadCount {
+  factory fromJson(Map<String, dynamic> json) => _$UnreadCountFromJson(json);
+  Map<String, dynamic> toJson() => _$UnreadCountToJson(this);
 }
 
 /// The signed-in user. `deletedAt` is never returned.

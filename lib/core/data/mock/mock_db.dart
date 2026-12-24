@@ -1,5 +1,6 @@
 import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/data/failure.dart';
+import 'package:al_riwaq/core/data/mock/mock_chats.dart';
 import 'package:al_riwaq/core/quran/quran.dart';
 import 'package:al_riwaq/core/time/markaz_time.dart';
 import 'package:al_riwaq/features/hifz/domain/hifz_rules.dart';
@@ -52,6 +53,9 @@ class MockDb {
   final guardians = <Guardian>[];
   final hifzRecords = <String, HifzRecord>{};
   final assessments = <String, Assessment>{};
+
+  /// Conversations and messages, with the chat permission rule.
+  late final MockChats chats = MockChats(this);
 
   /// Unread notifications for the tutor (the bell dot on Home).
   int unreadNotifications = 2;

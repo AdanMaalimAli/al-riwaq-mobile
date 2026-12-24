@@ -34,11 +34,16 @@ TextDirection directionOf(WidgetTester tester, Finder finder) =>
     Directionality.of(tester.element(finder));
 
 /// Fails if any text on screen is cut short (ellipsis or maxLines). Arabic
-/// runs longer than English and must wrap instead.
-void expectNoTruncatedText(WidgetTester tester) {
+/// runs longer than English and must wrap instead. [except]: texts that may
+/// be cut (previews of what someone wrote).
+void expectNoTruncatedText(WidgetTester tester, {Finder? except}) {
+  final allowed = {
+    for (final e in except?.evaluate() ?? const <Element>[])
+      ?e.findRenderObject(),
+  };
   final cut = [
     for (final p in tester.allRenderObjects.whereType<RenderParagraph>())
-      if (p.didExceedMaxLines) p.text.toPlainText(),
+      if (p.didExceedMaxLines && !allowed.contains(p)) p.text.toPlainText(),
   ];
   expect(cut, isEmpty, reason: 'Truncated text');
 }

@@ -539,6 +539,79 @@ Map<String, dynamic> _$ClassSessionPageToJson(ClassSessionPage instance) =>
       'nextCursor': instance.nextCursor,
     };
 
+Conversation _$ConversationFromJson(Map<String, dynamic> json) => Conversation(
+  id: json['id'] as String,
+  markazId: json['markazId'] as String,
+  type: $enumDecode(_$ConversationTypeEnumMap, json['type']),
+  classGroupId: json['classGroupId'] as String?,
+  lastMessageAt: json['lastMessageAt'] == null
+      ? null
+      : DateTime.parse(json['lastMessageAt'] as String),
+  createdAt: DateTime.parse(json['createdAt'] as String),
+  classGroup: json['classGroup'] == null
+      ? null
+      : ClassGroupSummary.fromJson(json['classGroup'] as Map<String, dynamic>),
+  segment: $enumDecode(_$ConversationSegmentEnumMap, json['segment']),
+  otherUser: json['otherUser'] == null
+      ? null
+      : UserSummary.fromJson(json['otherUser'] as Map<String, dynamic>),
+  lastMessage: json['lastMessage'] == null
+      ? null
+      : Message.fromJson(json['lastMessage'] as Map<String, dynamic>),
+  unreadCount: (json['unreadCount'] as num).toInt(),
+  readUpTo: json['readUpTo'] == null
+      ? null
+      : DateTime.parse(json['readUpTo'] as String),
+);
+
+Map<String, dynamic> _$ConversationToJson(Conversation instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'markazId': instance.markazId,
+      'type': _$ConversationTypeEnumMap[instance.type]!,
+      'classGroupId': instance.classGroupId,
+      'lastMessageAt': instance.lastMessageAt?.toIso8601String(),
+      'createdAt': instance.createdAt.toIso8601String(),
+      'classGroup': instance.classGroup?.toJson(),
+      'segment': _$ConversationSegmentEnumMap[instance.segment]!,
+      'otherUser': instance.otherUser?.toJson(),
+      'lastMessage': instance.lastMessage?.toJson(),
+      'unreadCount': instance.unreadCount,
+      'readUpTo': instance.readUpTo?.toIso8601String(),
+    };
+
+const _$ConversationTypeEnumMap = {
+  ConversationType.direct: 'DIRECT',
+  ConversationType.group: 'GROUP',
+  ConversationType.classGroup: 'CLASS',
+};
+
+const _$ConversationSegmentEnumMap = {
+  ConversationSegment.parents: 'PARENTS',
+  ConversationSegment.students: 'STUDENTS',
+  ConversationSegment.groups: 'GROUPS',
+};
+
+ConversationCreate _$ConversationCreateFromJson(Map<String, dynamic> json) =>
+    ConversationCreate(userId: json['userId'] as String);
+
+Map<String, dynamic> _$ConversationCreateToJson(ConversationCreate instance) =>
+    <String, dynamic>{'userId': instance.userId};
+
+ConversationPage _$ConversationPageFromJson(Map<String, dynamic> json) =>
+    ConversationPage(
+      items: (json['items'] as List<dynamic>)
+          .map((e) => Conversation.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      nextCursor: json['nextCursor'] as String?,
+    );
+
+Map<String, dynamic> _$ConversationPageToJson(ConversationPage instance) =>
+    <String, dynamic>{
+      'items': instance.items.map((e) => e.toJson()).toList(),
+      'nextCursor': instance.nextCursor,
+    };
+
 CourseSummary _$CourseSummaryFromJson(Map<String, dynamic> json) =>
     CourseSummary(
       id: json['id'] as String,
@@ -891,6 +964,55 @@ Map<String, dynamic> _$MeResponseToJson(MeResponse instance) =>
       'role': _$MemberRoleEnumMap[instance.role],
     };
 
+Message _$MessageFromJson(Map<String, dynamic> json) => Message(
+  id: json['id'] as String,
+  conversationId: json['conversationId'] as String,
+  senderId: json['senderId'] as String,
+  body: json['body'] as String?,
+  fileKey: json['fileKey'] as String?,
+  fileType: json['fileType'] as String?,
+  createdAt: DateTime.parse(json['createdAt'] as String),
+  editedAt: json['editedAt'] == null
+      ? null
+      : DateTime.parse(json['editedAt'] as String),
+  deletedAt: json['deletedAt'] == null
+      ? null
+      : DateTime.parse(json['deletedAt'] as String),
+  sender: UserSummary.fromJson(json['sender'] as Map<String, dynamic>),
+);
+
+Map<String, dynamic> _$MessageToJson(Message instance) => <String, dynamic>{
+  'id': instance.id,
+  'conversationId': instance.conversationId,
+  'senderId': instance.senderId,
+  'body': instance.body,
+  'fileKey': instance.fileKey,
+  'fileType': instance.fileType,
+  'createdAt': instance.createdAt.toIso8601String(),
+  'editedAt': instance.editedAt?.toIso8601String(),
+  'deletedAt': instance.deletedAt?.toIso8601String(),
+  'sender': instance.sender.toJson(),
+};
+
+MessageCreate _$MessageCreateFromJson(Map<String, dynamic> json) =>
+    MessageCreate(body: json['body'] as String);
+
+Map<String, dynamic> _$MessageCreateToJson(MessageCreate instance) =>
+    <String, dynamic>{'body': instance.body};
+
+MessagePage _$MessagePageFromJson(Map<String, dynamic> json) => MessagePage(
+  items: (json['items'] as List<dynamic>)
+      .map((e) => Message.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  nextCursor: json['nextCursor'] as String?,
+);
+
+Map<String, dynamic> _$MessagePageToJson(MessagePage instance) =>
+    <String, dynamic>{
+      'items': instance.items.map((e) => e.toJson()).toList(),
+      'nextCursor': instance.nextCursor,
+    };
+
 ParentContact _$ParentContactFromJson(Map<String, dynamic> json) =>
     ParentContact(
       id: json['id'] as String,
@@ -1092,6 +1214,12 @@ Map<String, dynamic> _$StudentProgressPageToJson(
   'items': instance.items.map((e) => e.toJson()).toList(),
   'nextCursor': instance.nextCursor,
 };
+
+UnreadCount _$UnreadCountFromJson(Map<String, dynamic> json) =>
+    UnreadCount(count: (json['count'] as num).toInt());
+
+Map<String, dynamic> _$UnreadCountToJson(UnreadCount instance) =>
+    <String, dynamic>{'count': instance.count};
 
 User _$UserFromJson(Map<String, dynamic> json) => User(
   id: json['id'] as String,

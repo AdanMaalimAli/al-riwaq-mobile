@@ -14,6 +14,11 @@ const _assessments =
     'CREATE TABLE "pending_assessment_rows" ("key" TEXT NOT NULL, '
     '"assessment_id" TEXT NULL, "body_json" TEXT NOT NULL, '
     '"queued_at" INTEGER NOT NULL, PRIMARY KEY ("key"))';
+const _hifz =
+    'CREATE TABLE "pending_hifz_rows" ("key" TEXT NOT NULL, '
+    '"operation" TEXT NOT NULL, "student_id" TEXT NOT NULL, '
+    '"record_id" TEXT NULL, "body_json" TEXT NOT NULL, '
+    '"queued_at" INTEGER NOT NULL, PRIMARY KEY ("key"))';
 
 const Map<int, List<String>> _versions = {
   1: [
@@ -25,6 +30,14 @@ const Map<int, List<String>> _versions = {
     _assessments,
     "INSERT INTO pending_attendance_rows VALUES ('s1', '[]', 0)",
     "INSERT INTO pending_assessment_rows VALUES ('k1', NULL, '{}', 0)",
+  ],
+  3: [
+    _attendance,
+    _assessments,
+    _hifz,
+    "INSERT INTO pending_attendance_rows VALUES ('s1', '[]', 0)",
+    "INSERT INTO pending_assessment_rows VALUES ('k1', NULL, '{}', 0)",
+    "INSERT INTO pending_hifz_rows VALUES ('h1', '', '', '', '', 0)",
   ],
 };
 
@@ -67,7 +80,9 @@ void main() {
       expect(attendance.single.sessionId, 's1');
       final assessments = await db.select(db.pendingAssessmentRows).get();
       expect(assessments.map((r) => r.key), [if (version >= 2) 'k1']);
-      expect(await db.select(db.pendingHifzRows).get(), isEmpty);
+      final hifz = await db.select(db.pendingHifzRows).get();
+      expect(hifz.map((r) => r.key), [if (version >= 3) 'h1']);
+      expect(await db.select(db.pendingMessageRows).get(), isEmpty);
       await db.close();
 
       // Opened again: already upgraded, nothing runs twice.

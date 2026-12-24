@@ -54,9 +54,26 @@ class PendingHifzRows extends Table {
   Set<Column<Object>> get primaryKey => {key};
 }
 
+/// Chat messages waiting to be sent (`PendingMessageStore`).
+class PendingMessageRows extends Table {
+  /// The idempotency key.
+  TextColumn get key => text()();
+  TextColumn get conversationId => text()();
+  TextColumn get body => text()();
+  DateTimeColumn get queuedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {key};
+}
+
 /// The app's local SQLite database (drift). Only the offline queues for now.
 @DriftDatabase(
-  tables: [PendingAttendanceRows, PendingAssessmentRows, PendingHifzRows],
+  tables: [
+    PendingAttendanceRows,
+    PendingAssessmentRows,
+    PendingHifzRows,
+    PendingMessageRows,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   new(super.e);
@@ -65,13 +82,14 @@ class AppDatabase extends _$AppDatabase {
   factory onDevice() => AppDatabase(driftDatabase(name: 'al_riwaq'));
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onUpgrade: (m, from, to) async {
       if (from < 2) await m.createTable(pendingAssessmentRows);
       if (from < 3) await m.createTable(pendingHifzRows);
+      if (from < 4) await m.createTable(pendingMessageRows);
     },
   );
 }

@@ -30,6 +30,10 @@ String isolateRtl(String text) => '$rli$text$pdi';
 String bidiText(String text) =>
     Bidi.startsWithRtl(text) ? isolateRtl(text) : text;
 
+/// [bidiText] for text of several lines (chat messages): an isolate ends at
+/// a line break, so each line gets its own.
+String bidiLines(String text) => text.split('\n').map(bidiText).join('\n');
+
 /// Removes the isolate marks, for comparing displayed text.
 String stripBidiMarks(String text) =>
     text.replaceAll(rli, '').replaceAll(pdi, '');

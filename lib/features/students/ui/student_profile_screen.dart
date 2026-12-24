@@ -1,14 +1,19 @@
+import 'package:al_riwaq/core/api/api_models.dart';
+import 'package:al_riwaq/core/data/result.dart';
 import 'package:al_riwaq/core/platform/open_url.dart';
 import 'package:al_riwaq/core/router/app_router.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/widgets/empty_state.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
 import 'package:al_riwaq/core/widgets/skeleton.dart';
+import 'package:al_riwaq/features/chats/providers/conversation_opener.dart';
 import 'package:al_riwaq/features/hifz/ui/widgets/hifz_today_card.dart';
+import 'package:al_riwaq/features/students/domain/student_list_item.dart';
 import 'package:al_riwaq/features/students/providers/student_profile_notifier.dart';
 import 'package:al_riwaq/features/students/ui/widgets/assessments_card.dart';
 import 'package:al_riwaq/features/students/ui/widgets/profile_cards.dart';
 import 'package:al_riwaq/features/students/ui/widgets/profile_header.dart';
+import 'package:al_riwaq/l10n/bidi.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -42,6 +47,74 @@ class StudentProfileScreen extends ConsumerWidget {
     );
   }
 
+  /// Opens the chat with the parent; asks which one when there are several.
+  static Future<void> _message(
+    BuildContext context,
+    WidgetRef ref,
+    List<Guardian> guardians,
+  ) async {
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final opener = ref.read(conversationOpenerProvider);
+    final parentId = guardians.length == 1
+        ? guardians.single.parentId
+        : await showModalBottomSheet<String>(
+            context: context,
+            showDragHandle: true,
+            backgroundColor: AppColors.surface,
+            builder: (context) => SafeArea(
+              child: ListView(
+                shrinkWrap: true,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Text(
+                      l10n.chatChooseParent,
+                      style: const TextStyle(
+                        color: AppColors.text,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  for (final g in guardians)
+                    ListTile(
+                      key: Key('chat-parent-${g.parentId}'),
+                      title: Text(
+                        bidiText(
+                          personName(g.parent.firstName, g.parent.lastName),
+                        ),
+                      ),
+                      onTap: () => Navigator.of(context).pop(g.parentId),
+                    ),
+                ],
+              ),
+            ),
+          );
+    if (parentId == null) return;
+    final result = await opener.open(parentId);
+    if (!context.mounted) return;
+    switch (result) {
+      case null:
+        return;
+      case Ok(:final value):
+        await context.push(AppRoutes.conversation(value.id));
+      case Err(:final failure):
+        messenger
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              content: Text(
+                l10n.join([
+                  l10n.chatOpenFailed,
+                  failureMessage(l10n, failure),
+                ], separator: ' '),
+              ),
+            ),
+          );
+    }
+  }
+
   Widget _content(
     BuildContext context,
     WidgetRef ref,
@@ -56,10 +129,9 @@ class StudentProfileScreen extends ConsumerWidget {
       children: [
         ProfileHeader(
           state: state,
-          // Chats is a tab, so this leaves the profile (as Home's Parents).
           onMessage: state.guardians.isEmpty
               ? null
-              : () => context.go(AppRoutes.chats),
+              : () => _message(context, ref, state.guardians),
           onCall: phone == null ? null : () => _call(context, ref, phone),
         ),
         const SizedBox(height: 20),

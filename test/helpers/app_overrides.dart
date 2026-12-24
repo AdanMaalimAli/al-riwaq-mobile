@@ -7,6 +7,9 @@ import 'package:al_riwaq/features/assessments/data/pending_assessment_store.dart
 import 'package:al_riwaq/features/attendance/data/attendance_repository.dart';
 import 'package:al_riwaq/features/attendance/data/mock_attendance_repository.dart';
 import 'package:al_riwaq/features/attendance/data/pending_attendance_store.dart';
+import 'package:al_riwaq/features/chats/data/chat_repository.dart';
+import 'package:al_riwaq/features/chats/data/mock_chat_repository.dart';
+import 'package:al_riwaq/features/chats/data/pending_message_store.dart';
 import 'package:al_riwaq/features/classes/data/classes_repository.dart';
 import 'package:al_riwaq/features/classes/data/mock_classes_repository.dart';
 import 'package:al_riwaq/features/hifz/data/hifz_repository.dart';
@@ -47,6 +50,8 @@ List<Override> mockOverrides(
   PendingAssessmentStore? pendingAssessments,
   HifzRepository? hifz,
   PendingHifzStore? pendingHifz,
+  MockChatRepository? chats,
+  PendingMessageStore? pendingMessages,
 }) => [
   mockDbProvider.overrideWithValue(db),
   clockProvider.overrideWithValue(clock ?? () => now ?? db.now),
@@ -64,6 +69,15 @@ List<Override> mockOverrides(
   ),
   pendingAttendanceStoreProvider.overrideWithValue(
     pendingAttendance ?? InMemoryPendingAttendanceStore(),
+  ),
+  // Disposed with the app, so no simulated reply outlives a test.
+  chatRepositoryProvider.overrideWith((ref) {
+    final repo = chats ?? MockChatRepository(db, latency: latency);
+    ref.onDispose(repo.dispose);
+    return repo;
+  }),
+  pendingMessageStoreProvider.overrideWithValue(
+    pendingMessages ?? InMemoryPendingMessageStore(),
   ),
   hifzRepositoryProvider.overrideWithValue(
     hifz ?? MockHifzRepository(db, latency: latency),

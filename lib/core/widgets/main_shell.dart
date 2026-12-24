@@ -1,9 +1,13 @@
+import 'package:al_riwaq/features/chats/providers/unread_chats.dart';
+import 'package:al_riwaq/features/chats/ui/widgets/unread_badge.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Bottom tab bar wrapped around the five tutor tabs.
-class MainShell extends StatelessWidget {
+/// Bottom tab bar wrapped around the five tutor tabs, with the number of
+/// unread messages on Chats.
+class MainShell extends ConsumerWidget {
   const new({super.key, required this.navigationShell});
 
   final StatefulNavigationShell navigationShell;
@@ -17,7 +21,8 @@ class MainShell extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final unread = ref.watch(unreadChatsProvider).value ?? 0;
     return Scaffold(
       body: navigationShell,
       bottomNavigationBar: NavigationBar(
@@ -40,8 +45,16 @@ class MainShell extends StatelessWidget {
             label: context.l10n.tabStudents,
           ),
           NavigationDestination(
-            icon: const Icon(Icons.chat_bubble_outline),
-            selectedIcon: const Icon(Icons.chat_bubble),
+            icon: UnreadBadge(
+              key: const Key('tab-chats-badge'),
+              count: unread,
+              child: const Icon(Icons.chat_bubble_outline),
+            ),
+            selectedIcon: UnreadBadge(
+              key: const Key('tab-chats-badge'),
+              count: unread,
+              child: const Icon(Icons.chat_bubble),
+            ),
             label: context.l10n.tabChats,
           ),
           NavigationDestination(

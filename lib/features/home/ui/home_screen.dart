@@ -1,7 +1,10 @@
+import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/router/app_router.dart';
 import 'package:al_riwaq/core/time/time_format.dart';
 import 'package:al_riwaq/core/widgets/empty_state.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
+import 'package:al_riwaq/features/chats/providers/conversations_notifier.dart';
+import 'package:al_riwaq/features/chats/providers/unread_chats.dart';
 import 'package:al_riwaq/features/home/providers/home_notifier.dart';
 import 'package:al_riwaq/features/home/ui/widgets/home_header.dart';
 import 'package:al_riwaq/features/home/ui/widgets/home_skeleton.dart';
@@ -42,13 +45,13 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-class _HomeContent extends StatelessWidget {
+class _HomeContent extends ConsumerWidget {
   const new({required this.state});
 
   final HomeState state;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final timeFormat = MarkazTimeFormat(
       timezone: state.timezone,
@@ -68,6 +71,7 @@ class _HomeContent extends StatelessWidget {
           firstName: state.tutorFirstName,
           lastName: state.tutorLastName,
           title: state.tutorTitle,
+          unread: ref.watch(unreadChatsProvider).value ?? 0,
         ),
         const SizedBox(height: 16),
         if (next != null) ...[
@@ -106,7 +110,12 @@ class _HomeContent extends StatelessWidget {
               ? null
               : () => openAttendance(next.session.id),
           onAssess: () => context.push(AppRoutes.newAssessment()),
-          onParents: () => context.go(AppRoutes.chats),
+          onParents: () {
+            ref
+                .read(chatsFilterProvider.notifier)
+                .selectSegment(ConversationSegment.parents);
+            context.go(AppRoutes.chats);
+          },
         ),
       ],
     );
