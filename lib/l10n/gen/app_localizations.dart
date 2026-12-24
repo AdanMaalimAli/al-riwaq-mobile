@@ -916,6 +916,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Discard'**
   String get attendanceDiscard;
+
+  /// Screen reader label while the Students list loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading students'**
+  String get studentsLoading;
+
+  /// Search field on Students.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get studentsSearchHint;
+
+  /// Tooltip of the button that empties the search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get studentsSearchClear;
+
+  /// Search or course filter found nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No students match'**
+  String get studentsNoMatches;
+
+  /// Filter chip: every course.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get studentsFilterAll;
+
+  /// Under the list when the next page failed; followed by a Try again button.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load more students.'**
+  String get studentsLoadMoreFailed;
+
+  /// Part of the Qur'an (1-30) the student is in.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz {juz}'**
+  String studentJuz(int juz);
+
+  /// Progress or attendance percent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String studentPercent(int percent);
+
+  /// Progress line of a course without memorisation.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% complete'**
+  String studentPercentComplete(int percent);
+
+  /// Student without a progress record.
+  ///
+  /// In en, this message translates to:
+  /// **'No progress yet'**
+  String get studentNoProgress;
+
+  /// Student profile screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get studentProfileTitle;
+
+  /// Screen reader label while a profile loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading student'**
+  String get studentProfileLoading;
+
+  /// After the class name on the profile. {month} is e.g. "Mar 2026".
+  ///
+  /// In en, this message translates to:
+  /// **'Joined {month}'**
+  String studentJoined(String month);
+
+  /// Button: opens Chats.
+  ///
+  /// In en, this message translates to:
+  /// **'Message parent'**
+  String get studentMessageParent;
+
+  /// Button: opens the phone dialer.
+  ///
+  /// In en, this message translates to:
+  /// **'Call parent'**
+  String get studentCallParent;
+
+  /// Snackbar when the dialer cannot be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the phone app.'**
+  String get studentCallFailed;
+
+  /// Profile card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get studentProgress;
+
+  /// Label for the surah and ayah the student has reached.
+  ///
+  /// In en, this message translates to:
+  /// **'Current position'**
+  String get studentCurrentPosition;
+
+  /// Position in the Qur'an. {surah} is the surah name.
+  ///
+  /// In en, this message translates to:
+  /// **'{surah}, ayah {ayah}'**
+  String studentSurahAyah(String surah, int ayah);
+
+  /// Label for the number of parts of the Qur'an memorised.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz completed'**
+  String get studentJuzCompleted;
+
+  /// Profile card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance, last 30 days'**
+  String get studentAttendance30Days;
+
+  /// Attendance card without marked classes.
+  ///
+  /// In en, this message translates to:
+  /// **'No attendance in the last 30 days'**
+  String get studentNoAttendance;
+
+  /// Profile section title.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent assessments'**
+  String get studentRecentAssessments;
+
+  /// Screen listing all assessments of one student.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessments'**
+  String get studentAssessmentsTitle;
+
+  /// Empty assessments.
+  ///
+  /// In en, this message translates to:
+  /// **'No assessments yet'**
+  String get studentNoAssessments;
+
+  /// Profile card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent'**
+  String get studentParent;
+
+  /// Profile of a student without a parent account.
+  ///
+  /// In en, this message translates to:
+  /// **'No parent linked'**
+  String get studentNoParent;
+
+  /// Relation of the parent to the student.
+  ///
+  /// In en, this message translates to:
+  /// **'Father'**
+  String get relationFather;
+
+  /// Relation of the parent to the student.
+  ///
+  /// In en, this message translates to:
+  /// **'Mother'**
+  String get relationMother;
+
+  /// Relation of the parent to the student.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian'**
+  String get relationGuardian;
+
+  /// Assessment grade.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
+  String get gradeExcellent;
+
+  /// Assessment grade.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get gradeGood;
+
+  /// Assessment grade.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs work'**
+  String get gradeNeedsWork;
+
+  /// Assessment type; shown when it has no title.
+  ///
+  /// In en, this message translates to:
+  /// **'Recitation'**
+  String get assessmentRecitation;
+
+  /// Assessment type.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorisation'**
+  String get assessmentMemorisation;
+
+  /// Assessment type.
+  ///
+  /// In en, this message translates to:
+  /// **'Written'**
+  String get assessmentWritten;
+
+  /// Assessment type.
+  ///
+  /// In en, this message translates to:
+  /// **'Oral'**
+  String get assessmentOral;
 }
 
 class _AppLocalizationsDelegate

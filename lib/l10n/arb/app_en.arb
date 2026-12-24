@@ -721,5 +721,181 @@
   "attendanceDiscard": "Discard",
   "@attendanceDiscard": {
     "description": "Dialog button: leave without saving."
+  },
+  "studentsLoading": "Loading students",
+  "@studentsLoading": {
+    "description": "Screen reader label while the Students list loads."
+  },
+  "studentsSearchHint": "Search by name",
+  "@studentsSearchHint": {
+    "description": "Search field on Students."
+  },
+  "studentsSearchClear": "Clear search",
+  "@studentsSearchClear": {
+    "description": "Tooltip of the button that empties the search field."
+  },
+  "studentsNoMatches": "No students match",
+  "@studentsNoMatches": {
+    "description": "Search or course filter found nothing."
+  },
+  "studentsFilterAll": "All",
+  "@studentsFilterAll": {
+    "description": "Filter chip: every course."
+  },
+  "studentsLoadMoreFailed": "Couldn't load more students.",
+  "@studentsLoadMoreFailed": {
+    "description": "Under the list when the next page failed; followed by a Try again button."
+  },
+  "studentJuz": "Juz {juz}",
+  "@studentJuz": {
+    "description": "Part of the Qur'an (1-30) the student is in.",
+    "placeholders": {
+      "juz": {
+        "type": "int"
+      }
+    }
+  },
+  "studentPercent": "{percent}%",
+  "@studentPercent": {
+    "description": "Progress or attendance percent.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "studentPercentComplete": "{percent}% complete",
+  "@studentPercentComplete": {
+    "description": "Progress line of a course without memorisation.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "studentNoProgress": "No progress yet",
+  "@studentNoProgress": {
+    "description": "Student without a progress record."
+  },
+  "studentProfileTitle": "Student",
+  "@studentProfileTitle": {
+    "description": "Student profile screen title."
+  },
+  "studentProfileLoading": "Loading student",
+  "@studentProfileLoading": {
+    "description": "Screen reader label while a profile loads."
+  },
+  "studentJoined": "Joined {month}",
+  "@studentJoined": {
+    "description": "After the class name on the profile. {month} is e.g. \"Mar 2026\".",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "studentMessageParent": "Message parent",
+  "@studentMessageParent": {
+    "description": "Button: opens Chats."
+  },
+  "studentCallParent": "Call parent",
+  "@studentCallParent": {
+    "description": "Button: opens the phone dialer."
+  },
+  "studentCallFailed": "Couldn't open the phone app.",
+  "@studentCallFailed": {
+    "description": "Snackbar when the dialer cannot be opened."
+  },
+  "studentProgress": "Progress",
+  "@studentProgress": {
+    "description": "Profile card title."
+  },
+  "studentCurrentPosition": "Current position",
+  "@studentCurrentPosition": {
+    "description": "Label for the surah and ayah the student has reached."
+  },
+  "studentSurahAyah": "{surah}, ayah {ayah}",
+  "@studentSurahAyah": {
+    "description": "Position in the Qur'an. {surah} is the surah name.",
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "ayah": {
+        "type": "int"
+      }
+    }
+  },
+  "studentJuzCompleted": "Juz completed",
+  "@studentJuzCompleted": {
+    "description": "Label for the number of parts of the Qur'an memorised."
+  },
+  "studentAttendance30Days": "Attendance, last 30 days",
+  "@studentAttendance30Days": {
+    "description": "Profile card title."
+  },
+  "studentNoAttendance": "No attendance in the last 30 days",
+  "@studentNoAttendance": {
+    "description": "Attendance card without marked classes."
+  },
+  "studentRecentAssessments": "Recent assessments",
+  "@studentRecentAssessments": {
+    "description": "Profile section title."
+  },
+  "studentAssessmentsTitle": "Assessments",
+  "@studentAssessmentsTitle": {
+    "description": "Screen listing all assessments of one student."
+  },
+  "studentNoAssessments": "No assessments yet",
+  "@studentNoAssessments": {
+    "description": "Empty assessments."
+  },
+  "studentParent": "Parent",
+  "@studentParent": {
+    "description": "Profile card title."
+  },
+  "studentNoParent": "No parent linked",
+  "@studentNoParent": {
+    "description": "Profile of a student without a parent account."
+  },
+  "relationFather": "Father",
+  "@relationFather": {
+    "description": "Relation of the parent to the student."
+  },
+  "relationMother": "Mother",
+  "@relationMother": {
+    "description": "Relation of the parent to the student."
+  },
+  "relationGuardian": "Guardian",
+  "@relationGuardian": {
+    "description": "Relation of the parent to the student."
+  },
+  "gradeExcellent": "Excellent",
+  "@gradeExcellent": {
+    "description": "Assessment grade."
+  },
+  "gradeGood": "Good",
+  "@gradeGood": {
+    "description": "Assessment grade."
+  },
+  "gradeNeedsWork": "Needs work",
+  "@gradeNeedsWork": {
+    "description": "Assessment grade."
+  },
+  "assessmentRecitation": "Recitation",
+  "@assessmentRecitation": {
+    "description": "Assessment type; shown when it has no title."
+  },
+  "assessmentMemorisation": "Memorisation",
+  "@assessmentMemorisation": {
+    "description": "Assessment type."
+  },
+  "assessmentWritten": "Written",
+  "@assessmentWritten": {
+    "description": "Assessment type."
+  },
+  "assessmentOral": "Oral",
+  "@assessmentOral": {
+    "description": "Assessment type."
   }
 }

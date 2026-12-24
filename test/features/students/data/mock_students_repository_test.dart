@@ -64,6 +64,30 @@ void main() {
     });
   });
 
+  test(
+    'every student has progress and 2-4 assessments; one has no parent',
+    () async {
+      final db = seededDb();
+      final page = ok(await repo.listStudents());
+      expect(page.total, 10);
+      final withoutParent = <String>[];
+      for (final s in page.items) {
+        expect(s.progress, isNotEmpty, reason: s.id);
+        final count = db.assessments.values
+            .where((a) => a.studentId == s.id)
+            .length;
+        expect(count, inInclusiveRange(2, 4), reason: s.id);
+        final detail = ok(await repo.getStudent(s.id));
+        if (detail.parentLinks.isEmpty) withoutParent.add(s.id);
+        expect(
+          detail.attendedLast30Days,
+          lessThanOrEqualTo(detail.markedLast30Days),
+        );
+      }
+      expect(withoutParent, ['user_sumaya']);
+    },
+  );
+
   group('getStudentProgress', () {
     test('one row per course of the tutor', () async {
       final page = ok(await repo.getStudentProgress('user_ibrahim'));

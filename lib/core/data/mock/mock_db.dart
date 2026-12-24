@@ -7,9 +7,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 ///
 /// Seeded with Al-Noor Islamic Academy: tutor Ahmed Hassan (signed in),
 /// tutor Omar Farah, 2 courses, 4 class groups (3 Ahmed's, Hifz Group C
-/// Omar's), 10 students, 5 parents, and three weeks (last, this, next;
-/// Mon–Sun, Markaz time) of sessions around [now]. Each week Ahmed has 13
-/// sessions; Monday has a morning Hifz, Tajweed at 16:30 and Hifz at 18:00.
+/// Omar's), 10 students, 9 parents (Sumaya has none), and three weeks
+/// (last, this, next; Mon–Sun, Markaz time) of sessions around [now].
+/// Each week Ahmed has 13 sessions;
+/// Monday has a morning Hifz, Tajweed at 16:30 and Hifz at 18:00.
 /// This week, Ahmed substitutes for Omar on Thursday (Group C, 10:00) and
 /// Friday's Tajweed is CANCELLED. Sessions that have ended are DONE with
 /// attendance; later ones are SCHEDULED. Repositories mutate it, so a
@@ -224,6 +225,10 @@ class MockDb {
       ('user_noor_ibrahim', 'Noor', 'Ibrahim', 'user_ibrahim', 'father'),
       ('user_halima_omar', 'Halima', 'Omar', 'user_hafsa', 'mother'),
       ('user_said_abdi', 'Said', 'Abdi', 'user_abdirahman', 'guardian'),
+      ('user_hussein_adan', 'Hussein', 'Adan', 'user_zakaria', 'father'),
+      ('user_amina_mohamed', 'Amina', 'Mohamed', 'user_aisha', 'mother'),
+      ('user_yusuf_bilal', 'Yusuf', 'Bilal', 'user_bilal', 'father'),
+      ('user_sahra_farah', 'Sahra', 'Farah', 'user_khadija', 'mother'),
     ];
     for (final (i, (id, first, last, studentId, relation)) in parents.indexed) {
       _person(id, first, last, '+254 711 200 0${i + 10}');
@@ -552,7 +557,7 @@ class MockDb {
   void _seedProgress() {
     // studentId: (percent, surah, ayah, attendanceRate)
     const hifz = {
-      'user_yusuf': (64, 80, 12, 92),
+      'user_yusuf': (64, 72, 12, 92), // Juz 29, the others in Juz 30
       'user_bilal': (41, 86, 5, 88),
       'user_khadija': (78, 79, 30, 100),
       'user_abdirahman': (22, 89, 14, 75),
@@ -580,7 +585,7 @@ class MockDb {
           percent: pct,
           currentSurah: surah,
           currentAyah: ayah,
-          juzCompleted: 0,
+          juzCompleted: surah < 78 ? 1 : 0,
           attendanceRate: rate,
           updatedAt: now,
           course: courses['course_hifz30']!,
@@ -605,6 +610,16 @@ class MockDb {
       );
     }
   }
+
+  // Short names for the assessment table below.
+  static const String _hifz = 'course_hifz30';
+  static const String _tajweed = 'course_tajweed2';
+  static const AssessmentType _memorisation = AssessmentType.memorisation;
+  static const AssessmentType _recitation = AssessmentType.recitation;
+  static const AssessmentType _written = AssessmentType.written;
+  static const Grade _excellent = Grade.excellent;
+  static const Grade _good = Grade.good;
+  static const Grade _needsWork = Grade.needsWork;
 
   void _seedAssessments() {
     // student, course, type, title, surah, from, to, grade, scores, shared,
@@ -689,6 +704,108 @@ class MockDb {
         5,
       ),
     ];
+    // Older than a week, so Home's "To assess" still has students.
+    const older = [
+      ('user_yusuf', _hifz, _memorisation, 'Al-Mulk', 67, 1, 30, _good, 12),
+      ('user_yusuf', _tajweed, _recitation, 'Idgham', 78, 17, 40, _good, 20),
+      ('user_maryam', _hifz, _memorisation, 'Abasa', 80, 1, 42, _excellent, 10),
+      ('user_maryam', _tajweed, _recitation, 'Izhar', 78, 1, 16, _good, 17),
+      ('user_ibrahim', _tajweed, _recitation, 'Izhar', 78, 1, 16, _good, 9),
+      (
+        'user_ibrahim',
+        _tajweed,
+        _written,
+        'Noon rules',
+        null,
+        null,
+        null,
+        _needsWork,
+        16,
+      ),
+      (
+        'user_hafsa',
+        _tajweed,
+        _recitation,
+        'Idgham',
+        79,
+        1,
+        14,
+        _excellent,
+        13,
+      ),
+      ('user_zakaria', _hifz, _memorisation, 'Al-Balad', 90, 1, 7, _good, 8),
+      (
+        'user_zakaria',
+        _tajweed,
+        _recitation,
+        'Izhar',
+        78,
+        1,
+        16,
+        _needsWork,
+        15,
+      ),
+      ('user_aisha', _hifz, _memorisation, "Al-A'la", 87, 1, 9, _good, 9),
+      ('user_aisha', _tajweed, _recitation, 'Izhar', 78, 1, 16, _good, 14),
+      ('user_aisha', _hifz, _memorisation, 'Al-Fajr', 89, 1, 30, _good, 21),
+      ('user_bilal', _hifz, _memorisation, 'At-Tariq', 86, 1, 5, _good, 11),
+      (
+        'user_khadija',
+        _hifz,
+        _memorisation,
+        'An-Naba',
+        78,
+        1,
+        40,
+        _excellent,
+        12,
+      ),
+      ('user_khadija', _hifz, _recitation, 'At-Takwir', 81, 1, 29, _good, 19),
+      (
+        'user_abdirahman',
+        _hifz,
+        _memorisation,
+        'Al-Fajr',
+        89,
+        1,
+        14,
+        _needsWork,
+        8,
+      ),
+      (
+        'user_abdirahman',
+        _hifz,
+        _memorisation,
+        'Al-Balad',
+        90,
+        1,
+        20,
+        _good,
+        18,
+      ),
+      (
+        'user_sumaya',
+        _hifz,
+        _memorisation,
+        'Al-Mutaffifin',
+        83,
+        1,
+        20,
+        _excellent,
+        9,
+      ),
+      (
+        'user_sumaya',
+        _hifz,
+        _memorisation,
+        'Al-Inshiqaq',
+        84,
+        1,
+        25,
+        _good,
+        16,
+      ),
+    ];
     for (final (
           student,
           course,
@@ -702,7 +819,23 @@ class MockDb {
           shared,
           daysAgo,
         )
-        in rows) {
+        in [
+          ...rows,
+          for (final (s, c, type, title, surah, from, to, grade, days) in older)
+            (
+              s,
+              c,
+              type,
+              title,
+              surah,
+              from,
+              to,
+              grade,
+              const <String, int>{},
+              true,
+              days,
+            ),
+        ]) {
       final id = newId('assessment');
       final at = now.subtract(Duration(days: daysAgo));
       assessments[id] = Assessment(

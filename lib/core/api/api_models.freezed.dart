@@ -8981,7 +8981,11 @@ mixin _$StudentDetail {
             const DeepCollectionEquality().equals(
               other.parentLinks,
               _this.parentLinks,
-            ));
+            ) &&
+            (identical(other.attendedLast30Days, _this.attendedLast30Days) ||
+                other.attendedLast30Days == _this.attendedLast30Days) &&
+            (identical(other.markedLast30Days, _this.markedLast30Days) ||
+                other.markedLast30Days == _this.markedLast30Days));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -8997,13 +9001,15 @@ mixin _$StudentDetail {
       const DeepCollectionEquality().hash(_this.enrollments),
       const DeepCollectionEquality().hash(_this.progress),
       const DeepCollectionEquality().hash(_this.parentLinks),
+      _this.attendedLast30Days,
+      _this.markedLast30Days,
     );
   }
 
   @override
   String toString() {
     final _this = this as StudentDetail;
-    return 'StudentDetail(id: ${_this.id}, firstName: ${_this.firstName}, lastName: ${_this.lastName}, imageUrl: ${_this.imageUrl}, enrollments: ${_this.enrollments}, progress: ${_this.progress}, parentLinks: ${_this.parentLinks})';
+    return 'StudentDetail(id: ${_this.id}, firstName: ${_this.firstName}, lastName: ${_this.lastName}, imageUrl: ${_this.imageUrl}, enrollments: ${_this.enrollments}, progress: ${_this.progress}, parentLinks: ${_this.parentLinks}, attendedLast30Days: ${_this.attendedLast30Days}, markedLast30Days: ${_this.markedLast30Days})';
   }
 }
 
@@ -9022,6 +9028,8 @@ abstract mixin class $StudentDetailCopyWith<$Res> {
     List<StudentEnrollment> enrollments,
     List<StudentProgress> progress,
     List<Guardian> parentLinks,
+    int attendedLast30Days,
+    int markedLast30Days,
   });
 }
 
@@ -9045,6 +9053,8 @@ class _$StudentDetailCopyWithImpl<$Res>
     Object? enrollments = null,
     Object? progress = null,
     Object? parentLinks = null,
+    Object? attendedLast30Days = null,
+    Object? markedLast30Days = null,
   }) {
     return _then(
       StudentDetail(
@@ -9076,6 +9086,14 @@ class _$StudentDetailCopyWithImpl<$Res>
             ? _self.parentLinks
             : parentLinks // ignore: cast_nullable_to_non_nullable
                   as List<Guardian>,
+        attendedLast30Days: null == attendedLast30Days
+            ? _self.attendedLast30Days
+            : attendedLast30Days // ignore: cast_nullable_to_non_nullable
+                  as int,
+        markedLast30Days: null == markedLast30Days
+            ? _self.markedLast30Days
+            : markedLast30Days // ignore: cast_nullable_to_non_nullable
+                  as int,
       ),
     );
   }
@@ -9493,7 +9511,9 @@ mixin _$StudentPage {
             other is StudentPage &&
             const DeepCollectionEquality().equals(other.items, _this.items) &&
             (identical(other.nextCursor, _this.nextCursor) ||
-                other.nextCursor == _this.nextCursor));
+                other.nextCursor == _this.nextCursor) &&
+            (identical(other.total, _this.total) ||
+                other.total == _this.total));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -9504,13 +9524,14 @@ mixin _$StudentPage {
       runtimeType,
       const DeepCollectionEquality().hash(_this.items),
       _this.nextCursor,
+      _this.total,
     );
   }
 
   @override
   String toString() {
     final _this = this as StudentPage;
-    return 'StudentPage(items: ${_this.items}, nextCursor: ${_this.nextCursor})';
+    return 'StudentPage(items: ${_this.items}, nextCursor: ${_this.nextCursor}, total: ${_this.total})';
   }
 }
 
@@ -9521,7 +9542,7 @@ abstract mixin class $StudentPageCopyWith<$Res> {
     $Res Function(StudentPage) _then,
   ) = _$StudentPageCopyWithImpl;
   @useResult
-  $Res call({List<Student> items, String? nextCursor});
+  $Res call({List<Student> items, String? nextCursor, int total});
 }
 
 /// @nodoc
@@ -9535,7 +9556,11 @@ class _$StudentPageCopyWithImpl<$Res> implements $StudentPageCopyWith<$Res> {
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? items = null, Object? nextCursor = freezed}) {
+  $Res call({
+    Object? items = null,
+    Object? nextCursor = freezed,
+    Object? total = null,
+  }) {
     return _then(
       StudentPage(
         items: null == items
@@ -9546,6 +9571,10 @@ class _$StudentPageCopyWithImpl<$Res> implements $StudentPageCopyWith<$Res> {
             ? _self.nextCursor
             : nextCursor // ignore: cast_nullable_to_non_nullable
                   as String?,
+        total: null == total
+            ? _self.total
+            : total // ignore: cast_nullable_to_non_nullable
+                  as int,
       ),
     );
   }

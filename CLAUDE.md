@@ -9,7 +9,7 @@ Owner of the project: Adan (Garissa, Kenya). Prefers decisive output, minimal an
 - Flutter 3.50.3 stable, Dart 3.14, Windows 11, Android emulator `Pixel_8` (API 36).
 - `android/app/build.gradle.kts` uses `ndkVersion = "30.0.16248370"` (NDK 28.2 auto-install fails on this machine).
 - Android label is set per flavor in `android/app/build.gradle.kts` (`appLabel` placeholder). Project name `al_riwaq`, org `com.alriwaq`.
-- Done: build steps 1–6 (theme and tabs, API contract and mocks, Home, Schedule, class screen with Start/End, Attendance). Next: step 7, Students.
+- Done: build steps 1–7 (theme and tabs, API contract and mocks, Home, Schedule, class screen with Start/End, Attendance, Students). Next: step 8, New assessment.
 - Targets Android and iOS only: there are no `linux/`, `macos/`, `windows/` or `web/` folders. Don't recreate them (`flutter create` without `--platforms=android,ios` would).
 - On GitHub: `AdanMaalimAli/al-riwaq-mobile` (`origin`). Work on a branch, merge to `main`, push.
 
@@ -94,7 +94,7 @@ Rules:
 - Models mirror the Prisma models in `docs/schema.prisma` (same field names, camelCase). Ids are strings.
 - Dates: store/transport UTC ISO strings; display in the Markaz timezone (default `Africa/Nairobi`).
 - Money: integer minor units + ISO currency code.
-- Qur'an references: `surah` 1–114 and `ayahFrom`/`ayahTo` as ints; render names from a local surah list.
+- Qur'an references: `surah` 1–114 and `ayahFrom`/`ayahTo` as ints; render names with `surahName()` and get the juz with `juzOf()` (`lib/core/quran/quran.dart`).
 - No business logic or permission decisions in widgets. The API is the source of truth for permissions; the app only hides what a role cannot use.
 
 ## Design system
@@ -154,6 +154,8 @@ Reference screens (design canvas): https://claude.ai/artifact/3E3k6WjPRqNQvYDzeg
 - Start/End are optimistic: `sessionUpdatesProvider` (`features/sessions/providers/session_updates.dart`) holds sessions changed in this run; Home and Schedule lay them over what they fetched (`applySessionUpdates`) and recompute without refetching. A refused call rolls back everywhere and the screen shows a snackbar. Any new screen listing sessions must apply the same overlay.
 - Attendance (`/sessions/:id/attendance`, `AttendanceScreen`, `attendanceProvider(id)`): loads the session, the roster and anything queued offline. Who edits: the session's tutor (a substitute too) or an owner, while the class isn't cancelled and up to `attendanceEditWindow` (7 days, `features/attendance/domain/attendance_rules.dart`) after `endsAt`; others who can see the session get it read-only with a notice (the class screen shows them the Attendance tile alone). Save sends only changed students in one `PUT`; an omitted `note` is unchanged, `""` clears it. A `NetworkFailure` queues the body in `PendingAttendanceStore` (drift on the device, `InMemoryPendingAttendanceStore` in tests; one merged entry per session) and `AttendanceSync` sends it on start, on resume, every 30 s and on `sync()`; any other failure drops the entry (the API refused it). Search shows above `AttendanceState.searchThreshold` (15) students. Leaving with unsaved changes asks first (`PopScope`).
 - Attendance counts: `attendanceUpdatesProvider` holds counts saved in this run (to the API or queued); Home (today's started classes, "10 of 12 attended") and the class screen lay them over what they fetched, like `sessionUpdatesProvider`.
+- Students (`StudentsScreen`, `studentsProvider`): `studentsFilterProvider` holds the search text (300 ms debounce, searched by the API) and course chip; changing it reloads the list. Pages of 20: the last list item loads the next page when it is built. "N students" is `StudentPage.total` (matches for the current filter). A student in several classes gets one row: the filtered course's class, else the memorisation one (`StudentListItem.from`).
+- Student profile (`/students/:id`, `studentProfileProvider(id)`): attendance is `attendedLast30Days` (present or late) of `markedLast30Days`, not `StudentProgress.attendanceRate` (per course). "Message parent" goes to the Chats tab until step 10; "Call parent" opens `tel:` through `openUrlProvider` for the first parent with a phone. Buttons hide when there is no parent or phone. "See all" opens `/students/:id/assessments` (read-only list).
 - Tests: `test/helpers/app_overrides.dart` (`mockOverrides`, `pumpFullApp`, `mondayNow` = Mon 14 Dec 2026 16:05 Nairobi). Goldens use the test font (boxes) and are per platform (`goldens/windows/`, `goldens/linux/`, via `golden()` in `test/helpers/golden.dart`): rendering differs 1–2% between them. CI compares the Linux set; after a visual change update both: `--update-goldens` locally, and, only when Adan asks, the Linux set with Actions → "Update goldens" → download the `linux-goldens` artifact into `test/` and commit. A failed CI run uploads diffs as `golden-failures`.
 
 ## Roles
@@ -185,7 +187,7 @@ Full schema: `docs/schema.prisma` (38 tables, validated). System and database de
 ## API contract
 
 `docs/api/openapi.yaml` (OpenAPI 3.1) is the contract for the tutor endpoints; mock repositories and models must match it. Rules baked into it:
-- Field names = Prisma field names. Schemas say which model they mirror with `x-prisma-model`; extra fields carry `x-computed: true` (only `studentCount` so far).
+- Field names = Prisma field names. Schemas say which model they mirror with `x-prisma-model`; extra fields carry `x-computed: true` (`studentCount`, `canManage`, `attendedLast30Days`, `markedLast30Days`).
 - Tutor scope: out-of-scope ids return 404, not 403. Start/end session are idempotent. `POST /assessments` takes an optional `Idempotency-Key`.
 - Checks (also in CI): `npx --yes @redocly/cli@2.96.0 lint` and `node tool/check_api_matches_prisma.mjs`.
 
@@ -194,7 +196,7 @@ Full schema: `docs/schema.prisma` (38 tables, validated). System and database de
 - API models live in `lib/core/api/api_models.dart`, **generated** from `docs/api/openapi.yaml` by `tool/generate_models.mjs`. Never edit it (or its `.freezed.dart`/`.g.dart`) by hand: change the spec and regenerate. CI fails if they drift.
 - Optional fields are omitted from JSON when null, so in PATCH bodies null means "leave unchanged"; the app can't clear a field yet.
 - One repository per API area in `lib/features/<area>/data/`: an `abstract interface class …Repository` returning `Future<Result<T>>`, its Riverpod provider, and `Mock…Repository`. Areas: me, classes, sessions, attendance, students, assessments.
-- Mocks share one `MockDb` (`lib/core/data/mock/mock_db.dart`): Al-Noor Islamic Academy, tutor Ahmed Hassan (signed in) and tutor Omar Farah, 2 courses, 4 class groups with short names (Ahmed: Tajweed Level 2 Group A, Hifz Juz 30 Groups A and B; Omar: Hifz Juz 30 Group C), 10 students, 5 parents, three Mon–Sun weeks of sessions (last, current, next; Markaz time; 13 of Ahmed's a week), attendance for ended sessions, progress, 6 assessments. The current week also has one CANCELLED session (Friday's Tajweed) and one substitution (Ahmed teaches Omar's Group C on Thursday 10:00), so every session state shows. Two weeks out is empty (use it for empty-state tests). Mocks mutate it, wait `MockRepository.defaultLatency` (350 ms), and enforce the spec's rules (scope 404s, 409s, validation, idempotency).
+- Mocks share one `MockDb` (`lib/core/data/mock/mock_db.dart`): Al-Noor Islamic Academy, tutor Ahmed Hassan (signed in) and tutor Omar Farah, 2 courses, 4 class groups with short names (Ahmed: Tajweed Level 2 Group A, Hifz Juz 30 Groups A and B; Omar: Hifz Juz 30 Group C), 10 students, 9 parents (Sumaya has none), three Mon–Sun weeks of sessions (last, current, next; Markaz time; 13 of Ahmed's a week), attendance for ended sessions, progress for every student, 25 assessments (2–4 each; the 19 added in step 7 are older than 7 days so Home's "To assess" keeps its students). The current week also has one CANCELLED session (Friday's Tajweed) and one substitution (Ahmed teaches Omar's Group C on Thursday 10:00), so every session state shows. Two weeks out is empty (use it for empty-state tests). Mocks mutate it, wait `MockRepository.defaultLatency` (350 ms), and enforce the spec's rules (scope 404s, 409s, validation, idempotency).
 - `MockDb.lessonDetails` holds notes and one material for Tajweed lessons 1–2 (lesson 3 notes only); Hifz sessions have a topic but no lesson. `MockDb.classGroupDetail(id)` builds `ClassGroupDetail` for both `GET /classes/:id` and `GET /sessions/:id`. Class-screen test helpers: `test/features/sessions/session_fakes.dart` (`GatedSessions` holds or fails start/end; `Sessions` ids; `coverBy`); attendance: `test/features/attendance/attendance_fakes.dart` (`ControlledAttendance`: `offline`, `failure`, `puts`). Session access rules for every mock live on `MockDb` (`visibleSession`, `canManage`, `manageableSession`).
 - Tests: `MockDb.seed(now: seedNow)` from `test/helpers/mock_data.dart` (Wed 16 Dec 2026 13:00 Nairobi) and `latency: Duration.zero`.
 - Times: `lib/core/time/markaz_time.dart` (`markazTime`, `markazToUtc`) over the IANA database from `package:timezone`.
@@ -225,7 +227,7 @@ This list is the source of truth for step numbers: refer to steps (in code comme
 4. ✅ Schedule: week strip day picker, day's sessions, highlight next session
 5. ✅ Class detail → Start class (status LIVE) → End class
 6. ✅ Attendance: per-student Present/Absent/Late, counts, mark all present, save
-7. Students list (search, course filter) → Student profile (progress, attendance rate, recent assessments, parent)
+7. ✅ Students list (search, course filter) → Student profile (progress, attendance rate, recent assessments, parent)
 8. New assessment (student, type, surah/ayah, criterion ratings 1–5, grade, notes, share with parent)
 9. Hifz log entry
 10. Chats list + conversation (mock, then Socket.IO)

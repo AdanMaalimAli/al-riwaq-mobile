@@ -549,4 +549,125 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get attendanceDiscard => 'Discard';
+
+  @override
+  String get studentsLoading => 'Loading students';
+
+  @override
+  String get studentsSearchHint => 'Search by name';
+
+  @override
+  String get studentsSearchClear => 'Clear search';
+
+  @override
+  String get studentsNoMatches => 'No students match';
+
+  @override
+  String get studentsFilterAll => 'All';
+
+  @override
+  String get studentsLoadMoreFailed => 'Couldn\'t load more students.';
+
+  @override
+  String studentJuz(int juz) {
+    return 'Juz $juz';
+  }
+
+  @override
+  String studentPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String studentPercentComplete(int percent) {
+    return '$percent% complete';
+  }
+
+  @override
+  String get studentNoProgress => 'No progress yet';
+
+  @override
+  String get studentProfileTitle => 'Student';
+
+  @override
+  String get studentProfileLoading => 'Loading student';
+
+  @override
+  String studentJoined(String month) {
+    return 'Joined $month';
+  }
+
+  @override
+  String get studentMessageParent => 'Message parent';
+
+  @override
+  String get studentCallParent => 'Call parent';
+
+  @override
+  String get studentCallFailed => 'Couldn\'t open the phone app.';
+
+  @override
+  String get studentProgress => 'Progress';
+
+  @override
+  String get studentCurrentPosition => 'Current position';
+
+  @override
+  String studentSurahAyah(String surah, int ayah) {
+    return '$surah, ayah $ayah';
+  }
+
+  @override
+  String get studentJuzCompleted => 'Juz completed';
+
+  @override
+  String get studentAttendance30Days => 'Attendance, last 30 days';
+
+  @override
+  String get studentNoAttendance => 'No attendance in the last 30 days';
+
+  @override
+  String get studentRecentAssessments => 'Recent assessments';
+
+  @override
+  String get studentAssessmentsTitle => 'Assessments';
+
+  @override
+  String get studentNoAssessments => 'No assessments yet';
+
+  @override
+  String get studentParent => 'Parent';
+
+  @override
+  String get studentNoParent => 'No parent linked';
+
+  @override
+  String get relationFather => 'Father';
+
+  @override
+  String get relationMother => 'Mother';
+
+  @override
+  String get relationGuardian => 'Guardian';
+
+  @override
+  String get gradeExcellent => 'Excellent';
+
+  @override
+  String get gradeGood => 'Good';
+
+  @override
+  String get gradeNeedsWork => 'Needs work';
+
+  @override
+  String get assessmentRecitation => 'Recitation';
+
+  @override
+  String get assessmentMemorisation => 'Memorisation';
+
+  @override
+  String get assessmentWritten => 'Written';
+
+  @override
+  String get assessmentOral => 'Oral';
 }

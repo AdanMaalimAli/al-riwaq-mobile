@@ -695,6 +695,14 @@ class StudentDetail({
   required final List<StudentEnrollment> enrollments,
   required final List<StudentProgress> progress,
   required final List<Guardian> parentLinks,
+
+  /// Sessions of the last 30 days marked PRESENT or LATE (for a TUTOR, in their
+  /// class groups).
+  required final int attendedLast30Days,
+
+  /// Sessions of the last 30 days with an attendance row for this student, any
+  /// status (same scope).
+  required final int markedLast30Days,
 }) with _$StudentDetail {
   factory fromJson(Map<String, dynamic> json) => _$StudentDetailFromJson(json);
   Map<String, dynamic> toJson() => _$StudentDetailToJson(this);
@@ -721,6 +729,9 @@ class StudentEnrollment({
 class StudentPage({
   required final List<Student> items,
   required final String? nextCursor,
+
+  /// Students matching the filters, across all pages.
+  required final int total,
 }) with _$StudentPage {
   factory fromJson(Map<String, dynamic> json) => _$StudentPageFromJson(json);
   Map<String, dynamic> toJson() => _$StudentPageToJson(this);

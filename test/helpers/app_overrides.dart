@@ -37,6 +37,7 @@ List<Override> mockOverrides(
   Duration latency = Duration.zero,
   SessionsRepository? sessions,
   StudentsRepository? students,
+  AssessmentsRepository? assessments,
   AttendanceRepository? attendance,
   PendingAttendanceStore? pendingAttendance,
 }) => [
@@ -61,7 +62,7 @@ List<Override> mockOverrides(
     students ?? MockStudentsRepository(db, latency: latency),
   ),
   assessmentsRepositoryProvider.overrideWithValue(
-    MockAssessmentsRepository(db, latency: latency),
+    assessments ?? MockAssessmentsRepository(db, latency: latency),
   ),
   notificationsRepositoryProvider.overrideWithValue(
     MockNotificationsRepository(db, latency: latency),

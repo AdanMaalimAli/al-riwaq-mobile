@@ -859,6 +859,8 @@ StudentDetail _$StudentDetailFromJson(Map<String, dynamic> json) =>
       parentLinks: (json['parentLinks'] as List<dynamic>)
           .map((e) => Guardian.fromJson(e as Map<String, dynamic>))
           .toList(),
+      attendedLast30Days: (json['attendedLast30Days'] as num).toInt(),
+      markedLast30Days: (json['markedLast30Days'] as num).toInt(),
     );
 
 Map<String, dynamic> _$StudentDetailToJson(StudentDetail instance) =>
@@ -870,6 +872,8 @@ Map<String, dynamic> _$StudentDetailToJson(StudentDetail instance) =>
       'enrollments': instance.enrollments.map((e) => e.toJson()).toList(),
       'progress': instance.progress.map((e) => e.toJson()).toList(),
       'parentLinks': instance.parentLinks.map((e) => e.toJson()).toList(),
+      'attendedLast30Days': instance.attendedLast30Days,
+      'markedLast30Days': instance.markedLast30Days,
     };
 
 StudentEnrollment _$StudentEnrollmentFromJson(Map<String, dynamic> json) =>
@@ -901,12 +905,14 @@ StudentPage _$StudentPageFromJson(Map<String, dynamic> json) => StudentPage(
       .map((e) => Student.fromJson(e as Map<String, dynamic>))
       .toList(),
   nextCursor: json['nextCursor'] as String?,
+  total: (json['total'] as num).toInt(),
 );
 
 Map<String, dynamic> _$StudentPageToJson(StudentPage instance) =>
     <String, dynamic>{
       'items': instance.items.map((e) => e.toJson()).toList(),
       'nextCursor': instance.nextCursor,
+      'total': instance.total,
     };
 
 StudentProgress _$StudentProgressFromJson(Map<String, dynamic> json) =>

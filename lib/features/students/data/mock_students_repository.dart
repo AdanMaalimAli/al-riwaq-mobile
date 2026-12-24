@@ -33,13 +33,18 @@ class MockStudentsRepository extends MockRepository
           (a, b) => (a.firstName ?? '').compareTo(b.firstName ?? ''),
         );
     final page = paginate(all, cursor: cursor, limit: limit);
-    return StudentPage(items: page.items, nextCursor: page.nextCursor);
+    return StudentPage(
+      items: page.items,
+      nextCursor: page.nextCursor,
+      total: all.length,
+    );
   });
 
   @override
   Future<Result<StudentDetail>> getStudent(String studentId) => run(() {
     _checkInScope(studentId);
     final s = _student(studentId);
+    final marks = _recentMarks(studentId);
     return StudentDetail(
       id: s.id,
       firstName: s.firstName,
@@ -48,6 +53,12 @@ class MockStudentsRepository extends MockRepository
       enrollments: s.enrollments,
       progress: s.progress,
       parentLinks: db.guardians.where((g) => g.studentId == studentId).toList(),
+      attendedLast30Days: marks
+          .where(
+            (m) => m == AttendanceStatus.present || m == AttendanceStatus.late,
+          )
+          .length,
+      markedLast30Days: marks.length,
     );
   });
 
@@ -60,6 +71,17 @@ class MockStudentsRepository extends MockRepository
           nextCursor: null,
         );
       });
+
+  /// The student's marks of the last 30 days in the tutor's class groups.
+  List<AttendanceStatus> _recentMarks(String studentId) {
+    final groups = db.classGroupsOf(MockDb.tutorId).map((g) => g.id).toSet();
+    final from = db.clock().subtract(const Duration(days: 30));
+    return [
+      for (final s in db.sessions.values)
+        if (groups.contains(s.classGroupId) && !s.startsAt.isBefore(from))
+          ?db.attendance[s.id]?[studentId]?.status,
+    ];
+  }
 
   /// Students outside the tutor's classes are 404, as in the API.
   void _checkInScope(String studentId) {

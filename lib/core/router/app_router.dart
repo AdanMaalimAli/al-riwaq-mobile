@@ -7,7 +7,9 @@ import 'package:al_riwaq/features/more/more_screen.dart';
 import 'package:al_riwaq/features/schedule/ui/schedule_screen.dart';
 import 'package:al_riwaq/features/sessions/ui/new_session_screen.dart';
 import 'package:al_riwaq/features/sessions/ui/session_detail_screen.dart';
-import 'package:al_riwaq/features/students/students_screen.dart';
+import 'package:al_riwaq/features/students/ui/student_assessments_screen.dart';
+import 'package:al_riwaq/features/students/ui/student_profile_screen.dart';
+import 'package:al_riwaq/features/students/ui/students_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -26,6 +28,10 @@ abstract final class AppRoutes {
   static String classDetail(String sessionId) => '/sessions/$sessionId';
   static String attendance(String sessionId) =>
       '/sessions/$sessionId/attendance';
+
+  static String studentProfile(String studentId) => '/students/$studentId';
+  static String studentAssessments(String studentId) =>
+      '/students/$studentId/assessments';
 
   static const _newAssessment = '/assessments/new';
 
@@ -95,6 +101,19 @@ GoRouter createRouter() => GoRouter(
     GoRoute(
       path: AppRoutes.newSession,
       builder: (context, state) => const NewSessionScreen(),
+    ),
+    GoRoute(
+      path: '/students/:studentId',
+      builder: (context, state) =>
+          StudentProfileScreen(studentId: state.pathParameters['studentId']!),
+      routes: [
+        GoRoute(
+          path: 'assessments',
+          builder: (context, state) => StudentAssessmentsScreen(
+            studentId: state.pathParameters['studentId']!,
+          ),
+        ),
+      ],
     ),
     GoRoute(
       path: '/sessions/:sessionId',

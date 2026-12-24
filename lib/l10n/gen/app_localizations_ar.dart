@@ -554,4 +554,125 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get attendanceDiscard => '⁧تجاهل⁩';
+
+  @override
+  String get studentsLoading => '⁧جارٍ تحميل الطلاب⁩';
+
+  @override
+  String get studentsSearchHint => '⁧ابحث بالاسم⁩';
+
+  @override
+  String get studentsSearchClear => '⁧مسح البحث⁩';
+
+  @override
+  String get studentsNoMatches => '⁧لا يوجد طلاب مطابقون⁩';
+
+  @override
+  String get studentsFilterAll => '⁧الكل⁩';
+
+  @override
+  String get studentsLoadMoreFailed => '⁧تعذّر تحميل المزيد من الطلاب.⁩';
+
+  @override
+  String studentJuz(int juz) {
+    return '⁧الجزء $juz⁩';
+  }
+
+  @override
+  String studentPercent(int percent) {
+    return '⁧$percent%⁩';
+  }
+
+  @override
+  String studentPercentComplete(int percent) {
+    return '⁧اكتمل $percent%⁩';
+  }
+
+  @override
+  String get studentNoProgress => '⁧لا يوجد تقدّم بعد⁩';
+
+  @override
+  String get studentProfileTitle => '⁧الطالب⁩';
+
+  @override
+  String get studentProfileLoading => '⁧جارٍ تحميل بيانات الطالب⁩';
+
+  @override
+  String studentJoined(String month) {
+    return '⁧انضم في $month⁩';
+  }
+
+  @override
+  String get studentMessageParent => '⁧مراسلة ولي الأمر⁩';
+
+  @override
+  String get studentCallParent => '⁧الاتصال بولي الأمر⁩';
+
+  @override
+  String get studentCallFailed => '⁧تعذّر فتح تطبيق الهاتف.⁩';
+
+  @override
+  String get studentProgress => '⁧التقدّم⁩';
+
+  @override
+  String get studentCurrentPosition => '⁧الموضع الحالي⁩';
+
+  @override
+  String studentSurahAyah(String surah, int ayah) {
+    return '⁧$surah، الآية $ayah⁩';
+  }
+
+  @override
+  String get studentJuzCompleted => '⁧الأجزاء المكتملة⁩';
+
+  @override
+  String get studentAttendance30Days => '⁧الحضور خلال آخر 30 يومًا⁩';
+
+  @override
+  String get studentNoAttendance => '⁧لا يوجد حضور مسجّل خلال آخر 30 يومًا⁩';
+
+  @override
+  String get studentRecentAssessments => '⁧أحدث التقييمات⁩';
+
+  @override
+  String get studentAssessmentsTitle => '⁧التقييمات⁩';
+
+  @override
+  String get studentNoAssessments => '⁧لا توجد تقييمات بعد⁩';
+
+  @override
+  String get studentParent => '⁧ولي الأمر⁩';
+
+  @override
+  String get studentNoParent => '⁧لا يوجد ولي أمر مرتبط⁩';
+
+  @override
+  String get relationFather => '⁧الأب⁩';
+
+  @override
+  String get relationMother => '⁧الأم⁩';
+
+  @override
+  String get relationGuardian => '⁧الوصي⁩';
+
+  @override
+  String get gradeExcellent => '⁧ممتاز⁩';
+
+  @override
+  String get gradeGood => '⁧جيد⁩';
+
+  @override
+  String get gradeNeedsWork => '⁧يحتاج إلى تحسين⁩';
+
+  @override
+  String get assessmentRecitation => '⁧تلاوة⁩';
+
+  @override
+  String get assessmentMemorisation => '⁧حفظ⁩';
+
+  @override
+  String get assessmentWritten => '⁧تحريري⁩';
+
+  @override
+  String get assessmentOral => '⁧شفهي⁩';
 }

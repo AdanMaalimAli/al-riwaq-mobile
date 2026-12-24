@@ -1559,7 +1559,7 @@ components:
     StudentPage:
       type: object
       additionalProperties: false
-      required: [items, nextCursor]
+      required: [items, nextCursor, total]
       properties:
         items:
           type: array
@@ -1567,6 +1567,10 @@ components:
             $ref: '#/components/schemas/Student'
         nextCursor:
           $ref: '#/components/schemas/NextCursor'
+        total:
+          type: integer
+          minimum: 0
+          description: Students matching the filters, across all pages.
     Guardian:
       x-prisma-model: Guardian
       type: object
@@ -1589,7 +1593,7 @@ components:
       description: '`Student` plus guardians (Prisma relation `User.parentLinks`: the Guardian rows where this user is the student).'
       type: object
       additionalProperties: false
-      required: [id, firstName, lastName, imageUrl, enrollments, progress, parentLinks]
+      required: [id, firstName, lastName, imageUrl, enrollments, progress, parentLinks, attendedLast30Days, markedLast30Days]
       properties:
         id:
           type: string
@@ -1612,6 +1616,16 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Guardian'
+        attendedLast30Days:
+          x-computed: true
+          type: integer
+          minimum: 0
+          description: Sessions of the last 30 days marked PRESENT or LATE (for a TUTOR, in their class groups).
+        markedLast30Days:
+          x-computed: true
+          type: integer
+          minimum: 0
+          description: Sessions of the last 30 days with an attendance row for this student, any status (same scope).
 
     # ── Assessments ───────────────────────────────────────────
     Criterion:

@@ -33,17 +33,17 @@ void main() {
       );
 
   group('listAssessments', () {
-    test('returns the 6 seeded assessments, newest first', () async {
-      final page = ok(await repo.listAssessments());
+    test('returns the 25 seeded assessments, newest first', () async {
+      final page = ok(await repo.listAssessments(limit: 100));
 
-      expect(page.items, hasLength(6));
+      expect(page.items, hasLength(25));
       final dates = page.items.map((a) => a.createdAt).toList();
       expect(dates, [...dates]..sort((a, b) => b.compareTo(a)));
     });
 
     test('filters by student and type', () async {
       final yusuf = ok(await repo.listAssessments(studentId: 'user_yusuf'));
-      expect(yusuf.items, hasLength(2));
+      expect(yusuf.items, hasLength(4));
 
       final oral = ok(await repo.listAssessments(type: AssessmentType.oral));
       expect(oral.items.single.student.firstName, 'Hafsa');
@@ -74,7 +74,7 @@ void main() {
       );
 
       expect(retry.id, first.id);
-      expect(ok(await repo.listAssessments()).items, hasLength(7));
+      expect(ok(await repo.listAssessments(limit: 100)).items, hasLength(26));
     });
 
     test('ayahTo before ayahFrom is VALIDATION_FAILED', () async {
