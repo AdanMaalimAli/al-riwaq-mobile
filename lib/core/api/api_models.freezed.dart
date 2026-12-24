@@ -489,7 +489,9 @@ mixin _$Assessment {
                 other.student == _this.student) &&
             (identical(other.tutor, _this.tutor) ||
                 other.tutor == _this.tutor) &&
-            const DeepCollectionEquality().equals(other.scores, _this.scores));
+            const DeepCollectionEquality().equals(other.scores, _this.scores) &&
+            (identical(other.canEdit, _this.canEdit) ||
+                other.canEdit == _this.canEdit));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -517,13 +519,14 @@ mixin _$Assessment {
       _this.student,
       _this.tutor,
       const DeepCollectionEquality().hash(_this.scores),
+      _this.canEdit,
     ]);
   }
 
   @override
   String toString() {
     final _this = this as Assessment;
-    return 'Assessment(id: ${_this.id}, markazId: ${_this.markazId}, studentId: ${_this.studentId}, tutorId: ${_this.tutorId}, courseId: ${_this.courseId}, sessionId: ${_this.sessionId}, type: ${_this.type}, title: ${_this.title}, surah: ${_this.surah}, ayahFrom: ${_this.ayahFrom}, ayahTo: ${_this.ayahTo}, grade: ${_this.grade}, notes: ${_this.notes}, sharedWithParent: ${_this.sharedWithParent}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, student: ${_this.student}, tutor: ${_this.tutor}, scores: ${_this.scores})';
+    return 'Assessment(id: ${_this.id}, markazId: ${_this.markazId}, studentId: ${_this.studentId}, tutorId: ${_this.tutorId}, courseId: ${_this.courseId}, sessionId: ${_this.sessionId}, type: ${_this.type}, title: ${_this.title}, surah: ${_this.surah}, ayahFrom: ${_this.ayahFrom}, ayahTo: ${_this.ayahTo}, grade: ${_this.grade}, notes: ${_this.notes}, sharedWithParent: ${_this.sharedWithParent}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, student: ${_this.student}, tutor: ${_this.tutor}, scores: ${_this.scores}, canEdit: ${_this.canEdit})';
   }
 }
 
@@ -554,6 +557,7 @@ abstract mixin class $AssessmentCopyWith<$Res> {
     UserSummary student,
     UserSummary tutor,
     List<AssessmentScore> scores,
+    bool canEdit,
   });
 
   $UserSummaryCopyWith<$Res> get student;
@@ -591,6 +595,7 @@ class _$AssessmentCopyWithImpl<$Res> implements $AssessmentCopyWith<$Res> {
     Object? student = null,
     Object? tutor = null,
     Object? scores = null,
+    Object? canEdit = null,
   }) {
     return _then(
       Assessment(
@@ -670,6 +675,10 @@ class _$AssessmentCopyWithImpl<$Res> implements $AssessmentCopyWith<$Res> {
             ? _self.scores
             : scores // ignore: cast_nullable_to_non_nullable
                   as List<AssessmentScore>,
+        canEdit: null == canEdit
+            ? _self.canEdit
+            : canEdit // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }

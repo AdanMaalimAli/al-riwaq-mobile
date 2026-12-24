@@ -51,6 +51,7 @@ Assessment _$AssessmentFromJson(Map<String, dynamic> json) => Assessment(
   scores: (json['scores'] as List<dynamic>)
       .map((e) => AssessmentScore.fromJson(e as Map<String, dynamic>))
       .toList(),
+  canEdit: json['canEdit'] as bool,
 );
 
 Map<String, dynamic> _$AssessmentToJson(Assessment instance) =>
@@ -74,6 +75,7 @@ Map<String, dynamic> _$AssessmentToJson(Assessment instance) =>
       'student': instance.student.toJson(),
       'tutor': instance.tutor.toJson(),
       'scores': instance.scores.map((e) => e.toJson()).toList(),
+      'canEdit': instance.canEdit,
     };
 
 const _$AssessmentTypeEnumMap = {

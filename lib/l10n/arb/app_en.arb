@@ -897,5 +897,138 @@
   "assessmentOral": "Oral",
   "@assessmentOral": {
     "description": "Assessment type."
+  },
+  "quickAssess": "Assess",
+  "@quickAssess": {
+    "description": "Quick action: new assessment."
+  },
+  "assessmentTitle": "Assessment",
+  "@assessmentTitle": {
+    "description": "Screen title when the assessment is view only."
+  },
+  "assessmentEditTitle": "Edit assessment",
+  "@assessmentEditTitle": {
+    "description": "Screen title when editing."
+  },
+  "assessmentLoading": "Loading assessment",
+  "@assessmentLoading": {
+    "description": "Screen reader label."
+  },
+  "assessmentStudent": "Student",
+  "@assessmentStudent": {
+    "description": "Form label."
+  },
+  "assessmentChooseStudent": "Choose a student",
+  "@assessmentChooseStudent": {
+    "description": "Placeholder of the student field."
+  },
+  "assessmentType": "Type",
+  "@assessmentType": {
+    "description": "Form label: recitation, memorisation, written or oral."
+  },
+  "assessmentPassage": "Surah and ayah",
+  "@assessmentPassage": {
+    "description": "Form label of the optional passage."
+  },
+  "assessmentChooseSurah": "Choose a surah",
+  "@assessmentChooseSurah": {
+    "description": "Placeholder of the surah field and title of its sheet."
+  },
+  "assessmentSearchSurah": "Search by name or number",
+  "@assessmentSearchSurah": {
+    "description": "Search field in the surah sheet."
+  },
+  "assessmentNoSurah": "No surah",
+  "@assessmentNoSurah": {
+    "description": "Row that clears the chosen surah."
+  },
+  "assessmentNoSurahMatches": "No surahs match",
+  "@assessmentNoSurahMatches": {
+    "description": "Surah search found nothing."
+  },
+  "assessmentAyahFrom": "From ayah",
+  "@assessmentAyahFrom": {
+    "description": "Number field."
+  },
+  "assessmentAyahTo": "To ayah",
+  "@assessmentAyahTo": {
+    "description": "Number field."
+  },
+  "assessmentAyahRange": "Enter 1 to {count}",
+  "@assessmentAyahRange": {
+    "description": "Error: the ayah is not in the surah, which has {count}.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assessmentAyahNeedsFrom": "Enter the first ayah",
+  "@assessmentAyahNeedsFrom": {
+    "description": "Error: an end without a start."
+  },
+  "assessmentAyahOrder": "Must not be before the first ayah",
+  "@assessmentAyahOrder": {
+    "description": "Error: the range ends before it starts."
+  },
+  "assessmentCriteria": "Ratings, 1 to 5",
+  "@assessmentCriteria": {
+    "description": "Form label above the criteria."
+  },
+  "criterionTajweed": "Tajweed",
+  "@criterionTajweed": {
+    "description": "Criterion rated 1-5."
+  },
+  "criterionMakharij": "Makharij",
+  "@criterionMakharij": {
+    "description": "Criterion rated 1-5: articulation points."
+  },
+  "criterionFluency": "Fluency",
+  "@criterionFluency": {
+    "description": "Criterion rated 1-5."
+  },
+  "criterionAccuracy": "Memorisation accuracy",
+  "@criterionAccuracy": {
+    "description": "Criterion rated 1-5."
+  },
+  "criterionRating": "{criterion}, {score} of 5",
+  "@criterionRating": {
+    "description": "Screen reader label of a rating button.",
+    "placeholders": {
+      "criterion": {
+        "type": "String"
+      },
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "assessmentGrade": "Overall grade",
+  "@assessmentGrade": {
+    "description": "Form label."
+  },
+  "assessmentNotes": "Notes",
+  "@assessmentNotes": {
+    "description": "Form label."
+  },
+  "assessmentShare": "Share with parent",
+  "@assessmentShare": {
+    "description": "Switch."
+  },
+  "assessmentSave": "Save assessment",
+  "@assessmentSave": {
+    "description": "Save button."
+  },
+  "assessmentSaveFailed": "Couldn't save the assessment.",
+  "@assessmentSaveFailed": {
+    "description": "Snackbar, followed by the reason."
+  },
+  "assessmentReadOnly": "View only: the student's class tutor or an owner can edit this.",
+  "@assessmentReadOnly": {
+    "description": "Notice on an assessment the viewer cannot edit."
+  },
+  "assessmentDiscardBody": "This assessment hasn't been saved.",
+  "@assessmentDiscardBody": {
+    "description": "Dialog when leaving with unsaved changes."
   }
 }

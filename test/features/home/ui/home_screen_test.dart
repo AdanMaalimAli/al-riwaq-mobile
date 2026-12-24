@@ -95,8 +95,8 @@ void main() {
 
       await tester.scrollUntilVisible(find.text('Parents'), 200);
       expect(find.text('Quick actions'), findsOneWidget);
+      expect(find.text('Assess'), findsOneWidget);
       // Not built yet, so not shown.
-      expect(find.text('Assess'), findsNothing);
       expect(find.text('Whiteboard'), findsNothing);
     });
 

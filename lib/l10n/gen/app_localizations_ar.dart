@@ -675,4 +675,99 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get assessmentOral => '⁧شفهي⁩';
+
+  @override
+  String get quickAssess => '⁧تقييم⁩';
+
+  @override
+  String get assessmentTitle => '⁧التقييم⁩';
+
+  @override
+  String get assessmentEditTitle => '⁧تعديل التقييم⁩';
+
+  @override
+  String get assessmentLoading => '⁧جارٍ تحميل التقييم⁩';
+
+  @override
+  String get assessmentStudent => '⁧الطالب⁩';
+
+  @override
+  String get assessmentChooseStudent => '⁧اختر طالبًا⁩';
+
+  @override
+  String get assessmentType => '⁧النوع⁩';
+
+  @override
+  String get assessmentPassage => '⁧السورة والآيات⁩';
+
+  @override
+  String get assessmentChooseSurah => '⁧اختر سورة⁩';
+
+  @override
+  String get assessmentSearchSurah => '⁧ابحث بالاسم أو الرقم⁩';
+
+  @override
+  String get assessmentNoSurah => '⁧بدون سورة⁩';
+
+  @override
+  String get assessmentNoSurahMatches => '⁧لا توجد سور مطابقة⁩';
+
+  @override
+  String get assessmentAyahFrom => '⁧من الآية⁩';
+
+  @override
+  String get assessmentAyahTo => '⁧إلى الآية⁩';
+
+  @override
+  String assessmentAyahRange(int count) {
+    return '⁧أدخل رقمًا من 1 إلى $count⁩';
+  }
+
+  @override
+  String get assessmentAyahNeedsFrom => '⁧أدخل الآية الأولى⁩';
+
+  @override
+  String get assessmentAyahOrder => '⁧يجب ألا تسبق الآية الأولى⁩';
+
+  @override
+  String get assessmentCriteria => '⁧التقييم من 1 إلى 5⁩';
+
+  @override
+  String get criterionTajweed => '⁧التجويد⁩';
+
+  @override
+  String get criterionMakharij => '⁧المخارج⁩';
+
+  @override
+  String get criterionFluency => '⁧الطلاقة⁩';
+
+  @override
+  String get criterionAccuracy => '⁧دقة الحفظ⁩';
+
+  @override
+  String criterionRating(String criterion, int score) {
+    return '⁧$criterion، $score من 5⁩';
+  }
+
+  @override
+  String get assessmentGrade => '⁧التقدير العام⁩';
+
+  @override
+  String get assessmentNotes => '⁧ملاحظات⁩';
+
+  @override
+  String get assessmentShare => '⁧مشاركة مع ولي الأمر⁩';
+
+  @override
+  String get assessmentSave => '⁧حفظ التقييم⁩';
+
+  @override
+  String get assessmentSaveFailed => '⁧تعذّر حفظ التقييم.⁩';
+
+  @override
+  String get assessmentReadOnly =>
+      '⁧للعرض فقط: يمكن لمعلم حصة الطالب أو المالك تعديل هذا التقييم.⁩';
+
+  @override
+  String get assessmentDiscardBody => '⁧لم يُحفظ هذا التقييم.⁩';
 }

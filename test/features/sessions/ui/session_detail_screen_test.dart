@@ -5,7 +5,7 @@ import 'package:al_riwaq/core/data/mock/mock_db.dart';
 import 'package:al_riwaq/core/data/result.dart';
 import 'package:al_riwaq/core/platform/open_url.dart';
 import 'package:al_riwaq/core/router/app_router.dart';
-import 'package:al_riwaq/features/assessments/ui/new_assessment_screen.dart';
+import 'package:al_riwaq/features/assessments/ui/assessment_form_screen.dart';
 import 'package:al_riwaq/features/attendance/ui/attendance_screen.dart';
 import 'package:al_riwaq/main.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -155,10 +155,21 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(key('session-tool-assessment'));
       await tester.pumpAndSettle();
-      final screen = tester.widget<NewAssessmentScreen>(
-        find.byType(NewAssessmentScreen),
+      final screen = tester.widget<AssessmentFormScreen>(
+        find.byType(AssessmentFormScreen),
       );
       expect(screen.sessionId, Sessions.mondayTajweed);
+    });
+
+    testWidgets('a substitute is not offered New assessment', (tester) async {
+      await openSession(
+        tester,
+        overridesFor(MockDb.seed(now: mondayNow)),
+        'session_class_hifz_c_20261217',
+      );
+
+      expect(key('session-tool-attendance'), findsOneWidget);
+      expect(key('session-tool-assessment'), findsNothing);
     });
 
     testWidgets('Whiteboard is disabled, coming soon', (tester) async {

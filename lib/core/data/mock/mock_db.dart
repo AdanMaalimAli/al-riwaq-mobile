@@ -154,6 +154,18 @@ class MockDb {
     };
   }
 
+  /// Whether the caller teaches [studentId] ([courseId], when given) or is
+  /// an owner: who may assess the student.
+  bool canAssess(String studentId, {String? courseId}) =>
+      isOwner ||
+      enrollments.any((e) {
+        final group = classGroups[e.classGroupId]!;
+        return e.active &&
+            e.studentId == studentId &&
+            group.tutorId == tutorId &&
+            (courseId == null || group.courseId == courseId);
+      });
+
   // ── Seed ─────────────────────────────────────────────────────────────
 
   DateTime get _created => DateTime.utc(2026, 3);
@@ -857,6 +869,7 @@ class MockDb {
         updatedAt: at,
         student: userSummary(student),
         tutor: userSummary(tutorId),
+        canEdit: true,
         scores: [
           for (final MapEntry(key: criterion, value: score) in scores.entries)
             AssessmentScore(

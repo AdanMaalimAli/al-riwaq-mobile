@@ -1,6 +1,7 @@
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/time/markaz_time.dart';
 import 'package:al_riwaq/core/time/time_format.dart';
+import 'package:al_riwaq/core/widgets/confirm_discard.dart';
 import 'package:al_riwaq/core/widgets/empty_state.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
 import 'package:al_riwaq/core/widgets/skeleton.dart';
@@ -42,7 +43,11 @@ class _AttendanceScreenState extends ConsumerState<AttendanceScreen> {
       canPop: !dirty,
       onPopInvokedWithResult: (didPop, _) async {
         if (didPop) return;
-        if (await _confirmDiscard(context) && context.mounted) {
+        final discard = await confirmDiscard(
+          context,
+          body: l10n.attendanceDiscardBody,
+        );
+        if (discard && context.mounted) {
           Navigator.of(context).pop();
         }
       },
@@ -200,34 +205,6 @@ class _AttendanceScreenState extends ConsumerState<AttendanceScreen> {
           .read(attendanceProvider(widget.sessionId).notifier)
           .setNote(row.studentId, note);
     }
-  }
-
-  static Future<bool> _confirmDiscard(BuildContext context) async {
-    final l10n = context.l10n;
-    final discard = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.attendanceDiscardTitle),
-        content: Text(l10n.attendanceDiscardBody),
-        actions: [
-          TextButton(
-            key: const Key('attendance-keep-editing'),
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(l10n.attendanceKeepEditing),
-          ),
-          FilledButton(
-            key: const Key('attendance-discard'),
-            style: FilledButton.styleFrom(
-              minimumSize: const Size(64, 48),
-              backgroundColor: AppColors.danger,
-            ),
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(l10n.attendanceDiscard),
-          ),
-        ],
-      ),
-    );
-    return discard ?? false;
   }
 }
 

@@ -3,6 +3,7 @@ import 'package:al_riwaq/core/data/retry.dart';
 import 'package:al_riwaq/core/time/clock.dart';
 import 'package:al_riwaq/features/assessments/data/assessments_repository.dart';
 import 'package:al_riwaq/features/assessments/data/mock_assessments_repository.dart';
+import 'package:al_riwaq/features/assessments/data/pending_assessment_store.dart';
 import 'package:al_riwaq/features/attendance/data/attendance_repository.dart';
 import 'package:al_riwaq/features/attendance/data/mock_attendance_repository.dart';
 import 'package:al_riwaq/features/attendance/data/pending_attendance_store.dart';
@@ -40,6 +41,7 @@ List<Override> mockOverrides(
   AssessmentsRepository? assessments,
   AttendanceRepository? attendance,
   PendingAttendanceStore? pendingAttendance,
+  PendingAssessmentStore? pendingAssessments,
 }) => [
   mockDbProvider.overrideWithValue(db),
   clockProvider.overrideWithValue(clock ?? () => now ?? db.now),
@@ -57,6 +59,9 @@ List<Override> mockOverrides(
   ),
   pendingAttendanceStoreProvider.overrideWithValue(
     pendingAttendance ?? InMemoryPendingAttendanceStore(),
+  ),
+  pendingAssessmentStoreProvider.overrideWithValue(
+    pendingAssessments ?? InMemoryPendingAssessmentStore(),
   ),
   studentsRepositoryProvider.overrideWithValue(
     students ?? MockStudentsRepository(db, latency: latency),

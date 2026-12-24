@@ -4,6 +4,7 @@ import 'package:al_riwaq/core/data/result.dart';
 import 'package:al_riwaq/core/time/clock.dart';
 import 'package:al_riwaq/core/time/markaz_time.dart';
 import 'package:al_riwaq/features/assessments/data/assessments_repository.dart';
+import 'package:al_riwaq/features/assessments/providers/assessment_updates.dart';
 import 'package:al_riwaq/features/attendance/data/attendance_repository.dart';
 import 'package:al_riwaq/features/attendance/domain/attendance_rules.dart';
 import 'package:al_riwaq/features/attendance/providers/attendance_updates.dart';
@@ -86,8 +87,8 @@ class HomeNotifier extends AsyncNotifier<HomeState> {
     final studentsRepo = ref.watch(studentsRepositoryProvider);
     final assessmentsRepo = ref.watch(assessmentsRepositoryProvider);
     final attendanceRepo = ref.watch(attendanceRepositoryProvider);
-    // A class started or ended, or attendance saved, elsewhere: recompute,
-    // no refetch.
+    // A class started or ended, or attendance or an assessment saved,
+    // elsewhere: recompute, no refetch.
     _compose = null;
     void recompose() {
       final compose = _compose;
@@ -96,7 +97,8 @@ class HomeNotifier extends AsyncNotifier<HomeState> {
 
     ref
       ..listen(sessionUpdatesProvider, (_, _) => recompose())
-      ..listen(attendanceUpdatesProvider, (_, _) => recompose());
+      ..listen(attendanceUpdatesProvider, (_, _) => recompose())
+      ..listen(assessmentUpdatesProvider, (_, _) => recompose());
 
     final me = (await meRepo.getMe()).getOrThrow();
     final timezone = me.activeMarkaz?.timezone ?? _defaultTimezone;
@@ -137,7 +139,11 @@ class HomeNotifier extends AsyncNotifier<HomeState> {
       now: now,
       sessions: applySessionUpdates(fetched, ref.read(sessionUpdatesProvider)),
       students: students,
-      assessed: assessed,
+      assessed: {
+        ...assessed,
+        for (final a in ref.read(assessmentUpdatesProvider).values)
+          if (!a.createdAt.isBefore(now.subtract(_assessWindow))) a.studentId,
+      },
       attendance: {...attendance, ...ref.read(attendanceUpdatesProvider)},
     );
     _compose = compose;

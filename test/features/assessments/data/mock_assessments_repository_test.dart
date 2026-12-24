@@ -2,6 +2,7 @@ import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/data/mock/mock_db.dart';
 import 'package:al_riwaq/core/data/result.dart';
 import 'package:al_riwaq/features/assessments/data/mock_assessments_repository.dart';
+import 'package:al_riwaq/features/assessments/domain/assessment_patch.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../helpers/mock_data.dart';
@@ -91,6 +92,13 @@ void main() {
       );
     });
 
+    test('an ayah past the end of the surah is VALIDATION_FAILED', () async {
+      expect(
+        err(await repo.createAssessment(recitation(ayahTo: 31))),
+        isServerFailure('VALIDATION_FAILED'),
+      );
+    });
+
     test('a student outside the tutor classes is NotFound', () async {
       final body = AssessmentCreate(
         studentId: 'user_ali_hassan',
@@ -123,6 +131,26 @@ void main() {
       expect(updated.scores, created.scores);
     });
 
+    test('clear empties nullable fields', () async {
+      final created = ok(await repo.createAssessment(recitation()));
+
+      final updated = ok(
+        await repo.updateAssessment(
+          created.id,
+          AssessmentUpdate(),
+          clear: {
+            AssessmentField.surah,
+            AssessmentField.ayahFrom,
+            AssessmentField.ayahTo,
+          },
+        ),
+      );
+
+      expect(updated.surah, isNull);
+      expect(updated.ayahFrom, isNull);
+      expect(updated.title, created.title);
+    });
+
     test('scores replace the whole set', () async {
       final created = ok(await repo.createAssessment(recitation()));
 
@@ -138,9 +166,12 @@ void main() {
       expect(updated.scores.single.criterion, 'makharij');
     });
 
-    test("another tutor's assessment is Forbidden", () async {
+    test('one from a course I do not teach the student is Forbidden', () async {
       final created = ok(await repo.createAssessment(recitation()));
-      db.assessments[created.id] = created.copyWith(tutorId: 'user_other');
+      db.assessments[created.id] = created.copyWith(
+        courseId: 'course_hifz30', // Omar teaches Ibrahim Hifz.
+      );
+      expect(ok(await repo.getAssessment(created.id)).canEdit, isFalse);
 
       expect(
         err(

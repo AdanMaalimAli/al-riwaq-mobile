@@ -17,8 +17,25 @@ class PendingAttendanceRows extends Table {
   Set<Column<Object>> get primaryKey => {sessionId};
 }
 
-/// The app's local SQLite database (drift). Only the offline queue for now.
-@DriftDatabase(tables: [PendingAttendanceRows])
+/// Assessments saved offline (`PendingAssessmentStore`): one row per new
+/// assessment, one per edited one.
+class PendingAssessmentRows extends Table {
+  TextColumn get key => text()();
+
+  /// The edited assessment; null for a new one.
+  TextColumn get assessmentId => text().nullable()();
+
+  /// The `POST` or `PATCH` body.
+  TextColumn get bodyJson => text()();
+
+  DateTimeColumn get queuedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {key};
+}
+
+/// The app's local SQLite database (drift). Only the offline queues for now.
+@DriftDatabase(tables: [PendingAttendanceRows, PendingAssessmentRows])
 class AppDatabase extends _$AppDatabase {
   new(super.e);
 
@@ -26,7 +43,14 @@ class AppDatabase extends _$AppDatabase {
   factory onDevice() => AppDatabase(driftDatabase(name: 'al_riwaq'));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: (m, from, to) async {
+      if (from < 2) await m.createTable(pendingAssessmentRows);
+    },
+  );
 }
 
 final appDatabaseProvider = Provider<AppDatabase>((ref) {

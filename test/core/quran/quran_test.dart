@@ -14,6 +14,25 @@ void main() {
     expect(juzOf(114, 6), 30);
   });
 
+  test('ayah counts add up to 6236', () {
+    expect([for (var s = 1; s <= 114; s++) ayahCount(s)].length, 114);
+    expect(
+      [for (var s = 1; s <= 114; s++) ayahCount(s)].reduce((a, b) => a + b),
+      6236,
+    );
+    expect(ayahCount(2), 286);
+    expect(ayahCount(67), 30);
+    expect(ayahCount(114), 6);
+  });
+
+  test('surah search by number, name and Arabic', () {
+    expect(searchSurahs('67'), [67]);
+    expect(searchSurahs('al mulk'), [67]);
+    expect(searchSurahs('naziat'), [79]);
+    expect(searchSurahs('الاخلاص'), [112]);
+    expect(searchSurahs(''), hasLength(114));
+  });
+
   test('names line up with surah numbers in both languages', () {
     expect(surahName(1, 'en'), 'Al-Fatihah');
     expect(surahName(36, 'en'), 'Ya-Sin');

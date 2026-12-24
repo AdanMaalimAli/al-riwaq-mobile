@@ -169,6 +169,10 @@ class Assessment({
   required final UserSummary student,
   required final UserSummary tutor,
   required final List<AssessmentScore> scores,
+
+  /// Whether the caller may edit it (the student's class tutor for its course,
+  /// or an OWNER).
+  required final bool canEdit,
 }) with _$Assessment {
   factory fromJson(Map<String, dynamic> json) => _$AssessmentFromJson(json);
   Map<String, dynamic> toJson() => _$AssessmentToJson(this);

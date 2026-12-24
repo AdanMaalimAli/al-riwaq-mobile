@@ -1,5 +1,5 @@
 import 'package:al_riwaq/core/widgets/main_shell.dart';
-import 'package:al_riwaq/features/assessments/ui/new_assessment_screen.dart';
+import 'package:al_riwaq/features/assessments/ui/assessment_form_screen.dart';
 import 'package:al_riwaq/features/attendance/ui/attendance_screen.dart';
 import 'package:al_riwaq/features/chats/chats_screen.dart';
 import 'package:al_riwaq/features/home/ui/home_screen.dart';
@@ -35,10 +35,17 @@ abstract final class AppRoutes {
 
   static const _newAssessment = '/assessments/new';
 
-  /// New assessment, for the students of [sessionId] when given.
-  static String newAssessment([String? sessionId]) => sessionId == null
-      ? _newAssessment
-      : '$_newAssessment?sessionId=${Uri.encodeQueryComponent(sessionId)}';
+  /// New assessment, with the student or the class filled in when given.
+  static String newAssessment({String? studentId, String? sessionId}) {
+    final query = {'studentId': ?studentId, 'sessionId': ?sessionId};
+    return Uri(
+      path: _newAssessment,
+      queryParameters: query.isEmpty ? null : query,
+    ).toString();
+  }
+
+  /// View and edit.
+  static String assessment(String assessmentId) => '/assessments/$assessmentId';
 }
 
 /// Tutor app: five tabs, each keeps its own navigation stack, plus detail
@@ -94,8 +101,16 @@ GoRouter createRouter() => GoRouter(
     ),
     GoRoute(
       path: AppRoutes._newAssessment,
-      builder: (context, state) => NewAssessmentScreen(
+      builder: (context, state) => AssessmentFormScreen(
+        studentId: state.uri.queryParameters['studentId'],
         sessionId: state.uri.queryParameters['sessionId'],
+      ),
+    ),
+    // After /assessments/new, which would match too.
+    GoRoute(
+      path: '/assessments/:assessmentId',
+      builder: (context, state) => AssessmentFormScreen(
+        assessmentId: state.pathParameters['assessmentId'],
       ),
     ),
     GoRoute(

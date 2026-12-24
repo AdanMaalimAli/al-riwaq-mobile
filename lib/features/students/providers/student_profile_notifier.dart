@@ -3,6 +3,7 @@ import 'package:al_riwaq/core/data/paging.dart';
 import 'package:al_riwaq/core/data/result.dart';
 import 'package:al_riwaq/core/time/markaz_time.dart';
 import 'package:al_riwaq/features/assessments/data/assessments_repository.dart';
+import 'package:al_riwaq/features/assessments/providers/assessment_updates.dart';
 import 'package:al_riwaq/features/me/data/me_repository.dart';
 import 'package:al_riwaq/features/students/data/students_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -58,15 +59,26 @@ class StudentProfileNotifier extends AsyncNotifier<StudentProfileState> {
     final assessmentsFuture = ref
         .watch(assessmentsRepositoryProvider)
         .listAssessments(studentId: studentId, limit: latestCount);
+    // An assessment saved elsewhere: recompute, no refetch.
+    StudentProfileState Function()? compose;
+    ref.listen(assessmentUpdatesProvider, (_, _) {
+      final c = compose;
+      if (c != null && state.hasValue) state = AsyncData(c());
+    });
 
     final me = (await meFuture).getOrThrow();
     final student = (await studentFuture).getOrThrow();
     final assessments = (await assessmentsFuture).getOrThrow();
-    return StudentProfileState(
+    compose = () => StudentProfileState(
       student: student,
       timezone: me.activeMarkaz?.timezone ?? _defaultTimezone,
-      latestAssessments: assessments.items,
+      latestAssessments: applyAssessmentUpdates(
+        assessments.items,
+        ref.read(assessmentUpdatesProvider),
+        studentId: studentId,
+      ).take(latestCount).toList(),
     );
+    return compose();
   }
 
   Future<void> refresh() async {
@@ -120,12 +132,23 @@ class StudentAssessmentsNotifier
         Err(:final failure) => Err(failure),
       };
     });
+    StudentAssessmentsState Function()? compose;
+    ref.listen(assessmentUpdatesProvider, (_, _) {
+      final c = compose;
+      if (c != null && state.hasValue) state = AsyncData(c());
+    });
 
     final me = (await meFuture).getOrThrow();
-    return StudentAssessmentsState(
-      assessments: (await assessmentsFuture).getOrThrow(),
+    final assessments = (await assessmentsFuture).getOrThrow();
+    compose = () => StudentAssessmentsState(
+      assessments: applyAssessmentUpdates(
+        assessments,
+        ref.read(assessmentUpdatesProvider),
+        studentId: studentId,
+      ),
       timezone: me.activeMarkaz?.timezone ?? _defaultTimezone,
     );
+    return compose();
   }
 
   Future<void> refresh() async {

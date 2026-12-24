@@ -517,8 +517,10 @@ paths:
       summary: Record an assessment
       description: |
         `tutorId` is the caller. The student must be enrolled in one of the
-        caller's class groups (else 404). `ayahTo` must be ≥ `ayahFrom` and
-        within the surah (else 400).
+        caller's class groups (else 404), and `courseId`, when sent, must be
+        a course the caller teaches them (else 403). An OWNER may assess any
+        student. `ayahTo` must be ≥ `ayahFrom` and within the surah (else
+        400).
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
@@ -593,7 +595,9 @@ paths:
       operationId: updateAssessment
       summary: Edit an assessment
       description: |
-        Only the tutor who wrote it (or the Markaz OWNER) may edit (else 403).
+        Only a tutor who teaches the student in the assessment's course (any
+        of the student's class tutors when it has no course) or the Markaz
+        OWNER may edit (else 403); see `canEdit`.
         Send only fields to change; `null` clears a nullable field. If
         `scores` is sent it replaces the whole set.
       requestBody:
@@ -1665,7 +1669,7 @@ components:
       x-prisma-model: Assessment
       type: object
       additionalProperties: false
-      required: [id, markazId, studentId, tutorId, courseId, sessionId, type, title, surah, ayahFrom, ayahTo, grade, notes, sharedWithParent, createdAt, updatedAt, student, tutor, scores]
+      required: [id, markazId, studentId, tutorId, courseId, sessionId, type, title, surah, ayahFrom, ayahTo, grade, notes, sharedWithParent, createdAt, updatedAt, student, tutor, scores, canEdit]
       properties:
         id:
           type: string
@@ -1717,6 +1721,10 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/AssessmentScore'
+        canEdit:
+          x-computed: true
+          type: boolean
+          description: Whether the caller may edit it (the student's class tutor for its course, or an OWNER).
     AssessmentPage:
       type: object
       additionalProperties: false

@@ -5,6 +5,7 @@ import 'package:al_riwaq/core/observability/error_reporting.dart';
 import 'package:al_riwaq/core/router/app_router.dart';
 import 'package:al_riwaq/core/theme/app_theme.dart';
 import 'package:al_riwaq/core/time/markaz_time.dart';
+import 'package:al_riwaq/features/assessments/providers/assessment_sync.dart';
 import 'package:al_riwaq/features/attendance/providers/attendance_sync.dart';
 import 'package:al_riwaq/l10n/debug_locale.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
@@ -32,8 +33,10 @@ class AlRiwaqApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Sends attendance saved offline (on start, on resume, every 30 s).
-    ref.listen(attendanceSyncProvider, (_, _) {});
+    // Send what was saved offline (on start, on resume, every 30 s).
+    ref
+      ..listen(attendanceSyncProvider, (_, _) {})
+      ..listen(assessmentSyncProvider, (_, _) {});
     return MaterialApp.router(
       onGenerateTitle: (context) => context.l10n.appTitle,
       debugShowCheckedModeBanner: false,

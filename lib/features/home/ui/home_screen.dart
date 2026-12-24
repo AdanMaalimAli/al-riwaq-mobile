@@ -105,6 +105,7 @@ class _HomeContent extends StatelessWidget {
           onAttendance: next == null
               ? null
               : () => openAttendance(next.session.id),
+          onAssess: () => context.push(AppRoutes.newAssessment()),
           onParents: () => context.go(AppRoutes.chats),
         ),
       ],

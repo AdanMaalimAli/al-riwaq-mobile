@@ -50,6 +50,7 @@ class SessionDetailState {
     required this.canEnd,
     required this.meetingUrl,
     required this.showTools,
+    required this.canAssess,
     required this.showAttendance,
     required this.attendance,
     required this.pending,
@@ -81,6 +82,10 @@ class SessionDetailState {
   /// Attendance and assessment tools: the viewer manages it and it isn't
   /// cancelled.
   final bool showTools;
+
+  /// New assessment: only the students' class tutor or an owner, so not a
+  /// substitute.
+  final bool canAssess;
 
   /// The attendance tool, read-only unless [showTools]: anyone who can see
   /// a class that isn't cancelled.
@@ -115,6 +120,7 @@ class SessionDetailNotifier extends AsyncNotifier<SessionDetailState> {
   static const _defaultTimezone = 'Africa/Nairobi';
 
   late String _me;
+  late bool _isOwner;
   late String _timezone;
   ClassSessionDetail? _detail;
   AttendanceSummary? _attendance;
@@ -145,6 +151,7 @@ class SessionDetailNotifier extends AsyncNotifier<SessionDetailState> {
     final me = meResult.getOrThrow();
     final detail = detailResult.getOrThrow();
     _me = me.user.id;
+    _isOwner = me.role == MemberRole.owner;
     _timezone = me.activeMarkaz?.timezone ?? _defaultTimezone;
     _detail = detail;
     _pending = false;
@@ -260,6 +267,10 @@ class SessionDetailNotifier extends AsyncNotifier<SessionDetailState> {
           ? Uri.tryParse(url)
           : null,
       showTools: d.canManage && d.status != ClassStatus.cancelled,
+      canAssess:
+          d.canManage &&
+          d.status != ClassStatus.cancelled &&
+          (_isOwner || _me == d.classGroup.tutorId),
       showAttendance: d.status != ClassStatus.cancelled,
       attendance: _attendance,
       pending: _pending,

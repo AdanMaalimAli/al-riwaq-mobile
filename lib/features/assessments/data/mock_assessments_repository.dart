@@ -2,7 +2,9 @@ import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/data/mock/mock_db.dart';
 import 'package:al_riwaq/core/data/mock/mock_repository.dart';
 import 'package:al_riwaq/core/data/result.dart';
+import 'package:al_riwaq/core/quran/quran.dart';
 import 'package:al_riwaq/features/assessments/data/assessments_repository.dart';
+import 'package:al_riwaq/features/assessments/domain/assessment_patch.dart';
 
 class MockAssessmentsRepository extends MockRepository
     implements AssessmentsRepository {
@@ -19,12 +21,11 @@ class MockAssessmentsRepository extends MockRepository
     String? cursor,
     int limit = 20,
   }) => run(() {
-    final students = db.studentIdsOf(MockDb.tutorId);
     final all =
         db.assessments.values
             .where(
               (a) =>
-                  students.contains(a.studentId) &&
+                  db.canAssess(a.studentId) &&
                   (studentId == null || a.studentId == studentId) &&
                   (courseId == null || a.courseId == courseId) &&
                   (sessionId == null || a.sessionId == sessionId) &&
@@ -33,7 +34,10 @@ class MockAssessmentsRepository extends MockRepository
             .toList()
           ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
     final page = paginate(all, cursor: cursor, limit: limit);
-    return AssessmentPage(items: page.items, nextCursor: page.nextCursor);
+    return AssessmentPage(
+      items: page.items.map(_view).toList(),
+      nextCursor: page.nextCursor,
+    );
   });
 
   @override
@@ -44,10 +48,16 @@ class MockAssessmentsRepository extends MockRepository
     final repeat = idempotencyKey == null
         ? null
         : db.idempotencyKeys[idempotencyKey];
-    if (repeat != null) return db.assessments[repeat]!;
+    if (repeat != null) return _view(db.assessments[repeat]!);
 
-    if (!db.studentIdsOf(MockDb.tutorId).contains(body.studentId)) {
+    final knownStudent = db.enrollments.any(
+      (e) => e.studentId == body.studentId,
+    );
+    if (!knownStudent || !db.canAssess(body.studentId)) {
       throw const NotFoundFailure();
+    }
+    if (!db.canAssess(body.studentId, courseId: body.courseId)) {
+      throw const ForbiddenFailure();
     }
     _validate(
       surah: body.surah,
@@ -76,6 +86,7 @@ class MockAssessmentsRepository extends MockRepository
       updatedAt: now,
       student: db.userSummary(body.studentId),
       tutor: db.userSummary(MockDb.tutorId),
+      canEdit: true,
       scores: _scores(id, body.scores ?? const []),
     );
     if (idempotencyKey != null) db.idempotencyKeys[idempotencyKey] = id;
@@ -89,45 +100,40 @@ class MockAssessmentsRepository extends MockRepository
   @override
   Future<Result<Assessment>> updateAssessment(
     String assessmentId,
-    AssessmentUpdate body,
-  ) => run(() {
+    AssessmentUpdate body, {
+    Set<AssessmentField> clear = const {},
+  }) => run(() {
     final a = _visible(assessmentId);
-    if (a.tutorId != MockDb.tutorId) {
+    if (!a.canEdit) {
       throw const ForbiddenFailure();
     }
-    final surah = body.surah ?? a.surah;
-    final ayahFrom = body.ayahFrom ?? a.ayahFrom;
-    final ayahTo = body.ayahTo ?? a.ayahTo;
+    final updated = AssessmentPatch(
+      body,
+      clear: clear,
+    ).applyTo(a, updatedAt: db.clock());
     _validate(
-      surah: surah,
-      ayahFrom: ayahFrom,
-      ayahTo: ayahTo,
+      surah: updated.surah,
+      ayahFrom: updated.ayahFrom,
+      ayahTo: updated.ayahTo,
       scores: body.scores,
     );
-    return db.assessments[a.id] = a.copyWith(
-      courseId: body.courseId ?? a.courseId,
-      sessionId: body.sessionId ?? a.sessionId,
-      type: body.type ?? a.type,
-      title: body.title ?? a.title,
-      surah: surah,
-      ayahFrom: ayahFrom,
-      ayahTo: ayahTo,
-      grade: body.grade ?? a.grade,
-      notes: body.notes ?? a.notes,
-      sharedWithParent: body.sharedWithParent ?? a.sharedWithParent,
+    return db.assessments[a.id] = updated.copyWith(
       scores: body.scores == null ? a.scores : _scores(a.id, body.scores!),
-      updatedAt: db.clock(),
     );
   });
 
   /// Assessments of students outside the tutor's classes are 404.
   Assessment _visible(String id) {
     final a = db.assessments[id];
-    if (a == null || !db.studentIdsOf(MockDb.tutorId).contains(a.studentId)) {
+    if (a == null || !db.canAssess(a.studentId)) {
       throw const NotFoundFailure();
     }
-    return a;
+    return _view(a);
   }
+
+  /// [a] as the caller sees it.
+  Assessment _view(Assessment a) =>
+      a.copyWith(canEdit: db.canAssess(a.studentId, courseId: a.courseId));
 
   void _validate({
     required int? surah,
@@ -143,6 +149,9 @@ class MockAssessmentsRepository extends MockRepository
     }
     if (ayahTo != null && ayahFrom == null) {
       throw validationFailure('ayahTo needs ayahFrom');
+    }
+    if (surah != null && (ayahTo ?? ayahFrom ?? 1) > ayahCount(surah)) {
+      throw validationFailure('ayah is not in the surah');
     }
     if (ayahFrom != null && ayahTo != null && ayahTo < ayahFrom) {
       throw validationFailure('ayahTo must be ≥ ayahFrom');

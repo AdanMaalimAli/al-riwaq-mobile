@@ -1138,6 +1138,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Oral'**
   String get assessmentOral;
+
+  /// Quick action: new assessment.
+  ///
+  /// In en, this message translates to:
+  /// **'Assess'**
+  String get quickAssess;
+
+  /// Screen title when the assessment is view only.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessment'**
+  String get assessmentTitle;
+
+  /// Screen title when editing.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit assessment'**
+  String get assessmentEditTitle;
+
+  /// Screen reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading assessment'**
+  String get assessmentLoading;
+
+  /// Form label.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get assessmentStudent;
+
+  /// Placeholder of the student field.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a student'**
+  String get assessmentChooseStudent;
+
+  /// Form label: recitation, memorisation, written or oral.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get assessmentType;
+
+  /// Form label of the optional passage.
+  ///
+  /// In en, this message translates to:
+  /// **'Surah and ayah'**
+  String get assessmentPassage;
+
+  /// Placeholder of the surah field and title of its sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a surah'**
+  String get assessmentChooseSurah;
+
+  /// Search field in the surah sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or number'**
+  String get assessmentSearchSurah;
+
+  /// Row that clears the chosen surah.
+  ///
+  /// In en, this message translates to:
+  /// **'No surah'**
+  String get assessmentNoSurah;
+
+  /// Surah search found nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No surahs match'**
+  String get assessmentNoSurahMatches;
+
+  /// Number field.
+  ///
+  /// In en, this message translates to:
+  /// **'From ayah'**
+  String get assessmentAyahFrom;
+
+  /// Number field.
+  ///
+  /// In en, this message translates to:
+  /// **'To ayah'**
+  String get assessmentAyahTo;
+
+  /// Error: the ayah is not in the surah, which has {count}.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 1 to {count}'**
+  String assessmentAyahRange(int count);
+
+  /// Error: an end without a start.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the first ayah'**
+  String get assessmentAyahNeedsFrom;
+
+  /// Error: the range ends before it starts.
+  ///
+  /// In en, this message translates to:
+  /// **'Must not be before the first ayah'**
+  String get assessmentAyahOrder;
+
+  /// Form label above the criteria.
+  ///
+  /// In en, this message translates to:
+  /// **'Ratings, 1 to 5'**
+  String get assessmentCriteria;
+
+  /// Criterion rated 1-5.
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed'**
+  String get criterionTajweed;
+
+  /// Criterion rated 1-5: articulation points.
+  ///
+  /// In en, this message translates to:
+  /// **'Makharij'**
+  String get criterionMakharij;
+
+  /// Criterion rated 1-5.
+  ///
+  /// In en, this message translates to:
+  /// **'Fluency'**
+  String get criterionFluency;
+
+  /// Criterion rated 1-5.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorisation accuracy'**
+  String get criterionAccuracy;
+
+  /// Screen reader label of a rating button.
+  ///
+  /// In en, this message translates to:
+  /// **'{criterion}, {score} of 5'**
+  String criterionRating(String criterion, int score);
+
+  /// Form label.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall grade'**
+  String get assessmentGrade;
+
+  /// Form label.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get assessmentNotes;
+
+  /// Switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with parent'**
+  String get assessmentShare;
+
+  /// Save button.
+  ///
+  /// In en, this message translates to:
+  /// **'Save assessment'**
+  String get assessmentSave;
+
+  /// Snackbar, followed by the reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the assessment.'**
+  String get assessmentSaveFailed;
+
+  /// Notice on an assessment the viewer cannot edit.
+  ///
+  /// In en, this message translates to:
+  /// **'View only: the student\'s class tutor or an owner can edit this.'**
+  String get assessmentReadOnly;
+
+  /// Dialog when leaving with unsaved changes.
+  ///
+  /// In en, this message translates to:
+  /// **'This assessment hasn\'t been saved.'**
+  String get assessmentDiscardBody;
 }
 
 class _AppLocalizationsDelegate

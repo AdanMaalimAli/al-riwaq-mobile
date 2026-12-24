@@ -2,6 +2,7 @@ import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/data/mock/mock_db.dart';
 import 'package:al_riwaq/core/data/result.dart';
 import 'package:al_riwaq/features/assessments/data/mock_assessments_repository.dart';
+import 'package:al_riwaq/features/assessments/domain/assessment_patch.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// `GET/POST /assessments`, `GET/PATCH /assessments/:id`.
@@ -25,11 +26,13 @@ abstract interface class AssessmentsRepository {
 
   Future<Result<Assessment>> getAssessment(String assessmentId);
 
-  /// Changes the non-null fields of [body]; `scores` replaces the whole set.
+  /// Changes the non-null fields of [body] and sets the [clear] ones to null;
+  /// `scores` replaces the whole set.
   Future<Result<Assessment>> updateAssessment(
     String assessmentId,
-    AssessmentUpdate body,
-  );
+    AssessmentUpdate body, {
+    Set<AssessmentField> clear,
+  });
 }
 
 final assessmentsRepositoryProvider = Provider<AssessmentsRepository>(

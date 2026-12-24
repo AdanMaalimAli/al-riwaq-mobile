@@ -177,12 +177,12 @@ void main() {
 
       await tap(tester, find.byType(BackButton));
       expect(text('Discard changes?'), findsOneWidget);
-      await tap(tester, key('attendance-keep-editing'));
+      await tap(tester, key('discard-keep-editing'));
       expect(find.byType(AttendanceScreen), findsOneWidget);
       expect(text('Present 1'), findsOneWidget);
 
       await tap(tester, find.byType(BackButton));
-      await tap(tester, key('attendance-discard'));
+      await tap(tester, key('discard-confirm'));
       expect(find.byType(AttendanceScreen), findsNothing);
       expect(saved(tajweed, 'user_yusuf'), isNull);
     });

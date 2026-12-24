@@ -3,12 +3,18 @@ import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Shortcuts, laid out in four columns. Only actions whose screens exist are
-/// shown (Assess comes with step 8, Whiteboard later). A null callback shows
+/// shown (Whiteboard comes later). A null callback shows
 /// the action disabled: there is no class to act on.
 class QuickActions extends StatelessWidget {
-  const new({required this.onAttendance, required this.onParents, super.key});
+  const new({
+    required this.onAttendance,
+    required this.onAssess,
+    required this.onParents,
+    super.key,
+  });
 
   final VoidCallback? onAttendance;
+  final VoidCallback? onAssess;
   final VoidCallback? onParents;
 
   @override
@@ -35,12 +41,17 @@ class QuickActions extends StatelessWidget {
               onTap: onAttendance,
             ),
             _Action(
+              icon: Icons.grading_outlined,
+              label: l10n.quickAssess,
+              onTap: onAssess,
+            ),
+            _Action(
               icon: Icons.forum_outlined,
               label: l10n.quickParents,
               onTap: onParents,
             ),
-            // Keeps the four-column grid while two slots are empty.
-            const Spacer(flex: 2),
+            // Keeps the four-column grid while one slot is empty.
+            const Spacer(),
           ],
         ),
       ],

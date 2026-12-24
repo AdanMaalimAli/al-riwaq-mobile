@@ -670,4 +670,99 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get assessmentOral => 'Oral';
+
+  @override
+  String get quickAssess => 'Assess';
+
+  @override
+  String get assessmentTitle => 'Assessment';
+
+  @override
+  String get assessmentEditTitle => 'Edit assessment';
+
+  @override
+  String get assessmentLoading => 'Loading assessment';
+
+  @override
+  String get assessmentStudent => 'Student';
+
+  @override
+  String get assessmentChooseStudent => 'Choose a student';
+
+  @override
+  String get assessmentType => 'Type';
+
+  @override
+  String get assessmentPassage => 'Surah and ayah';
+
+  @override
+  String get assessmentChooseSurah => 'Choose a surah';
+
+  @override
+  String get assessmentSearchSurah => 'Search by name or number';
+
+  @override
+  String get assessmentNoSurah => 'No surah';
+
+  @override
+  String get assessmentNoSurahMatches => 'No surahs match';
+
+  @override
+  String get assessmentAyahFrom => 'From ayah';
+
+  @override
+  String get assessmentAyahTo => 'To ayah';
+
+  @override
+  String assessmentAyahRange(int count) {
+    return 'Enter 1 to $count';
+  }
+
+  @override
+  String get assessmentAyahNeedsFrom => 'Enter the first ayah';
+
+  @override
+  String get assessmentAyahOrder => 'Must not be before the first ayah';
+
+  @override
+  String get assessmentCriteria => 'Ratings, 1 to 5';
+
+  @override
+  String get criterionTajweed => 'Tajweed';
+
+  @override
+  String get criterionMakharij => 'Makharij';
+
+  @override
+  String get criterionFluency => 'Fluency';
+
+  @override
+  String get criterionAccuracy => 'Memorisation accuracy';
+
+  @override
+  String criterionRating(String criterion, int score) {
+    return '$criterion, $score of 5';
+  }
+
+  @override
+  String get assessmentGrade => 'Overall grade';
+
+  @override
+  String get assessmentNotes => 'Notes';
+
+  @override
+  String get assessmentShare => 'Share with parent';
+
+  @override
+  String get assessmentSave => 'Save assessment';
+
+  @override
+  String get assessmentSaveFailed => 'Couldn\'t save the assessment.';
+
+  @override
+  String get assessmentReadOnly =>
+      'View only: the student\'s class tutor or an owner can edit this.';
+
+  @override
+  String get assessmentDiscardBody => 'This assessment hasn\'t been saved.';
 }
