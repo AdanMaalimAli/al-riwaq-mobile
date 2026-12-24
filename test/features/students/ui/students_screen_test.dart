@@ -68,7 +68,7 @@ void main() {
     expect(inStudent('abdirahman', 'Abdirahman Said'), findsOneWidget);
     expect(inStudent('abdirahman', 'AS'), findsOneWidget);
     expect(inStudent('abdirahman', 'Hifz Juz 30 · Group A'), findsOneWidget);
-    expect(inStudent('abdirahman', 'Juz 30 · 22%'), findsOneWidget);
+    expect(inStudent('abdirahman', 'Juz 30 · 40%'), findsOneWidget);
     // Tajweed only: no juz.
     expect(inStudent('hafsa', '80% complete'), findsOneWidget);
   });
@@ -176,7 +176,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(findText('10 students'), findsOneWidget);
 
-    final retry = find.byKey(const Key('students-load-more-retry'));
+    final retry = find.byKey(const Key('load-more-retry'));
     await tester.scrollUntilVisible(
       retry,
       200,
@@ -218,7 +218,7 @@ void main() {
 
     expect(findText('طلابي'), findsOneWidget);
     expect(findText('الكل'), findsOneWidget);
-    expect(inStudent('abdirahman', 'الجزء 30 · 22%'), findsOneWidget);
+    expect(inStudent('abdirahman', 'الجزء 30 · 40%'), findsOneWidget);
     expect(directionOf(tester, student('abdirahman')), TextDirection.ltr);
     expectNoTruncatedText(tester);
   });

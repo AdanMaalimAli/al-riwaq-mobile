@@ -2,6 +2,7 @@ import 'package:al_riwaq/core/router/app_router.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/widgets/empty_state.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
+import 'package:al_riwaq/core/widgets/load_more.dart';
 import 'package:al_riwaq/core/widgets/skeleton.dart';
 import 'package:al_riwaq/features/students/providers/students_notifier.dart';
 import 'package:al_riwaq/features/students/ui/widgets/student_card.dart';
@@ -118,7 +119,11 @@ class StudentsScreen extends ConsumerWidget {
       separatorBuilder: (_, _) => const SizedBox(height: 10),
       itemBuilder: (context, i) {
         if (i == state.items.length) {
-          return _LoadMore(failed: state.loadMoreFailed, onLoad: onLoadMore);
+          return LoadMore(
+            failed: state.loadMoreFailed,
+            failedText: context.l10n.studentsLoadMoreFailed,
+            onLoad: onLoadMore,
+          );
         }
         final item = state.items[i];
         return StudentCard(
@@ -126,64 +131,6 @@ class StudentsScreen extends ConsumerWidget {
           onTap: () => context.push(AppRoutes.studentProfile(item.student.id)),
         );
       },
-    );
-  }
-}
-
-/// Last item while more pages exist. The list builds it only when it comes
-/// near the screen, and that loads the next page.
-class _LoadMore extends StatefulWidget {
-  const new({required this.failed, required this.onLoad});
-
-  final bool failed;
-  final VoidCallback onLoad;
-
-  @override
-  State<_LoadMore> createState() => _LoadMoreState();
-}
-
-class _LoadMoreState extends State<_LoadMore> {
-  @override
-  void initState() {
-    super.initState();
-    _load();
-  }
-
-  @override
-  void didUpdateWidget(_LoadMore oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    // Still on screen after a page arrived: load the next one.
-    _load();
-  }
-
-  void _load() {
-    if (widget.failed) return;
-    // Providers can't change during a build.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) widget.onLoad();
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    if (!widget.failed) {
-      return const SkeletonBox(height: 88, radius: 14);
-    }
-    return Column(
-      children: [
-        Text(
-          l10n.studentsLoadMoreFailed,
-          textAlign: TextAlign.center,
-          style: const TextStyle(color: AppColors.textSecondary, fontSize: 14),
-        ),
-        TextButton(
-          key: const Key('students-load-more-retry'),
-          onPressed: widget.onLoad,
-          style: TextButton.styleFrom(minimumSize: const Size(44, 44)),
-          child: Text(l10n.errorRetry),
-        ),
-      ],
     );
   }
 }

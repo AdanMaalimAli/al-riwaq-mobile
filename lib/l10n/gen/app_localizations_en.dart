@@ -765,4 +765,114 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get assessmentDiscardBody => 'This assessment hasn\'t been saved.';
+
+  @override
+  String get hifzTool => 'Hifz';
+
+  @override
+  String get hifzLog => 'Hifz log';
+
+  @override
+  String get hifzNothingToday => 'Nothing recorded today';
+
+  @override
+  String get hifzAdd => 'Add Hifz entry';
+
+  @override
+  String hifzAddFor(String name) {
+    return 'Add Hifz entry for $name';
+  }
+
+  @override
+  String get hifzEditTitle => 'Edit Hifz entry';
+
+  @override
+  String get hifzLoading => 'Loading Hifz log';
+
+  @override
+  String get hifzNew => 'New (sabaq)';
+
+  @override
+  String get hifzRecent => 'Recent revision (sabqi)';
+
+  @override
+  String get hifzOld => 'Old revision (manzil)';
+
+  @override
+  String get hifzNewShort => 'Sabaq';
+
+  @override
+  String get hifzRecentShort => 'Sabqi';
+
+  @override
+  String get hifzOldShort => 'Manzil';
+
+  @override
+  String get hifzDate => 'Date';
+
+  @override
+  String get hifzToday => 'Today';
+
+  @override
+  String get hifzMistakes => 'Mistakes';
+
+  @override
+  String hifzMistakesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mistakes',
+      one: '1 mistake',
+      zero: 'No mistakes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hifzMistakesLess => 'One mistake less';
+
+  @override
+  String get hifzMistakesMore => 'One mistake more';
+
+  @override
+  String get hifzQuality => 'Quality';
+
+  @override
+  String get hifzNote => 'Note (optional)';
+
+  @override
+  String get hifzSave => 'Save';
+
+  @override
+  String get hifzSaveAnother => 'Save & add another';
+
+  @override
+  String get hifzSaveFailed => 'Couldn\'t save the entry.';
+
+  @override
+  String get hifzDeleteFailed => 'Couldn\'t delete the entry.';
+
+  @override
+  String get hifzEmpty => 'No Hifz entries';
+
+  @override
+  String get hifzLoadMoreFailed => 'Couldn\'t load more entries.';
+
+  @override
+  String get hifzActions => 'edit or delete';
+
+  @override
+  String get hifzNoStudents => 'No students in this class';
+
+  @override
+  String get actionEdit => 'Edit';
+
+  @override
+  String get actionDelete => 'Delete';
+
+  @override
+  String get hifzDeleteTitle => 'Delete this entry?';
+
+  @override
+  String get hifzDiscardBody => 'This entry hasn\'t been saved.';
 }

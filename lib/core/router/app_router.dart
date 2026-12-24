@@ -2,6 +2,9 @@ import 'package:al_riwaq/core/widgets/main_shell.dart';
 import 'package:al_riwaq/features/assessments/ui/assessment_form_screen.dart';
 import 'package:al_riwaq/features/attendance/ui/attendance_screen.dart';
 import 'package:al_riwaq/features/chats/chats_screen.dart';
+import 'package:al_riwaq/features/hifz/ui/hifz_form_screen.dart';
+import 'package:al_riwaq/features/hifz/ui/hifz_history_screen.dart';
+import 'package:al_riwaq/features/hifz/ui/session_hifz_screen.dart';
 import 'package:al_riwaq/features/home/ui/home_screen.dart';
 import 'package:al_riwaq/features/more/more_screen.dart';
 import 'package:al_riwaq/features/schedule/ui/schedule_screen.dart';
@@ -32,6 +35,14 @@ abstract final class AppRoutes {
   static String studentProfile(String studentId) => '/students/$studentId';
   static String studentAssessments(String studentId) =>
       '/students/$studentId/assessments';
+
+  static String studentHifz(String studentId) => '/students/$studentId/hifz';
+  static String newHifz(String studentId) => '/students/$studentId/hifz/new';
+  static String editHifz(String studentId, String recordId) =>
+      '/students/$studentId/hifz/$recordId';
+
+  /// Quick Hifz list of a class.
+  static String sessionHifz(String sessionId) => '/sessions/$sessionId/hifz';
 
   static const _newAssessment = '/assessments/new';
 
@@ -128,6 +139,26 @@ GoRouter createRouter() => GoRouter(
             studentId: state.pathParameters['studentId']!,
           ),
         ),
+        GoRoute(
+          path: 'hifz',
+          builder: (context, state) =>
+              HifzHistoryScreen(studentId: state.pathParameters['studentId']!),
+          routes: [
+            GoRoute(
+              path: 'new',
+              builder: (context, state) =>
+                  HifzFormScreen(studentId: state.pathParameters['studentId']!),
+            ),
+            // After 'new', which would match too.
+            GoRoute(
+              path: ':recordId',
+              builder: (context, state) => HifzFormScreen(
+                studentId: state.pathParameters['studentId']!,
+                recordId: state.pathParameters['recordId'],
+              ),
+            ),
+          ],
+        ),
       ],
     ),
     GoRoute(
@@ -139,6 +170,11 @@ GoRouter createRouter() => GoRouter(
           path: 'attendance',
           builder: (context, state) =>
               AttendanceScreen(sessionId: state.pathParameters['sessionId']!),
+        ),
+        GoRoute(
+          path: 'hifz',
+          builder: (context, state) =>
+              SessionHifzScreen(sessionId: state.pathParameters['sessionId']!),
         ),
       ],
     ),

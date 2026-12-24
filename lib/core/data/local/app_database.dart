@@ -34,8 +34,30 @@ class PendingAssessmentRows extends Table {
   Set<Column<Object>> get primaryKey => {key};
 }
 
+/// Hifz records saved, edited or deleted offline (`PendingHifzStore`).
+class PendingHifzRows extends Table {
+  TextColumn get key => text()();
+
+  /// `HifzOperation.name`.
+  TextColumn get operation => text()();
+  TextColumn get studentId => text()();
+
+  /// Null for a new record.
+  TextColumn get recordId => text().nullable()();
+
+  /// The `POST` or `PATCH` body; "{}" for a delete.
+  TextColumn get bodyJson => text()();
+
+  DateTimeColumn get queuedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {key};
+}
+
 /// The app's local SQLite database (drift). Only the offline queues for now.
-@DriftDatabase(tables: [PendingAttendanceRows, PendingAssessmentRows])
+@DriftDatabase(
+  tables: [PendingAttendanceRows, PendingAssessmentRows, PendingHifzRows],
+)
 class AppDatabase extends _$AppDatabase {
   new(super.e);
 
@@ -43,12 +65,13 @@ class AppDatabase extends _$AppDatabase {
   factory onDevice() => AppDatabase(driftDatabase(name: 'al_riwaq'));
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onUpgrade: (m, from, to) async {
       if (from < 2) await m.createTable(pendingAssessmentRows);
+      if (from < 3) await m.createTable(pendingHifzRows);
     },
   );
 }

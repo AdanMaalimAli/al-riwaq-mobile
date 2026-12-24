@@ -4,11 +4,13 @@ import 'package:material_ui/material_ui.dart';
 
 /// Attendance (with its counts once taken), New assessment, and Whiteboard
 /// (not built yet: disabled, "Coming soon"). Without [onNewAssessment]
-/// (a viewer who can't manage the class), Attendance alone.
+/// (a viewer who can't manage the class), Attendance alone. Hifz classes add
+/// [onHifz]; four tiles go in two rows, so labels keep their width.
 class SessionTools extends StatelessWidget {
   const new({
     required this.onAttendance,
     required this.onNewAssessment,
+    this.onHifz,
     this.attendanceNote,
     super.key,
   });
@@ -16,36 +18,58 @@ class SessionTools extends StatelessWidget {
   final VoidCallback onAttendance;
   final VoidCallback? onNewAssessment;
 
+  /// Null hides it.
+  final VoidCallback? onHifz;
+
   /// "Attended 10 of 12", under the Attendance label.
   final String? attendanceNote;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
+    final tiles = [
+      _Tile(
+        key: const Key('session-tool-attendance'),
+        icon: Icons.fact_check_outlined,
+        label: l10n.quickAttendance,
+        onTap: onAttendance,
+        note: attendanceNote,
+      ),
+      if (onHifz case final onHifz?)
         _Tile(
-          key: const Key('session-tool-attendance'),
-          icon: Icons.fact_check_outlined,
-          label: l10n.quickAttendance,
-          onTap: onAttendance,
-          note: attendanceNote,
+          key: const Key('session-tool-hifz'),
+          icon: Icons.auto_stories_outlined,
+          label: l10n.hifzTool,
+          onTap: onHifz,
         ),
-        if (onNewAssessment case final onNewAssessment?) ...[
-          const SizedBox(width: 10),
-          _Tile(
-            key: const Key('session-tool-assessment'),
-            icon: Icons.grading_outlined,
-            label: l10n.sessionNewAssessment,
-            onTap: onNewAssessment,
-          ),
-          const SizedBox(width: 10),
-          _Tile(
-            key: const Key('session-tool-whiteboard'),
-            icon: Icons.draw_outlined,
-            label: l10n.sessionWhiteboard,
-            note: l10n.comingSoon,
+      if (onNewAssessment case final onNewAssessment?) ...[
+        _Tile(
+          key: const Key('session-tool-assessment'),
+          icon: Icons.grading_outlined,
+          label: l10n.sessionNewAssessment,
+          onTap: onNewAssessment,
+        ),
+        _Tile(
+          key: const Key('session-tool-whiteboard'),
+          icon: Icons.draw_outlined,
+          label: l10n.sessionWhiteboard,
+          note: l10n.comingSoon,
+        ),
+      ],
+    ];
+    final columns = tiles.length > 3 ? 2 : tiles.length;
+    return Column(
+      children: [
+        for (var row = 0; row < tiles.length; row += columns) ...[
+          if (row > 0) const SizedBox(height: 10),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (var i = row; i < row + columns; i++) ...[
+                if (i > row) const SizedBox(width: 10),
+                tiles[i],
+              ],
+            ],
           ),
         ],
       ],

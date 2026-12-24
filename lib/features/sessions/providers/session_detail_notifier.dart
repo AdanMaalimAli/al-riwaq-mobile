@@ -87,6 +87,10 @@ class SessionDetailState {
   /// substitute.
   final bool canAssess;
 
+  /// Quick Hifz list: same people, for Hifz classes.
+  bool get canLogHifz =>
+      canAssess && detail.classGroup.course.category == CourseCategory.hifz;
+
   /// The attendance tool, read-only unless [showTools]: anyone who can see
   /// a class that isn't cancelled.
   final bool showAttendance;

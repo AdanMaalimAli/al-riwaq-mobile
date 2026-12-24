@@ -7,6 +7,63 @@ library;
 String surahName(int surah, String languageCode) =>
     (languageCode == 'ar' ? _arabic : _latin)[surah - 1];
 
+/// "An-Naba 1–16", "An-Naba 5" for one ayah, or the name alone.
+String passageLabel(
+  int surah,
+  int? ayahFrom,
+  int? ayahTo,
+  String languageCode,
+) {
+  final name = surahName(surah, languageCode);
+  if (ayahFrom == null) return name;
+  return ayahTo == null || ayahTo == ayahFrom
+      ? '$name $ayahFrom'
+      : '$name $ayahFrom–$ayahTo';
+}
+
+/// Number of ayat in each juz; index 0 is juz 1.
+final List<int> juzAyahCounts = () {
+  final counts = List.filled(30, 0);
+  for (var s = 1; s <= 114; s++) {
+    for (var a = 1; a <= ayahCount(s); a++) {
+      counts[juzOf(s, a) - 1]++;
+    }
+  }
+  return List<int>.unmodifiable(counts);
+}();
+
+/// What is wrong with an ayah field.
+enum AyahError {
+  /// Not between 1 and the surah's last ayah.
+  outOfRange,
+
+  /// An end without a start.
+  needsFrom,
+
+  /// The range ends before it starts.
+  beforeFrom,
+}
+
+/// Checks a range typed in a form; nothing is wrong with empty fields.
+({AyahError? from, AyahError? to}) checkAyahRange(
+  int? surah,
+  int? from,
+  int? to,
+) {
+  bool outside(int ayah) =>
+      surah != null && (ayah < 1 || ayah > ayahCount(surah));
+  return (
+    from: from != null && outside(from) ? AyahError.outOfRange : null,
+    to: switch (to) {
+      null => null,
+      _ when outside(to) => AyahError.outOfRange,
+      _ when from == null => AyahError.needsFrom,
+      _ when to < from => AyahError.beforeFrom,
+      _ => null,
+    },
+  );
+}
+
 /// The juz (1–30) that contains [surah]:[ayah].
 int juzOf(int surah, int ayah) =>
     _juzStarts.lastIndexWhere(

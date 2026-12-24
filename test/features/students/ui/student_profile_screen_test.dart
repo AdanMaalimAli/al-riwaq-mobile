@@ -65,7 +65,7 @@ void main() {
       findText('Tajweed Level 2 · Group A · Joined Mar 2026'),
       findsOneWidget,
     );
-    expect(findText('Al-Jinn, ayah 12'), findsOneWidget);
+    expect(findText('Al-Muddaththir, ayah 20'), findsOneWidget);
     expect(findText('Juz completed'), findsOneWidget);
     expect(findText('64%'), findsOneWidget);
     final bars = tester.widgetList<LinearProgressIndicator>(
@@ -187,7 +187,7 @@ void main() {
     await openProfile(tester, 'user_yusuf', locale: ar, size: tall);
 
     expect(findText('مراسلة ولي الأمر'), findsOneWidget);
-    expect(findText('الجن، الآية 12'), findsOneWidget);
+    expect(findText('المدثر، الآية 20'), findsOneWidget);
     expect(findText('الأب'), findsOneWidget);
     expect(tester.takeException(), isNull);
     expectNoTruncatedText(tester);

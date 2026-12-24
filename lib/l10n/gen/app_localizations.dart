@@ -1318,6 +1318,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This assessment hasn\'t been saved.'**
   String get assessmentDiscardBody;
+
+  /// Class tool tile and screen title: log Hifz for the class.
+  ///
+  /// In en, this message translates to:
+  /// **'Hifz'**
+  String get hifzTool;
+
+  /// Profile card and history title.
+  ///
+  /// In en, this message translates to:
+  /// **'Hifz log'**
+  String get hifzLog;
+
+  /// No Hifz entries today.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing recorded today'**
+  String get hifzNothingToday;
+
+  /// Tooltip of + and title of the form.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Hifz entry'**
+  String get hifzAdd;
+
+  /// Tooltip of + beside a student.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Hifz entry for {name}'**
+  String hifzAddFor(String name);
+
+  /// Form title when editing.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Hifz entry'**
+  String get hifzEditTitle;
+
+  /// Screen reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading Hifz log'**
+  String get hifzLoading;
+
+  /// Hifz type.
+  ///
+  /// In en, this message translates to:
+  /// **'New (sabaq)'**
+  String get hifzNew;
+
+  /// Hifz type.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent revision (sabqi)'**
+  String get hifzRecent;
+
+  /// Hifz type.
+  ///
+  /// In en, this message translates to:
+  /// **'Old revision (manzil)'**
+  String get hifzOld;
+
+  /// Hifz type, short, on entries and filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Sabaq'**
+  String get hifzNewShort;
+
+  /// Hifz type, short.
+  ///
+  /// In en, this message translates to:
+  /// **'Sabqi'**
+  String get hifzRecentShort;
+
+  /// Hifz type, short.
+  ///
+  /// In en, this message translates to:
+  /// **'Manzil'**
+  String get hifzOldShort;
+
+  /// Form label.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get hifzDate;
+
+  /// The current day in the date list and history.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get hifzToday;
+
+  /// Form label of the stepper.
+  ///
+  /// In en, this message translates to:
+  /// **'Mistakes'**
+  String get hifzMistakes;
+
+  /// On an entry.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No mistakes} =1{1 mistake} other{{count} mistakes}}'**
+  String hifzMistakesCount(int count);
+
+  /// Tooltip of −.
+  ///
+  /// In en, this message translates to:
+  /// **'One mistake less'**
+  String get hifzMistakesLess;
+
+  /// Tooltip of +.
+  ///
+  /// In en, this message translates to:
+  /// **'One mistake more'**
+  String get hifzMistakesMore;
+
+  /// Form label of Excellent, Good, Needs work.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality'**
+  String get hifzQuality;
+
+  /// Form label.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get hifzNote;
+
+  /// Save button.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get hifzSave;
+
+  /// Saves and clears the form for the next entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Save & add another'**
+  String get hifzSaveAnother;
+
+  /// Snackbar, followed by the reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the entry.'**
+  String get hifzSaveFailed;
+
+  /// Snackbar, followed by the reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete the entry.'**
+  String get hifzDeleteFailed;
+
+  /// History with nothing (for the filter).
+  ///
+  /// In en, this message translates to:
+  /// **'No Hifz entries'**
+  String get hifzEmpty;
+
+  /// Under the history when the next page failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load more entries.'**
+  String get hifzLoadMoreFailed;
+
+  /// Screen reader hint for long-press on an entry.
+  ///
+  /// In en, this message translates to:
+  /// **'edit or delete'**
+  String get hifzActions;
+
+  /// Empty quick list.
+  ///
+  /// In en, this message translates to:
+  /// **'No students in this class'**
+  String get hifzNoStudents;
+
+  /// Edits the entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get actionEdit;
+
+  /// Deletes the entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get actionDelete;
+
+  /// Confirm dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this entry?'**
+  String get hifzDeleteTitle;
+
+  /// Dialog when leaving with unsaved changes.
+  ///
+  /// In en, this message translates to:
+  /// **'This entry hasn\'t been saved.'**
+  String get hifzDiscardBody;
 }
 
 class _AppLocalizationsDelegate

@@ -770,4 +770,117 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get assessmentDiscardBody => '⁧لم يُحفظ هذا التقييم.⁩';
+
+  @override
+  String get hifzTool => '⁧الحفظ⁩';
+
+  @override
+  String get hifzLog => '⁧سجل الحفظ⁩';
+
+  @override
+  String get hifzNothingToday => '⁧لم يُسجَّل شيء اليوم⁩';
+
+  @override
+  String get hifzAdd => '⁧إضافة سجل⁩';
+
+  @override
+  String hifzAddFor(String name) {
+    return '⁧إضافة إلى سجل حفظ $name⁩';
+  }
+
+  @override
+  String get hifzEditTitle => '⁧تعديل السجل⁩';
+
+  @override
+  String get hifzLoading => '⁧جارٍ تحميل سجل الحفظ⁩';
+
+  @override
+  String get hifzNew => '⁧حفظ جديد⁩';
+
+  @override
+  String get hifzRecent => '⁧مراجعة قريبة⁩';
+
+  @override
+  String get hifzOld => '⁧مراجعة بعيدة⁩';
+
+  @override
+  String get hifzNewShort => '⁧جديد⁩';
+
+  @override
+  String get hifzRecentShort => '⁧قريبة⁩';
+
+  @override
+  String get hifzOldShort => '⁧بعيدة⁩';
+
+  @override
+  String get hifzDate => '⁧التاريخ⁩';
+
+  @override
+  String get hifzToday => '⁧اليوم⁩';
+
+  @override
+  String get hifzMistakes => '⁧الأخطاء⁩';
+
+  @override
+  String hifzMistakesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count خطأ',
+      many: '$count خطأً',
+      few: '$count أخطاء',
+      two: 'خطآن',
+      one: 'خطأ واحد',
+      zero: 'بلا أخطاء',
+    );
+    return '⁧$_temp0⁩';
+  }
+
+  @override
+  String get hifzMistakesLess => '⁧خطأ أقل⁩';
+
+  @override
+  String get hifzMistakesMore => '⁧خطأ إضافي⁩';
+
+  @override
+  String get hifzQuality => '⁧الجودة⁩';
+
+  @override
+  String get hifzNote => '⁧ملاحظة (اختيارية)⁩';
+
+  @override
+  String get hifzSave => '⁧حفظ⁩';
+
+  @override
+  String get hifzSaveAnother => '⁧حفظ وإضافة آخر⁩';
+
+  @override
+  String get hifzSaveFailed => '⁧تعذّر حفظ السجل.⁩';
+
+  @override
+  String get hifzDeleteFailed => '⁧تعذّر حذف السجل.⁩';
+
+  @override
+  String get hifzEmpty => '⁧لا توجد سجلات حفظ⁩';
+
+  @override
+  String get hifzLoadMoreFailed => '⁧تعذّر تحميل المزيد.⁩';
+
+  @override
+  String get hifzActions => '⁧تعديل أو حذف⁩';
+
+  @override
+  String get hifzNoStudents => '⁧لا يوجد طلاب في هذه الحصة⁩';
+
+  @override
+  String get actionEdit => '⁧تعديل⁩';
+
+  @override
+  String get actionDelete => '⁧حذف⁩';
+
+  @override
+  String get hifzDeleteTitle => '⁧حذف هذا السجل؟⁩';
+
+  @override
+  String get hifzDiscardBody => '⁧لم يُحفظ هذا السجل.⁩';
 }

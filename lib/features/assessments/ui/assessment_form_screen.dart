@@ -6,14 +6,14 @@ import 'package:al_riwaq/core/time/time_format.dart';
 import 'package:al_riwaq/core/widgets/confirm_discard.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
 import 'package:al_riwaq/core/widgets/initials_avatar.dart';
+import 'package:al_riwaq/core/widgets/option_grid.dart';
+import 'package:al_riwaq/core/widgets/passage_field.dart';
+import 'package:al_riwaq/core/widgets/picker_field.dart';
+import 'package:al_riwaq/core/widgets/search_sheet.dart';
 import 'package:al_riwaq/core/widgets/skeleton.dart';
 import 'package:al_riwaq/features/assessments/domain/assessment_draft.dart';
 import 'package:al_riwaq/features/assessments/providers/assessment_form_notifier.dart';
 import 'package:al_riwaq/features/assessments/ui/assessment_labels.dart';
-import 'package:al_riwaq/features/assessments/ui/widgets/option_grid.dart';
-import 'package:al_riwaq/features/assessments/ui/widgets/passage_field.dart';
-import 'package:al_riwaq/features/assessments/ui/widgets/picker_field.dart';
-import 'package:al_riwaq/features/assessments/ui/widgets/search_sheet.dart';
 import 'package:al_riwaq/features/classes/domain/class_group_name.dart';
 import 'package:al_riwaq/features/students/domain/student_list_item.dart';
 import 'package:al_riwaq/l10n/bidi.dart';
@@ -187,7 +187,16 @@ class _Form extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           _Label(l10n.assessmentPassage),
-          PassageField(draft: draft, enabled: enabled, notifier: notifier),
+          PassageField(
+            keyPrefix: 'assessment',
+            surah: draft.surah,
+            ayahFrom: draft.ayahFrom,
+            ayahTo: draft.ayahTo,
+            enabled: enabled,
+            onSurah: notifier.setSurah,
+            onAyahFrom: (v) => notifier.edit((d) => d.copyWith(ayahFrom: v)),
+            onAyahTo: (v) => notifier.edit((d) => d.copyWith(ayahTo: v)),
+          ),
           if (draft.hasCriteria) ...[
             const SizedBox(height: 20),
             _Label(l10n.assessmentCriteria),

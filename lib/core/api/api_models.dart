@@ -75,6 +75,16 @@ enum Grade {
   needsWork,
 }
 
+/// NEW is sabaq, RECENT_REVISION sabqi, OLD_REVISION manzil.
+enum HifzType {
+  @JsonValue('NEW')
+  newPassage,
+  @JsonValue('RECENT_REVISION')
+  recentRevision,
+  @JsonValue('OLD_REVISION')
+  oldRevision,
+}
+
 enum LibraryItemType {
   @JsonValue('PDF')
   pdf,
@@ -518,6 +528,92 @@ class Guardian({
 }) with _$Guardian {
   factory fromJson(Map<String, dynamic> json) => _$GuardianFromJson(json);
   Map<String, dynamic> toJson() => _$GuardianToJson(this);
+}
+
+/// A created, updated or deleted record, and the student's HIFZ progress after
+/// it (null when it did not change).
+@freezed
+@JsonSerializable()
+class HifzChange({
+  required final HifzRecord record,
+  required final StudentProgress? progress,
+}) with _$HifzChange {
+  factory fromJson(Map<String, dynamic> json) => _$HifzChangeFromJson(json);
+  Map<String, dynamic> toJson() => _$HifzChangeToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class HifzRecord({
+  required final String id,
+  required final String markazId,
+  required final String studentId,
+  required final String tutorId,
+
+  /// Markaz day.
+  required final String date,
+  required final HifzType type,
+  required final int surah,
+  required final int ayahFrom,
+  required final int ayahTo,
+  required final int? mistakes,
+  required final Grade? quality,
+  required final String? notes,
+  required final DateTime createdAt,
+
+  /// Whether the caller may edit or delete it now (a tutor of the student's
+  /// HIFZ class or an OWNER, up to 7 days after `date`).
+  required final bool canEdit,
+}) with _$HifzRecord {
+  factory fromJson(Map<String, dynamic> json) => _$HifzRecordFromJson(json);
+  Map<String, dynamic> toJson() => _$HifzRecordToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class HifzRecordCreate({
+  /// Markaz day.
+  required final String date,
+  required final HifzType type,
+  required final int surah,
+  required final int ayahFrom,
+  required final int ayahTo,
+  @JsonKey(includeIfNull: false) final int? mistakes,
+  @JsonKey(includeIfNull: false) final Grade? quality,
+  @JsonKey(includeIfNull: false) final String? notes,
+}) with _$HifzRecordCreate {
+  factory fromJson(Map<String, dynamic> json) =>
+      _$HifzRecordCreateFromJson(json);
+  Map<String, dynamic> toJson() => _$HifzRecordCreateToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class HifzRecordPage({
+  required final List<HifzRecord> items,
+  required final String? nextCursor,
+}) with _$HifzRecordPage {
+  factory fromJson(Map<String, dynamic> json) => _$HifzRecordPageFromJson(json);
+  Map<String, dynamic> toJson() => _$HifzRecordPageToJson(this);
+}
+
+/// Any subset of the fields. The student cannot change.
+@freezed
+@JsonSerializable()
+class HifzRecordUpdate({
+  /// Markaz day.
+  @JsonKey(includeIfNull: false) final String? date,
+  @JsonKey(includeIfNull: false) final HifzType? type,
+  @JsonKey(includeIfNull: false) final int? surah,
+  @JsonKey(includeIfNull: false) final int? ayahFrom,
+  @JsonKey(includeIfNull: false) final int? ayahTo,
+  @JsonKey(includeIfNull: false) final int? mistakes,
+  @JsonKey(includeIfNull: false) final Grade? quality,
+  @JsonKey(includeIfNull: false) final String? notes,
+}) with _$HifzRecordUpdate {
+  factory fromJson(Map<String, dynamic> json) =>
+      _$HifzRecordUpdateFromJson(json);
+  Map<String, dynamic> toJson() => _$HifzRecordUpdateToJson(this);
 }
 
 @freezed

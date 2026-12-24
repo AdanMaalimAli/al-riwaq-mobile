@@ -615,6 +615,122 @@ Map<String, dynamic> _$GuardianToJson(Guardian instance) => <String, dynamic>{
   'parent': instance.parent.toJson(),
 };
 
+HifzChange _$HifzChangeFromJson(Map<String, dynamic> json) => HifzChange(
+  record: HifzRecord.fromJson(json['record'] as Map<String, dynamic>),
+  progress: json['progress'] == null
+      ? null
+      : StudentProgress.fromJson(json['progress'] as Map<String, dynamic>),
+);
+
+Map<String, dynamic> _$HifzChangeToJson(HifzChange instance) =>
+    <String, dynamic>{
+      'record': instance.record.toJson(),
+      'progress': instance.progress?.toJson(),
+    };
+
+HifzRecord _$HifzRecordFromJson(Map<String, dynamic> json) => HifzRecord(
+  id: json['id'] as String,
+  markazId: json['markazId'] as String,
+  studentId: json['studentId'] as String,
+  tutorId: json['tutorId'] as String,
+  date: json['date'] as String,
+  type: $enumDecode(_$HifzTypeEnumMap, json['type']),
+  surah: (json['surah'] as num).toInt(),
+  ayahFrom: (json['ayahFrom'] as num).toInt(),
+  ayahTo: (json['ayahTo'] as num).toInt(),
+  mistakes: (json['mistakes'] as num?)?.toInt(),
+  quality: $enumDecodeNullable(_$GradeEnumMap, json['quality']),
+  notes: json['notes'] as String?,
+  createdAt: DateTime.parse(json['createdAt'] as String),
+  canEdit: json['canEdit'] as bool,
+);
+
+Map<String, dynamic> _$HifzRecordToJson(HifzRecord instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'markazId': instance.markazId,
+      'studentId': instance.studentId,
+      'tutorId': instance.tutorId,
+      'date': instance.date,
+      'type': _$HifzTypeEnumMap[instance.type]!,
+      'surah': instance.surah,
+      'ayahFrom': instance.ayahFrom,
+      'ayahTo': instance.ayahTo,
+      'mistakes': instance.mistakes,
+      'quality': _$GradeEnumMap[instance.quality],
+      'notes': instance.notes,
+      'createdAt': instance.createdAt.toIso8601String(),
+      'canEdit': instance.canEdit,
+    };
+
+const _$HifzTypeEnumMap = {
+  HifzType.newPassage: 'NEW',
+  HifzType.recentRevision: 'RECENT_REVISION',
+  HifzType.oldRevision: 'OLD_REVISION',
+};
+
+HifzRecordCreate _$HifzRecordCreateFromJson(Map<String, dynamic> json) =>
+    HifzRecordCreate(
+      date: json['date'] as String,
+      type: $enumDecode(_$HifzTypeEnumMap, json['type']),
+      surah: (json['surah'] as num).toInt(),
+      ayahFrom: (json['ayahFrom'] as num).toInt(),
+      ayahTo: (json['ayahTo'] as num).toInt(),
+      mistakes: (json['mistakes'] as num?)?.toInt(),
+      quality: $enumDecodeNullable(_$GradeEnumMap, json['quality']),
+      notes: json['notes'] as String?,
+    );
+
+Map<String, dynamic> _$HifzRecordCreateToJson(HifzRecordCreate instance) =>
+    <String, dynamic>{
+      'date': instance.date,
+      'type': _$HifzTypeEnumMap[instance.type]!,
+      'surah': instance.surah,
+      'ayahFrom': instance.ayahFrom,
+      'ayahTo': instance.ayahTo,
+      'mistakes': ?instance.mistakes,
+      'quality': ?_$GradeEnumMap[instance.quality],
+      'notes': ?instance.notes,
+    };
+
+HifzRecordPage _$HifzRecordPageFromJson(Map<String, dynamic> json) =>
+    HifzRecordPage(
+      items: (json['items'] as List<dynamic>)
+          .map((e) => HifzRecord.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      nextCursor: json['nextCursor'] as String?,
+    );
+
+Map<String, dynamic> _$HifzRecordPageToJson(HifzRecordPage instance) =>
+    <String, dynamic>{
+      'items': instance.items.map((e) => e.toJson()).toList(),
+      'nextCursor': instance.nextCursor,
+    };
+
+HifzRecordUpdate _$HifzRecordUpdateFromJson(Map<String, dynamic> json) =>
+    HifzRecordUpdate(
+      date: json['date'] as String?,
+      type: $enumDecodeNullable(_$HifzTypeEnumMap, json['type']),
+      surah: (json['surah'] as num?)?.toInt(),
+      ayahFrom: (json['ayahFrom'] as num?)?.toInt(),
+      ayahTo: (json['ayahTo'] as num?)?.toInt(),
+      mistakes: (json['mistakes'] as num?)?.toInt(),
+      quality: $enumDecodeNullable(_$GradeEnumMap, json['quality']),
+      notes: json['notes'] as String?,
+    );
+
+Map<String, dynamic> _$HifzRecordUpdateToJson(HifzRecordUpdate instance) =>
+    <String, dynamic>{
+      'date': ?instance.date,
+      'type': ?_$HifzTypeEnumMap[instance.type],
+      'surah': ?instance.surah,
+      'ayahFrom': ?instance.ayahFrom,
+      'ayahTo': ?instance.ayahTo,
+      'mistakes': ?instance.mistakes,
+      'quality': ?_$GradeEnumMap[instance.quality],
+      'notes': ?instance.notes,
+    };
+
 LessonDetail _$LessonDetailFromJson(Map<String, dynamic> json) => LessonDetail(
   id: json['id'] as String,
   courseId: json['courseId'] as String,

@@ -4,6 +4,7 @@ import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/widgets/empty_state.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
 import 'package:al_riwaq/core/widgets/skeleton.dart';
+import 'package:al_riwaq/features/hifz/ui/widgets/hifz_today_card.dart';
 import 'package:al_riwaq/features/students/providers/student_profile_notifier.dart';
 import 'package:al_riwaq/features/students/ui/widgets/assessments_card.dart';
 import 'package:al_riwaq/features/students/ui/widgets/profile_cards.dart';
@@ -63,6 +64,10 @@ class StudentProfileScreen extends ConsumerWidget {
         ),
         const SizedBox(height: 20),
         ProgressCard(progress: state.student.progress),
+        if (state.hifzToday case final today?) ...[
+          const SizedBox(height: 12),
+          HifzTodayCard(studentId: studentId, records: today),
+        ],
         const SizedBox(height: 12),
         AttendanceCard(
           rate: state.attendanceRate,

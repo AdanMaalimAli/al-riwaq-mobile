@@ -6,6 +6,7 @@ import 'package:al_riwaq/core/data/result.dart';
 import 'package:al_riwaq/features/classes/data/classes_repository.dart';
 import 'package:al_riwaq/features/students/data/students_repository.dart';
 import 'package:al_riwaq/features/students/domain/student_list_item.dart';
+import 'package:al_riwaq/features/students/providers/progress_updates.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// What the Students list is narrowed to.
@@ -112,6 +113,25 @@ class StudentsNotifier extends AsyncNotifier<StudentsState> {
     _loadingMore = false;
     final filter = ref.watch(studentsFilterProvider);
     final repo = ref.watch(studentsRepositoryProvider);
+    // Progress changed by a Hifz entry: update the rows, no refetch.
+    ref.listen(progressUpdatesProvider, (_, updates) {
+      final current = state.value;
+      if (current == null || state.isLoading) return;
+      state = AsyncData(
+        StudentsState(
+          items: [
+            for (final i in current.items)
+              StudentListItem.from(
+                applyProgressUpdates(i.student, updates),
+                courseId: filter.courseId,
+              ),
+          ],
+          total: current.total,
+          nextCursor: current.nextCursor,
+          loadMoreFailed: current.loadMoreFailed,
+        ),
+      );
+    });
     final page = (await _fetch(repo, filter)).getOrThrow();
     return StudentsState(
       items: _items(page, filter),
@@ -176,12 +196,12 @@ class StudentsNotifier extends AsyncNotifier<StudentsState> {
     cursor: cursor,
   );
 
-  static List<StudentListItem> _items(
-    StudentPage page,
-    StudentsFilter filter,
-  ) => [
+  List<StudentListItem> _items(StudentPage page, StudentsFilter filter) => [
     for (final s in page.items)
-      StudentListItem.from(s, courseId: filter.courseId),
+      StudentListItem.from(
+        applyProgressUpdates(s, ref.read(progressUpdatesProvider)),
+        courseId: filter.courseId,
+      ),
   ];
 }
 

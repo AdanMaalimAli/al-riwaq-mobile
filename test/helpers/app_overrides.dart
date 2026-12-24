@@ -9,6 +9,9 @@ import 'package:al_riwaq/features/attendance/data/mock_attendance_repository.dar
 import 'package:al_riwaq/features/attendance/data/pending_attendance_store.dart';
 import 'package:al_riwaq/features/classes/data/classes_repository.dart';
 import 'package:al_riwaq/features/classes/data/mock_classes_repository.dart';
+import 'package:al_riwaq/features/hifz/data/hifz_repository.dart';
+import 'package:al_riwaq/features/hifz/data/mock_hifz_repository.dart';
+import 'package:al_riwaq/features/hifz/data/pending_hifz_store.dart';
 import 'package:al_riwaq/features/me/data/me_repository.dart';
 import 'package:al_riwaq/features/me/data/mock_me_repository.dart';
 import 'package:al_riwaq/features/notifications/data/mock_notifications_repository.dart';
@@ -42,6 +45,8 @@ List<Override> mockOverrides(
   AttendanceRepository? attendance,
   PendingAttendanceStore? pendingAttendance,
   PendingAssessmentStore? pendingAssessments,
+  HifzRepository? hifz,
+  PendingHifzStore? pendingHifz,
 }) => [
   mockDbProvider.overrideWithValue(db),
   clockProvider.overrideWithValue(clock ?? () => now ?? db.now),
@@ -59,6 +64,12 @@ List<Override> mockOverrides(
   ),
   pendingAttendanceStoreProvider.overrideWithValue(
     pendingAttendance ?? InMemoryPendingAttendanceStore(),
+  ),
+  hifzRepositoryProvider.overrideWithValue(
+    hifz ?? MockHifzRepository(db, latency: latency),
+  ),
+  pendingHifzStoreProvider.overrideWithValue(
+    pendingHifz ?? InMemoryPendingHifzStore(),
   ),
   pendingAssessmentStoreProvider.overrideWithValue(
     pendingAssessments ?? InMemoryPendingAssessmentStore(),

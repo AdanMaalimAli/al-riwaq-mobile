@@ -40,6 +40,12 @@ DateTime markazDate(DateTime utc, String timezone) {
   return DateTime.utc(t.year, t.month, t.day);
 }
 
+/// "2026-12-14", how the API sends a calendar date.
+String isoDate(DateTime date) => date.toIso8601String().substring(0, 10);
+
+/// The calendar date of [iso] ("2026-12-14"), as from [markazDate].
+DateTime parseIsoDate(String iso) => DateTime.parse('${iso}T00:00:00Z');
+
 /// [date] moved by [days] calendar days.
 DateTime addDays(DateTime date, int days) =>
     DateTime.utc(date.year, date.month, date.day + days);

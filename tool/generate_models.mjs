@@ -5,6 +5,7 @@
 //
 // Mapping:
 //  - object schema -> @freezed class; string enum schema -> Dart enum
+//    (`x-dart-names: {VALUE: name}` overrides names Dart reserves)
 //  - other schemas (Surah, Ayah, Criterion, NextCursor...) are aliases and
 //    are inlined as their primitive type
 //  - date-time -> DateTime (UTC); date, uri, email -> String
@@ -89,7 +90,7 @@ function typeOf(s, where) {
 function genEnum(name, s) {
   const out = [...wrapDoc(s.description, ''), `enum ${name} {`];
   for (const v of s.enum) {
-    out.push(`  @JsonValue('${v}')`, `  ${camel(v)},`);
+    out.push(`  @JsonValue('${v}')`, `  ${s['x-dart-names']?.[v] ?? camel(v)},`);
   }
   out.push('}');
   return out.join('\n');

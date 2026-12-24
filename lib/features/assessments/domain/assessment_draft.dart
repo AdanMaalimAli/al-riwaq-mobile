@@ -8,18 +8,6 @@ part 'assessment_draft.freezed.dart';
 /// Criteria offered on the form, in order (the API's keys).
 const assessmentCriteria = ['tajweed', 'makharij', 'fluency', 'accuracy'];
 
-/// What is wrong with an ayah field.
-enum AyahError {
-  /// Not between 1 and the surah's last ayah.
-  outOfRange,
-
-  /// An end without a start.
-  needsFrom,
-
-  /// The range ends before it starts.
-  beforeFrom,
-}
-
 /// What is filled in on the assessment form.
 @freezed
 class AssessmentDraft({
@@ -57,28 +45,15 @@ class AssessmentDraft({
         AssessmentScoreInput(criterion: key, score: value),
   ];
 
-  AyahError? get fromError => _outside(ayahFrom) ? AyahError.outOfRange : null;
-
-  AyahError? get toError {
-    if (ayahTo == null) return null;
-    if (_outside(ayahTo)) return AyahError.outOfRange;
-    final from = ayahFrom;
-    if (from == null) return AyahError.needsFrom;
-    return ayahTo! < from ? AyahError.beforeFrom : null;
-  }
-
-  bool _outside(int? ayah) {
-    final s = surah;
-    return s != null && ayah != null && (ayah < 1 || ayah > ayahCount(s));
-  }
+  ({AyahError? from, AyahError? to}) get ayahErrors =>
+      checkAyahRange(surah, ayahFrom, ayahTo);
 
   /// Everything required is set and nothing is wrong.
   bool get isValid =>
       studentId != null &&
       type != null &&
       grade != null &&
-      fromError == null &&
-      toError == null;
+      ayahErrors == (from: null, to: null);
 
   /// The `POST` body; only for a valid draft.
   AssessmentCreate toCreate({String? courseId, String? sessionId}) =>

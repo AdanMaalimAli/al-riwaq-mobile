@@ -9,7 +9,7 @@ Owner of the project: Adan (Garissa, Kenya). Prefers decisive output, minimal an
 - Flutter 3.50.3 stable, Dart 3.14, Windows 11, Android emulator `Pixel_8` (API 36).
 - `android/app/build.gradle.kts` uses `ndkVersion = "30.0.16248370"` (NDK 28.2 auto-install fails on this machine).
 - Android label is set per flavor in `android/app/build.gradle.kts` (`appLabel` placeholder). Project name `al_riwaq`, org `com.alriwaq`.
-- Done: build steps 1–8 (theme and tabs, API contract and mocks, Home, Schedule, class screen with Start/End, Attendance, Students, assessments). Next: step 9, Hifz log entry.
+- Done: build steps 1–9 (theme and tabs, API contract and mocks, Home, Schedule, class screen with Start/End, Attendance, Students, assessments, Hifz log). Next: step 10, Chats.
 - Targets Android and iOS only: there are no `linux/`, `macos/`, `windows/` or `web/` folders. Don't recreate them (`flutter create` without `--platforms=android,ios` would).
 - On GitHub: `AdanMaalimAli/al-riwaq-mobile` (`origin`). Work on a branch, merge to `main`, push.
 
@@ -52,7 +52,7 @@ node tool/generate_models.mjs && dart run build_runner build   # after editing d
 | Models | `freezed` 4 (primary constructors) + `json_serializable`, generated from the OpenAPI spec |
 | HTTP (later) | `dio` with a Clerk bearer token interceptor |
 | Auth (later) | Clerk. `clerk_flutter` is a community beta: keep every Clerk call inside one `AuthRepository` so it can be swapped |
-| Local database | `drift` (SQLite; `drift_flutter` opens the file, `drift_dev` generates code). `AppDatabase` in `lib/core/data/local/`; only the offline attendance and assessment queues so far (schema version 2; a new table needs a version bump and an `onUpgrade` step) |
+| Local database | `drift` (SQLite; `drift_flutter` opens the file, `drift_dev` generates code). `AppDatabase` in `lib/core/data/local/`; only the offline attendance, assessment and Hifz queues so far (schema version 3; a new table needs a version bump and an `onUpgrade` step) |
 | Storage (later) | `flutter_secure_storage` for tokens |
 | Push (later) | Firebase Cloud Messaging only (`firebase_messaging`); no other Firebase products |
 | Realtime (later) | `socket_io_client` against the API's Socket.IO |
@@ -158,6 +158,10 @@ Reference screens (design canvas): https://claude.ai/artifact/3E3k6WjPRqNQvYDzeg
 - Student profile (`/students/:id`, `studentProfileProvider(id)`): attendance is `attendedLast30Days` (present or late) of `markedLast30Days`, not `StudentProgress.attendanceRate` (per course). "Message parent" goes to the Chats tab until step 10; "Call parent" opens `tel:` through `openUrlProvider` for the first parent with a phone. Buttons hide when there is no parent or phone. "See all" opens `/students/:id/assessments` (read-only list).
 - Assessments (`AssessmentFormScreen`, `assessmentFormProvider(args)`): one form for `/assessments/new?studentId&sessionId` and `/assessments/:id`. Who creates and edits: the student's class tutor (for the assessment's course; any of them when it has none) or an owner, not a substitute; the API says so with `Assessment.canEdit`, and others get it read-only. `courseId` is the class's course, else the student's only course, else none. Scores are sent only for RECITATION and MEMORISATION.
 - Assessments offline: `PendingAssessmentStore` and `AssessmentSync` work like the attendance ones; a new one is sent with its idempotency key, edits of one assessment merge into one PATCH. `assessmentUpdatesProvider` holds assessments saved in this run; Home ("To assess"), the profile and the student's list lay them over what they fetched (`applyAssessmentUpdates`). One created offline has a `pending:` id and can't be opened until sent.
+- Hifz log (`features/hifz/`): form `/students/:id/hifz/new` and `/:recordId`, history `/students/:id/hifz` (`hifzHistoryProvider`, by day, 20 records a page), quick class list `/sessions/:id/hifz` (always shows and logs *today*, whatever the session's date). Who logs: a tutor of the student's Hifz class or an owner, not a substitute; dates, edits and deletes reach `hifzWindowDays` (7) back. Other tutors of the student don't see the profile card.
+- Hifz writes go through `HifzWriter` (send, or queue in `PendingHifzStore` for `HifzSync`). `hifzUpdatesProvider` holds records saved in this run (null = deleted) and `progressUpdatesProvider` (`features/students/providers/`) the `StudentProgress` the API returned; the profile and Students list lay both over what they fetched. Offline entries have a `pending:` id and can't be edited until sent; progress waits for the API.
+- Progress rule (`hifzProgress()`, used by the mock, for the API to copy): from NEW records only; surah/ayah = end of the latest, percent = share of that ayah's juz covered, juzCompleted = juz fully covered.
+- Shared pickers in `core/widgets/`: `PassageField`, `PickerField`, `OptionGrid`, `showSearchSheet`, `FilterPill`, `LoadMore`; ayah checks in `checkAyahRange()` (`quran.dart`).
 - Leaving a form with unsaved changes: `PopScope` + `confirmDiscard()` (`lib/core/widgets/confirm_discard.dart`). Put field labels above inputs: `InputDecoration.labelText` truncates.
 - Tests: `test/helpers/app_overrides.dart` (`mockOverrides`, `pumpFullApp`, `mondayNow` = Mon 14 Dec 2026 16:05 Nairobi). Goldens use the test font (boxes) and are per platform (`goldens/windows/`, `goldens/linux/`, via `golden()` in `test/helpers/golden.dart`): rendering differs 1–2% between them. CI compares the Linux set; after a visual change update both: `--update-goldens` locally, and, only when Adan asks, the Linux set with Actions → "Update goldens" → download the `linux-goldens` artifact into `test/` and commit. A failed CI run uploads diffs as `golden-failures`.
 
@@ -198,8 +202,9 @@ Full schema: `docs/schema.prisma` (38 tables, validated). System and database de
 
 - API models live in `lib/core/api/api_models.dart`, **generated** from `docs/api/openapi.yaml` by `tool/generate_models.mjs`. Never edit it (or its `.freezed.dart`/`.g.dart`) by hand: change the spec and regenerate. CI fails if they drift.
 - Optional fields are omitted from JSON when null, so in PATCH bodies null means "leave unchanged". To clear a field, list it separately, as `updateAssessment(…, clear: {AssessmentField.notes})` does (`AssessmentPatch`).
-- One repository per API area in `lib/features/<area>/data/`: an `abstract interface class …Repository` returning `Future<Result<T>>`, its Riverpod provider, and `Mock…Repository`. Areas: me, classes, sessions, attendance, students, assessments.
+- One repository per API area in `lib/features/<area>/data/`: an `abstract interface class …Repository` returning `Future<Result<T>>`, its Riverpod provider, and `Mock…Repository`. Areas: me, classes, sessions, attendance, students, assessments, hifz.
 - Mocks share one `MockDb` (`lib/core/data/mock/mock_db.dart`): Al-Noor Islamic Academy, tutor Ahmed Hassan (signed in) and tutor Omar Farah, 2 courses, 4 class groups with short names (Ahmed: Tajweed Level 2 Group A, Hifz Juz 30 Groups A and B; Omar: Hifz Juz 30 Group C), 10 students, 9 parents (Sumaya has none), three Mon–Sun weeks of sessions (last, current, next; Markaz time; 13 of Ahmed's a week), attendance for ended sessions, progress for every student, 25 assessments (2–4 each; the 19 added in step 7 are older than 7 days so Home's "To assess" keeps its students). The current week also has one CANCELLED session (Friday's Tajweed) and one substitution (Ahmed teaches Omar's Group C on Thursday 10:00), so every session state shows. Two weeks out is empty (use it for empty-state tests). Mocks mutate it, wait `MockRepository.defaultLatency` (350 ms), and enforce the spec's rules (scope 404s, 409s, validation, idempotency).
+- Hifz records are seeded daily up to yesterday (Yusuf: today) and add up to each student's Hifz progress; Hifz progress is never set by hand.
 - `MockDb.lessonDetails` holds notes and one material for Tajweed lessons 1–2 (lesson 3 notes only); Hifz sessions have a topic but no lesson. `MockDb.classGroupDetail(id)` builds `ClassGroupDetail` for both `GET /classes/:id` and `GET /sessions/:id`. Class-screen test helpers: `test/features/sessions/session_fakes.dart` (`GatedSessions` holds or fails start/end; `Sessions` ids; `coverBy`); attendance: `test/features/attendance/attendance_fakes.dart` (`ControlledAttendance`: `offline`, `failure`, `puts`). Session access rules for every mock live on `MockDb` (`visibleSession`, `canManage`, `manageableSession`).
 - Tests: `MockDb.seed(now: seedNow)` from `test/helpers/mock_data.dart` (Wed 16 Dec 2026 13:00 Nairobi) and `latency: Duration.zero`.
 - Times: `lib/core/time/markaz_time.dart` (`markazTime`, `markazToUtc`) over the IANA database from `package:timezone`.
@@ -212,8 +217,9 @@ Full schema: `docs/schema.prisma` (38 tables, validated). System and database de
 | classes | `GET /classes?mine=true`, `GET /classes/:id` |
 | sessions | `GET /sessions?from&to`, `GET /sessions/:id`, `POST /sessions/:id/start`, `POST /sessions/:id/end` |
 | attendance | `GET /sessions/:id/attendance`, `PUT /sessions/:id/attendance` (bulk upsert) |
-| students | `GET /students` (tutor: only in own classes), `GET /students/:id`, `GET /students/:id/progress`, `POST /students/:id/hifz` |
+| students | `GET /students` (tutor: only in own classes), `GET /students/:id`, `GET /students/:id/progress` |
 | assessments | `GET/POST /assessments`, `GET/PATCH /assessments/:id` |
+| hifz | `GET/POST /students/:id/hifz`, `GET /classes/:id/hifz?date`, `GET/PATCH/DELETE /hifz/:id` (writes return `{ record, progress }`) |
 | homework | `GET/POST /homework`, `PATCH /submissions/:id` |
 | chats | `GET/POST /conversations`, `GET/POST /conversations/:id/messages`, `POST /conversations/:id/read` |
 | notifications | `GET /notifications`, `POST /notifications/read`, `POST /devices` |
@@ -232,7 +238,7 @@ This list is the source of truth for step numbers: refer to steps (in code comme
 6. ✅ Attendance: per-student Present/Absent/Late, counts, mark all present, save
 7. ✅ Students list (search, course filter) → Student profile (progress, attendance rate, recent assessments, parent)
 8. ✅ New assessment (student, type, surah/ayah, criterion ratings 1–5, grade, notes, share with parent)
-9. Hifz log entry
+9. ✅ Hifz log: entry form, quick class list, history, progress update
 10. Chats list + conversation (mock, then Socket.IO)
 11. More: profile, library, notifications, settings, help, sign out
 12. Sign in (Clerk) — after backend exists

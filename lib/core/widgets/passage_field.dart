@@ -1,9 +1,7 @@
 import 'package:al_riwaq/core/quran/quran.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
-import 'package:al_riwaq/features/assessments/domain/assessment_draft.dart';
-import 'package:al_riwaq/features/assessments/providers/assessment_form_notifier.dart';
-import 'package:al_riwaq/features/assessments/ui/widgets/picker_field.dart';
-import 'package:al_riwaq/features/assessments/ui/widgets/search_sheet.dart';
+import 'package:al_riwaq/core/widgets/picker_field.dart';
+import 'package:al_riwaq/core/widgets/search_sheet.dart';
 import 'package:al_riwaq/l10n/bidi.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:flutter/services.dart';
@@ -12,25 +10,42 @@ import 'package:material_ui/material_ui.dart';
 /// Surah, then the ayah range within it.
 class PassageField extends StatelessWidget {
   const new({
-    required this.draft,
+    required this.surah,
+    required this.ayahFrom,
+    required this.ayahTo,
     required this.enabled,
-    required this.notifier,
+    required this.onSurah,
+    required this.onAyahFrom,
+    required this.onAyahTo,
+    required this.keyPrefix,
+    this.required = false,
     super.key,
   });
 
-  final AssessmentDraft draft;
+  final int? surah;
+  final int? ayahFrom;
+  final int? ayahTo;
   final bool enabled;
-  final AssessmentFormNotifier notifier;
+  final ValueChanged<int?> onSurah;
+  final ValueChanged<int?> onAyahFrom;
+  final ValueChanged<int?> onAyahTo;
+
+  /// Test keys: `$keyPrefix-surah`, `-ayah-from`, `-ayah-to`.
+  final String keyPrefix;
+
+  /// A surah must be chosen, so the sheet has no "No surah".
+  final bool required;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final surah = draft.surah;
+    final surah = this.surah;
+    final errors = checkAyahRange(surah, ayahFrom, ayahTo);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         PickerField(
-          key: const Key('assessment-surah'),
+          key: Key('$keyPrefix-surah'),
           value: surah == null ? null : _bothNames(surah),
           placeholder: l10n.assessmentChooseSurah,
           onTap: enabled ? () => _pickSurah(context) : null,
@@ -43,25 +58,24 @@ class PassageField extends StatelessWidget {
               Expanded(
                 child: _ayahField(
                   l10n,
-                  key: const Key('assessment-ayah-from'),
+                  key: Key('$keyPrefix-ayah-from'),
                   label: l10n.assessmentAyahFrom,
-                  value: draft.ayahFrom,
-                  error: draft.fromError,
+                  value: ayahFrom,
+                  error: errors.from,
                   surah: surah,
-                  onChanged: (v) =>
-                      notifier.edit((d) => d.copyWith(ayahFrom: v)),
+                  onChanged: onAyahFrom,
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: _ayahField(
                   l10n,
-                  key: const Key('assessment-ayah-to'),
+                  key: Key('$keyPrefix-ayah-to'),
                   label: l10n.assessmentAyahTo,
-                  value: draft.ayahTo,
-                  error: draft.toError,
+                  value: ayahTo,
+                  error: errors.to,
                   surah: surah,
-                  onChanged: (v) => notifier.edit((d) => d.copyWith(ayahTo: v)),
+                  onChanged: onAyahTo,
                 ),
               ),
             ],
@@ -129,7 +143,7 @@ class PassageField extends StatelessWidget {
       hint: l10n.assessmentSearchSurah,
       noMatches: l10n.assessmentNoSurahMatches,
       search: searchSurahs,
-      leading: draft.surah == null
+      leading: surah == null || required
           ? null
           : (pick) => ListTile(
               key: const Key('surah-none'),
@@ -161,7 +175,7 @@ class PassageField extends StatelessWidget {
         onTap: () => pick(surah),
       ),
     );
-    if (picked != null) notifier.setSurah(picked == 0 ? null : picked);
+    if (picked != null) onSurah(picked == 0 ? null : picked);
   }
 }
 

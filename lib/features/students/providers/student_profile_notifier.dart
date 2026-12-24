@@ -1,11 +1,16 @@
 import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/data/paging.dart';
 import 'package:al_riwaq/core/data/result.dart';
+import 'package:al_riwaq/core/time/clock.dart';
 import 'package:al_riwaq/core/time/markaz_time.dart';
 import 'package:al_riwaq/features/assessments/data/assessments_repository.dart';
 import 'package:al_riwaq/features/assessments/providers/assessment_updates.dart';
+import 'package:al_riwaq/features/hifz/data/hifz_repository.dart';
+import 'package:al_riwaq/features/hifz/domain/hifz_rules.dart';
+import 'package:al_riwaq/features/hifz/providers/hifz_updates.dart';
 import 'package:al_riwaq/features/me/data/me_repository.dart';
 import 'package:al_riwaq/features/students/data/students_repository.dart';
+import 'package:al_riwaq/features/students/providers/progress_updates.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 
@@ -17,6 +22,7 @@ class StudentProfileState {
     required this.student,
     required this.timezone,
     required this.latestAssessments,
+    required this.hifzToday,
   });
 
   final StudentDetail student;
@@ -26,6 +32,10 @@ class StudentProfileState {
 
   /// Newest first, at most [StudentProfileNotifier.latestCount].
   final List<Assessment> latestAssessments;
+
+  /// Today's Hifz log, newest first; null when the viewer doesn't teach the
+  /// student Hifz.
+  final List<HifzRecord>? hifzToday;
 
   List<Guardian> get guardians => student.parentLinks;
 
@@ -59,19 +69,48 @@ class StudentProfileNotifier extends AsyncNotifier<StudentProfileState> {
     final assessmentsFuture = ref
         .watch(assessmentsRepositoryProvider)
         .listAssessments(studentId: studentId, limit: latestCount);
-    // An assessment saved elsewhere: recompute, no refetch.
+    final hifzRepo = ref.watch(hifzRepositoryProvider);
+    final now = ref.watch(clockProvider)().toUtc();
+    // An assessment or Hifz entry saved elsewhere: recompute, no refetch.
     StudentProfileState Function()? compose;
-    ref.listen(assessmentUpdatesProvider, (_, _) {
+    void recompose() {
       final c = compose;
       if (c != null && state.hasValue) state = AsyncData(c());
-    });
+    }
+
+    ref
+      ..listen(assessmentUpdatesProvider, (_, _) => recompose())
+      ..listen(hifzUpdatesProvider, (_, _) => recompose())
+      ..listen(progressUpdatesProvider, (_, _) => recompose());
 
     final me = (await meFuture).getOrThrow();
+    final timezone = me.activeMarkaz?.timezone ?? _defaultTimezone;
+    final today = isoDate(markazDate(now, timezone));
     final student = (await studentFuture).getOrThrow();
     final assessments = (await assessmentsFuture).getOrThrow();
+    final hifz = teachesHifz(student.enrollments)
+        ? (await hifzRepo.listForStudent(
+            studentId,
+            from: today,
+            to: today,
+            limit: 100,
+          )).getOrThrow().items
+        : null;
     compose = () => StudentProfileState(
-      student: student,
-      timezone: me.activeMarkaz?.timezone ?? _defaultTimezone,
+      student: student.copyWith(
+        progress: mergeProgress(
+          student.progress,
+          ref.read(progressUpdatesProvider),
+        ),
+      ),
+      timezone: timezone,
+      hifzToday: hifz == null
+          ? null
+          : applyHifzUpdates(
+              hifz,
+              ref.read(hifzUpdatesProvider),
+              where: (r) => r.studentId == studentId && r.date == today,
+            ),
       latestAssessments: applyAssessmentUpdates(
         assessments.items,
         ref.read(assessmentUpdatesProvider),

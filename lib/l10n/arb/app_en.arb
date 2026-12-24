@@ -1030,5 +1030,147 @@
   "assessmentDiscardBody": "This assessment hasn't been saved.",
   "@assessmentDiscardBody": {
     "description": "Dialog when leaving with unsaved changes."
+  },
+  "hifzTool": "Hifz",
+  "@hifzTool": {
+    "description": "Class tool tile and screen title: log Hifz for the class."
+  },
+  "hifzLog": "Hifz log",
+  "@hifzLog": {
+    "description": "Profile card and history title."
+  },
+  "hifzNothingToday": "Nothing recorded today",
+  "@hifzNothingToday": {
+    "description": "No Hifz entries today."
+  },
+  "hifzAdd": "Add Hifz entry",
+  "@hifzAdd": {
+    "description": "Tooltip of + and title of the form."
+  },
+  "hifzAddFor": "Add Hifz entry for {name}",
+  "@hifzAddFor": {
+    "description": "Tooltip of + beside a student.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzEditTitle": "Edit Hifz entry",
+  "@hifzEditTitle": {
+    "description": "Form title when editing."
+  },
+  "hifzLoading": "Loading Hifz log",
+  "@hifzLoading": {
+    "description": "Screen reader label."
+  },
+  "hifzNew": "New (sabaq)",
+  "@hifzNew": {
+    "description": "Hifz type."
+  },
+  "hifzRecent": "Recent revision (sabqi)",
+  "@hifzRecent": {
+    "description": "Hifz type."
+  },
+  "hifzOld": "Old revision (manzil)",
+  "@hifzOld": {
+    "description": "Hifz type."
+  },
+  "hifzNewShort": "Sabaq",
+  "@hifzNewShort": {
+    "description": "Hifz type, short, on entries and filters."
+  },
+  "hifzRecentShort": "Sabqi",
+  "@hifzRecentShort": {
+    "description": "Hifz type, short."
+  },
+  "hifzOldShort": "Manzil",
+  "@hifzOldShort": {
+    "description": "Hifz type, short."
+  },
+  "hifzDate": "Date",
+  "@hifzDate": {
+    "description": "Form label."
+  },
+  "hifzToday": "Today",
+  "@hifzToday": {
+    "description": "The current day in the date list and history."
+  },
+  "hifzMistakes": "Mistakes",
+  "@hifzMistakes": {
+    "description": "Form label of the stepper."
+  },
+  "hifzMistakesCount": "{count, plural, =0{No mistakes} =1{1 mistake} other{{count} mistakes}}",
+  "@hifzMistakesCount": {
+    "description": "On an entry.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hifzMistakesLess": "One mistake less",
+  "@hifzMistakesLess": {
+    "description": "Tooltip of −."
+  },
+  "hifzMistakesMore": "One mistake more",
+  "@hifzMistakesMore": {
+    "description": "Tooltip of +."
+  },
+  "hifzQuality": "Quality",
+  "@hifzQuality": {
+    "description": "Form label of Excellent, Good, Needs work."
+  },
+  "hifzNote": "Note (optional)",
+  "@hifzNote": {
+    "description": "Form label."
+  },
+  "hifzSave": "Save",
+  "@hifzSave": {
+    "description": "Save button."
+  },
+  "hifzSaveAnother": "Save & add another",
+  "@hifzSaveAnother": {
+    "description": "Saves and clears the form for the next entry."
+  },
+  "hifzSaveFailed": "Couldn't save the entry.",
+  "@hifzSaveFailed": {
+    "description": "Snackbar, followed by the reason."
+  },
+  "hifzDeleteFailed": "Couldn't delete the entry.",
+  "@hifzDeleteFailed": {
+    "description": "Snackbar, followed by the reason."
+  },
+  "hifzEmpty": "No Hifz entries",
+  "@hifzEmpty": {
+    "description": "History with nothing (for the filter)."
+  },
+  "hifzLoadMoreFailed": "Couldn't load more entries.",
+  "@hifzLoadMoreFailed": {
+    "description": "Under the history when the next page failed."
+  },
+  "hifzActions": "edit or delete",
+  "@hifzActions": {
+    "description": "Screen reader hint for long-press on an entry."
+  },
+  "hifzNoStudents": "No students in this class",
+  "@hifzNoStudents": {
+    "description": "Empty quick list."
+  },
+  "actionEdit": "Edit",
+  "@actionEdit": {
+    "description": "Edits the entry."
+  },
+  "actionDelete": "Delete",
+  "@actionDelete": {
+    "description": "Deletes the entry."
+  },
+  "hifzDeleteTitle": "Delete this entry?",
+  "@hifzDeleteTitle": {
+    "description": "Confirm dialog title."
+  },
+  "hifzDiscardBody": "This entry hasn't been saved.",
+  "@hifzDiscardBody": {
+    "description": "Dialog when leaving with unsaved changes."
   }
 }

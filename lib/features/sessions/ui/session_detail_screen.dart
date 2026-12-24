@@ -80,6 +80,9 @@ class SessionDetailScreen extends ConsumerWidget {
                         AppRoutes.newAssessment(sessionId: sessionId),
                       )
                     : null,
+                onHifz: state.canLogHifz
+                    ? () => context.push(AppRoutes.sessionHifz(sessionId))
+                    : null,
                 // After the class the bottom bar shows the counts instead.
                 attendanceNote: switch (state.attendance) {
                   final a? when a.taken && state.status != ClassStatus.done =>

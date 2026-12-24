@@ -1,4 +1,4 @@
-import 'package:al_riwaq/core/theme/app_colors.dart';
+import 'package:al_riwaq/core/widgets/filter_pill.dart';
 import 'package:al_riwaq/features/students/providers/students_notifier.dart';
 import 'package:al_riwaq/l10n/bidi.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
@@ -67,7 +67,7 @@ class _StudentsFiltersState extends ConsumerState<StudentsFilters> {
             scrollDirection: Axis.horizontal,
             child: Row(
               children: [
-                _chip(
+                FilterPill(
                   key: const Key('students-course-all'),
                   label: l10n.studentsFilterAll,
                   selected: filter.courseId == null,
@@ -75,7 +75,7 @@ class _StudentsFiltersState extends ConsumerState<StudentsFilters> {
                 ),
                 for (final c in courses) ...[
                   const SizedBox(width: 8),
-                  _chip(
+                  FilterPill(
                     key: Key('students-course-${c.id}'),
                     label: bidiText(c.title),
                     selected: filter.courseId == c.id,
@@ -89,28 +89,4 @@ class _StudentsFiltersState extends ConsumerState<StudentsFilters> {
       ],
     );
   }
-
-  Widget _chip({
-    required Key key,
-    required String label,
-    required bool selected,
-    required VoidCallback onTap,
-  }) => ChoiceChip(
-    key: key,
-    label: Text(label),
-    selected: selected,
-    onSelected: (_) => onTap(),
-    showCheckmark: false,
-    materialTapTargetSize: MaterialTapTargetSize.padded,
-    backgroundColor: AppColors.surface,
-    selectedColor: AppColors.emerald,
-    labelStyle: TextStyle(
-      color: selected ? AppColors.goldLight : AppColors.text,
-      fontSize: 13,
-      fontWeight: FontWeight.w600,
-    ),
-    shape: StadiumBorder(
-      side: BorderSide(color: selected ? AppColors.emerald : AppColors.border),
-    ),
-  );
 }

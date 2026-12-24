@@ -62,14 +62,12 @@ class AssessmentsCard extends StatelessWidget {
                           assessmentTypeLabel(l10n, a.type),
                           if (a.surah case final surah?)
                             bidiText(
-                              [
-                                surahName(surah, language),
-                                if (a.ayahFrom case final from?)
-                                  if (a.ayahTo case final to? when to != from)
-                                    '$from–$to'
-                                  else
-                                    '$from',
-                              ].join(' '),
+                              passageLabel(
+                                surah,
+                                a.ayahFrom,
+                                a.ayahTo,
+                                language,
+                              ),
                             ),
                         ])
                       : bidiText(title),

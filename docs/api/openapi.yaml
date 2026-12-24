@@ -54,6 +54,8 @@ tags:
     description: Per-student attendance for a session.
   - name: students
     description: Students in the caller's classes and their progress.
+  - name: hifz
+    description: Daily memorisation and revision log.
   - name: assessments
     description: Recitation, memorisation, written and oral assessments.
 
@@ -471,6 +473,195 @@ paths:
         '500':
           $ref: '#/components/responses/InternalError'
 
+  /students/{studentId}/hifz:
+    parameters:
+      - $ref: '#/components/parameters/StudentId'
+    get:
+      tags: [hifz]
+      operationId: listStudentHifz
+      summary: A student's Hifz log, newest first
+      description: |
+        Ordered by `date` desc, then `createdAt` desc. The student must be in
+        one of the caller's class groups (OWNER: any student), else 404.
+      parameters:
+        - name: type
+          in: query
+          schema:
+            $ref: '#/components/schemas/HifzType'
+        - name: from
+          in: query
+          description: First day (Markaz calendar), inclusive.
+          schema:
+            type: string
+            format: date
+        - name: to
+          in: query
+          description: Last day, inclusive.
+          schema:
+            type: string
+            format: date
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: A page of records.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HifzRecordPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    post:
+      tags: [hifz]
+      operationId: createHifzRecord
+      summary: Log memorisation or revision
+      description: |
+        Only a tutor of the student's HIFZ class or an OWNER (else 403).
+        `date` is a Markaz day from 7 days ago to today; the ayat must be in
+        the surah (else 400). A NEW record also updates the student's HIFZ
+        `StudentProgress`: the current surah and ayah are the end of the latest
+        NEW record, `percent` is the share of the current juz covered by NEW
+        records, `juzCompleted` the number of juz fully covered.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HifzRecordCreate'
+      responses:
+        '201':
+          description: Created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HifzChange'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /classes/{classGroupId}/hifz:
+    parameters:
+      - $ref: '#/components/parameters/ClassGroupId'
+    get:
+      tags: [hifz]
+      operationId: listClassHifz
+      summary: One day's Hifz records of a class
+      description: |
+        Records of the class group's active students on `date`, whoever
+        logged them. Never paginated: `nextCursor` is always null. Only the
+        class group's tutor or an OWNER (else 404).
+      parameters:
+        - name: date
+          in: query
+          required: true
+          description: Markaz day.
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: The records.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HifzRecordPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /hifz/{hifzRecordId}:
+    parameters:
+      - $ref: '#/components/parameters/HifzRecordId'
+    get:
+      tags: [hifz]
+      operationId: getHifzRecord
+      summary: One Hifz record
+      responses:
+        '200':
+          description: The record.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HifzRecord'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    patch:
+      tags: [hifz]
+      operationId: updateHifzRecord
+      summary: Edit a Hifz record
+      description: |
+        Same people as creating, up to 7 days after its `date` (else 403);
+        see `canEdit`. Send only fields to change; `null` clears a nullable
+        field. Progress is recalculated when a NEW record is involved.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HifzRecordUpdate'
+      responses:
+        '200':
+          description: The updated record.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HifzChange'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    delete:
+      tags: [hifz]
+      operationId: deleteHifzRecord
+      summary: Delete a Hifz record
+      description: |
+        Same rule as editing. Progress is recalculated when it was NEW.
+      responses:
+        '200':
+          description: The deleted record and the progress without it.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HifzChange'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
   /assessments:
     get:
       tags: [assessments]
@@ -682,6 +873,12 @@ components:
         type: string
     AssessmentId:
       name: assessmentId
+      in: path
+      required: true
+      schema:
+        type: string
+    HifzRecordId:
+      name: hifzRecordId
       in: path
       required: true
       schema:
@@ -1630,6 +1827,139 @@ components:
           type: integer
           minimum: 0
           description: Sessions of the last 30 days with an attendance row for this student, any status (same scope).
+
+    # ── Hifz ──────────────────────────────────────────────────
+    HifzType:
+      type: string
+      description: NEW is sabaq, RECENT_REVISION sabqi, OLD_REVISION manzil.
+      enum: [NEW, RECENT_REVISION, OLD_REVISION]
+      x-dart-names: {NEW: newPassage}
+    HifzRecord:
+      x-prisma-model: HifzRecord
+      type: object
+      additionalProperties: false
+      required: [id, markazId, studentId, tutorId, date, type, surah, ayahFrom, ayahTo, mistakes, quality, notes, createdAt, canEdit]
+      properties:
+        id:
+          type: string
+        markazId:
+          type: string
+        studentId:
+          type: string
+        tutorId:
+          type: string
+        date:
+          type: string
+          format: date
+          description: Markaz day.
+        type:
+          $ref: '#/components/schemas/HifzType'
+        surah:
+          $ref: '#/components/schemas/Surah'
+        ayahFrom:
+          $ref: '#/components/schemas/Ayah'
+        ayahTo:
+          $ref: '#/components/schemas/Ayah'
+        mistakes:
+          type: [integer, 'null']
+          minimum: 0
+          maximum: 999
+        quality:
+          oneOf:
+            - $ref: '#/components/schemas/Grade'
+            - type: 'null'
+        notes:
+          type: [string, 'null']
+          maxLength: 2000
+        createdAt:
+          type: string
+          format: date-time
+        canEdit:
+          x-computed: true
+          type: boolean
+          description: Whether the caller may edit or delete it now (a tutor of the student's HIFZ class or an OWNER, up to 7 days after `date`).
+    HifzRecordPage:
+      type: object
+      additionalProperties: false
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/HifzRecord'
+        nextCursor:
+          $ref: '#/components/schemas/NextCursor'
+    HifzChange:
+      description: A created, updated or deleted record, and the student's HIFZ progress after it (null when it did not change).
+      type: object
+      additionalProperties: false
+      required: [record, progress]
+      properties:
+        record:
+          $ref: '#/components/schemas/HifzRecord'
+        progress:
+          oneOf:
+            - $ref: '#/components/schemas/StudentProgress'
+            - type: 'null'
+    HifzRecordCreate:
+      x-prisma-model: HifzRecord
+      type: object
+      additionalProperties: false
+      required: [date, type, surah, ayahFrom, ayahTo]
+      properties:
+        date:
+          type: string
+          format: date
+          description: Markaz day.
+        type:
+          $ref: '#/components/schemas/HifzType'
+        surah:
+          $ref: '#/components/schemas/Surah'
+        ayahFrom:
+          $ref: '#/components/schemas/Ayah'
+        ayahTo:
+          $ref: '#/components/schemas/Ayah'
+        mistakes:
+          type: [integer, 'null']
+          minimum: 0
+          maximum: 999
+        quality:
+          oneOf:
+            - $ref: '#/components/schemas/Grade'
+            - type: 'null'
+        notes:
+          type: [string, 'null']
+          maxLength: 2000
+    HifzRecordUpdate:
+      x-prisma-model: HifzRecord
+      description: Any subset of the fields. The student cannot change.
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        date:
+          type: string
+          format: date
+          description: Markaz day.
+        type:
+          $ref: '#/components/schemas/HifzType'
+        surah:
+          $ref: '#/components/schemas/Surah'
+        ayahFrom:
+          $ref: '#/components/schemas/Ayah'
+        ayahTo:
+          $ref: '#/components/schemas/Ayah'
+        mistakes:
+          type: [integer, 'null']
+          minimum: 0
+          maximum: 999
+        quality:
+          oneOf:
+            - $ref: '#/components/schemas/Grade'
+            - type: 'null'
+        notes:
+          type: [string, 'null']
+          maxLength: 2000
 
     # ── Assessments ───────────────────────────────────────────
     Criterion:

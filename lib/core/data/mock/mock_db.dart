@@ -1,6 +1,8 @@
 import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/data/failure.dart';
+import 'package:al_riwaq/core/quran/quran.dart';
 import 'package:al_riwaq/core/time/markaz_time.dart';
+import 'package:al_riwaq/features/hifz/domain/hifz_rules.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// In-memory data behind every mock repository, shaped like the API.
@@ -48,6 +50,7 @@ class MockDb {
   final attendance = <String, Map<String, Attendance>>{};
   final progress = <StudentProgress>[];
   final guardians = <Guardian>[];
+  final hifzRecords = <String, HifzRecord>{};
   final assessments = <String, Assessment>{};
 
   /// Unread notifications for the tutor (the bell dot on Home).
@@ -165,6 +168,39 @@ class MockDb {
             group.tutorId == tutorId &&
             (courseId == null || group.courseId == courseId);
       });
+
+  /// Whether the caller teaches [studentId] Hifz, or is an owner: who may
+  /// log it.
+  bool canLogHifz(String studentId) => enrollments.any((e) {
+    final group = classGroups[e.classGroupId]!;
+    return e.active &&
+        e.studentId == studentId &&
+        group.course.category == CourseCategory.hifz &&
+        (isOwner || group.tutorId == tutorId);
+  });
+
+  /// Today in the Markaz.
+  DateTime get today => markazDate(clock(), timezone);
+
+  /// Recalculates the student's Hifz progress from their NEW records, as the
+  /// API does on every write; null without a Hifz progress row.
+  StudentProgress? refreshHifzProgress(String studentId) {
+    final i = progress.indexWhere(
+      (p) =>
+          p.studentId == studentId && p.course.category == CourseCategory.hifz,
+    );
+    if (i < 0) return null;
+    final now = hifzProgress(
+      hifzRecords.values.where((r) => r.studentId == studentId),
+    );
+    return progress[i] = progress[i].copyWith(
+      percent: now.percent,
+      currentSurah: now.surah,
+      currentAyah: now.ayah,
+      juzCompleted: now.juzCompleted,
+      updatedAt: clock(),
+    );
+  }
 
   // ── Seed ─────────────────────────────────────────────────────────────
 
@@ -567,16 +603,17 @@ class MockDb {
   }
 
   void _seedProgress() {
-    // studentId: (percent, surah, ayah, attendanceRate)
+    // studentId: (surah, ayah, attendanceRate). Position, percent and juz
+    // come from the Hifz log seeded up to that ayah.
     const hifz = {
-      'user_yusuf': (64, 72, 12, 92), // Juz 29, the others in Juz 30
-      'user_bilal': (41, 86, 5, 88),
-      'user_khadija': (78, 79, 30, 100),
-      'user_abdirahman': (22, 89, 14, 75),
-      'user_sumaya': (55, 83, 20, 95),
-      'user_aisha': (35, 87, 9, 90),
-      'user_maryam': (70, 80, 1, 96),
-      'user_zakaria': (18, 90, 7, 70),
+      'user_yusuf': (74, 20, 92), // Juz 29, the others in Juz 30
+      'user_bilal': (86, 5, 88),
+      'user_khadija': (79, 30, 100),
+      'user_abdirahman': (89, 14, 75),
+      'user_sumaya': (83, 20, 95),
+      'user_aisha': (87, 9, 90),
+      'user_maryam': (80, 1, 96),
+      'user_zakaria': (90, 7, 70),
     };
     const tajweed = {
       'user_yusuf': (60, 92),
@@ -586,23 +623,24 @@ class MockDb {
       'user_zakaria': (30, 70),
       'user_aisha': (50, 90),
     };
-    for (final MapEntry(key: id, value: (pct, surah, ayah, rate))
-        in hifz.entries) {
+    for (final MapEntry(key: id, value: (surah, ayah, rate)) in hifz.entries) {
+      _seedHifz(id, surah, ayah);
       progress.add(
         StudentProgress(
           id: 'progress_${id}_hifz30',
           markazId: markazId,
           studentId: id,
           courseId: 'course_hifz30',
-          percent: pct,
-          currentSurah: surah,
-          currentAyah: ayah,
-          juzCompleted: surah < 78 ? 1 : 0,
+          percent: 0,
+          currentSurah: null,
+          currentAyah: null,
+          juzCompleted: 0,
           attendanceRate: rate,
           updatedAt: now,
           course: courses['course_hifz30']!,
         ),
       );
+      refreshHifzProgress(id);
     }
     for (final MapEntry(key: id, value: (pct, rate)) in tajweed.entries) {
       progress.add(
@@ -622,6 +660,60 @@ class MockDb {
       );
     }
   }
+
+  /// The log that brings a student to [surah]:[ayah]: Juz 30 from An-Nas
+  /// back, then Juz 29 from Al-Mulk on, one NEW passage a day up to yesterday
+  /// (Yusuf: today), with revision of earlier passages in between.
+  void _seedHifz(String studentId, int surah, int ayah) {
+    final inJuz29 = surah < 78;
+    final passages = [
+      for (var s = 114; s >= (inJuz29 ? 78 : surah + 1); s--)
+        ..._chunks(s, ayahCount(s)),
+      if (inJuz29)
+        for (var s = 67; s < surah; s++) ..._chunks(s, ayahCount(s)),
+      ..._chunks(surah, ayah),
+    ];
+    final lastDay = studentId == 'user_yusuf' ? 0 : 1;
+    void add(int daysAgo, HifzType type, (int, int, int) passage, int minute) {
+      final id = newId('hifz');
+      hifzRecords[id] = HifzRecord(
+        id: id,
+        markazId: markazId,
+        studentId: studentId,
+        tutorId: tutorId,
+        date: isoDate(addDays(today, -daysAgo)),
+        type: type,
+        surah: passage.$1,
+        ayahFrom: passage.$2,
+        ayahTo: passage.$3,
+        mistakes: daysAgo % 4,
+        quality: daysAgo % 4 == 3 ? Grade.needsWork : Grade.good,
+        notes: null,
+        createdAt: now
+            .subtract(Duration(days: daysAgo, hours: 1))
+            .add(Duration(minutes: minute)),
+        canEdit: true,
+      );
+    }
+
+    for (final (i, passage) in passages.indexed) {
+      final fromEnd = passages.length - 1 - i;
+      final daysAgo = lastDay + fromEnd;
+      add(daysAgo, HifzType.newPassage, passage, 0);
+      if (fromEnd.isEven && i >= 1) {
+        add(daysAgo, HifzType.recentRevision, passages[i - 1], 5);
+      }
+      if (fromEnd % 5 == 1 && i >= 10) {
+        add(daysAgo, HifzType.oldRevision, passages[i - 10], 10);
+      }
+    }
+  }
+
+  /// [surah] up to [last], at most 20 ayat at a time.
+  static List<(int, int, int)> _chunks(int surah, int last) => [
+    for (var from = 1; from <= last; from += 20)
+      (surah, from, from + 19 < last ? from + 19 : last),
+  ];
 
   // Short names for the assessment table below.
   static const String _hifz = 'course_hifz30';

@@ -6392,6 +6392,1302 @@ extension GuardianPatterns on Guardian {
 }
 
 /// @nodoc
+mixin _$HifzChange {
+  /// Create a copy of HifzChange
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $HifzChangeCopyWith<HifzChange> get copyWith =>
+      _$HifzChangeCopyWithImpl<HifzChange>(this as HifzChange, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as HifzChange;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is HifzChange &&
+            (identical(other.record, _this.record) ||
+                other.record == _this.record) &&
+            (identical(other.progress, _this.progress) ||
+                other.progress == _this.progress));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as HifzChange;
+    return Object.hash(runtimeType, _this.record, _this.progress);
+  }
+
+  @override
+  String toString() {
+    final _this = this as HifzChange;
+    return 'HifzChange(record: ${_this.record}, progress: ${_this.progress})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $HifzChangeCopyWith<$Res> {
+  factory $HifzChangeCopyWith(
+    HifzChange value,
+    $Res Function(HifzChange) _then,
+  ) = _$HifzChangeCopyWithImpl;
+  @useResult
+  $Res call({HifzRecord record, StudentProgress? progress});
+
+  $HifzRecordCopyWith<$Res> get record;
+  $StudentProgressCopyWith<$Res>? get progress;
+}
+
+/// @nodoc
+class _$HifzChangeCopyWithImpl<$Res> implements $HifzChangeCopyWith<$Res> {
+  _$HifzChangeCopyWithImpl(this._self, this._then);
+
+  final HifzChange _self;
+  final $Res Function(HifzChange) _then;
+
+  /// Create a copy of HifzChange
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? record = null, Object? progress = freezed}) {
+    return _then(
+      HifzChange(
+        record: null == record
+            ? _self.record
+            : record // ignore: cast_nullable_to_non_nullable
+                  as HifzRecord,
+        progress: freezed == progress
+            ? _self.progress
+            : progress // ignore: cast_nullable_to_non_nullable
+                  as StudentProgress?,
+      ),
+    );
+  }
+
+  /// Create a copy of HifzChange
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $HifzRecordCopyWith<$Res> get record {
+    return $HifzRecordCopyWith<$Res>(_self.record, (value) {
+      return _then(_self.copyWith(record: value));
+    });
+  }
+
+  /// Create a copy of HifzChange
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $StudentProgressCopyWith<$Res>? get progress {
+    if (_self.progress == null) {
+      return null;
+    }
+
+    return $StudentProgressCopyWith<$Res>(_self.progress!, (value) {
+      return _then(_self.copyWith(progress: value));
+    });
+  }
+}
+
+/// Adds pattern-matching-related methods to [HifzChange].
+extension HifzChangePatterns on HifzChange {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$HifzRecord {
+  /// Create a copy of HifzRecord
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $HifzRecordCopyWith<HifzRecord> get copyWith =>
+      _$HifzRecordCopyWithImpl<HifzRecord>(this as HifzRecord, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as HifzRecord;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is HifzRecord &&
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.markazId, _this.markazId) ||
+                other.markazId == _this.markazId) &&
+            (identical(other.studentId, _this.studentId) ||
+                other.studentId == _this.studentId) &&
+            (identical(other.tutorId, _this.tutorId) ||
+                other.tutorId == _this.tutorId) &&
+            (identical(other.date, _this.date) || other.date == _this.date) &&
+            (identical(other.type, _this.type) || other.type == _this.type) &&
+            (identical(other.surah, _this.surah) ||
+                other.surah == _this.surah) &&
+            (identical(other.ayahFrom, _this.ayahFrom) ||
+                other.ayahFrom == _this.ayahFrom) &&
+            (identical(other.ayahTo, _this.ayahTo) ||
+                other.ayahTo == _this.ayahTo) &&
+            (identical(other.mistakes, _this.mistakes) ||
+                other.mistakes == _this.mistakes) &&
+            (identical(other.quality, _this.quality) ||
+                other.quality == _this.quality) &&
+            (identical(other.notes, _this.notes) ||
+                other.notes == _this.notes) &&
+            (identical(other.createdAt, _this.createdAt) ||
+                other.createdAt == _this.createdAt) &&
+            (identical(other.canEdit, _this.canEdit) ||
+                other.canEdit == _this.canEdit));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as HifzRecord;
+    return Object.hash(
+      runtimeType,
+      _this.id,
+      _this.markazId,
+      _this.studentId,
+      _this.tutorId,
+      _this.date,
+      _this.type,
+      _this.surah,
+      _this.ayahFrom,
+      _this.ayahTo,
+      _this.mistakes,
+      _this.quality,
+      _this.notes,
+      _this.createdAt,
+      _this.canEdit,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as HifzRecord;
+    return 'HifzRecord(id: ${_this.id}, markazId: ${_this.markazId}, studentId: ${_this.studentId}, tutorId: ${_this.tutorId}, date: ${_this.date}, type: ${_this.type}, surah: ${_this.surah}, ayahFrom: ${_this.ayahFrom}, ayahTo: ${_this.ayahTo}, mistakes: ${_this.mistakes}, quality: ${_this.quality}, notes: ${_this.notes}, createdAt: ${_this.createdAt}, canEdit: ${_this.canEdit})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $HifzRecordCopyWith<$Res> {
+  factory $HifzRecordCopyWith(
+    HifzRecord value,
+    $Res Function(HifzRecord) _then,
+  ) = _$HifzRecordCopyWithImpl;
+  @useResult
+  $Res call({
+    String id,
+    String markazId,
+    String studentId,
+    String tutorId,
+    String date,
+    HifzType type,
+    int surah,
+    int ayahFrom,
+    int ayahTo,
+    int? mistakes,
+    Grade? quality,
+    String? notes,
+    DateTime createdAt,
+    bool canEdit,
+  });
+}
+
+/// @nodoc
+class _$HifzRecordCopyWithImpl<$Res> implements $HifzRecordCopyWith<$Res> {
+  _$HifzRecordCopyWithImpl(this._self, this._then);
+
+  final HifzRecord _self;
+  final $Res Function(HifzRecord) _then;
+
+  /// Create a copy of HifzRecord
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? markazId = null,
+    Object? studentId = null,
+    Object? tutorId = null,
+    Object? date = null,
+    Object? type = null,
+    Object? surah = null,
+    Object? ayahFrom = null,
+    Object? ayahTo = null,
+    Object? mistakes = freezed,
+    Object? quality = freezed,
+    Object? notes = freezed,
+    Object? createdAt = null,
+    Object? canEdit = null,
+  }) {
+    return _then(
+      HifzRecord(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        markazId: null == markazId
+            ? _self.markazId
+            : markazId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        studentId: null == studentId
+            ? _self.studentId
+            : studentId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        tutorId: null == tutorId
+            ? _self.tutorId
+            : tutorId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        date: null == date
+            ? _self.date
+            : date // ignore: cast_nullable_to_non_nullable
+                  as String,
+        type: null == type
+            ? _self.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as HifzType,
+        surah: null == surah
+            ? _self.surah
+            : surah // ignore: cast_nullable_to_non_nullable
+                  as int,
+        ayahFrom: null == ayahFrom
+            ? _self.ayahFrom
+            : ayahFrom // ignore: cast_nullable_to_non_nullable
+                  as int,
+        ayahTo: null == ayahTo
+            ? _self.ayahTo
+            : ayahTo // ignore: cast_nullable_to_non_nullable
+                  as int,
+        mistakes: freezed == mistakes
+            ? _self.mistakes
+            : mistakes // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        quality: freezed == quality
+            ? _self.quality
+            : quality // ignore: cast_nullable_to_non_nullable
+                  as Grade?,
+        notes: freezed == notes
+            ? _self.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        createdAt: null == createdAt
+            ? _self.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        canEdit: null == canEdit
+            ? _self.canEdit
+            : canEdit // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [HifzRecord].
+extension HifzRecordPatterns on HifzRecord {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$HifzRecordCreate {
+  /// Create a copy of HifzRecordCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $HifzRecordCreateCopyWith<HifzRecordCreate> get copyWith =>
+      _$HifzRecordCreateCopyWithImpl<HifzRecordCreate>(
+        this as HifzRecordCreate,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as HifzRecordCreate;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is HifzRecordCreate &&
+            (identical(other.date, _this.date) || other.date == _this.date) &&
+            (identical(other.type, _this.type) || other.type == _this.type) &&
+            (identical(other.surah, _this.surah) ||
+                other.surah == _this.surah) &&
+            (identical(other.ayahFrom, _this.ayahFrom) ||
+                other.ayahFrom == _this.ayahFrom) &&
+            (identical(other.ayahTo, _this.ayahTo) ||
+                other.ayahTo == _this.ayahTo) &&
+            (identical(other.mistakes, _this.mistakes) ||
+                other.mistakes == _this.mistakes) &&
+            (identical(other.quality, _this.quality) ||
+                other.quality == _this.quality) &&
+            (identical(other.notes, _this.notes) ||
+                other.notes == _this.notes));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as HifzRecordCreate;
+    return Object.hash(
+      runtimeType,
+      _this.date,
+      _this.type,
+      _this.surah,
+      _this.ayahFrom,
+      _this.ayahTo,
+      _this.mistakes,
+      _this.quality,
+      _this.notes,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as HifzRecordCreate;
+    return 'HifzRecordCreate(date: ${_this.date}, type: ${_this.type}, surah: ${_this.surah}, ayahFrom: ${_this.ayahFrom}, ayahTo: ${_this.ayahTo}, mistakes: ${_this.mistakes}, quality: ${_this.quality}, notes: ${_this.notes})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $HifzRecordCreateCopyWith<$Res> {
+  factory $HifzRecordCreateCopyWith(
+    HifzRecordCreate value,
+    $Res Function(HifzRecordCreate) _then,
+  ) = _$HifzRecordCreateCopyWithImpl;
+  @useResult
+  $Res call({
+    String date,
+    HifzType type,
+    int surah,
+    int ayahFrom,
+    int ayahTo,
+    @JsonKey(includeIfNull: false) int? mistakes,
+    @JsonKey(includeIfNull: false) Grade? quality,
+    @JsonKey(includeIfNull: false) String? notes,
+  });
+}
+
+/// @nodoc
+class _$HifzRecordCreateCopyWithImpl<$Res>
+    implements $HifzRecordCreateCopyWith<$Res> {
+  _$HifzRecordCreateCopyWithImpl(this._self, this._then);
+
+  final HifzRecordCreate _self;
+  final $Res Function(HifzRecordCreate) _then;
+
+  /// Create a copy of HifzRecordCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? date = null,
+    Object? type = null,
+    Object? surah = null,
+    Object? ayahFrom = null,
+    Object? ayahTo = null,
+    Object? mistakes = freezed,
+    Object? quality = freezed,
+    Object? notes = freezed,
+  }) {
+    return _then(
+      HifzRecordCreate(
+        date: null == date
+            ? _self.date
+            : date // ignore: cast_nullable_to_non_nullable
+                  as String,
+        type: null == type
+            ? _self.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as HifzType,
+        surah: null == surah
+            ? _self.surah
+            : surah // ignore: cast_nullable_to_non_nullable
+                  as int,
+        ayahFrom: null == ayahFrom
+            ? _self.ayahFrom
+            : ayahFrom // ignore: cast_nullable_to_non_nullable
+                  as int,
+        ayahTo: null == ayahTo
+            ? _self.ayahTo
+            : ayahTo // ignore: cast_nullable_to_non_nullable
+                  as int,
+        mistakes: freezed == mistakes
+            ? _self.mistakes
+            : mistakes // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        quality: freezed == quality
+            ? _self.quality
+            : quality // ignore: cast_nullable_to_non_nullable
+                  as Grade?,
+        notes: freezed == notes
+            ? _self.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [HifzRecordCreate].
+extension HifzRecordCreatePatterns on HifzRecordCreate {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$HifzRecordPage {
+  /// Create a copy of HifzRecordPage
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $HifzRecordPageCopyWith<HifzRecordPage> get copyWith =>
+      _$HifzRecordPageCopyWithImpl<HifzRecordPage>(
+        this as HifzRecordPage,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as HifzRecordPage;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is HifzRecordPage &&
+            const DeepCollectionEquality().equals(other.items, _this.items) &&
+            (identical(other.nextCursor, _this.nextCursor) ||
+                other.nextCursor == _this.nextCursor));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as HifzRecordPage;
+    return Object.hash(
+      runtimeType,
+      const DeepCollectionEquality().hash(_this.items),
+      _this.nextCursor,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as HifzRecordPage;
+    return 'HifzRecordPage(items: ${_this.items}, nextCursor: ${_this.nextCursor})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $HifzRecordPageCopyWith<$Res> {
+  factory $HifzRecordPageCopyWith(
+    HifzRecordPage value,
+    $Res Function(HifzRecordPage) _then,
+  ) = _$HifzRecordPageCopyWithImpl;
+  @useResult
+  $Res call({List<HifzRecord> items, String? nextCursor});
+}
+
+/// @nodoc
+class _$HifzRecordPageCopyWithImpl<$Res>
+    implements $HifzRecordPageCopyWith<$Res> {
+  _$HifzRecordPageCopyWithImpl(this._self, this._then);
+
+  final HifzRecordPage _self;
+  final $Res Function(HifzRecordPage) _then;
+
+  /// Create a copy of HifzRecordPage
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? items = null, Object? nextCursor = freezed}) {
+    return _then(
+      HifzRecordPage(
+        items: null == items
+            ? _self.items
+            : items // ignore: cast_nullable_to_non_nullable
+                  as List<HifzRecord>,
+        nextCursor: freezed == nextCursor
+            ? _self.nextCursor
+            : nextCursor // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [HifzRecordPage].
+extension HifzRecordPagePatterns on HifzRecordPage {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$HifzRecordUpdate {
+  /// Create a copy of HifzRecordUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $HifzRecordUpdateCopyWith<HifzRecordUpdate> get copyWith =>
+      _$HifzRecordUpdateCopyWithImpl<HifzRecordUpdate>(
+        this as HifzRecordUpdate,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as HifzRecordUpdate;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is HifzRecordUpdate &&
+            (identical(other.date, _this.date) || other.date == _this.date) &&
+            (identical(other.type, _this.type) || other.type == _this.type) &&
+            (identical(other.surah, _this.surah) ||
+                other.surah == _this.surah) &&
+            (identical(other.ayahFrom, _this.ayahFrom) ||
+                other.ayahFrom == _this.ayahFrom) &&
+            (identical(other.ayahTo, _this.ayahTo) ||
+                other.ayahTo == _this.ayahTo) &&
+            (identical(other.mistakes, _this.mistakes) ||
+                other.mistakes == _this.mistakes) &&
+            (identical(other.quality, _this.quality) ||
+                other.quality == _this.quality) &&
+            (identical(other.notes, _this.notes) ||
+                other.notes == _this.notes));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as HifzRecordUpdate;
+    return Object.hash(
+      runtimeType,
+      _this.date,
+      _this.type,
+      _this.surah,
+      _this.ayahFrom,
+      _this.ayahTo,
+      _this.mistakes,
+      _this.quality,
+      _this.notes,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as HifzRecordUpdate;
+    return 'HifzRecordUpdate(date: ${_this.date}, type: ${_this.type}, surah: ${_this.surah}, ayahFrom: ${_this.ayahFrom}, ayahTo: ${_this.ayahTo}, mistakes: ${_this.mistakes}, quality: ${_this.quality}, notes: ${_this.notes})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $HifzRecordUpdateCopyWith<$Res> {
+  factory $HifzRecordUpdateCopyWith(
+    HifzRecordUpdate value,
+    $Res Function(HifzRecordUpdate) _then,
+  ) = _$HifzRecordUpdateCopyWithImpl;
+  @useResult
+  $Res call({
+    @JsonKey(includeIfNull: false) String? date,
+    @JsonKey(includeIfNull: false) HifzType? type,
+    @JsonKey(includeIfNull: false) int? surah,
+    @JsonKey(includeIfNull: false) int? ayahFrom,
+    @JsonKey(includeIfNull: false) int? ayahTo,
+    @JsonKey(includeIfNull: false) int? mistakes,
+    @JsonKey(includeIfNull: false) Grade? quality,
+    @JsonKey(includeIfNull: false) String? notes,
+  });
+}
+
+/// @nodoc
+class _$HifzRecordUpdateCopyWithImpl<$Res>
+    implements $HifzRecordUpdateCopyWith<$Res> {
+  _$HifzRecordUpdateCopyWithImpl(this._self, this._then);
+
+  final HifzRecordUpdate _self;
+  final $Res Function(HifzRecordUpdate) _then;
+
+  /// Create a copy of HifzRecordUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? date = freezed,
+    Object? type = freezed,
+    Object? surah = freezed,
+    Object? ayahFrom = freezed,
+    Object? ayahTo = freezed,
+    Object? mistakes = freezed,
+    Object? quality = freezed,
+    Object? notes = freezed,
+  }) {
+    return _then(
+      HifzRecordUpdate(
+        date: freezed == date
+            ? _self.date
+            : date // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        type: freezed == type
+            ? _self.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as HifzType?,
+        surah: freezed == surah
+            ? _self.surah
+            : surah // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        ayahFrom: freezed == ayahFrom
+            ? _self.ayahFrom
+            : ayahFrom // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        ayahTo: freezed == ayahTo
+            ? _self.ayahTo
+            : ayahTo // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        mistakes: freezed == mistakes
+            ? _self.mistakes
+            : mistakes // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        quality: freezed == quality
+            ? _self.quality
+            : quality // ignore: cast_nullable_to_non_nullable
+                  as Grade?,
+        notes: freezed == notes
+            ? _self.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [HifzRecordUpdate].
+extension HifzRecordUpdatePatterns on HifzRecordUpdate {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
 mixin _$LessonDetail {
   /// Create a copy of LessonDetail
   /// with the given fields replaced by the non-null parameter values.
