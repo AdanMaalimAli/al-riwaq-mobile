@@ -11,6 +11,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../helpers/mock_data.dart';
+import '../../sessions/session_fakes.dart';
 
 void main() {
   // Seeded for Wednesday 16 Dec 2026.
@@ -109,14 +110,51 @@ void main() {
     expect(err(await repo.deleteRecord(old.id)), isA<ForbiddenFailure>());
   });
 
-  test('only the Hifz tutor logs; Ibrahim has Omar', () async {
+  test('Ibrahim has Omar: no logging outside a covered session', () async {
     expect(
       err(await repo.createRecord('user_ibrahim', entry())),
       isA<ForbiddenFailure>(),
     );
     expect(
-      err(await repo.listForClass('class_hifz_c', date: '2026-12-16')),
+      err(await repo.listForSession('session_class_hifz_c_20261215')),
       isA<NotFoundFailure>(),
+    );
+  });
+
+  test('a substitute logs for the covered day only', () async {
+    // Thursday 17 Dec: Ahmed covers Omar's Group C (Ibrahim is in it).
+    db = MockDb.seed(now: DateTime.utc(2026, 12, 18, 10));
+    repo = MockHifzRepository(db, latency: Duration.zero);
+    final list = ok(await repo.listForSession(Sessions.thursdayCover));
+    expect((list.date, list.canLog), ('2026-12-17', true));
+
+    final entryOnDay = entry(date: '2026-12-17', surah: 78, from: 1, to: 5);
+    final r = ok(await repo.createRecord('user_ibrahim', entryOnDay)).record;
+    expect(r.canEdit, isTrue);
+    ok(await repo.updateRecord(r.id, HifzRecordUpdate(mistakes: 1)));
+    expect(
+      err(await repo.updateRecord(r.id, HifzRecordUpdate(date: '2026-12-18'))),
+      isA<ForbiddenFailure>(),
+    );
+    expect(
+      err(await repo.createRecord('user_ibrahim', entry(date: '2026-12-18'))),
+      isA<Failure>(),
+    );
+    ok(await repo.deleteRecord(r.id));
+  });
+
+  test('a cancelled cover gives nothing', () async {
+    db = MockDb.seed(now: DateTime.utc(2026, 12, 18, 10));
+    repo = MockHifzRepository(db, latency: Duration.zero);
+    db.sessions[Sessions.thursdayCover] = db.sessions[Sessions.thursdayCover]!
+        .copyWith(status: ClassStatus.cancelled);
+    expect(
+      ok(await repo.listForSession(Sessions.thursdayCover)).canLog,
+      isFalse,
+    );
+    expect(
+      err(await repo.createRecord('user_ibrahim', entry(date: '2026-12-17'))),
+      isA<Failure>(),
     );
   });
 

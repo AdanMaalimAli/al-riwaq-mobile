@@ -74,13 +74,13 @@ class SessionDetailScreen extends ConsumerWidget {
               SessionTools(
                 onAttendance: () =>
                     context.push(AppRoutes.attendance(sessionId)),
-                // Read-only viewers get only Attendance (to look).
+                // Not for a substitute or a read-only viewer.
                 onNewAssessment: state.canAssess
                     ? () => context.push(
                         AppRoutes.newAssessment(sessionId: sessionId),
                       )
                     : null,
-                onHifz: state.canLogHifz
+                onHifz: state.showHifz
                     ? () => context.push(AppRoutes.sessionHifz(sessionId))
                     : null,
                 // After the class the bottom bar shows the counts instead.

@@ -1172,5 +1172,18 @@
   "hifzDiscardBody": "This entry hasn't been saved.",
   "@hifzDiscardBody": {
     "description": "Dialog when leaving with unsaved changes."
+  },
+  "hifzReadOnlyWindow": "This class was more than {days} days ago, so entries can't be added or changed.",
+  "@hifzReadOnlyWindow": {
+    "description": "Notice on the class's Hifz list.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "hifzReadOnlyFuture": "Entries can be added on the day of the class.",
+  "@hifzReadOnlyFuture": {
+    "description": "Notice on the Hifz list of a class still to come."
   }
 }

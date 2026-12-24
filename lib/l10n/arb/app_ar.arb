@@ -236,5 +236,7 @@
   "actionEdit": "\u2067تعديل\u2069",
   "actionDelete": "\u2067حذف\u2069",
   "hifzDeleteTitle": "\u2067حذف هذا السجل؟\u2069",
-  "hifzDiscardBody": "\u2067لم يُحفظ هذا السجل.\u2069"
+  "hifzDiscardBody": "\u2067لم يُحفظ هذا السجل.\u2069",
+  "hifzReadOnlyWindow": "\u2067مضى على هذه الحصة أكثر من {days} أيام، فلا يمكن إضافة السجلات أو تعديلها.\u2069",
+  "hifzReadOnlyFuture": "\u2067يمكن إضافة السجلات في يوم الحصة.\u2069"
 }

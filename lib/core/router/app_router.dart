@@ -37,9 +37,17 @@ abstract final class AppRoutes {
       '/students/$studentId/assessments';
 
   static String studentHifz(String studentId) => '/students/$studentId/hifz';
-  static String newHifz(String studentId) => '/students/$studentId/hifz/new';
-  static String editHifz(String studentId, String recordId) =>
-      '/students/$studentId/hifz/$recordId';
+
+  /// [sessionId]: opened from a class, for the class's day.
+  static String newHifz(String studentId, {String? sessionId}) =>
+      editHifz(studentId, 'new', sessionId: sessionId);
+  static String editHifz(
+    String studentId,
+    String recordId, {
+    String? sessionId,
+  }) =>
+      '/students/$studentId/hifz/$recordId'
+      '${sessionId == null ? '' : '?sessionId=$sessionId'}';
 
   /// Quick Hifz list of a class.
   static String sessionHifz(String sessionId) => '/sessions/$sessionId/hifz';
@@ -146,8 +154,10 @@ GoRouter createRouter() => GoRouter(
           routes: [
             GoRoute(
               path: 'new',
-              builder: (context, state) =>
-                  HifzFormScreen(studentId: state.pathParameters['studentId']!),
+              builder: (context, state) => HifzFormScreen(
+                studentId: state.pathParameters['studentId']!,
+                sessionId: state.uri.queryParameters['sessionId'],
+              ),
             ),
             // After 'new', which would match too.
             GoRoute(
@@ -155,6 +165,7 @@ GoRouter createRouter() => GoRouter(
               builder: (context, state) => HifzFormScreen(
                 studentId: state.pathParameters['studentId']!,
                 recordId: state.pathParameters['recordId'],
+                sessionId: state.uri.queryParameters['sessionId'],
               ),
             ),
           ],

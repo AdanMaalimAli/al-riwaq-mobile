@@ -169,15 +169,28 @@ class MockDb {
             (courseId == null || group.courseId == courseId);
       });
 
-  /// Whether the caller teaches [studentId] Hifz, or is an owner: who may
-  /// log it.
-  bool canLogHifz(String studentId) => enrollments.any((e) {
+  /// Whether the caller may log Hifz for [studentId] on [date] (a Markaz day):
+  /// their Hifz tutor, an owner, or whoever teaches a session of their class
+  /// that day (a substitute).
+  bool canLogHifz(String studentId, String date) => enrollments.any((e) {
     final group = classGroups[e.classGroupId]!;
     return e.active &&
         e.studentId == studentId &&
         group.course.category == CourseCategory.hifz &&
-        (isOwner || group.tutorId == tutorId);
+        (isOwner ||
+            group.tutorId == tutorId ||
+            sessions.values.any(
+              (s) =>
+                  s.classGroupId == group.id &&
+                  s.tutorId == tutorId &&
+                  s.status != ClassStatus.cancelled &&
+                  sessionDay(s) == date,
+            ));
   });
+
+  /// The Markaz day of [s], "2026-12-14".
+  String sessionDay(ClassSession s) =>
+      isoDate(markazDate(s.startsAt, timezone));
 
   /// Today in the Markaz.
   DateTime get today => markazDate(clock(), timezone);

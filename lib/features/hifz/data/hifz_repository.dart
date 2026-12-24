@@ -5,7 +5,7 @@ import 'package:al_riwaq/features/hifz/data/mock_hifz_repository.dart';
 import 'package:al_riwaq/features/hifz/domain/hifz_draft.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// `GET/POST /students/:id/hifz`, `GET /classes/:id/hifz`,
+/// `GET/POST /students/:id/hifz`, `GET /sessions/:id/hifz`,
 /// `GET/PATCH/DELETE /hifz/:id`. Dates are Markaz days ("2026-12-14").
 abstract interface class HifzRepository {
   /// Newest first; [from] and [to] are inclusive.
@@ -18,11 +18,8 @@ abstract interface class HifzRepository {
     int limit = 20,
   });
 
-  /// Everything logged for a class's students on [date].
-  Future<Result<HifzRecordPage>> listForClass(
-    String classGroupId, {
-    required String date,
-  });
+  /// Everything logged for a session's students on its day.
+  Future<Result<SessionHifz>> listForSession(String sessionId);
 
   Future<Result<HifzRecord>> getRecord(String recordId);
 

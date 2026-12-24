@@ -27,11 +27,13 @@ void main() {
   late ControlledHifz repo;
   late InMemoryPendingHifzStore store;
 
-  setUp(() {
-    db = MockDb.seed(now: mondayNow);
+  void seedAt(DateTime now) {
+    db = MockDb.seed(now: now);
     repo = ControlledHifz(db);
     store = InMemoryPendingHifzStore();
-  });
+  }
+
+  setUp(() => seedAt(mondayNow));
 
   Finder key(String k) => find.byKey(Key(k));
 
@@ -246,9 +248,66 @@ void main() {
       expect(key('session-tool-hifz'), findsNothing);
     });
 
-    testWidgets('a substitute does not', (tester) async {
+    testWidgets('an earlier class shows and logs its own day', (tester) async {
+      // Monday's class, opened on Wednesday.
+      seedAt(DateTime.utc(2026, 12, 16, 10));
+      await open(tester, AppRoutes.sessionHifz(Sessions.mondayHifzA));
+      expect(findText('Hifz Juz 30 · Group A · Monday 14 Dec'), findsOneWidget);
+      await tap(tester, 'hifz-add-user_khadija');
+      expect(findText('Monday 14 Dec'), findsOneWidget);
+      await passage(tester, 78, 1, 16);
+      await tap(tester, 'hifz-save-another');
+      // The next one is for the class's day too.
+      expect(findText('Monday 14 Dec'), findsOneWidget);
+      await passage(tester, 78, 17, 30);
+      await tap(tester, 'hifz-save');
+      expect(repo.creates.map((c) => c.date), ['2026-12-14', '2026-12-14']);
+      expect(findText('Sabaq · An-Naba 17–30'), findsOneWidget);
+    });
+
+    testWidgets('older than 7 days: read-only', (tester) async {
+      seedAt(DateTime.utc(2026, 12, 22, 10));
+      await open(tester, AppRoutes.sessionHifz(Sessions.mondayHifzA));
+      expect(key('hifz-read-only'), findsOneWidget);
+      expect(key('hifz-add-user_khadija'), findsNothing);
+      final entry = find.textContaining('Sabaq · ').first;
+      await tester.longPress(entry);
+      await tester.pumpAndSettle();
+      expect(key('hifz-edit'), findsNothing);
+    });
+
+    testWidgets('a class still to come: read-only', (tester) async {
+      await open(tester, AppRoutes.sessionHifz(Sessions.thursdayCover));
+      expect(
+        findText('Entries can be added on the day of the class.'),
+        findsOneWidget,
+      );
+      expect(key('hifz-add-user_ibrahim'), findsNothing);
+    });
+
+    testWidgets('a substitute logs for the covered day, date fixed', (
+      tester,
+    ) async {
+      seedAt(DateTime.utc(2026, 12, 18, 10));
       await open(tester, AppRoutes.classDetail(Sessions.thursdayCover));
-      expect(key('session-tool-hifz'), findsNothing);
+      expect(key('session-tool-assessment'), findsNothing);
+      await tap(tester, 'session-tool-hifz');
+      await tap(tester, 'hifz-add-user_ibrahim');
+      expect(findText('Ibrahim Noor'), findsOneWidget);
+      await tap(tester, 'hifz-date');
+      expect(key('hifz-date-0'), findsNothing);
+      await passage(tester, 78, 1, 16);
+      await tap(tester, 'hifz-save');
+      expect(repo.creates.single.date, '2026-12-17');
+
+      final entry = findText('Sabaq · An-Naba 1–16');
+      await tester.longPress(entry);
+      await tester.pumpAndSettle();
+      await tap(tester, 'hifz-edit');
+      await tap(tester, 'hifz-mistakes-more');
+      await tap(tester, 'hifz-save');
+      expect(repo.patches.single, {'mistakes': 1});
+      expect(find.byType(SessionHifzScreen), findsOneWidget);
     });
   });
 

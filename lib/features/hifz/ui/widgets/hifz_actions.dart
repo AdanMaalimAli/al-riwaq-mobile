@@ -14,10 +14,18 @@ enum _Action { edit, delete }
 
 /// Wraps an entry: long-press offers Edit and Delete while it can be changed.
 class HifzActions extends ConsumerWidget {
-  const new({required this.record, required this.child, super.key});
+  const new({
+    required this.record,
+    required this.child,
+    this.sessionId,
+    super.key,
+  });
 
   final HifzRecord record;
   final Widget child;
+
+  /// The class it is shown in, if any.
+  final String? sessionId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -77,7 +85,9 @@ class HifzActions extends ConsumerWidget {
     );
     if (action == null || !context.mounted) return;
     if (action == _Action.edit) {
-      await context.push(AppRoutes.editHifz(record.studentId, record.id));
+      await context.push(
+        AppRoutes.editHifz(record.studentId, record.id, sessionId: sessionId),
+      );
       return;
     }
     if (!await _confirmDelete(context)) return;

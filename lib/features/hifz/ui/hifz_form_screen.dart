@@ -20,12 +20,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Logs memorisation or revision for a student, or edits [recordId].
+/// Logs memorisation or revision for a student, or edits [recordId]. Opened
+/// from a class ([sessionId]), the entry is for the class's day.
 class HifzFormScreen extends ConsumerWidget {
-  const new({required this.studentId, this.recordId, super.key});
+  const new({
+    required this.studentId,
+    this.recordId,
+    this.sessionId,
+    super.key,
+  });
 
   final String studentId;
   final String? recordId;
+  final String? sessionId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -33,6 +40,7 @@ class HifzFormScreen extends ConsumerWidget {
     final provider = hifzFormProvider((
       studentId: studentId,
       recordId: recordId,
+      sessionId: sessionId,
     ));
     final form = ref.watch(provider);
     final data = form.hasError ? null : form.value;
@@ -212,7 +220,9 @@ class _Form extends StatelessWidget {
             key: const Key('hifz-date'),
             value: _dateLabel(context, draft.date),
             placeholder: '',
-            onTap: enabled ? () => _pickDate(context) : null,
+            onTap: enabled && !state.dateFixed
+                ? () => _pickDate(context)
+                : null,
           ),
           const SizedBox(height: 20),
           _Label(l10n.hifzNote),

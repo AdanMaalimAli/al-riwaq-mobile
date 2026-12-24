@@ -51,22 +51,23 @@ class MockHifzRepository extends MockRepository implements HifzRepository {
       '${r.date}|${r.createdAt.toIso8601String()}|${r.id}';
 
   @override
-  Future<Result<HifzRecordPage>> listForClass(
-    String classGroupId, {
-    required String date,
-  }) => run(() {
-    final group = db.classGroups[classGroupId];
-    if (group == null || (!db.isOwner && group.tutorId != MockDb.tutorId)) {
-      throw const NotFoundFailure();
-    }
-    final students = {
-      for (final e in db.enrollmentsOf(classGroupId)) e.studentId,
-    };
-    final items = [
-      for (final r in db.hifzRecords.values)
-        if (r.date == date && students.contains(r.studentId)) _view(r),
-    ]..sort(compareHifz);
-    return HifzRecordPage(items: items, nextCursor: null);
+  Future<Result<SessionHifz>> listForSession(String sessionId) => run(() {
+    final session = db.visibleSession(sessionId);
+    final group = db.classGroups[session.classGroupId]!;
+    final date = db.sessionDay(session);
+    final students = {for (final e in db.enrollmentsOf(group.id)) e.studentId};
+    return SessionHifz(
+      date: date,
+      // Everyone who can see a session may log for its day.
+      canLog:
+          group.course.category == CourseCategory.hifz &&
+          session.status != ClassStatus.cancelled &&
+          _inWindow(date),
+      items: [
+        for (final r in db.hifzRecords.values)
+          if (r.date == date && students.contains(r.studentId)) _view(r),
+      ]..sort(compareHifz),
+    );
   });
 
   @override
@@ -79,8 +80,11 @@ class MockHifzRepository extends MockRepository implements HifzRepository {
     HifzRecordCreate body, {
     String? idempotencyKey,
   }) => run(() {
-    if (!db.canAssess(studentId)) throw const NotFoundFailure();
-    if (!db.canLogHifz(studentId)) throw const ForbiddenFailure();
+    if (!db.canLogHifz(studentId, body.date)) {
+      throw db.canAssess(studentId)
+          ? const ForbiddenFailure()
+          : const NotFoundFailure();
+    }
     final repeat = db.idempotencyKeys[idempotencyKey];
     if (repeat != null) {
       return HifzChange(record: _view(db.hifzRecords[repeat]!), progress: null);
@@ -117,6 +121,10 @@ class MockHifzRepository extends MockRepository implements HifzRepository {
     if (!before.canEdit) throw const ForbiddenFailure();
     final after = HifzPatch(body, clear: clear).applyTo(before);
     _validate(after);
+    // A substitute can't move an entry to another day.
+    if (!db.canLogHifz(after.studentId, after.date)) {
+      throw const ForbiddenFailure();
+    }
     db.hifzRecords[recordId] = after;
     return _change(
       after,
@@ -142,20 +150,25 @@ class MockHifzRepository extends MockRepository implements HifzRepository {
 
   HifzRecord _visible(String id) {
     final r = db.hifzRecords[id];
-    if (r == null || !db.canAssess(r.studentId)) throw const NotFoundFailure();
+    if (r == null ||
+        !(db.canAssess(r.studentId) || db.canLogHifz(r.studentId, r.date))) {
+      throw const NotFoundFailure();
+    }
     return _view(r);
   }
 
   /// [r] as the caller sees it.
   HifzRecord _view(HifzRecord r) => r.copyWith(
-    canEdit: db.canLogHifz(r.studentId) && r.date.compareTo(_firstDay) >= 0,
+    canEdit: db.canLogHifz(r.studentId, r.date) && _inWindow(r.date),
   );
 
-  String get _firstDay => isoDate(addDays(db.today, -hifzWindowDays));
+  /// From [hifzWindowDays] ago to today.
+  bool _inWindow(String date) =>
+      date.compareTo(isoDate(addDays(db.today, -hifzWindowDays))) >= 0 &&
+      date.compareTo(isoDate(db.today)) <= 0;
 
   void _validate(HifzRecord r) {
-    if (r.date.compareTo(_firstDay) < 0 ||
-        r.date.compareTo(isoDate(db.today)) > 0) {
+    if (!_inWindow(r.date)) {
       throw validationFailure('date must be within the last 7 days');
     }
     if (r.surah < 1 || r.surah > 114) {

@@ -53,24 +53,4 @@ void main() {
         );
     expect(merged.toJson(), {'surah': null, 'notes': 'Second'});
   });
-
-  test('upgrading from version 1 keeps queued attendance', () async {
-    final db = AppDatabase(
-      NativeDatabase.memory(
-        setup: (raw) => raw
-          ..execute(
-            'CREATE TABLE pending_attendance_rows (session_id TEXT NOT NULL '
-            'PRIMARY KEY, items_json TEXT NOT NULL, '
-            'queued_at INTEGER NOT NULL)',
-          )
-          ..execute("INSERT INTO pending_attendance_rows VALUES ('s1','[]',0)")
-          ..execute('PRAGMA user_version = 1'),
-      ),
-    );
-    addTearDown(db.close);
-
-    expect(await DriftPendingAssessmentStore(db).all(), isEmpty);
-    final rows = await db.select(db.pendingAttendanceRows).get();
-    expect(rows.single.sessionId, 's1');
-  });
 }

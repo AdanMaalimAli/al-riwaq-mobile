@@ -875,4 +875,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hifzDiscardBody => 'This entry hasn\'t been saved.';
+
+  @override
+  String hifzReadOnlyWindow(int days) {
+    return 'This class was more than $days days ago, so entries can\'t be added or changed.';
+  }
+
+  @override
+  String get hifzReadOnlyFuture =>
+      'Entries can be added on the day of the class.';
 }

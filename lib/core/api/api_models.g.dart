@@ -940,6 +940,21 @@ Map<String, dynamic> _$ScheduleRuleToJson(ScheduleRule instance) =>
       'active': instance.active,
     };
 
+SessionHifz _$SessionHifzFromJson(Map<String, dynamic> json) => SessionHifz(
+  date: json['date'] as String,
+  canLog: json['canLog'] as bool,
+  items: (json['items'] as List<dynamic>)
+      .map((e) => HifzRecord.fromJson(e as Map<String, dynamic>))
+      .toList(),
+);
+
+Map<String, dynamic> _$SessionHifzToJson(SessionHifz instance) =>
+    <String, dynamic>{
+      'date': instance.date,
+      'canLog': instance.canLog,
+      'items': instance.items.map((e) => e.toJson()).toList(),
+    };
+
 Student _$StudentFromJson(Map<String, dynamic> json) => Student(
   id: json['id'] as String,
   firstName: json['firstName'] as String?,

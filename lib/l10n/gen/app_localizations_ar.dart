@@ -883,4 +883,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get hifzDiscardBody => '⁧لم يُحفظ هذا السجل.⁩';
+
+  @override
+  String hifzReadOnlyWindow(int days) {
+    return '⁧مضى على هذه الحصة أكثر من $days أيام، فلا يمكن إضافة السجلات أو تعديلها.⁩';
+  }
+
+  @override
+  String get hifzReadOnlyFuture => '⁧يمكن إضافة السجلات في يوم الحصة.⁩';
 }

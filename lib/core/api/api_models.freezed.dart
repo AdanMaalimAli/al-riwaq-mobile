@@ -10001,6 +10001,222 @@ extension ScheduleRulePatterns on ScheduleRule {
 }
 
 /// @nodoc
+mixin _$SessionHifz {
+  /// Create a copy of SessionHifz
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $SessionHifzCopyWith<SessionHifz> get copyWith =>
+      _$SessionHifzCopyWithImpl<SessionHifz>(this as SessionHifz, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as SessionHifz;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is SessionHifz &&
+            (identical(other.date, _this.date) || other.date == _this.date) &&
+            (identical(other.canLog, _this.canLog) ||
+                other.canLog == _this.canLog) &&
+            const DeepCollectionEquality().equals(other.items, _this.items));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as SessionHifz;
+    return Object.hash(
+      runtimeType,
+      _this.date,
+      _this.canLog,
+      const DeepCollectionEquality().hash(_this.items),
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as SessionHifz;
+    return 'SessionHifz(date: ${_this.date}, canLog: ${_this.canLog}, items: ${_this.items})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $SessionHifzCopyWith<$Res> {
+  factory $SessionHifzCopyWith(
+    SessionHifz value,
+    $Res Function(SessionHifz) _then,
+  ) = _$SessionHifzCopyWithImpl;
+  @useResult
+  $Res call({String date, bool canLog, List<HifzRecord> items});
+}
+
+/// @nodoc
+class _$SessionHifzCopyWithImpl<$Res> implements $SessionHifzCopyWith<$Res> {
+  _$SessionHifzCopyWithImpl(this._self, this._then);
+
+  final SessionHifz _self;
+  final $Res Function(SessionHifz) _then;
+
+  /// Create a copy of SessionHifz
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? date = null,
+    Object? canLog = null,
+    Object? items = null,
+  }) {
+    return _then(
+      SessionHifz(
+        date: null == date
+            ? _self.date
+            : date // ignore: cast_nullable_to_non_nullable
+                  as String,
+        canLog: null == canLog
+            ? _self.canLog
+            : canLog // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        items: null == items
+            ? _self.items
+            : items // ignore: cast_nullable_to_non_nullable
+                  as List<HifzRecord>,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [SessionHifz].
+extension SessionHifzPatterns on SessionHifz {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
 mixin _$Student {
   /// Create a copy of Student
   /// with the given fields replaced by the non-null parameter values.

@@ -8,13 +8,15 @@ import 'package:al_riwaq/features/sessions/data/sessions_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 
-/// A student of the class with what was logged today.
+/// A student of the class with what was logged on the class's day.
 typedef SessionHifzRow = ({UserSummary student, List<HifzRecord> records});
 
 class SessionHifzState {
   const new({
     required this.classGroup,
     required this.today,
+    required this.date,
+    required this.canLog,
     required this.rows,
   });
 
@@ -23,11 +25,17 @@ class SessionHifzState {
   /// Today's Markaz date.
   final DateTime today;
 
+  /// The class's Markaz date: entries shown and added are for this day.
+  final DateTime date;
+
+  /// False: read-only (more than 7 days ago, or still to come).
+  final bool canLog;
+
   /// By first name.
   final List<SessionHifzRow> rows;
 }
 
-/// The quick list: a class's students and today's entries.
+/// The quick list: a class's students and the entries of its day.
 class SessionHifzNotifier extends AsyncNotifier<SessionHifzState> {
   new(this.sessionId);
 
@@ -45,6 +53,7 @@ class SessionHifzNotifier extends AsyncNotifier<SessionHifzState> {
     final sessionFuture = ref
         .watch(sessionsRepositoryProvider)
         .getSession(sessionId);
+    final hifzFuture = hifzRepo.listForSession(sessionId);
     // An entry saved on the form: recompute, no refetch.
     SessionHifzState Function()? compose;
     ref.listen(hifzUpdatesProvider, (_, _) {
@@ -58,24 +67,21 @@ class SessionHifzNotifier extends AsyncNotifier<SessionHifzState> {
       now,
       me.activeMarkaz?.timezone ?? _defaultTimezone,
     );
-    final date = isoDate(today);
-    // 404 unless the viewer is the class's tutor or an owner.
-    final fetched = (await hifzRepo.listForClass(
-      group.id,
-      date: date,
-    )).getOrThrow().items;
+    final hifz = (await hifzFuture).getOrThrow();
     final students = [for (final e in group.enrollments) e.student]
       ..sort((a, b) => (a.firstName ?? '').compareTo(b.firstName ?? ''));
 
     compose = () {
       final records = applyHifzUpdates(
-        fetched,
+        hifz.items,
         ref.read(hifzUpdatesProvider),
-        where: (r) => r.date == date,
+        where: (r) => r.date == hifz.date,
       );
       return SessionHifzState(
         classGroup: group,
         today: today,
+        date: parseIsoDate(hifz.date),
+        canLog: hifz.canLog,
         rows: [
           for (final s in students)
             (

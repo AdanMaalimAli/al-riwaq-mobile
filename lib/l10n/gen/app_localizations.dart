@@ -1516,6 +1516,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This entry hasn\'t been saved.'**
   String get hifzDiscardBody;
+
+  /// Notice on the class's Hifz list.
+  ///
+  /// In en, this message translates to:
+  /// **'This class was more than {days} days ago, so entries can\'t be added or changed.'**
+  String hifzReadOnlyWindow(int days);
+
+  /// Notice on the Hifz list of a class still to come.
+  ///
+  /// In en, this message translates to:
+  /// **'Entries can be added on the day of the class.'**
+  String get hifzReadOnlyFuture;
 }
 
 class _AppLocalizationsDelegate

@@ -52,7 +52,7 @@ node tool/generate_models.mjs && dart run build_runner build   # after editing d
 | Models | `freezed` 4 (primary constructors) + `json_serializable`, generated from the OpenAPI spec |
 | HTTP (later) | `dio` with a Clerk bearer token interceptor |
 | Auth (later) | Clerk. `clerk_flutter` is a community beta: keep every Clerk call inside one `AuthRepository` so it can be swapped |
-| Local database | `drift` (SQLite; `drift_flutter` opens the file, `drift_dev` generates code). `AppDatabase` in `lib/core/data/local/`; only the offline attendance, assessment and Hifz queues so far (schema version 3; a new table needs a version bump and an `onUpgrade` step) |
+| Local database | `drift` (SQLite; `drift_flutter` opens the file, `drift_dev` generates code). `AppDatabase` in `lib/core/data/local/`; only the offline attendance, assessment and Hifz queues so far (schema version 3; a new table needs a version bump, an `onUpgrade` step, and the old version's tables added to `test/core/data/local/app_database_test.dart`) |
 | Storage (later) | `flutter_secure_storage` for tokens |
 | Push (later) | Firebase Cloud Messaging only (`firebase_messaging`); no other Firebase products |
 | Realtime (later) | `socket_io_client` against the API's Socket.IO |
@@ -158,12 +158,12 @@ Reference screens (design canvas): https://claude.ai/artifact/3E3k6WjPRqNQvYDzeg
 - Student profile (`/students/:id`, `studentProfileProvider(id)`): attendance is `attendedLast30Days` (present or late) of `markedLast30Days`, not `StudentProgress.attendanceRate` (per course). "Message parent" goes to the Chats tab until step 10; "Call parent" opens `tel:` through `openUrlProvider` for the first parent with a phone. Buttons hide when there is no parent or phone. "See all" opens `/students/:id/assessments` (read-only list).
 - Assessments (`AssessmentFormScreen`, `assessmentFormProvider(args)`): one form for `/assessments/new?studentId&sessionId` and `/assessments/:id`. Who creates and edits: the student's class tutor (for the assessment's course; any of them when it has none) or an owner, not a substitute; the API says so with `Assessment.canEdit`, and others get it read-only. `courseId` is the class's course, else the student's only course, else none. Scores are sent only for RECITATION and MEMORISATION.
 - Assessments offline: `PendingAssessmentStore` and `AssessmentSync` work like the attendance ones; a new one is sent with its idempotency key, edits of one assessment merge into one PATCH. `assessmentUpdatesProvider` holds assessments saved in this run; Home ("To assess"), the profile and the student's list lay them over what they fetched (`applyAssessmentUpdates`). One created offline has a `pending:` id and can't be opened until sent.
-- Hifz log (`features/hifz/`): form `/students/:id/hifz/new` and `/:recordId`, history `/students/:id/hifz` (`hifzHistoryProvider`, by day, 20 records a page), quick class list `/sessions/:id/hifz` (always shows and logs *today*, whatever the session's date). Who logs: a tutor of the student's Hifz class or an owner, not a substitute; dates, edits and deletes reach `hifzWindowDays` (7) back. Other tutors of the student don't see the profile card.
+- Hifz log (`features/hifz/`): form `/students/:id/hifz/new` and `/:recordId`, history `/students/:id/hifz` (`hifzHistoryProvider`, by day, 20 records a page), quick class list `/sessions/:id/hifz` (shows and logs the *class's* day; read-only more than 7 days after it, or before it, from `SessionHifz.canLog`). Who logs: a tutor of the student's Hifz class or an owner, for any day up to `hifzWindowDays` (7) back; a substitute only for the day of the session they cover. Opened from a class, the form gets `?sessionId=`: it takes the student from the class (a substitute can't open the profile), defaults to the class's day, and fixes the date for a substitute. Other tutors of the student don't see the profile card.
 - Hifz writes go through `HifzWriter` (send, or queue in `PendingHifzStore` for `HifzSync`). `hifzUpdatesProvider` holds records saved in this run (null = deleted) and `progressUpdatesProvider` (`features/students/providers/`) the `StudentProgress` the API returned; the profile and Students list lay both over what they fetched. Offline entries have a `pending:` id and can't be edited until sent; progress waits for the API.
 - Progress rule (`hifzProgress()`, used by the mock, for the API to copy): from NEW records only; surah/ayah = end of the latest, percent = share of that ayah's juz covered, juzCompleted = juz fully covered.
 - Shared pickers in `core/widgets/`: `PassageField`, `PickerField`, `OptionGrid`, `showSearchSheet`, `FilterPill`, `LoadMore`; ayah checks in `checkAyahRange()` (`quran.dart`).
 - Leaving a form with unsaved changes: `PopScope` + `confirmDiscard()` (`lib/core/widgets/confirm_discard.dart`). Put field labels above inputs: `InputDecoration.labelText` truncates.
-- Tests: `test/helpers/app_overrides.dart` (`mockOverrides`, `pumpFullApp`, `mondayNow` = Mon 14 Dec 2026 16:05 Nairobi). Goldens use the test font (boxes) and are per platform (`goldens/windows/`, `goldens/linux/`, via `golden()` in `test/helpers/golden.dart`): rendering differs 1–2% between them. CI compares the Linux set; after a visual change update both: `--update-goldens` locally, and, only when Adan asks, the Linux set with Actions → "Update goldens" → download the `linux-goldens` artifact into `test/` and commit. A failed CI run uploads diffs as `golden-failures`.
+- Tests: `test/helpers/app_overrides.dart` (`mockOverrides`, `pumpFullApp`, `mondayNow` = Mon 14 Dec 2026 16:05 Nairobi). Goldens use the test font (boxes) and are per platform (`goldens/windows/`, `goldens/linux/`, via `golden()` in `test/helpers/golden.dart`): rendering differs 1–2% between them. CI compares the Linux set; after a visual change update both before merging: `--update-goldens` locally, and the Linux set by pushing the branch, `gh workflow run update-goldens.yml --ref <branch>`, then `gh run download <run id> -n linux-goldens -D test`, and committing. A failed CI run uploads diffs as `golden-failures`.
 
 ## Roles
 
@@ -219,7 +219,7 @@ Full schema: `docs/schema.prisma` (38 tables, validated). System and database de
 | attendance | `GET /sessions/:id/attendance`, `PUT /sessions/:id/attendance` (bulk upsert) |
 | students | `GET /students` (tutor: only in own classes), `GET /students/:id`, `GET /students/:id/progress` |
 | assessments | `GET/POST /assessments`, `GET/PATCH /assessments/:id` |
-| hifz | `GET/POST /students/:id/hifz`, `GET /classes/:id/hifz?date`, `GET/PATCH/DELETE /hifz/:id` (writes return `{ record, progress }`) |
+| hifz | `GET/POST /students/:id/hifz`, `GET /sessions/:id/hifz`, `GET/PATCH/DELETE /hifz/:id` (writes return `{ record, progress }`) |
 | homework | `GET/POST /homework`, `PATCH /submissions/:id` |
 | chats | `GET/POST /conversations`, `GET/POST /conversations/:id/messages`, `POST /conversations/:id/read` |
 | notifications | `GET /notifications`, `POST /notifications/read`, `POST /devices` |
@@ -256,7 +256,7 @@ This list is the source of truth for step numbers: refer to steps (in code comme
 
 - Plan briefly (max 5 bullets), then build. Don't explore files you don't need.
 - While working, run only the tests for the files you changed. Run the full `flutter test` once, at the end.
-- Update goldens only for screens whose UI changed. Never trigger the Linux golden workflow unless Adan asks.
+- Update goldens only for screens whose UI changed. At the end of every step that changes UI, generate the Linux goldens too (see Tests), so CI stays green.
 - Don't run scratch experiments or layout probes unless something is actually broken.
 - One commit per step. Merge to `main` and push; never wait for CI.
 - If a command runs longer than 5 minutes, stop it and tell Adan why.

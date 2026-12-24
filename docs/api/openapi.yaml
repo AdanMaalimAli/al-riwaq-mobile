@@ -522,7 +522,10 @@ paths:
       operationId: createHifzRecord
       summary: Log memorisation or revision
       description: |
-        Only a tutor of the student's HIFZ class or an OWNER (else 403).
+        Only a tutor of the student's HIFZ class, an OWNER, or the tutor of
+        one of that class's sessions (not cancelled) on `date`: a substitute
+        logs for the day they cover only (else 403, or 404 when the student
+        is out of the caller's scope).
         `date` is a Markaz day from 7 days ago to today; the ayat must be in
         the surah (else 400). A NEW record also updates the student's HIFZ
         `StudentProgress`: the current surah and ayah are the end of the latest
@@ -554,41 +557,29 @@ paths:
         '500':
           $ref: '#/components/responses/InternalError'
 
-  /classes/{classGroupId}/hifz:
+  /sessions/{sessionId}/hifz:
     parameters:
-      - $ref: '#/components/parameters/ClassGroupId'
+      - $ref: '#/components/parameters/SessionId'
     get:
       tags: [hifz]
-      operationId: listClassHifz
-      summary: One day's Hifz records of a class
+      operationId: listSessionHifz
+      summary: The class's Hifz records on the session's day
       description: |
-        Records of the class group's active students on `date`, whoever
-        logged them. Never paginated: `nextCursor` is always null. Only the
-        class group's tutor or an OWNER (else 404).
-      parameters:
-        - name: date
-          in: query
-          required: true
-          description: Markaz day.
-          schema:
-            type: string
-            format: date
+        Records of the class group's active students dated the session's
+        Markaz day, whoever logged them. Same visibility as the session.
       responses:
         '200':
-          description: The records.
+          description: The day's records.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/HifzRecordPage'
-        '400':
-          $ref: '#/components/responses/BadRequest'
+                $ref: '#/components/schemas/SessionHifz'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '404':
           $ref: '#/components/responses/NotFound'
         '500':
           $ref: '#/components/responses/InternalError'
-
   /hifz/{hifzRecordId}:
     parameters:
       - $ref: '#/components/parameters/HifzRecordId'
@@ -614,8 +605,8 @@ paths:
       operationId: updateHifzRecord
       summary: Edit a Hifz record
       description: |
-        Same people as creating, up to 7 days after its `date` (else 403);
-        see `canEdit`. Send only fields to change; `null` clears a nullable
+        Same people as creating, for the old and the new `date`, up to 7
+        days after it (else 403); see `canEdit`. Send only fields to change; `null` clears a nullable
         field. Progress is recalculated when a NEW record is involved.
       requestBody:
         required: true
@@ -1877,7 +1868,7 @@ components:
         canEdit:
           x-computed: true
           type: boolean
-          description: Whether the caller may edit or delete it now (a tutor of the student's HIFZ class or an OWNER, up to 7 days after `date`).
+          description: Whether the caller may edit or delete it now (whoever may create one for its `date`, up to 7 days after it).
     HifzRecordPage:
       type: object
       additionalProperties: false
@@ -1889,6 +1880,23 @@ components:
             $ref: '#/components/schemas/HifzRecord'
         nextCursor:
           $ref: '#/components/schemas/NextCursor'
+    SessionHifz:
+      type: object
+      additionalProperties: false
+      required: [date, canLog, items]
+      properties:
+        date:
+          type: string
+          format: date
+          description: The session's Markaz day.
+        canLog:
+          x-computed: true
+          type: boolean
+          description: Whether the caller may add records for `date` now. False for a cancelled or future session and after 7 days.
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/HifzRecord'
     HifzChange:
       description: A created, updated or deleted record, and the student's HIFZ progress after it (null when it did not change).
       type: object

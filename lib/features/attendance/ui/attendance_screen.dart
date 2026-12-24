@@ -4,6 +4,7 @@ import 'package:al_riwaq/core/time/time_format.dart';
 import 'package:al_riwaq/core/widgets/confirm_discard.dart';
 import 'package:al_riwaq/core/widgets/empty_state.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
+import 'package:al_riwaq/core/widgets/read_only_notice.dart';
 import 'package:al_riwaq/core/widgets/skeleton.dart';
 import 'package:al_riwaq/features/attendance/domain/attendance_rules.dart';
 import 'package:al_riwaq/features/attendance/providers/attendance_notifier.dart';
@@ -106,7 +107,16 @@ class _AttendanceScreenState extends ConsumerState<AttendanceScreen> {
         AttendanceSummaryChips(summary: state.summary),
         if (state.readOnly case final reason?) ...[
           const SizedBox(height: 12),
-          _ReadOnlyNotice(reason: reason),
+          ReadOnlyNotice(
+            key: const Key('attendance-read-only'),
+            text: switch (reason) {
+              AttendanceReadOnly.cancelled => l10n.attendanceReadOnlyCancelled,
+              AttendanceReadOnly.notYours => l10n.attendanceReadOnlyNotYours,
+              AttendanceReadOnly.windowClosed => l10n.attendanceReadOnlyWindow(
+                attendanceEditWindow.inDays,
+              ),
+            },
+          ),
         ],
         if (state.canEdit && state.rows.isNotEmpty) ...[
           const SizedBox(height: 4),
@@ -274,47 +284,6 @@ class _OfflineBanner extends StatelessWidget {
                 color: AppColors.goldDark,
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ReadOnlyNotice extends StatelessWidget {
-  const new({required this.reason});
-
-  final AttendanceReadOnly reason;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Container(
-      key: const Key('attendance-read-only'),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: AppColors.neutralBg,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Icon(Icons.lock_outline, color: AppColors.textSecondary),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              switch (reason) {
-                AttendanceReadOnly.cancelled =>
-                  l10n.attendanceReadOnlyCancelled,
-                AttendanceReadOnly.notYours => l10n.attendanceReadOnlyNotYours,
-                AttendanceReadOnly.windowClosed =>
-                  l10n.attendanceReadOnlyWindow(attendanceEditWindow.inDays),
-              },
-              style: const TextStyle(
-                color: AppColors.textSecondary,
-                fontSize: 13,
               ),
             ),
           ),

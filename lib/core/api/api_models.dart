@@ -561,8 +561,8 @@ class HifzRecord({
   required final String? notes,
   required final DateTime createdAt,
 
-  /// Whether the caller may edit or delete it now (a tutor of the student's
-  /// HIFZ class or an OWNER, up to 7 days after `date`).
+  /// Whether the caller may edit or delete it now (whoever may create one for
+  /// its `date`, up to 7 days after it).
   required final bool canEdit,
 }) with _$HifzRecord {
   factory fromJson(Map<String, dynamic> json) => _$HifzRecordFromJson(json);
@@ -766,6 +766,21 @@ class ScheduleRule({
 }) with _$ScheduleRule {
   factory fromJson(Map<String, dynamic> json) => _$ScheduleRuleFromJson(json);
   Map<String, dynamic> toJson() => _$ScheduleRuleToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class SessionHifz({
+  /// The session's Markaz day.
+  required final String date,
+
+  /// Whether the caller may add records for `date` now. False for a cancelled
+  /// or future session and after 7 days.
+  required final bool canLog,
+  required final List<HifzRecord> items,
+}) with _$SessionHifz {
+  factory fromJson(Map<String, dynamic> json) => _$SessionHifzFromJson(json);
+  Map<String, dynamic> toJson() => _$SessionHifzToJson(this);
 }
 
 /// A student row in the Students list.

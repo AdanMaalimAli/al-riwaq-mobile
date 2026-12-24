@@ -4,8 +4,10 @@ import 'package:al_riwaq/core/time/time_format.dart';
 import 'package:al_riwaq/core/widgets/empty_state.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
 import 'package:al_riwaq/core/widgets/initials_avatar.dart';
+import 'package:al_riwaq/core/widgets/read_only_notice.dart';
 import 'package:al_riwaq/core/widgets/skeleton.dart';
 import 'package:al_riwaq/features/classes/domain/class_group_name.dart';
+import 'package:al_riwaq/features/hifz/domain/hifz_rules.dart';
 import 'package:al_riwaq/features/hifz/providers/session_hifz_notifier.dart';
 import 'package:al_riwaq/features/hifz/ui/hifz_labels.dart';
 import 'package:al_riwaq/features/hifz/ui/widgets/hifz_actions.dart';
@@ -16,7 +18,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Quick Hifz logging for a class: each student with today's entries and +.
+/// Quick Hifz logging for a class: each student with the entries of the
+/// class's day and +.
 class SessionHifzScreen extends ConsumerWidget {
   const new({required this.sessionId, super.key});
 
@@ -45,8 +48,8 @@ class SessionHifzScreen extends ConsumerWidget {
                   Text(
                     l10n.join([
                       state.classGroup.displayName,
-                      l10n.hifzToday,
-                      dates.day(state.today),
+                      if (state.date == state.today) l10n.hifzToday,
+                      dates.day(state.date),
                     ]),
                     style: const TextStyle(
                       color: AppColors.textSecondary,
@@ -54,6 +57,15 @@ class SessionHifzScreen extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(height: 12),
+                  if (!state.canLog) ...[
+                    ReadOnlyNotice(
+                      key: const Key('hifz-read-only'),
+                      text: state.date.isAfter(state.today)
+                          ? l10n.hifzReadOnlyFuture
+                          : l10n.hifzReadOnlyWindow(hifzWindowDays),
+                    ),
+                    const SizedBox(height: 12),
+                  ],
                   if (state.rows.isEmpty)
                     EmptyState(
                       icon: Icons.group_outlined,
@@ -66,7 +78,11 @@ class SessionHifzScreen extends ConsumerWidget {
                         children: [
                           for (final (i, row) in state.rows.indexed) ...[
                             if (i > 0) const Divider(height: 1),
-                            _Row(row: row),
+                            _Row(
+                              row: row,
+                              sessionId: sessionId,
+                              canLog: state.canLog,
+                            ),
                           ],
                         ],
                       ),
@@ -92,9 +108,11 @@ class SessionHifzScreen extends ConsumerWidget {
 }
 
 class _Row extends StatelessWidget {
-  const new({required this.row});
+  const new({required this.row, required this.sessionId, required this.canLog});
 
   final SessionHifzRow row;
+  final String sessionId;
+  final bool canLog;
 
   @override
   Widget build(BuildContext context) {
@@ -129,6 +147,7 @@ class _Row extends StatelessWidget {
                     padding: const EdgeInsets.only(top: 6),
                     child: HifzActions(
                       record: r,
+                      sessionId: sessionId,
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 10,
@@ -152,13 +171,15 @@ class _Row extends StatelessWidget {
               ],
             ),
           ),
-          IconButton(
-            key: Key('hifz-add-${s.id}'),
-            tooltip: l10n.hifzAddFor(name),
-            color: AppColors.emerald,
-            icon: const Icon(Icons.add),
-            onPressed: () => context.push(AppRoutes.newHifz(s.id)),
-          ),
+          if (canLog)
+            IconButton(
+              key: Key('hifz-add-${s.id}'),
+              tooltip: l10n.hifzAddFor(name),
+              color: AppColors.emerald,
+              icon: const Icon(Icons.add),
+              onPressed: () =>
+                  context.push(AppRoutes.newHifz(s.id, sessionId: sessionId)),
+            ),
         ],
       ),
     );
