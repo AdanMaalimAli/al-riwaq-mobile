@@ -66,13 +66,24 @@ class PendingMessageRows extends Table {
   Set<Column<Object>> get primaryKey => {key};
 }
 
-/// The app's local SQLite database (drift). Only the offline queues for now.
+/// Settings of this device (`DeviceSettings`).
+class SettingRows extends Table {
+  /// `SettingKey.name`.
+  TextColumn get key => text()();
+  TextColumn get value => text()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {key};
+}
+
+/// The app's local SQLite database (drift): offline queues and settings.
 @DriftDatabase(
   tables: [
     PendingAttendanceRows,
     PendingAssessmentRows,
     PendingHifzRows,
     PendingMessageRows,
+    SettingRows,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -82,7 +93,7 @@ class AppDatabase extends _$AppDatabase {
   factory onDevice() => AppDatabase(driftDatabase(name: 'al_riwaq'));
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -90,6 +101,7 @@ class AppDatabase extends _$AppDatabase {
       if (from < 2) await m.createTable(pendingAssessmentRows);
       if (from < 3) await m.createTable(pendingHifzRows);
       if (from < 4) await m.createTable(pendingMessageRows);
+      if (from < 5) await m.createTable(settingRows);
     },
   );
 }

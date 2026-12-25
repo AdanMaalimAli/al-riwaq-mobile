@@ -156,14 +156,6 @@
   "@moreTitle": {
     "description": "More screen title."
   },
-  "moreEmpty": "Profile, library and settings",
-  "@moreEmpty": {
-    "description": "Placeholder on More."
-  },
-  "debugArabicSwitch": "Arabic",
-  "@debugArabicSwitch": {
-    "description": "Debug-only switch that forces the Arabic locale. Never shown in release builds."
-  },
   "errorNetwork": "Can't reach Al-Riwaq. Check your connection.",
   "@errorNetwork": {
     "description": "No connection or timeout."
@@ -1286,5 +1278,302 @@
   "chatChooseParent": "Message which parent?",
   "@chatChooseParent": {
     "description": "Sheet title when a student has several parents."
+  },
+  "moreTutor": "Tutor",
+  "@moreTutor": {
+    "description": "Role on the profile card."
+  },
+  "moreOwner": "Owner",
+  "@moreOwner": {
+    "description": "Role on the profile card."
+  },
+  "moreSwitchMarkaz": "Switch Markaz",
+  "@moreSwitchMarkaz": {
+    "description": "Opens the list of the user's Markaz."
+  },
+  "moreSwitchBlocked": "{count, plural, =1{1 item hasn't been sent yet.} other{{count} items haven't been sent yet.}} Connect to the internet, then switch.",
+  "@moreSwitchBlocked": {
+    "description": "Offline items belong to the current Markaz, so switching waits.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moreMyClasses": "My classes",
+  "@moreMyClasses": {
+    "description": "Menu row and screen title."
+  },
+  "moreLibrary": "Digital Library",
+  "@moreLibrary": {
+    "description": "Menu row and screen title."
+  },
+  "moreSettings": "Settings",
+  "@moreSettings": {
+    "description": "Menu row and screen title."
+  },
+  "moreHelp": "Help & Support",
+  "@moreHelp": {
+    "description": "Menu row and screen title."
+  },
+  "moreSubscription": "Subscription",
+  "@moreSubscription": {
+    "description": "Owner menu row."
+  },
+  "moreReports": "Reports",
+  "@moreReports": {
+    "description": "Owner menu row."
+  },
+  "moreTutors": "Tutors",
+  "@moreTutors": {
+    "description": "Owner menu row."
+  },
+  "signOut": "Sign out",
+  "@signOut": {
+    "description": "Menu row and confirm button."
+  },
+  "signOutTitle": "Sign out?",
+  "@signOutTitle": {
+    "description": "Confirm dialog."
+  },
+  "signOutUnsyncedTitle": "Unsent items will be deleted",
+  "@signOutUnsyncedTitle": {
+    "description": "Confirm dialog when something is not synced."
+  },
+  "signOutUnsynced": "{count, plural, =1{1 item saved on this device hasn't been sent yet.} other{{count} items saved on this device haven't been sent yet.}} If you sign out now, you lose them. Connect to the internet first to keep them.",
+  "@signOutUnsynced": {
+    "description": "Attendance, assessments, Hifz entries and messages waiting for a connection.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "signOutAnyway": "Delete and sign out",
+  "@signOutAnyway": {
+    "description": "Confirm button when something is lost."
+  },
+  "signedOutTitle": "You are signed out",
+  "@signedOutTitle": {
+    "description": "Screen after signing out."
+  },
+  "signIn": "Sign in",
+  "@signIn": {
+    "description": "Button."
+  },
+  "classesEmpty": "No classes yet",
+  "@classesEmpty": {
+    "description": "My classes, empty."
+  },
+  "classesLoading": "Loading classes",
+  "@classesLoading": {
+    "description": "Screen reader label."
+  },
+  "classSchedule": "Weekly schedule",
+  "@classSchedule": {
+    "description": "Heading on a class."
+  },
+  "classNoSchedule": "No weekly times",
+  "@classNoSchedule": {
+    "description": "Class without schedule rules."
+  },
+  "libraryPdf": "PDF",
+  "@libraryPdf": {
+    "description": "Library filter and type."
+  },
+  "libraryAudio": "Audio",
+  "@libraryAudio": {
+    "description": "Library filter and type."
+  },
+  "libraryVideo": "Video",
+  "@libraryVideo": {
+    "description": "Library type."
+  },
+  "libraryImage": "Image",
+  "@libraryImage": {
+    "description": "Library type."
+  },
+  "libraryLink": "Link",
+  "@libraryLink": {
+    "description": "Library type."
+  },
+  "libraryEmpty": "No items in the library",
+  "@libraryEmpty": {
+    "description": "Empty list."
+  },
+  "libraryLoading": "Loading library",
+  "@libraryLoading": {
+    "description": "Screen reader label."
+  },
+  "libraryLoadMoreFailed": "Couldn't load more items.",
+  "@libraryLoadMoreFailed": {
+    "description": "Under the list."
+  },
+  "librarySizeMb": "{size} MB",
+  "@librarySizeMb": {
+    "description": "File size.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "librarySizeKb": "{size} KB",
+  "@librarySizeKb": {
+    "description": "File size.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryViewerSoon": "Opening files is coming soon",
+  "@libraryViewerSoon": {
+    "description": "Placeholder in the viewer."
+  },
+  "notificationsUnread": "{count, plural, =1{1 unread notification} other{{count} unread notifications}}",
+  "@notificationsUnread": {
+    "description": "Screen reader label.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsMarkAll": "Mark all read",
+  "@notificationsMarkAll": {
+    "description": "Button."
+  },
+  "notificationsEmpty": "No notifications",
+  "@notificationsEmpty": {
+    "description": "Empty list."
+  },
+  "notificationsLoading": "Loading notifications",
+  "@notificationsLoading": {
+    "description": "Screen reader label."
+  },
+  "notificationsLoadMoreFailed": "Couldn't load more notifications.",
+  "@notificationsLoadMoreFailed": {
+    "description": "Under the list."
+  },
+  "notificationUnread": "Unread",
+  "@notificationUnread": {
+    "description": "Screen reader label of the dot."
+  },
+  "notificationsReadFailed": "Couldn't mark them as read.",
+  "@notificationsReadFailed": {
+    "description": "Snackbar, followed by the reason."
+  },
+  "settingsLanguage": "Language",
+  "@settingsLanguage": {
+    "description": "Heading."
+  },
+  "settingsLanguageDevice": "Follow device",
+  "@settingsLanguageDevice": {
+    "description": "Language choice."
+  },
+  "settingsLanguageEnglish": "English",
+  "@settingsLanguageEnglish": {
+    "description": "Language choice, always in English."
+  },
+  "settingsLanguageArabic": "العربية",
+  "@settingsLanguageArabic": {
+    "description": "Language choice, always in Arabic."
+  },
+  "settingsNotifyStarting": "Class starting soon",
+  "@settingsNotifyStarting": {
+    "description": "Toggle."
+  },
+  "settingsNotifyCancelled": "Class cancelled",
+  "@settingsNotifyCancelled": {
+    "description": "Toggle."
+  },
+  "settingsNotifyMessage": "New messages",
+  "@settingsNotifyMessage": {
+    "description": "Toggle."
+  },
+  "settingsNotifyJoined": "Student joins a class",
+  "@settingsNotifyJoined": {
+    "description": "Toggle."
+  },
+  "settingsSaveFailed": "Couldn't save the setting.",
+  "@settingsSaveFailed": {
+    "description": "Snackbar, followed by the reason."
+  },
+  "settingsVersion": "App version",
+  "@settingsVersion": {
+    "description": "Row."
+  },
+  "helpFaq": "Common questions",
+  "@helpFaq": {
+    "description": "Heading."
+  },
+  "helpQ1": "How do I start a class?",
+  "@helpQ1": {
+    "description": "FAQ."
+  },
+  "helpA1": "Open the class from Home or Schedule and tap Start class. The button works from 15 minutes before the start.",
+  "@helpA1": {
+    "description": "FAQ answer."
+  },
+  "helpQ2": "What happens when I am offline?",
+  "@helpQ2": {
+    "description": "FAQ."
+  },
+  "helpA2": "Attendance, assessments, Hifz entries and messages are saved on this device and sent when you are back online.",
+  "@helpA2": {
+    "description": "FAQ answer."
+  },
+  "helpQ3": "Can I correct attendance or a Hifz entry?",
+  "@helpQ3": {
+    "description": "FAQ."
+  },
+  "helpA3": "Yes, for 7 days. Open the class to change attendance. Press and hold a Hifz entry to edit or delete it.",
+  "@helpA3": {
+    "description": "FAQ answer."
+  },
+  "helpQ4": "Why can't I message a student?",
+  "@helpQ4": {
+    "description": "FAQ."
+  },
+  "helpA4": "To protect children, tutors reach students in class group chats, and families through the parents.",
+  "@helpA4": {
+    "description": "FAQ answer."
+  },
+  "helpQ5": "Who can add students or classes?",
+  "@helpQ5": {
+    "description": "FAQ."
+  },
+  "helpA5": "The owner of your Markaz.",
+  "@helpA5": {
+    "description": "FAQ answer."
+  },
+  "helpContact": "Contact support",
+  "@helpContact": {
+    "description": "Button and form title."
+  },
+  "supportSubject": "Subject",
+  "@supportSubject": {
+    "description": "Form label."
+  },
+  "supportMessage": "Message",
+  "@supportMessage": {
+    "description": "Form label."
+  },
+  "supportSend": "Send",
+  "@supportSend": {
+    "description": "Button."
+  },
+  "supportSent": "Sent. We will reply by email.",
+  "@supportSent": {
+    "description": "Snackbar."
+  },
+  "supportFailed": "Couldn't send the message.",
+  "@supportFailed": {
+    "description": "Snackbar, followed by the reason."
+  },
+  "supportDiscard": "Your message hasn't been sent.",
+  "@supportDiscard": {
+    "description": "Dialog when leaving."
   }
 }

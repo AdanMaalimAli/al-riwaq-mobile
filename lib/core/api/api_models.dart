@@ -135,6 +135,26 @@ enum MemberRole {
   parent,
 }
 
+enum TicketPriority {
+  @JsonValue('LOW')
+  low,
+  @JsonValue('NORMAL')
+  normal,
+  @JsonValue('HIGH')
+  high,
+}
+
+enum TicketStatus {
+  @JsonValue('OPEN')
+  open,
+  @JsonValue('PENDING')
+  pending,
+  @JsonValue('RESOLVED')
+  resolved,
+  @JsonValue('CLOSED')
+  closed,
+}
+
 /// Honorific shown before the first name. Null means the name alone.
 enum UserTitle {
   @JsonValue('USTADH')
@@ -713,6 +733,38 @@ class LessonSummary({
 
 @freezed
 @JsonSerializable()
+class LibraryItem({
+  required final String id,
+  required final String markazId,
+  required final String title,
+  required final String? description,
+  required final LibraryItemType type,
+
+  /// Set for LINK items.
+  required final String? url,
+  required final int? sizeBytes,
+
+  /// ISO 639-1.
+  required final String? language,
+  required final DateTime createdAt,
+}) with _$LibraryItem {
+  factory fromJson(Map<String, dynamic> json) => _$LibraryItemFromJson(json);
+  Map<String, dynamic> toJson() => _$LibraryItemToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class LibraryItemPage({
+  required final List<LibraryItem> items,
+  required final String? nextCursor,
+}) with _$LibraryItemPage {
+  factory fromJson(Map<String, dynamic> json) =>
+      _$LibraryItemPageFromJson(json);
+  Map<String, dynamic> toJson() => _$LibraryItemPageToJson(this);
+}
+
+@freezed
+@JsonSerializable()
 class LibraryItemSummary({
   required final String id,
   required final String title,
@@ -833,6 +885,98 @@ class MessagePage({
 }) with _$MessagePage {
   factory fromJson(Map<String, dynamic> json) => _$MessagePageFromJson(json);
   Map<String, dynamic> toJson() => _$MessagePageToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class Notification({
+  required final String id,
+
+  /// For tutors: class.starting, class.cancelled, message.new, student.joined.
+  /// Clients show unknown types without an icon of their own.
+  required final String type,
+
+  /// In the user's language (`User.locale`).
+  required final String title,
+  required final String? body,
+
+  /// What it opens.
+  required final NotificationData? data,
+
+  /// Reading a conversation also reads its `message.new`.
+  required final DateTime? readAt,
+  required final DateTime createdAt,
+}) with _$Notification {
+  factory fromJson(Map<String, dynamic> json) => _$NotificationFromJson(json);
+  Map<String, dynamic> toJson() => _$NotificationToJson(this);
+}
+
+/// At most one id.
+@freezed
+@JsonSerializable()
+class NotificationData({
+  @JsonKey(includeIfNull: false) final String? sessionId,
+  @JsonKey(includeIfNull: false) final String? conversationId,
+  @JsonKey(includeIfNull: false) final String? studentId,
+}) with _$NotificationData {
+  factory fromJson(Map<String, dynamic> json) =>
+      _$NotificationDataFromJson(json);
+  Map<String, dynamic> toJson() => _$NotificationDataToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class NotificationPage({
+  required final List<Notification> items,
+  required final String? nextCursor,
+}) with _$NotificationPage {
+  factory fromJson(Map<String, dynamic> json) =>
+      _$NotificationPageFromJson(json);
+  Map<String, dynamic> toJson() => _$NotificationPageToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class NotificationPreference({
+  required final String type,
+  required final bool push,
+  required final bool email,
+}) with _$NotificationPreference {
+  factory fromJson(Map<String, dynamic> json) =>
+      _$NotificationPreferenceFromJson(json);
+  Map<String, dynamic> toJson() => _$NotificationPreferenceToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class NotificationPreferencePage({
+  required final List<NotificationPreference> items,
+  required final String? nextCursor,
+}) with _$NotificationPreferencePage {
+  factory fromJson(Map<String, dynamic> json) =>
+      _$NotificationPreferencePageFromJson(json);
+  Map<String, dynamic> toJson() => _$NotificationPreferencePageToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class NotificationPreferenceUpdate({
+  required final String type,
+  required final bool push,
+}) with _$NotificationPreferenceUpdate {
+  factory fromJson(Map<String, dynamic> json) =>
+      _$NotificationPreferenceUpdateFromJson(json);
+  Map<String, dynamic> toJson() => _$NotificationPreferenceUpdateToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class NotificationsRead({
+  @JsonKey(includeIfNull: false) final List<String>? ids,
+}) with _$NotificationsRead {
+  factory fromJson(Map<String, dynamic> json) =>
+      _$NotificationsReadFromJson(json);
+  Map<String, dynamic> toJson() => _$NotificationsReadToJson(this);
 }
 
 /// A parent as their child's tutor sees them; includes phone for "Call parent".
@@ -988,6 +1132,35 @@ class StudentProgressPage({
   factory fromJson(Map<String, dynamic> json) =>
       _$StudentProgressPageFromJson(json);
   Map<String, dynamic> toJson() => _$StudentProgressPageToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class SupportTicket({
+  required final String id,
+  required final String? markazId,
+  required final String userId,
+  required final String subject,
+  required final TicketStatus status,
+  required final TicketPriority priority,
+  required final DateTime createdAt,
+  required final DateTime updatedAt,
+}) with _$SupportTicket {
+  factory fromJson(Map<String, dynamic> json) => _$SupportTicketFromJson(json);
+  Map<String, dynamic> toJson() => _$SupportTicketToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class SupportTicketCreate({
+  required final String subject,
+
+  /// Becomes the first `TicketMessage`.
+  required final String body,
+}) with _$SupportTicketCreate {
+  factory fromJson(Map<String, dynamic> json) =>
+      _$SupportTicketCreateFromJson(json);
+  Map<String, dynamic> toJson() => _$SupportTicketCreateToJson(this);
 }
 
 @freezed

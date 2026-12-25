@@ -13,6 +13,7 @@ class HomeHeader extends StatelessWidget {
     required this.lastName,
     required this.title,
     required this.unread,
+    required this.onNotifications,
     super.key,
   });
 
@@ -20,8 +21,9 @@ class HomeHeader extends StatelessWidget {
   final String? lastName;
   final UserTitle? title;
 
-  /// Unread messages; a dot on the bell when there are any.
+  /// Unread notifications; a dot on the bell when there are any.
   final int unread;
+  final VoidCallback onNotifications;
 
   @override
   Widget build(BuildContext context) {
@@ -52,30 +54,38 @@ class HomeHeader extends StatelessWidget {
             ],
           ),
         ),
-        // Not tappable until notifications are built (step 11).
         Semantics(
+          button: true,
           label: unread == 0
               ? l10n.homeNotifications
-              : l10n.join([l10n.homeNotifications, l10n.chatsUnread(unread)]),
-          child: Container(
-            key: const Key('home-bell'),
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              color: AppColors.surface,
-              shape: BoxShape.circle,
-              border: Border.all(color: AppColors.border),
+              : l10n.join([
+                  l10n.homeNotifications,
+                  l10n.notificationsUnread(unread),
+                ]),
+          child: Material(
+            color: AppColors.surface,
+            shape: const CircleBorder(
+              side: BorderSide(color: AppColors.border),
             ),
-            alignment: Alignment.center,
-            child: Badge(
-              key: const Key('home-bell-dot'),
-              isLabelVisible: unread > 0,
-              backgroundColor: AppColors.dangerText,
-              smallSize: 8,
-              child: const Icon(
-                Icons.notifications_none,
-                color: AppColors.text,
-                size: 22,
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              key: const Key('home-bell'),
+              onTap: onNotifications,
+              child: SizedBox.square(
+                dimension: 44,
+                child: Center(
+                  child: Badge(
+                    key: const Key('home-bell-dot'),
+                    isLabelVisible: unread > 0,
+                    backgroundColor: AppColors.dangerText,
+                    smallSize: 8,
+                    child: const Icon(
+                      Icons.notifications_none,
+                      color: AppColors.text,
+                      size: 22,
+                    ),
+                  ),
+                ),
               ),
             ),
           ),

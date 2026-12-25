@@ -840,6 +840,53 @@ Map<String, dynamic> _$LessonSummaryToJson(LessonSummary instance) =>
       'title': instance.title,
     };
 
+LibraryItem _$LibraryItemFromJson(Map<String, dynamic> json) => LibraryItem(
+  id: json['id'] as String,
+  markazId: json['markazId'] as String,
+  title: json['title'] as String,
+  description: json['description'] as String?,
+  type: $enumDecode(_$LibraryItemTypeEnumMap, json['type']),
+  url: json['url'] as String?,
+  sizeBytes: (json['sizeBytes'] as num?)?.toInt(),
+  language: json['language'] as String?,
+  createdAt: DateTime.parse(json['createdAt'] as String),
+);
+
+Map<String, dynamic> _$LibraryItemToJson(LibraryItem instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'markazId': instance.markazId,
+      'title': instance.title,
+      'description': instance.description,
+      'type': _$LibraryItemTypeEnumMap[instance.type]!,
+      'url': instance.url,
+      'sizeBytes': instance.sizeBytes,
+      'language': instance.language,
+      'createdAt': instance.createdAt.toIso8601String(),
+    };
+
+const _$LibraryItemTypeEnumMap = {
+  LibraryItemType.pdf: 'PDF',
+  LibraryItemType.audio: 'AUDIO',
+  LibraryItemType.video: 'VIDEO',
+  LibraryItemType.image: 'IMAGE',
+  LibraryItemType.link: 'LINK',
+};
+
+LibraryItemPage _$LibraryItemPageFromJson(Map<String, dynamic> json) =>
+    LibraryItemPage(
+      items: (json['items'] as List<dynamic>)
+          .map((e) => LibraryItem.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      nextCursor: json['nextCursor'] as String?,
+    );
+
+Map<String, dynamic> _$LibraryItemPageToJson(LibraryItemPage instance) =>
+    <String, dynamic>{
+      'items': instance.items.map((e) => e.toJson()).toList(),
+      'nextCursor': instance.nextCursor,
+    };
+
 LibraryItemSummary _$LibraryItemSummaryFromJson(Map<String, dynamic> json) =>
     LibraryItemSummary(
       id: json['id'] as String,
@@ -855,14 +902,6 @@ Map<String, dynamic> _$LibraryItemSummaryToJson(LibraryItemSummary instance) =>
       'type': _$LibraryItemTypeEnumMap[instance.type]!,
       'url': instance.url,
     };
-
-const _$LibraryItemTypeEnumMap = {
-  LibraryItemType.pdf: 'PDF',
-  LibraryItemType.audio: 'AUDIO',
-  LibraryItemType.video: 'VIDEO',
-  LibraryItemType.image: 'IMAGE',
-  LibraryItemType.link: 'LINK',
-};
 
 Markaz _$MarkazFromJson(Map<String, dynamic> json) => Markaz(
   id: json['id'] as String,
@@ -1011,6 +1050,110 @@ Map<String, dynamic> _$MessagePageToJson(MessagePage instance) =>
       'items': instance.items.map((e) => e.toJson()).toList(),
       'nextCursor': instance.nextCursor,
     };
+
+Notification _$NotificationFromJson(Map<String, dynamic> json) => Notification(
+  id: json['id'] as String,
+  type: json['type'] as String,
+  title: json['title'] as String,
+  body: json['body'] as String?,
+  data: json['data'] == null
+      ? null
+      : NotificationData.fromJson(json['data'] as Map<String, dynamic>),
+  readAt: json['readAt'] == null
+      ? null
+      : DateTime.parse(json['readAt'] as String),
+  createdAt: DateTime.parse(json['createdAt'] as String),
+);
+
+Map<String, dynamic> _$NotificationToJson(Notification instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'type': instance.type,
+      'title': instance.title,
+      'body': instance.body,
+      'data': instance.data?.toJson(),
+      'readAt': instance.readAt?.toIso8601String(),
+      'createdAt': instance.createdAt.toIso8601String(),
+    };
+
+NotificationData _$NotificationDataFromJson(Map<String, dynamic> json) =>
+    NotificationData(
+      sessionId: json['sessionId'] as String?,
+      conversationId: json['conversationId'] as String?,
+      studentId: json['studentId'] as String?,
+    );
+
+Map<String, dynamic> _$NotificationDataToJson(NotificationData instance) =>
+    <String, dynamic>{
+      'sessionId': ?instance.sessionId,
+      'conversationId': ?instance.conversationId,
+      'studentId': ?instance.studentId,
+    };
+
+NotificationPage _$NotificationPageFromJson(Map<String, dynamic> json) =>
+    NotificationPage(
+      items: (json['items'] as List<dynamic>)
+          .map((e) => Notification.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      nextCursor: json['nextCursor'] as String?,
+    );
+
+Map<String, dynamic> _$NotificationPageToJson(NotificationPage instance) =>
+    <String, dynamic>{
+      'items': instance.items.map((e) => e.toJson()).toList(),
+      'nextCursor': instance.nextCursor,
+    };
+
+NotificationPreference _$NotificationPreferenceFromJson(
+  Map<String, dynamic> json,
+) => NotificationPreference(
+  type: json['type'] as String,
+  push: json['push'] as bool,
+  email: json['email'] as bool,
+);
+
+Map<String, dynamic> _$NotificationPreferenceToJson(
+  NotificationPreference instance,
+) => <String, dynamic>{
+  'type': instance.type,
+  'push': instance.push,
+  'email': instance.email,
+};
+
+NotificationPreferencePage _$NotificationPreferencePageFromJson(
+  Map<String, dynamic> json,
+) => NotificationPreferencePage(
+  items: (json['items'] as List<dynamic>)
+      .map((e) => NotificationPreference.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  nextCursor: json['nextCursor'] as String?,
+);
+
+Map<String, dynamic> _$NotificationPreferencePageToJson(
+  NotificationPreferencePage instance,
+) => <String, dynamic>{
+  'items': instance.items.map((e) => e.toJson()).toList(),
+  'nextCursor': instance.nextCursor,
+};
+
+NotificationPreferenceUpdate _$NotificationPreferenceUpdateFromJson(
+  Map<String, dynamic> json,
+) => NotificationPreferenceUpdate(
+  type: json['type'] as String,
+  push: json['push'] as bool,
+);
+
+Map<String, dynamic> _$NotificationPreferenceUpdateToJson(
+  NotificationPreferenceUpdate instance,
+) => <String, dynamic>{'type': instance.type, 'push': instance.push};
+
+NotificationsRead _$NotificationsReadFromJson(Map<String, dynamic> json) =>
+    NotificationsRead(
+      ids: (json['ids'] as List<dynamic>?)?.map((e) => e as String).toList(),
+    );
+
+Map<String, dynamic> _$NotificationsReadToJson(NotificationsRead instance) =>
+    <String, dynamic>{'ids': ?instance.ids};
 
 ParentContact _$ParentContactFromJson(Map<String, dynamic> json) =>
     ParentContact(
@@ -1213,6 +1356,53 @@ Map<String, dynamic> _$StudentProgressPageToJson(
   'items': instance.items.map((e) => e.toJson()).toList(),
   'nextCursor': instance.nextCursor,
 };
+
+SupportTicket _$SupportTicketFromJson(Map<String, dynamic> json) =>
+    SupportTicket(
+      id: json['id'] as String,
+      markazId: json['markazId'] as String?,
+      userId: json['userId'] as String,
+      subject: json['subject'] as String,
+      status: $enumDecode(_$TicketStatusEnumMap, json['status']),
+      priority: $enumDecode(_$TicketPriorityEnumMap, json['priority']),
+      createdAt: DateTime.parse(json['createdAt'] as String),
+      updatedAt: DateTime.parse(json['updatedAt'] as String),
+    );
+
+Map<String, dynamic> _$SupportTicketToJson(SupportTicket instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'markazId': instance.markazId,
+      'userId': instance.userId,
+      'subject': instance.subject,
+      'status': _$TicketStatusEnumMap[instance.status]!,
+      'priority': _$TicketPriorityEnumMap[instance.priority]!,
+      'createdAt': instance.createdAt.toIso8601String(),
+      'updatedAt': instance.updatedAt.toIso8601String(),
+    };
+
+const _$TicketStatusEnumMap = {
+  TicketStatus.open: 'OPEN',
+  TicketStatus.pending: 'PENDING',
+  TicketStatus.resolved: 'RESOLVED',
+  TicketStatus.closed: 'CLOSED',
+};
+
+const _$TicketPriorityEnumMap = {
+  TicketPriority.low: 'LOW',
+  TicketPriority.normal: 'NORMAL',
+  TicketPriority.high: 'HIGH',
+};
+
+SupportTicketCreate _$SupportTicketCreateFromJson(Map<String, dynamic> json) =>
+    SupportTicketCreate(
+      subject: json['subject'] as String,
+      body: json['body'] as String,
+    );
+
+Map<String, dynamic> _$SupportTicketCreateToJson(
+  SupportTicketCreate instance,
+) => <String, dynamic>{'subject': instance.subject, 'body': instance.body};
 
 UnreadCount _$UnreadCountFromJson(Map<String, dynamic> json) =>
     UnreadCount(count: (json['count'] as num).toInt());

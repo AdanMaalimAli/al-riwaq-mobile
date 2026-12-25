@@ -141,12 +141,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get moreTitle => '⁧المزيد⁩';
 
   @override
-  String get moreEmpty => '⁧الملف الشخصي والمكتبة والإعدادات⁩';
-
-  @override
-  String get debugArabicSwitch => '⁧العربية⁩';
-
-  @override
   String get errorNetwork => '⁧تعذّر الوصول إلى الرواق. تحقّق من اتصالك.⁩';
 
   @override
@@ -970,4 +964,235 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get chatChooseParent => '⁧إلى أيّ وليّ أمر؟⁩';
+
+  @override
+  String get moreTutor => '⁧معلّم⁩';
+
+  @override
+  String get moreOwner => '⁧مالك⁩';
+
+  @override
+  String get moreSwitchMarkaz => '⁧تغيير المركز⁩';
+
+  @override
+  String moreSwitchBlocked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عنصر لم يُرسل بعد.',
+      many: '$count عنصرًا لم يُرسل بعد.',
+      few: '$count عناصر لم تُرسل بعد.',
+      two: 'عنصران لم يُرسلا بعد.',
+      one: 'عنصر واحد لم يُرسل بعد.',
+    );
+    return '⁧$_temp0 اتصل بالإنترنت ثم غيّر المركز.⁩';
+  }
+
+  @override
+  String get moreMyClasses => '⁧حصصي⁩';
+
+  @override
+  String get moreLibrary => '⁧المكتبة الرقمية⁩';
+
+  @override
+  String get moreSettings => '⁧الإعدادات⁩';
+
+  @override
+  String get moreHelp => '⁧المساعدة والدعم⁩';
+
+  @override
+  String get moreSubscription => '⁧الاشتراك⁩';
+
+  @override
+  String get moreReports => '⁧التقارير⁩';
+
+  @override
+  String get moreTutors => '⁧المعلّمون⁩';
+
+  @override
+  String get signOut => '⁧تسجيل الخروج⁩';
+
+  @override
+  String get signOutTitle => '⁧هل تريد تسجيل الخروج؟⁩';
+
+  @override
+  String get signOutUnsyncedTitle => '⁧ستُحذف العناصر غير المرسلة⁩';
+
+  @override
+  String signOutUnsynced(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عنصر محفوظ على هذا الجهاز لم يُرسل بعد.',
+      many: '$count عنصرًا محفوظًا على هذا الجهاز لم يُرسل بعد.',
+      few: '$count عناصر محفوظة على هذا الجهاز لم تُرسل بعد.',
+      two: 'عنصران محفوظان على هذا الجهاز لم يُرسلا بعد.',
+      one: 'عنصر واحد محفوظ على هذا الجهاز لم يُرسل بعد.',
+    );
+    return '⁧$_temp0 إذا سجّلت الخروج الآن فستفقدها. اتصل بالإنترنت أولًا للاحتفاظ بها.⁩';
+  }
+
+  @override
+  String get signOutAnyway => '⁧حذف وتسجيل الخروج⁩';
+
+  @override
+  String get signedOutTitle => '⁧تم تسجيل خروجك⁩';
+
+  @override
+  String get signIn => '⁧تسجيل الدخول⁩';
+
+  @override
+  String get classesEmpty => '⁧لا توجد حصص بعد⁩';
+
+  @override
+  String get classesLoading => '⁧جارٍ تحميل الحصص⁩';
+
+  @override
+  String get classSchedule => '⁧الجدول الأسبوعي⁩';
+
+  @override
+  String get classNoSchedule => '⁧لا توجد مواعيد أسبوعية⁩';
+
+  @override
+  String get libraryEmpty => '⁧لا توجد مواد في المكتبة⁩';
+
+  @override
+  String get libraryLoading => '⁧جارٍ تحميل المكتبة⁩';
+
+  @override
+  String get libraryLoadMoreFailed => '⁧تعذّر تحميل المزيد من المواد.⁩';
+
+  @override
+  String librarySizeMb(String size) {
+    return '⁧$size م.ب⁩';
+  }
+
+  @override
+  String librarySizeKb(String size) {
+    return '⁧$size ك.ب⁩';
+  }
+
+  @override
+  String get libraryViewerSoon => '⁧فتح الملفات سيتوفر قريبًا⁩';
+
+  @override
+  String notificationsUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count إشعار غير مقروء',
+      many: '$count إشعارًا غير مقروء',
+      few: '$count إشعارات غير مقروءة',
+      two: 'إشعاران غير مقروءين',
+      one: 'إشعار واحد غير مقروء',
+    );
+    return '⁧$_temp0⁩';
+  }
+
+  @override
+  String get notificationsMarkAll => '⁧تعليم الكل كمقروء⁩';
+
+  @override
+  String get notificationsEmpty => '⁧لا توجد إشعارات⁩';
+
+  @override
+  String get notificationsLoading => '⁧جارٍ تحميل الإشعارات⁩';
+
+  @override
+  String get notificationsLoadMoreFailed =>
+      '⁧تعذّر تحميل المزيد من الإشعارات.⁩';
+
+  @override
+  String get notificationUnread => '⁧غير مقروء⁩';
+
+  @override
+  String get notificationsReadFailed => '⁧تعذّر تعليمها كمقروءة.⁩';
+
+  @override
+  String get settingsLanguage => '⁧اللغة⁩';
+
+  @override
+  String get settingsLanguageDevice => '⁧لغة الجهاز⁩';
+
+  @override
+  String get settingsLanguageEnglish => '⁧English⁩';
+
+  @override
+  String get settingsLanguageArabic => '⁧العربية⁩';
+
+  @override
+  String get settingsNotifyStarting => '⁧اقتراب موعد الحصة⁩';
+
+  @override
+  String get settingsNotifyCancelled => '⁧إلغاء حصة⁩';
+
+  @override
+  String get settingsNotifyMessage => '⁧الرسائل الجديدة⁩';
+
+  @override
+  String get settingsNotifyJoined => '⁧انضمام طالب إلى حصة⁩';
+
+  @override
+  String get settingsSaveFailed => '⁧تعذّر حفظ الإعداد.⁩';
+
+  @override
+  String get settingsVersion => '⁧إصدار التطبيق⁩';
+
+  @override
+  String get helpFaq => '⁧أسئلة شائعة⁩';
+
+  @override
+  String get helpQ1 => '⁧كيف أبدأ حصة؟⁩';
+
+  @override
+  String get helpA1 =>
+      '⁧افتح الحصة من الرئيسية أو الجدول واضغط «ابدأ الحصة». يعمل الزر قبل الموعد بـ15 دقيقة.⁩';
+
+  @override
+  String get helpQ2 => '⁧ماذا يحدث دون اتصال بالإنترنت؟⁩';
+
+  @override
+  String get helpA2 =>
+      '⁧يُحفظ الحضور والتقييمات وسجلات الحفظ والرسائل على هذا الجهاز، وتُرسل عند عودة الاتصال.⁩';
+
+  @override
+  String get helpQ3 => '⁧هل يمكنني تصحيح الحضور أو سجل الحفظ؟⁩';
+
+  @override
+  String get helpA3 =>
+      '⁧نعم، خلال 7 أيام. افتح الحصة لتعديل الحضور، واضغط مطولًا على سجل الحفظ لتعديله أو حذفه.⁩';
+
+  @override
+  String get helpQ4 => '⁧لماذا لا أستطيع مراسلة طالب؟⁩';
+
+  @override
+  String get helpA4 =>
+      '⁧حمايةً للأطفال، يتواصل المعلّمون مع الطلاب في محادثات الحصص، ومع الأسر عبر أولياء الأمور.⁩';
+
+  @override
+  String get helpQ5 => '⁧من يمكنه إضافة الطلاب أو الحصص؟⁩';
+
+  @override
+  String get helpA5 => '⁧مالك المركز.⁩';
+
+  @override
+  String get helpContact => '⁧تواصل مع الدعم⁩';
+
+  @override
+  String get supportSubject => '⁧الموضوع⁩';
+
+  @override
+  String get supportMessage => '⁧الرسالة⁩';
+
+  @override
+  String get supportSend => '⁧إرسال⁩';
+
+  @override
+  String get supportSent => '⁧أُرسلت. سنرد عليك بالبريد الإلكتروني.⁩';
+
+  @override
+  String get supportFailed => '⁧تعذّر إرسال الرسالة.⁩';
+
+  @override
+  String get supportDiscard => '⁧لم تُرسل رسالتك.⁩';
 }

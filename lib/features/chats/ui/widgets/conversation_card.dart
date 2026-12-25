@@ -1,6 +1,4 @@
 import 'package:al_riwaq/core/theme/app_colors.dart';
-import 'package:al_riwaq/core/time/markaz_time.dart';
-import 'package:al_riwaq/core/time/time_format.dart';
 import 'package:al_riwaq/core/widgets/initials_avatar.dart';
 import 'package:al_riwaq/features/chats/providers/conversation_notifier.dart';
 import 'package:al_riwaq/features/chats/providers/conversations_notifier.dart';
@@ -8,6 +6,7 @@ import 'package:al_riwaq/features/chats/ui/chat_labels.dart';
 import 'package:al_riwaq/features/chats/ui/widgets/unread_badge.dart';
 import 'package:al_riwaq/l10n/bidi.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
+import 'package:al_riwaq/l10n/short_time.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Initials, name, last message, time and unread badge.
@@ -90,7 +89,12 @@ class ConversationCard extends StatelessWidget {
                 children: [
                   if (at != null)
                     Text(
-                      _time(context, at),
+                      shortTimeLabel(
+                        context,
+                        at,
+                        timezone: state.timezone,
+                        today: state.today,
+                      ),
                       style: secondary.copyWith(fontSize: 12),
                     ),
                   if (unread > 0) ...[
@@ -125,21 +129,4 @@ class ConversationCard extends StatelessWidget {
 
   static String _oneLine(String text) =>
       bidiText(stripBidiMarks(text).replaceAll(RegExp(r'\s+'), ' ').trim());
-
-  /// The time today, "Yesterday", else the date.
-  String _time(BuildContext context, DateTime at) {
-    final locale = Localizations.localeOf(context).toLanguageTag();
-    final date = markazDate(at, state.timezone);
-    if (date == state.today) {
-      return MarkazTimeFormat(
-        timezone: state.timezone,
-        locale: locale,
-      ).time(at);
-    }
-    if (date == addDays(state.today, -1)) return context.l10n.chatsYesterday;
-    final format = MarkazDateFormat(locale);
-    return date.year == state.today.year
-        ? format.dayMonth(date)
-        : format.shortDate(date);
-  }
 }

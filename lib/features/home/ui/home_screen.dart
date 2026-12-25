@@ -4,7 +4,6 @@ import 'package:al_riwaq/core/time/time_format.dart';
 import 'package:al_riwaq/core/widgets/empty_state.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
 import 'package:al_riwaq/features/chats/providers/conversations_notifier.dart';
-import 'package:al_riwaq/features/chats/providers/unread_chats.dart';
 import 'package:al_riwaq/features/home/providers/home_notifier.dart';
 import 'package:al_riwaq/features/home/ui/widgets/home_header.dart';
 import 'package:al_riwaq/features/home/ui/widgets/home_skeleton.dart';
@@ -12,6 +11,7 @@ import 'package:al_riwaq/features/home/ui/widgets/home_stats.dart';
 import 'package:al_riwaq/features/home/ui/widgets/next_class_card.dart';
 import 'package:al_riwaq/features/home/ui/widgets/quick_actions.dart';
 import 'package:al_riwaq/features/home/ui/widgets/today_schedule.dart';
+import 'package:al_riwaq/features/notifications/providers/unread_notifications.dart';
 import 'package:al_riwaq/features/sessions/domain/session_timeline.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -71,7 +71,8 @@ class _HomeContent extends ConsumerWidget {
           firstName: state.tutorFirstName,
           lastName: state.tutorLastName,
           title: state.tutorTitle,
-          unread: ref.watch(unreadChatsProvider).value ?? 0,
+          unread: ref.watch(unreadNotificationsProvider).value ?? 0,
+          onNotifications: () => context.push(AppRoutes.notifications),
         ),
         const SizedBox(height: 16),
         if (next != null) ...[

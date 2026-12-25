@@ -138,6 +138,7 @@ class MockChatRepository extends MockRepository implements ChatRepository {
   Future<Result<Conversation>> markRead(String conversationId) => run(() {
     final c = _chats.visible(conversationId);
     _chats.read(c, MockDb.tutorId);
+    db.notifications.conversationRead(c.id);
     return _chats.view(c);
   });
 
@@ -152,7 +153,9 @@ class MockChatRepository extends MockRepository implements ChatRepository {
   /// Someone else writes, as if it came in over the socket.
   void receive(String conversationId, String senderId, String body) {
     final c = _chats.conversations[conversationId]!;
-    _events.add(ChatMessageReceived(_chats.add(c, senderId, body, at: _now)));
+    final message = _chats.add(c, senderId, body, at: _now);
+    db.notifications.messageArrived(message);
+    _events.add(ChatMessageReceived(message));
   }
 
   void _simulateAnswer(MockConversation c) {

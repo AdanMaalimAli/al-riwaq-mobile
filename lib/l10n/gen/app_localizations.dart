@@ -257,18 +257,6 @@ abstract class AppLocalizations {
   /// **'More'**
   String get moreTitle;
 
-  /// Placeholder on More.
-  ///
-  /// In en, this message translates to:
-  /// **'Profile, library and settings'**
-  String get moreEmpty;
-
-  /// Debug-only switch that forces the Arabic locale. Never shown in release builds.
-  ///
-  /// In en, this message translates to:
-  /// **'Arabic'**
-  String get debugArabicSwitch;
-
   /// No connection or timeout.
   ///
   /// In en, this message translates to:
@@ -569,31 +557,31 @@ abstract class AppLocalizations {
   /// **'No lesson linked'**
   String get sessionNoLesson;
 
-  /// Library material type.
+  /// Library filter and type.
   ///
   /// In en, this message translates to:
   /// **'PDF'**
   String get libraryPdf;
 
-  /// Library material type.
+  /// Library filter and type.
   ///
   /// In en, this message translates to:
   /// **'Audio'**
   String get libraryAudio;
 
-  /// Library material type.
+  /// Library type.
   ///
   /// In en, this message translates to:
   /// **'Video'**
   String get libraryVideo;
 
-  /// Library material type.
+  /// Library type.
   ///
   /// In en, this message translates to:
   /// **'Image'**
   String get libraryImage;
 
-  /// Library material type.
+  /// Library type.
   ///
   /// In en, this message translates to:
   /// **'Link'**
@@ -1660,6 +1648,384 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Message which parent?'**
   String get chatChooseParent;
+
+  /// Role on the profile card.
+  ///
+  /// In en, this message translates to:
+  /// **'Tutor'**
+  String get moreTutor;
+
+  /// Role on the profile card.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get moreOwner;
+
+  /// Opens the list of the user's Markaz.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch Markaz'**
+  String get moreSwitchMarkaz;
+
+  /// Offline items belong to the current Markaz, so switching waits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item hasn\'t been sent yet.} other{{count} items haven\'t been sent yet.}} Connect to the internet, then switch.'**
+  String moreSwitchBlocked(int count);
+
+  /// Menu row and screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'My classes'**
+  String get moreMyClasses;
+
+  /// Menu row and screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Digital Library'**
+  String get moreLibrary;
+
+  /// Menu row and screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get moreSettings;
+
+  /// Menu row and screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Help & Support'**
+  String get moreHelp;
+
+  /// Owner menu row.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription'**
+  String get moreSubscription;
+
+  /// Owner menu row.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get moreReports;
+
+  /// Owner menu row.
+  ///
+  /// In en, this message translates to:
+  /// **'Tutors'**
+  String get moreTutors;
+
+  /// Menu row and confirm button.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
+
+  /// Confirm dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out?'**
+  String get signOutTitle;
+
+  /// Confirm dialog when something is not synced.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsent items will be deleted'**
+  String get signOutUnsyncedTitle;
+
+  /// Attendance, assessments, Hifz entries and messages waiting for a connection.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item saved on this device hasn\'t been sent yet.} other{{count} items saved on this device haven\'t been sent yet.}} If you sign out now, you lose them. Connect to the internet first to keep them.'**
+  String signOutUnsynced(int count);
+
+  /// Confirm button when something is lost.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete and sign out'**
+  String get signOutAnyway;
+
+  /// Screen after signing out.
+  ///
+  /// In en, this message translates to:
+  /// **'You are signed out'**
+  String get signedOutTitle;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signIn;
+
+  /// My classes, empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No classes yet'**
+  String get classesEmpty;
+
+  /// Screen reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading classes'**
+  String get classesLoading;
+
+  /// Heading on a class.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly schedule'**
+  String get classSchedule;
+
+  /// Class without schedule rules.
+  ///
+  /// In en, this message translates to:
+  /// **'No weekly times'**
+  String get classNoSchedule;
+
+  /// Empty list.
+  ///
+  /// In en, this message translates to:
+  /// **'No items in the library'**
+  String get libraryEmpty;
+
+  /// Screen reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading library'**
+  String get libraryLoading;
+
+  /// Under the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load more items.'**
+  String get libraryLoadMoreFailed;
+
+  /// File size.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} MB'**
+  String librarySizeMb(String size);
+
+  /// File size.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} KB'**
+  String librarySizeKb(String size);
+
+  /// Placeholder in the viewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening files is coming soon'**
+  String get libraryViewerSoon;
+
+  /// Screen reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 unread notification} other{{count} unread notifications}}'**
+  String notificationsUnread(int count);
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all read'**
+  String get notificationsMarkAll;
+
+  /// Empty list.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications'**
+  String get notificationsEmpty;
+
+  /// Screen reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading notifications'**
+  String get notificationsLoading;
+
+  /// Under the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load more notifications.'**
+  String get notificationsLoadMoreFailed;
+
+  /// Screen reader label of the dot.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get notificationUnread;
+
+  /// Snackbar, followed by the reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t mark them as read.'**
+  String get notificationsReadFailed;
+
+  /// Heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// Language choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow device'**
+  String get settingsLanguageDevice;
+
+  /// Language choice, always in English.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get settingsLanguageEnglish;
+
+  /// Language choice, always in Arabic.
+  ///
+  /// In en, this message translates to:
+  /// **'العربية'**
+  String get settingsLanguageArabic;
+
+  /// Toggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Class starting soon'**
+  String get settingsNotifyStarting;
+
+  /// Toggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Class cancelled'**
+  String get settingsNotifyCancelled;
+
+  /// Toggle.
+  ///
+  /// In en, this message translates to:
+  /// **'New messages'**
+  String get settingsNotifyMessage;
+
+  /// Toggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Student joins a class'**
+  String get settingsNotifyJoined;
+
+  /// Snackbar, followed by the reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the setting.'**
+  String get settingsSaveFailed;
+
+  /// Row.
+  ///
+  /// In en, this message translates to:
+  /// **'App version'**
+  String get settingsVersion;
+
+  /// Heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Common questions'**
+  String get helpFaq;
+
+  /// FAQ.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I start a class?'**
+  String get helpQ1;
+
+  /// FAQ answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the class from Home or Schedule and tap Start class. The button works from 15 minutes before the start.'**
+  String get helpA1;
+
+  /// FAQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens when I am offline?'**
+  String get helpQ2;
+
+  /// FAQ answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance, assessments, Hifz entries and messages are saved on this device and sent when you are back online.'**
+  String get helpA2;
+
+  /// FAQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I correct attendance or a Hifz entry?'**
+  String get helpQ3;
+
+  /// FAQ answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, for 7 days. Open the class to change attendance. Press and hold a Hifz entry to edit or delete it.'**
+  String get helpA3;
+
+  /// FAQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Why can\'t I message a student?'**
+  String get helpQ4;
+
+  /// FAQ answer.
+  ///
+  /// In en, this message translates to:
+  /// **'To protect children, tutors reach students in class group chats, and families through the parents.'**
+  String get helpA4;
+
+  /// FAQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can add students or classes?'**
+  String get helpQ5;
+
+  /// FAQ answer.
+  ///
+  /// In en, this message translates to:
+  /// **'The owner of your Markaz.'**
+  String get helpA5;
+
+  /// Button and form title.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact support'**
+  String get helpContact;
+
+  /// Form label.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get supportSubject;
+
+  /// Form label.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get supportMessage;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get supportSend;
+
+  /// Snackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent. We will reply by email.'**
+  String get supportSent;
+
+  /// Snackbar, followed by the reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send the message.'**
+  String get supportFailed;
+
+  /// Dialog when leaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message hasn\'t been sent.'**
+  String get supportDiscard;
 }
 
 class _AppLocalizationsDelegate

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:al_riwaq/core/config/app_config.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
@@ -6,10 +8,10 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 /// Dart errors once started.
 Future<void> runWithErrorReporting(
   AppConfig config,
-  void Function() appRunner,
+  FutureOr<void> Function() appRunner,
 ) async {
   if (!config.sentryEnabled) {
-    appRunner();
+    await appRunner();
     return;
   }
   await SentryFlutter.init((options) {

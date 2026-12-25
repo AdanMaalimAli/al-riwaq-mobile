@@ -52,6 +52,7 @@ class MarkazDateFormat {
       _dayMonth = DateFormat('d MMM', locale)..useNativeDigits = false,
       _full = DateFormat.yMMMMEEEEd(locale)..useNativeDigits = false,
       _weekday = DateFormat.E(locale),
+      _weekdayName = DateFormat.EEEE(locale),
       _dayNumber = DateFormat.d(locale)..useNativeDigits = false;
 
   final bool _rtl;
@@ -62,6 +63,7 @@ class MarkazDateFormat {
   final DateFormat _dayMonth;
   final DateFormat _full;
   final DateFormat _weekday;
+  final DateFormat _weekdayName;
   final DateFormat _dayNumber;
 
   /// "December 2026".
@@ -84,6 +86,9 @@ class MarkazDateFormat {
 
   /// "Mon".
   String weekday(DateTime date) => _isolate(_weekday.format(date));
+
+  /// "Monday".
+  String weekdayName(DateTime date) => _isolate(_weekdayName.format(date));
 
   /// "14".
   String dayNumber(DateTime date) => _dayNumber.format(date);

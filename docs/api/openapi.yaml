@@ -72,6 +72,12 @@ tags:
 
       Socket.IO events to every member: `message.new` (a `Message`) and
       `conversation.read` (`{ conversationId, readUpTo }`).
+  - name: library
+    description: Documents and recordings of the Markaz.
+  - name: notifications
+    description: In-app notifications and which ones to get.
+  - name: support
+    description: Messages to Al-Riwaq support.
 
 paths:
   /me:
@@ -1002,6 +1008,186 @@ paths:
           $ref: '#/components/responses/InternalError'
 
 
+  /library:
+    get:
+      tags: [library]
+      operationId: listLibraryItems
+      summary: Library items, newest first
+      description: Items for the whole Markaz, and those shared with courses the caller teaches.
+      parameters:
+        - name: type
+          in: query
+          schema:
+            $ref: '#/components/schemas/LibraryItemType'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: A page of items.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LibraryItemPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /library/{libraryItemId}:
+    parameters:
+      - $ref: '#/components/parameters/LibraryItemId'
+    get:
+      tags: [library]
+      operationId: getLibraryItem
+      summary: One library item
+      responses:
+        '200':
+          description: The item.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LibraryItem'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /notifications:
+    get:
+      tags: [notifications]
+      operationId: listNotifications
+      summary: The caller's notifications, newest first
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: A page of notifications.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /notifications/unread-count:
+    get:
+      tags: [notifications]
+      operationId: getUnreadNotificationCount
+      summary: Unread notifications
+      responses:
+        '200':
+          description: The count.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnreadCount'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /notifications/read:
+    post:
+      tags: [notifications]
+      operationId: markNotificationsRead
+      summary: Mark notifications as read
+      description: Those in `ids`, or all of them without it. Returns how many are still unread.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NotificationsRead'
+      responses:
+        '200':
+          description: What is left.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnreadCount'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /notification-preferences:
+    get:
+      tags: [notifications]
+      operationId: listNotificationPreferences
+      summary: Which notifications the caller gets
+      description: One row per type that applies to the caller's role. Never paginated.
+      responses:
+        '200':
+          description: The preferences.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationPreferencePage'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    put:
+      tags: [notifications]
+      operationId: setNotificationPreference
+      summary: Turn a type on or off
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NotificationPreferenceUpdate'
+      responses:
+        '200':
+          description: The saved preference.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationPreference'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /support/tickets:
+    post:
+      tags: [support]
+      operationId: createSupportTicket
+      summary: Contact support
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SupportTicketCreate'
+      responses:
+        '201':
+          description: Created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupportTicket'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+
 components:
   securitySchemes:
     bearerAuth:
@@ -1069,6 +1255,12 @@ components:
         type: string
     ConversationId:
       name: conversationId
+      in: path
+      required: true
+      schema:
+        type: string
+    LibraryItemId:
+      name: libraryItemId
       in: path
       required: true
       schema:
@@ -2017,6 +2209,187 @@ components:
           type: integer
           minimum: 0
           description: Sessions of the last 30 days with an attendance row for this student, any status (same scope).
+
+    # ── Library, notifications, support ───────────────────────
+    LibraryItem:
+      x-prisma-model: LibraryItem
+      type: object
+      additionalProperties: false
+      required: [id, markazId, title, description, type, url, sizeBytes, language, createdAt]
+      properties:
+        id:
+          type: string
+        markazId:
+          type: string
+        title:
+          type: string
+        description:
+          type: [string, 'null']
+        type:
+          $ref: '#/components/schemas/LibraryItemType'
+        url:
+          type: [string, 'null']
+          format: uri
+          description: Set for LINK items.
+        sizeBytes:
+          type: [integer, 'null']
+          minimum: 0
+        language:
+          type: [string, 'null']
+          description: ISO 639-1.
+        createdAt:
+          type: string
+          format: date-time
+    LibraryItemPage:
+      type: object
+      additionalProperties: false
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/LibraryItem'
+        nextCursor:
+          $ref: '#/components/schemas/NextCursor'
+    Notification:
+      x-prisma-model: Notification
+      type: object
+      additionalProperties: false
+      required: [id, type, title, body, data, readAt, createdAt]
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+          description: |
+            For tutors: class.starting, class.cancelled, message.new,
+            student.joined. Clients show unknown types without an icon of
+            their own.
+        title:
+          type: string
+          description: In the user's language (`User.locale`).
+        body:
+          type: [string, 'null']
+        data:
+          description: What it opens.
+          oneOf:
+            - $ref: '#/components/schemas/NotificationData'
+            - type: 'null'
+        readAt:
+          type: [string, 'null']
+          format: date-time
+          description: Reading a conversation also reads its `message.new`.
+        createdAt:
+          type: string
+          format: date-time
+    NotificationData:
+      description: At most one id.
+      type: object
+      additionalProperties: false
+      properties:
+        sessionId:
+          type: string
+        conversationId:
+          type: string
+        studentId:
+          type: string
+    NotificationPage:
+      type: object
+      additionalProperties: false
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Notification'
+        nextCursor:
+          $ref: '#/components/schemas/NextCursor'
+    NotificationsRead:
+      type: object
+      additionalProperties: false
+      properties:
+        ids:
+          type: array
+          maxItems: 100
+          items:
+            type: string
+    NotificationPreference:
+      x-prisma-model: NotificationPreference
+      type: object
+      additionalProperties: false
+      required: [type, push, email]
+      properties:
+        type:
+          type: string
+        push:
+          type: boolean
+        email:
+          type: boolean
+    NotificationPreferencePage:
+      type: object
+      additionalProperties: false
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/NotificationPreference'
+        nextCursor:
+          $ref: '#/components/schemas/NextCursor'
+    NotificationPreferenceUpdate:
+      x-prisma-model: NotificationPreference
+      type: object
+      additionalProperties: false
+      required: [type, push]
+      properties:
+        type:
+          type: string
+        push:
+          type: boolean
+    TicketStatus:
+      type: string
+      enum: [OPEN, PENDING, RESOLVED, CLOSED]
+    TicketPriority:
+      type: string
+      enum: [LOW, NORMAL, HIGH]
+    SupportTicket:
+      x-prisma-model: SupportTicket
+      type: object
+      additionalProperties: false
+      required: [id, markazId, userId, subject, status, priority, createdAt, updatedAt]
+      properties:
+        id:
+          type: string
+        markazId:
+          type: [string, 'null']
+        userId:
+          type: string
+        subject:
+          type: string
+        status:
+          $ref: '#/components/schemas/TicketStatus'
+        priority:
+          $ref: '#/components/schemas/TicketPriority'
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    SupportTicketCreate:
+      type: object
+      additionalProperties: false
+      required: [subject, body]
+      properties:
+        subject:
+          type: string
+          minLength: 1
+          maxLength: 200
+        body:
+          type: string
+          minLength: 1
+          maxLength: 4000
+          description: Becomes the first `TicketMessage`.
 
     # ── Chats ─────────────────────────────────────────────────
     ConversationType:

@@ -1,5 +1,6 @@
+import 'package:al_riwaq/core/app_scope.dart';
+import 'package:al_riwaq/core/data/local/device_settings.dart';
 import 'package:al_riwaq/core/data/mock/mock_db.dart';
-import 'package:al_riwaq/core/data/retry.dart';
 import 'package:al_riwaq/core/time/clock.dart';
 import 'package:al_riwaq/features/assessments/data/assessments_repository.dart';
 import 'package:al_riwaq/features/assessments/data/mock_assessments_repository.dart';
@@ -15,20 +16,27 @@ import 'package:al_riwaq/features/classes/data/mock_classes_repository.dart';
 import 'package:al_riwaq/features/hifz/data/hifz_repository.dart';
 import 'package:al_riwaq/features/hifz/data/mock_hifz_repository.dart';
 import 'package:al_riwaq/features/hifz/data/pending_hifz_store.dart';
+import 'package:al_riwaq/features/library/data/library_repository.dart';
+import 'package:al_riwaq/features/library/data/mock_library_repository.dart';
 import 'package:al_riwaq/features/me/data/me_repository.dart';
 import 'package:al_riwaq/features/me/data/mock_me_repository.dart';
 import 'package:al_riwaq/features/notifications/data/mock_notifications_repository.dart';
 import 'package:al_riwaq/features/notifications/data/notifications_repository.dart';
 import 'package:al_riwaq/features/sessions/data/mock_sessions_repository.dart';
 import 'package:al_riwaq/features/sessions/data/sessions_repository.dart';
+import 'package:al_riwaq/features/settings/providers/app_version.dart';
+import 'package:al_riwaq/features/settings/providers/language.dart';
 import 'package:al_riwaq/features/students/data/mock_students_repository.dart';
 import 'package:al_riwaq/features/students/data/students_repository.dart';
-import 'package:al_riwaq/l10n/debug_locale.dart';
+import 'package:al_riwaq/features/support/data/mock_support_repository.dart';
+import 'package:al_riwaq/features/support/data/support_repository.dart';
 import 'package:al_riwaq/main.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'pump_app.dart';
 
 /// Monday 14 Dec 2026, 16:05 in Nairobi: Hifz A (06:30) is done, Tajweed
 /// (16:30) starts in 25 minutes, Hifz B (18:00) is later.
@@ -50,10 +58,18 @@ List<Override> mockOverrides(
   PendingAssessmentStore? pendingAssessments,
   HifzRepository? hifz,
   PendingHifzStore? pendingHifz,
+  DeviceSettings? settings,
   MockChatRepository? chats,
   PendingMessageStore? pendingMessages,
+  NotificationsRepository? notifications,
+  LibraryRepository? library,
+  SupportRepository? support,
 }) => [
   mockDbProvider.overrideWithValue(db),
+  deviceSettingsProvider.overrideWithValue(
+    settings ?? DeviceSettings.inMemory(),
+  ),
+  appVersionProvider.overrideWith((ref) => '1.0.0 (1)'),
   clockProvider.overrideWithValue(clock ?? () => now ?? db.now),
   meRepositoryProvider.overrideWithValue(
     MockMeRepository(db, latency: latency),
@@ -69,6 +85,12 @@ List<Override> mockOverrides(
   ),
   pendingAttendanceStoreProvider.overrideWithValue(
     pendingAttendance ?? InMemoryPendingAttendanceStore(),
+  ),
+  libraryRepositoryProvider.overrideWithValue(
+    library ?? MockLibraryRepository(db, latency: latency),
+  ),
+  supportRepositoryProvider.overrideWithValue(
+    support ?? MockSupportRepository(db, latency: latency),
   ),
   // Disposed with the app, so no simulated reply outlives a test.
   chatRepositoryProvider.overrideWith((ref) {
@@ -95,7 +117,7 @@ List<Override> mockOverrides(
     assessments ?? MockAssessmentsRepository(db, latency: latency),
   ),
   notificationsRepositoryProvider.overrideWithValue(
-    MockNotificationsRepository(db, latency: latency),
+    notifications ?? MockNotificationsRepository(db, latency: latency),
   ),
 ];
 
@@ -106,17 +128,12 @@ extension PumpFullApp on WidgetTester {
     Locale? locale,
     bool settle = true,
   }) async {
-    await pumpWidget(
-      ProviderScope(
-        retry: appRetry,
-        overrides: overrides,
-        child: const AlRiwaqApp(),
-      ),
-    );
+    await pumpWidget(AppScope(overrides: overrides, child: const AlRiwaqApp()));
     if (locale != null) {
       ProviderScope.containerOf(element(find.byType(AlRiwaqApp)))
-          .read(debugLocaleProvider.notifier)
-          .set(locale);
+          .read(languageProvider.notifier)
+          .set(locale == ar ? AppLanguage.arabic : AppLanguage.english)
+          .ignore();
     }
     if (settle) await pumpAndSettle();
   }

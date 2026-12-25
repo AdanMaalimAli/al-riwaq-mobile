@@ -1,19 +1,29 @@
 import 'package:al_riwaq/core/widgets/main_shell.dart';
 import 'package:al_riwaq/features/assessments/ui/assessment_form_screen.dart';
 import 'package:al_riwaq/features/attendance/ui/attendance_screen.dart';
+import 'package:al_riwaq/features/auth/data/auth_repository.dart';
+import 'package:al_riwaq/features/auth/ui/signed_out_screen.dart';
 import 'package:al_riwaq/features/chats/ui/chats_screen.dart';
 import 'package:al_riwaq/features/chats/ui/conversation_screen.dart';
+import 'package:al_riwaq/features/classes/ui/class_group_screen.dart';
+import 'package:al_riwaq/features/classes/ui/my_classes_screen.dart';
 import 'package:al_riwaq/features/hifz/ui/hifz_form_screen.dart';
 import 'package:al_riwaq/features/hifz/ui/hifz_history_screen.dart';
 import 'package:al_riwaq/features/hifz/ui/session_hifz_screen.dart';
 import 'package:al_riwaq/features/home/ui/home_screen.dart';
-import 'package:al_riwaq/features/more/more_screen.dart';
+import 'package:al_riwaq/features/library/ui/library_item_screen.dart';
+import 'package:al_riwaq/features/library/ui/library_screen.dart';
+import 'package:al_riwaq/features/more/ui/more_screen.dart';
+import 'package:al_riwaq/features/notifications/ui/notifications_screen.dart';
 import 'package:al_riwaq/features/schedule/ui/schedule_screen.dart';
 import 'package:al_riwaq/features/sessions/ui/new_session_screen.dart';
 import 'package:al_riwaq/features/sessions/ui/session_detail_screen.dart';
+import 'package:al_riwaq/features/settings/ui/settings_screen.dart';
 import 'package:al_riwaq/features/students/ui/student_assessments_screen.dart';
 import 'package:al_riwaq/features/students/ui/student_profile_screen.dart';
 import 'package:al_riwaq/features/students/ui/students_screen.dart';
+import 'package:al_riwaq/features/support/ui/contact_support_screen.dart';
+import 'package:al_riwaq/features/support/ui/help_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -25,6 +35,16 @@ abstract final class AppRoutes {
   static const students = '/students';
   static const chats = '/chats';
   static const more = '/more';
+
+  static const signedOut = '/signed-out';
+  static const myClasses = '/classes';
+  static String classGroup(String classGroupId) => '/classes/$classGroupId';
+  static const library = '/library';
+  static String libraryItem(String itemId) => '/library/$itemId';
+  static const notifications = '/notifications';
+  static const settings = '/settings';
+  static const help = '/help';
+  static const contactSupport = '/help/contact';
 
   /// Owner only.
   static const newSession = '/schedule/new';
@@ -72,8 +92,13 @@ abstract final class AppRoutes {
 
 /// Tutor app: five tabs, each keeps its own navigation stack, plus detail
 /// screens pushed over them.
-GoRouter createRouter() => GoRouter(
-  initialLocation: AppRoutes.home,
+GoRouter createRouter({bool signedIn = true}) => GoRouter(
+  initialLocation: signedIn ? AppRoutes.home : AppRoutes.signedOut,
+  // Signing in or out starts the app over (AppScope), so this can't change.
+  redirect: (context, state) =>
+      signedIn || state.matchedLocation == AppRoutes.signedOut
+      ? null
+      : AppRoutes.signedOut,
   routes: [
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) =>
@@ -118,6 +143,51 @@ GoRouter createRouter() => GoRouter(
               builder: (context, state) => const MoreScreen(),
             ),
           ],
+        ),
+      ],
+    ),
+    GoRoute(
+      path: AppRoutes.signedOut,
+      builder: (context, state) => const SignedOutScreen(),
+    ),
+    GoRoute(
+      path: AppRoutes.myClasses,
+      builder: (context, state) => const MyClassesScreen(),
+      routes: [
+        GoRoute(
+          path: ':classGroupId',
+          builder: (context, state) => ClassGroupScreen(
+            classGroupId: state.pathParameters['classGroupId']!,
+          ),
+        ),
+      ],
+    ),
+    GoRoute(
+      path: AppRoutes.library,
+      builder: (context, state) => const LibraryScreen(),
+      routes: [
+        GoRoute(
+          path: ':itemId',
+          builder: (context, state) =>
+              LibraryItemScreen(itemId: state.pathParameters['itemId']!),
+        ),
+      ],
+    ),
+    GoRoute(
+      path: AppRoutes.notifications,
+      builder: (context, state) => const NotificationsScreen(),
+    ),
+    GoRoute(
+      path: AppRoutes.settings,
+      builder: (context, state) => const SettingsScreen(),
+    ),
+    GoRoute(
+      path: AppRoutes.help,
+      builder: (context, state) => const HelpScreen(),
+      routes: [
+        GoRoute(
+          path: 'contact',
+          builder: (context, state) => const ContactSupportScreen(),
         ),
       ],
     ),
@@ -204,7 +274,9 @@ GoRouter createRouter() => GoRouter(
 
 /// One router per ProviderScope, so tests each get a fresh one.
 final routerProvider = Provider<GoRouter>((ref) {
-  final router = createRouter();
+  final router = createRouter(
+    signedIn: ref.watch(authRepositoryProvider).isSignedIn,
+  );
   ref.onDispose(router.dispose);
   return router;
 });

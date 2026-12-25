@@ -15,7 +15,8 @@ class MockMeRepository extends MockRepository implements MeRepository {
   Future<Result<MeResponse>> getMe() => run(
     () => MeResponse(
       user: db.users[MockDb.tutorId]!,
-      memberships: [db.membership],
+      memberships: [db.membership, ...db.otherMemberships]
+        ..sort((a, b) => a.markaz.name.compareTo(b.markaz.name)),
       activeMarkaz: db.markaz,
       role: db.membership.role,
     ),

@@ -138,12 +138,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moreTitle => 'More';
 
   @override
-  String get moreEmpty => 'Profile, library and settings';
-
-  @override
-  String get debugArabicSwitch => 'Arabic';
-
-  @override
   String get errorNetwork => 'Can\'t reach Al-Riwaq. Check your connection.';
 
   @override
@@ -960,4 +954,226 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatChooseParent => 'Message which parent?';
+
+  @override
+  String get moreTutor => 'Tutor';
+
+  @override
+  String get moreOwner => 'Owner';
+
+  @override
+  String get moreSwitchMarkaz => 'Switch Markaz';
+
+  @override
+  String moreSwitchBlocked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items haven\'t been sent yet.',
+      one: '1 item hasn\'t been sent yet.',
+    );
+    return '$_temp0 Connect to the internet, then switch.';
+  }
+
+  @override
+  String get moreMyClasses => 'My classes';
+
+  @override
+  String get moreLibrary => 'Digital Library';
+
+  @override
+  String get moreSettings => 'Settings';
+
+  @override
+  String get moreHelp => 'Help & Support';
+
+  @override
+  String get moreSubscription => 'Subscription';
+
+  @override
+  String get moreReports => 'Reports';
+
+  @override
+  String get moreTutors => 'Tutors';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get signOutTitle => 'Sign out?';
+
+  @override
+  String get signOutUnsyncedTitle => 'Unsent items will be deleted';
+
+  @override
+  String signOutUnsynced(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items saved on this device haven\'t been sent yet.',
+      one: '1 item saved on this device hasn\'t been sent yet.',
+    );
+    return '$_temp0 If you sign out now, you lose them. Connect to the internet first to keep them.';
+  }
+
+  @override
+  String get signOutAnyway => 'Delete and sign out';
+
+  @override
+  String get signedOutTitle => 'You are signed out';
+
+  @override
+  String get signIn => 'Sign in';
+
+  @override
+  String get classesEmpty => 'No classes yet';
+
+  @override
+  String get classesLoading => 'Loading classes';
+
+  @override
+  String get classSchedule => 'Weekly schedule';
+
+  @override
+  String get classNoSchedule => 'No weekly times';
+
+  @override
+  String get libraryEmpty => 'No items in the library';
+
+  @override
+  String get libraryLoading => 'Loading library';
+
+  @override
+  String get libraryLoadMoreFailed => 'Couldn\'t load more items.';
+
+  @override
+  String librarySizeMb(String size) {
+    return '$size MB';
+  }
+
+  @override
+  String librarySizeKb(String size) {
+    return '$size KB';
+  }
+
+  @override
+  String get libraryViewerSoon => 'Opening files is coming soon';
+
+  @override
+  String notificationsUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count unread notifications',
+      one: '1 unread notification',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationsMarkAll => 'Mark all read';
+
+  @override
+  String get notificationsEmpty => 'No notifications';
+
+  @override
+  String get notificationsLoading => 'Loading notifications';
+
+  @override
+  String get notificationsLoadMoreFailed =>
+      'Couldn\'t load more notifications.';
+
+  @override
+  String get notificationUnread => 'Unread';
+
+  @override
+  String get notificationsReadFailed => 'Couldn\'t mark them as read.';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsLanguageDevice => 'Follow device';
+
+  @override
+  String get settingsLanguageEnglish => 'English';
+
+  @override
+  String get settingsLanguageArabic => 'العربية';
+
+  @override
+  String get settingsNotifyStarting => 'Class starting soon';
+
+  @override
+  String get settingsNotifyCancelled => 'Class cancelled';
+
+  @override
+  String get settingsNotifyMessage => 'New messages';
+
+  @override
+  String get settingsNotifyJoined => 'Student joins a class';
+
+  @override
+  String get settingsSaveFailed => 'Couldn\'t save the setting.';
+
+  @override
+  String get settingsVersion => 'App version';
+
+  @override
+  String get helpFaq => 'Common questions';
+
+  @override
+  String get helpQ1 => 'How do I start a class?';
+
+  @override
+  String get helpA1 =>
+      'Open the class from Home or Schedule and tap Start class. The button works from 15 minutes before the start.';
+
+  @override
+  String get helpQ2 => 'What happens when I am offline?';
+
+  @override
+  String get helpA2 =>
+      'Attendance, assessments, Hifz entries and messages are saved on this device and sent when you are back online.';
+
+  @override
+  String get helpQ3 => 'Can I correct attendance or a Hifz entry?';
+
+  @override
+  String get helpA3 =>
+      'Yes, for 7 days. Open the class to change attendance. Press and hold a Hifz entry to edit or delete it.';
+
+  @override
+  String get helpQ4 => 'Why can\'t I message a student?';
+
+  @override
+  String get helpA4 =>
+      'To protect children, tutors reach students in class group chats, and families through the parents.';
+
+  @override
+  String get helpQ5 => 'Who can add students or classes?';
+
+  @override
+  String get helpA5 => 'The owner of your Markaz.';
+
+  @override
+  String get helpContact => 'Contact support';
+
+  @override
+  String get supportSubject => 'Subject';
+
+  @override
+  String get supportMessage => 'Message';
+
+  @override
+  String get supportSend => 'Send';
+
+  @override
+  String get supportSent => 'Sent. We will reply by email.';
+
+  @override
+  String get supportFailed => 'Couldn\'t send the message.';
+
+  @override
+  String get supportDiscard => 'Your message hasn\'t been sent.';
 }

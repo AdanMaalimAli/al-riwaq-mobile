@@ -9,7 +9,7 @@ Owner of the project: Adan (Garissa, Kenya). Prefers decisive output, minimal an
 - Flutter 3.50.3 stable, Dart 3.14, Windows 11, Android emulator `Pixel_8` (API 36).
 - `android/app/build.gradle.kts` uses `ndkVersion = "30.0.16248370"` (NDK 28.2 auto-install fails on this machine).
 - Android label is set per flavor in `android/app/build.gradle.kts` (`appLabel` placeholder). Project name `al_riwaq`, org `com.alriwaq`.
-- Done: build steps 1–10 (theme and tabs, API contract and mocks, Home, Schedule, class screen with Start/End, Attendance, Students, assessments, Hifz log, Chats). Next: step 11, More.
+- Done: build steps 1–11 (theme and tabs, API contract and mocks, Home, Schedule, class screen with Start/End, Attendance, Students, assessments, Hifz log, Chats, More). Next: step 12, sign in (needs the backend).
 - Targets Android and iOS only: there are no `linux/`, `macos/`, `windows/` or `web/` folders. Don't recreate them (`flutter create` without `--platforms=android,ios` would).
 - On GitHub: `AdanMaalimAli/al-riwaq-mobile` (`origin`). Work on a branch, merge to `main`, push.
 
@@ -52,11 +52,12 @@ node tool/generate_models.mjs && dart run build_runner build   # after editing d
 | Models | `freezed` 4 (primary constructors) + `json_serializable`, generated from the OpenAPI spec |
 | HTTP (later) | `dio` with a Clerk bearer token interceptor |
 | Auth (later) | Clerk. `clerk_flutter` is a community beta: keep every Clerk call inside one `AuthRepository` so it can be swapped |
-| Local database | `drift` (SQLite; `drift_flutter` opens the file, `drift_dev` generates code). `AppDatabase` in `lib/core/data/local/`; only the offline attendance, assessment, Hifz and message queues so far (schema version 4; a new table needs a version bump, an `onUpgrade` step, and the old version's tables added to `test/core/data/local/app_database_test.dart`) |
+| Local database | `drift` (SQLite; `drift_flutter` opens the file, `drift_dev` generates code). `AppDatabase` in `lib/core/data/local/`; the offline attendance, assessment, Hifz and message queues and the device settings so far (schema version 5; a new table needs a version bump, an `onUpgrade` step, and the old version's tables added to `test/core/data/local/app_database_test.dart`) |
 | Storage (later) | `flutter_secure_storage` for tokens |
 | Push (later) | Firebase Cloud Messaging only (`firebase_messaging`); no other Firebase products |
 | Realtime (later) | `socket_io_client` against the API's Socket.IO |
 | Font | Inter via `google_fonts` |
+| App version | `package_info_plus` (Settings shows version and build), through `appVersionProvider` |
 | Links | `url_launcher` (meeting links), called only through `openUrlProvider` (`lib/core/platform/open_url.dart`) so tests can replace it; Android needs the https `<queries>` entry in the manifest |
 
 Backend (separate repo, later): Node + Express + TypeScript, Prisma, PostgreSQL (Neon), Clerk, Socket.IO, Cloudflare R2 for files. REST under `/api/v1`.
@@ -130,7 +131,7 @@ Arabic layout (decided by Adan, Dec 2026): Arabic translates the words only; the
 - Classes are generated into `lib/l10n/gen/` by `flutter gen-l10n` (also runs on `flutter pub get` / `flutter run`). Generated files are committed.
 - `test/l10n_test.dart` fails if `app_ar.arb` is missing a key or has extra ones.
 - Bidi (because the layout stays LTR in Arabic): every `app_ar.arb` value is wrapped in `\u2067…\u2069` (a right-to-left isolate; `test/l10n_test.dart` fails otherwise), so numbers, names and punctuation read in the right order. In code (`lib/l10n/bidi.dart`): show API text (names, topics, notes, titles, places, reasons) through `bidiText()` (isolates it when its first letter is Arabic); join translated parts with `l10n.join([...])`, never `' · '` by hand; `MarkazTimeFormat`/`MarkazDateFormat` already isolate in Arabic. Tests match Arabic with `findText()` (`test/helpers/pump_app.dart`), which ignores the marks.
-- Debug builds have an "Arabic" switch at the bottom of More. It forces the Arabic locale through `debugLocaleProvider`; release builds compile it out and follow the device language.
+- Language is chosen in Settings (follow device, English, Arabic): `languageProvider`, kept in `DeviceSettings` and read before the first frame. It is per device; also send it as `User.locale` once the API exists, because the server writes notification texts (mock ones are English).
 - Arabic copy is a first draft: have a native speaker review it before release. Somali/Swahili come later (add `app_so.arb`, `app_sw.arb`).
 
 Reference screens (design canvas): https://claude.ai/artifact/3E3k6WjPRqNQvYDzegMDpy — see `docs/screens.md` for the specs in text.
@@ -144,7 +145,10 @@ Reference screens (design canvas): https://claude.ai/artifact/3E3k6WjPRqNQvYDzeg
 - Digits are Western (0–9) in every locale for now; Arabic date data defaults to Arabic-Indic, which mixed both on one line. Confirmed by Adan.
 - Navigation: tabs `context.go(AppRoutes.x)`, detail screens `context.push(AppRoutes.classDetail(id))` (no tab bar). Routes in `lib/core/router/app_router.dart`; the router is `routerProvider`.
 - Home "To assess" = students in today's (not cancelled) classes with no assessment in the last 7 days (confirmed by Adan).
-- Notifications: the bell shows a dot while there are unread chat messages (`unreadChatsProvider`) and isn't tappable until step 11, which adds the other notifications to it. `NotificationsRepository.getUnreadCount()` (mock, not used yet) is ahead of the spec; add `GET /notifications` to the OpenAPI spec then.
+- Notifications: Home's bell and More open `/notifications`; both show `unreadNotificationsProvider`, which `ChatLive` refreshes when messages arrive or are read. A chat has at most one unread `message.new`, and reading the chat reads it. Tapping one marks it read and opens `data` (session, conversation or student). A preference that is off means none are created.
+- App restart: `AppScope` (`lib/core/app_scope.dart`) holds the `ProviderScope`; `restart()` drops all state and is called after signing in, signing out and switching Markaz.
+- Sign out and switching go through `SessionController`: it tries to send the queues (5 s), then counts what is left. Sign out warns, then deletes the queues and keeps the language; switching is refused until everything is sent, since queued items belong to the old Markaz. A new offline queue must be added there. `AuthRepository` is the only place for Clerk (step 12); `SignedOutScreen` stands in for sign-in.
+- More: owner rows (Subscription, Reports, Tutors) show only for owners, as "Coming soon". The library viewer is a placeholder until files are stored. Pushed list screens use `AsyncBody` and `PagedListView` (`core/widgets/async_body.dart`), app bar titles `WrappingTitle`.
 - Quick actions show only actions whose screens exist (Attendance, Assess, Parents); add Whiteboard later, removing the spacer that keeps the four-column grid.
 - Names with titles: `User.title` (USTADH, USTADHA, SHEIKH, SHAYKHA, or null) via `l10n.titledName(title, firstName)` (`lib/l10n/user_title.dart`); null shows the first name alone.
 - Session status (done/live/next/later/not started/cancelled) comes from `classifySessions()` in `lib/features/sessions/domain/session_timeline.dart`, shared by Home and Schedule; page through lists with `collectPages()` / `fetchAllSessions()`.
@@ -213,8 +217,8 @@ Full schema: `docs/schema.prisma` (38 tables, validated). System and database de
 
 - API models live in `lib/core/api/api_models.dart`, **generated** from `docs/api/openapi.yaml` by `tool/generate_models.mjs`. Never edit it (or its `.freezed.dart`/`.g.dart`) by hand: change the spec and regenerate. CI fails if they drift.
 - Optional fields are omitted from JSON when null, so in PATCH bodies null means "leave unchanged". To clear a field, list it separately, as `updateAssessment(…, clear: {AssessmentField.notes})` does (`AssessmentPatch`).
-- One repository per API area in `lib/features/<area>/data/`: an `abstract interface class …Repository` returning `Future<Result<T>>`, its Riverpod provider, and `Mock…Repository`. Areas: me, classes, sessions, attendance, students, assessments, hifz, chats (`ChatRepository`).
-- Mocks share one `MockDb` (`lib/core/data/mock/mock_db.dart`): Al-Noor Islamic Academy, tutor Ahmed Hassan (signed in) and tutor Omar Farah, 2 courses, 4 class groups with short names (Ahmed: Tajweed Level 2 Group A, Hifz Juz 30 Groups A and B; Omar: Hifz Juz 30 Group C), 10 students, 9 parents (Sumaya has none), three Mon–Sun weeks of sessions (last, current, next; Markaz time; 13 of Ahmed's a week), attendance for ended sessions, progress for every student, 25 assessments (2–4 each; the 19 added in step 7 are older than 7 days so Home's "To assess" keeps its students). The current week also has one CANCELLED session (Friday's Tajweed) and one substitution (Ahmed teaches Omar's Group C on Thursday 10:00), so every session state shows. Two weeks out is empty (use it for empty-state tests). Mocks mutate it, wait `MockRepository.defaultLatency` (350 ms), and enforce the spec's rules (scope 404s, 409s, validation, idempotency).
+- One repository per API area in `lib/features/<area>/data/`: an `abstract interface class …Repository` returning `Future<Result<T>>`, its Riverpod provider, and `Mock…Repository`. Areas: me, classes, sessions, attendance, students, assessments, hifz, chats (`ChatRepository`), notifications, library, support; `AuthRepository` is separate (no `Result`).
+- Mocks share one `MockDb` (`lib/core/data/mock/mock_db.dart`): Al-Noor Islamic Academy, tutor Ahmed Hassan (signed in) and tutor Omar Farah, 2 courses, 4 class groups with short names (Ahmed: Tajweed Level 2 Group A, Hifz Juz 30 Groups A and B; Omar: Hifz Juz 30 Group C), 10 students, 9 parents (Sumaya has none), three Mon–Sun weeks of sessions (last, current, next; Markaz time; 13 of Ahmed's a week), attendance for ended sessions, progress for every student, 25 assessments (2–4 each; the 19 added in step 7 are older than 7 days so Home's "To assess" keeps its students). The current week also has one CANCELLED session (Friday's Tajweed) and one substitution (Ahmed teaches Omar's Group C on Thursday 10:00), so every session state shows. Two weeks out is empty (use it for empty-state tests). Ahmed also owns a second, empty Markaz (`MockDb.secondMarkazId`); `mockDbProvider` keeps one `MockDb` per Markaz. Notifications are on `db.notifications`. Mocks mutate it, wait `MockRepository.defaultLatency` (350 ms), and enforce the spec's rules (scope 404s, 409s, validation, idempotency).
 - Hifz records are seeded daily up to yesterday (Yusuf: today) and add up to each student's Hifz progress; Hifz progress is never set by hand.
 - `MockDb.lessonDetails` holds notes and one material for Tajweed lessons 1–2 (lesson 3 notes only); Hifz sessions have a topic but no lesson. `MockDb.classGroupDetail(id)` builds `ClassGroupDetail` for both `GET /classes/:id` and `GET /sessions/:id`. Class-screen test helpers: `test/features/sessions/session_fakes.dart` (`GatedSessions` holds or fails start/end; `Sessions` ids; `coverBy`); attendance: `test/features/attendance/attendance_fakes.dart` (`ControlledAttendance`: `offline`, `failure`, `puts`). Session access rules for every mock live on `MockDb` (`visibleSession`, `canManage`, `manageableSession`).
 - Tests: `MockDb.seed(now: seedNow)` from `test/helpers/mock_data.dart` (Wed 16 Dec 2026 13:00 Nairobi) and `latency: Duration.zero`.
@@ -233,7 +237,9 @@ Full schema: `docs/schema.prisma` (38 tables, validated). System and database de
 | hifz | `GET/POST /students/:id/hifz`, `GET /sessions/:id/hifz`, `GET/PATCH/DELETE /hifz/:id` (writes return `{ record, progress }`) |
 | homework | `GET/POST /homework`, `PATCH /submissions/:id` |
 | chats | `GET /conversations?segment&q`, `POST /conversations` (open the direct one), `GET /conversations/:id`, `GET/POST /conversations/:id/messages`, `POST /conversations/:id/read`, `GET /messages/unread-count` |
-| notifications | `GET /notifications`, `POST /notifications/read`, `POST /devices` |
+| notifications | `GET /notifications`, `GET /notifications/unread-count`, `POST /notifications/read`, `GET/PUT /notification-preferences`, `POST /devices` |
+| library | `GET /library?type`, `GET /library/:id` |
+| support | `POST /support/tickets` |
 
 Lists return `{ items, nextCursor }`; errors return `{ error: { code, message } }`.
 
@@ -251,7 +257,7 @@ This list is the source of truth for step numbers: refer to steps (in code comme
 8. ✅ New assessment (student, type, surah/ayah, criterion ratings 1–5, grade, notes, share with parent)
 9. ✅ Hifz log: entry form, quick class list, history, progress update
 10. ✅ Chats list + conversation (mock; Socket.IO when the API exists)
-11. More: profile, library, notifications, settings, help, sign out
+11. ✅ More: profile, library, notifications, settings, help, sign out
 12. Sign in (Clerk) — after backend exists
 
 ## Open decisions (don't assume; ask Adan)

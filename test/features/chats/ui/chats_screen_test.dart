@@ -230,6 +230,8 @@ void main() {
 
   group('unread', () {
     testWidgets('opening a chat reads it: tab, bell and row', (tester) async {
+      // Only message notifications, so reading the chats empties the bell.
+      db.notifications.items.removeWhere((n) => n.type != 'message.new');
       await start(tester);
       Badge bell() => tester.widget(key('home-bell-dot'));
       expect(bell().isLabelVisible, isTrue);

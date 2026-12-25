@@ -177,6 +177,8 @@ class MockChats {
   }
 
   void _seed() {
+    // A new Markaz: nobody to talk to yet.
+    if (db.classGroups.isEmpty) return;
     final now = db.now;
     final created = DateTime.utc(2026, 3);
 

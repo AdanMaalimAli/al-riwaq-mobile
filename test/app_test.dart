@@ -23,14 +23,18 @@ void main() {
     expect(find.text('Today · Monday 14 Dec'), findsOneWidget);
   });
 
-  testWidgets('debug switch on More translates to Arabic, layout stays LTR', (
+  testWidgets('language setting translates to Arabic, layout stays LTR', (
     tester,
   ) async {
     await pumpApp(tester);
     await tester.tap(find.text('More'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byType(SwitchListTile));
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('language-arabic')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
 
     expect(findText('المزيد'), findsWidgets);
@@ -44,7 +48,11 @@ void main() {
       lessThan(tester.getCenter(findText('المزيد').last).dx),
     );
 
-    await tester.tap(find.byType(SwitchListTile));
+    await tester.tap(findText('الإعدادات'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('language-english')));
+    await tester.pumpAndSettle();
+    await tester.pageBack();
     await tester.pumpAndSettle();
 
     expect(find.text('More'), findsWidgets);

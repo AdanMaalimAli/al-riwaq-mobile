@@ -15,7 +15,10 @@ void main() {
     expect(me.role, MemberRole.tutor);
     expect(me.activeMarkaz?.name, 'Al-Noor Islamic Academy');
     expect(me.activeMarkaz?.timezone, 'Africa/Nairobi');
-    expect(me.memberships.single.markaz.id, me.activeMarkaz?.id);
+    expect(me.memberships.map((m) => (m.markaz.name, m.role)), [
+      ('Al-Noor Islamic Academy', MemberRole.tutor),
+      ('Dar Al-Huda Institute', MemberRole.owner),
+    ]);
   });
 
   test('getMe serialises to the API JSON shape', () async {

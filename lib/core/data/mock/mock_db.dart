@@ -1,6 +1,8 @@
 import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/data/failure.dart';
+import 'package:al_riwaq/core/data/local/device_settings.dart';
 import 'package:al_riwaq/core/data/mock/mock_chats.dart';
+import 'package:al_riwaq/core/data/mock/mock_notifications.dart';
 import 'package:al_riwaq/core/quran/quran.dart';
 import 'package:al_riwaq/core/time/markaz_time.dart';
 import 'package:al_riwaq/features/hifz/domain/hifz_rules.dart';
@@ -19,7 +21,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// attendance; later ones are SCHEDULED. Repositories mutate it, so a
 /// started session or saved attendance shows up everywhere.
 class MockDb {
-  new seed({DateTime? now}) : now = (now ?? DateTime.now()).toUtc() {
+  new seed({DateTime? now, this.activeMarkazId = markazId})
+    : now = (now ?? DateTime.now()).toUtc() {
     initTimeZones();
     _seed();
   }
@@ -28,6 +31,12 @@ class MockDb {
   final DateTime now;
 
   static const markazId = 'org_alnoor';
+
+  /// Ahmed's own new Markaz, still empty, where he is OWNER.
+  static const secondMarkazId = 'org_daralhuda';
+
+  /// The Markaz in the token: what this database holds the data of.
+  final String activeMarkazId;
   static const tutorId = 'user_ahmed';
 
   /// Teaches Hifz Group C; Ahmed covers one of his sessions this week.
@@ -36,6 +45,11 @@ class MockDb {
 
   late final Markaz markaz;
   late Membership membership;
+
+  /// The caller's memberships in other Markaz.
+  final List<Membership> otherMemberships = [];
+  final List<LibraryItem> library = [];
+  final Map<String, SupportTicket> tickets = {};
   final users = <String, User>{};
   final courses = <String, CourseSummary>{};
   final lessons = <String, LessonSummary>{};
@@ -57,8 +71,8 @@ class MockDb {
   /// Conversations and messages, with the chat permission rule.
   late final MockChats chats = MockChats(this);
 
-  /// Unread notifications for the tutor (the bell dot on Home).
-  int unreadNotifications = 2;
+  /// The tutor's notifications (the bell on Home).
+  late final MockNotifications notifications = MockNotifications(this);
 
   /// Idempotency-Key → id of the assessment it created.
   final idempotencyKeys = <String, String>{};
@@ -224,7 +238,7 @@ class MockDb {
   DateTime get _created => DateTime.utc(2026, 3);
 
   void _seed() {
-    markaz = Markaz(
+    final alNoor = Markaz(
       id: markazId,
       name: 'Al-Noor Islamic Academy',
       slug: 'al-noor',
@@ -239,21 +253,20 @@ class MockDb {
       createdAt: DateTime.utc(2026, 2),
       updatedAt: DateTime.utc(2026, 2),
     );
-    membership = Membership(
-      id: 'mem_ahmed',
-      markazId: markazId,
-      userId: tutorId,
-      role: MemberRole.tutor,
-      active: true,
-      joinedAt: _created,
-      markaz: MarkazSummary(
-        id: markaz.id,
-        name: markaz.name,
-        slug: markaz.slug,
-        logoUrl: markaz.logoUrl,
-        timezone: markaz.timezone,
-      ),
+    final darAlHuda = alNoor.copyWith(
+      id: secondMarkazId,
+      name: 'Dar Al-Huda Institute',
+      slug: 'dar-al-huda',
+      description: null,
+      createdAt: DateTime.utc(2026, 11),
+      updatedAt: DateTime.utc(2026, 11),
     );
+    final teaching = _membership('mem_ahmed', alNoor, MemberRole.tutor);
+    final owning = _membership('mem_ahmed_2', darAlHuda, MemberRole.owner);
+    final second = activeMarkazId == secondMarkazId;
+    markaz = second ? darAlHuda : alNoor;
+    membership = second ? owning : teaching;
+    otherMemberships.add(second ? teaching : owning);
 
     _person(
       tutorId,
@@ -262,6 +275,7 @@ class MockDb {
       '+254 700 100 001',
       title: UserTitle.ustadh,
     );
+    if (second) return;
     _person(
       otherTutorId,
       'Omar',
@@ -480,6 +494,87 @@ class MockDb {
     _seedSessions();
     _seedProgress();
     _seedAssessments();
+    _seedLibrary();
+  }
+
+  Membership _membership(String id, Markaz markaz, MemberRole role) =>
+      Membership(
+        id: id,
+        markazId: markaz.id,
+        userId: tutorId,
+        role: role,
+        active: true,
+        joinedAt: _created,
+        markaz: MarkazSummary(
+          id: markaz.id,
+          name: markaz.name,
+          slug: markaz.slug,
+          logoUrl: markaz.logoUrl,
+          timezone: markaz.timezone,
+        ),
+      );
+
+  /// Newest first. The first two are the materials of Tajweed lessons 1–2.
+  void _seedLibrary() {
+    const mb = 1024 * 1024;
+    const items = [
+      (
+        'library_tajweed_1',
+        'Izhar chart',
+        'The six throat letters with examples.',
+        LibraryItemType.pdf,
+        2 * mb,
+        'ar',
+      ),
+      (
+        'library_tajweed_2',
+        'Idgham recitation examples',
+        'Listen and repeat: with and without ghunnah.',
+        LibraryItemType.audio,
+        8 * mb,
+        'ar',
+      ),
+      (
+        'library_juz30',
+        'Juz 30 with large print',
+        'For memorisation at home.',
+        LibraryItemType.pdf,
+        14 * mb,
+        'ar',
+      ),
+      (
+        'library_naba',
+        'سورة النبأ: تلاوة معلّم',
+        null,
+        LibraryItemType.audio,
+        11 * mb,
+        'ar',
+      ),
+      (
+        'library_plan',
+        'Weekly revision plan',
+        'One page to print for parents.',
+        LibraryItemType.pdf,
+        400 * 1024,
+        'en',
+      ),
+    ];
+    for (final (i, (id, title, description, type, size, language))
+        in items.indexed) {
+      library.add(
+        LibraryItem(
+          id: id,
+          markazId: markazId,
+          title: title,
+          description: description,
+          type: type,
+          url: null,
+          sizeBytes: size,
+          language: language,
+          createdAt: now.subtract(Duration(days: 3 + i * 9)),
+        ),
+      );
+    }
   }
 
   void _person(
@@ -995,6 +1090,15 @@ class MockDb {
   static String _two(int n) => n.toString().padLeft(2, '0');
 }
 
-/// One shared mock database for the app session. Override in tests with a
+/// The mock server: one database per Markaz, kept while the app runs, also
+/// across signing out and switching Markaz.
+final _servers = <String, MockDb>{};
+
+/// The mock database of the active Markaz. Override in tests with a
 /// fixed seed time: `mockDbProvider.overrideWithValue(MockDb.seed(now: …))`.
-final mockDbProvider = Provider<MockDb>((ref) => MockDb.seed());
+final mockDbProvider = Provider<MockDb>((ref) {
+  final id =
+      ref.watch(deviceSettingsProvider)[SettingKey.activeMarkaz] ??
+      MockDb.markazId;
+  return _servers[id] ??= MockDb.seed(activeMarkazId: id);
+});

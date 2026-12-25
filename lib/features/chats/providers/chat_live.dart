@@ -4,6 +4,7 @@ import 'package:al_riwaq/core/data/result.dart';
 import 'package:al_riwaq/features/chats/data/chat_repository.dart';
 import 'package:al_riwaq/features/chats/providers/chat_updates.dart';
 import 'package:al_riwaq/features/chats/providers/unread_chats.dart';
+import 'package:al_riwaq/features/notifications/providers/unread_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -51,7 +52,11 @@ class ChatLive extends Notifier<void> {
         when _requests[conversationId] == request) {
       ref.read(conversationUpdatesProvider.notifier).put(value);
     }
-    await ref.read(unreadChatsProvider.notifier).refresh();
+    // Messages have notifications too: reading them clears both.
+    await (
+      ref.read(unreadChatsProvider.notifier).refresh(),
+      ref.read(unreadNotificationsProvider.notifier).refresh(),
+    ).wait;
   }
 
   void _onEvent(ChatEvent event) {
@@ -63,6 +68,7 @@ class ChatLive extends Notifier<void> {
 
   void _onResume() {
     unawaited(ref.read(unreadChatsProvider.notifier).refresh());
+    unawaited(ref.read(unreadNotificationsProvider.notifier).refresh());
     for (final id in _open.toSet()) {
       unawaited(refresh(id));
     }
