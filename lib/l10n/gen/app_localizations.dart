@@ -1535,12 +1535,6 @@ abstract class AppLocalizations {
   /// **'Parents'**
   String get chatsParents;
 
-  /// Chats segment.
-  ///
-  /// In en, this message translates to:
-  /// **'Students'**
-  String get chatsStudents;
-
   /// Chats segment: class groups.
   ///
   /// In en, this message translates to:

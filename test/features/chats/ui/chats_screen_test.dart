@@ -20,8 +20,8 @@ const _ali = 'chat_user_ali_hassan';
 const _amina = 'chat_user_amina_mohamed';
 const _tajweed = 'chat_class_tajweed_a';
 
-// Now is Monday 14 Dec 2026, 16:05. The tutor starts with 7 unread messages:
-// Ali 2, Amina 1, Yusuf 1, Tajweed Group A 3.
+// Now is Monday 14 Dec 2026, 16:05. The tutor starts with 6 unread messages:
+// Ali 2, Amina 1, Tajweed Group A 3.
 void main() {
   late MockDb db;
   late ControlledChats repo;
@@ -148,8 +148,9 @@ void main() {
       );
       expect(key('chat-unread-chat_user_halima_omar'), findsNothing);
 
-      await tap(tester, 'chats-students');
-      expect(rows(tester), ['chat_user_yusuf', 'chat_user_zakaria']);
+      // Safeguarding: no direct chats with students.
+      expect(findText('Students'), findsOneWidget); // The tab only.
+      expect(key('chats-students'), findsNothing);
 
       await tap(tester, 'chats-groups');
       expect(rows(tester), [
@@ -232,16 +233,16 @@ void main() {
       await start(tester);
       Badge bell() => tester.widget(key('home-bell-dot'));
       expect(bell().isLabelVisible, isTrue);
-      expect(unreadIn(tester, 'tab-chats-badge'), '7');
+      expect(unreadIn(tester, 'tab-chats-badge'), '6');
 
       container(tester).read(routerProvider).go(AppRoutes.chats);
       await tester.pumpAndSettle();
       await tap(tester, _ali);
       await back(tester);
-      expect(unreadIn(tester, 'tab-chats-badge'), '5');
+      expect(unreadIn(tester, 'tab-chats-badge'), '4');
       expect(key('chat-unread-$_ali'), findsNothing);
 
-      for (final id in [_amina, 'chat_user_yusuf', _tajweed]) {
+      for (final id in [_amina, _tajweed]) {
         container(tester)
             .read(routerProvider)
             .push<void>(AppRoutes.conversation(id))
@@ -268,7 +269,7 @@ void main() {
       expect(rows(tester).first, 'chat_user_fatuma_abdi');
       expect(findText('Is there class today?'), findsOneWidget);
       expect(unreadIn(tester, 'chat-unread-chat_user_fatuma_abdi'), '1');
-      expect(unreadIn(tester, 'tab-chats-badge'), '8');
+      expect(unreadIn(tester, 'tab-chats-badge'), '7');
     });
 
     testWidgets('in the background, an open chat stays unread', (tester) async {
@@ -356,12 +357,12 @@ void main() {
       expect(findText(reply), findsOneWidget);
       // Read at once, as the chat is open.
       await back(tester);
-      expect(unreadIn(tester, 'tab-chats-badge'), '5');
+      expect(unreadIn(tester, 'tab-chats-badge'), '4');
       expect(within(_ali, findText(reply)), findsOneWidget);
     });
 
     testWidgets('a long message wraps', (tester) async {
-      await openChat(tester, 'chat_user_zakaria');
+      await openChat(tester, 'chat_user_halima_omar');
       final long = 'Revise the whole page before class. ' * 8;
       await send(tester, long);
       final text = findText(long.trim());

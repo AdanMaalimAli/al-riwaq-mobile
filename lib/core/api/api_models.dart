@@ -51,8 +51,6 @@ enum ClassStatus {
 enum ConversationSegment {
   @JsonValue('PARENTS')
   parents,
-  @JsonValue('STUDENTS')
-  students,
   @JsonValue('GROUPS')
   groups,
 }
@@ -533,7 +531,7 @@ class Conversation({
 @freezed
 @JsonSerializable()
 class ConversationCreate({
-  /// A student in the caller's classes, or a parent of one.
+  /// A parent of a student in the caller's classes. Never a student.
   required final String userId,
 }) with _$ConversationCreate {
   factory fromJson(Map<String, dynamic> json) =>

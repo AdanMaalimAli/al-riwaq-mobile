@@ -60,10 +60,15 @@ tags:
     description: Recitation, memorisation, written and oral assessments.
   - name: chats
     description: |
-      Conversations and messages. A TUTOR chats only with students actively
-      enrolled in their classes, those students' parents, and their own class
-      groups (OWNER: anyone in the Markaz). A conversation that falls out of
-      that scope is no longer listed and returns 404.
+      Conversations and messages. A TUTOR has direct chats only with the
+      parents of students actively enrolled in their classes (OWNER: any
+      parent in the Markaz), and takes part in their own class groups' chats.
+
+      **Safeguarding.** There are no direct chats between staff and students,
+      for owners too: students are reached in their class group's chat, where
+      they can post, and families through parents. Parents are not members of
+      class chats. The API enforces this; a conversation outside these rules
+      is not listed and returns 404.
 
       Socket.IO events to every member: `message.new` (a `Message`) and
       `conversation.read` (`{ conversationId, readUpTo }`).
@@ -2021,7 +2026,7 @@ components:
     ConversationSegment:
       type: string
       description: Part of the Chats list. GROUPS holds the CLASS conversations.
-      enum: [PARENTS, STUDENTS, GROUPS]
+      enum: [PARENTS, GROUPS]
     Conversation:
       x-prisma-model: Conversation
       type: object
@@ -2089,7 +2094,7 @@ components:
       properties:
         userId:
           type: string
-          description: A student in the caller's classes, or a parent of one.
+          description: A parent of a student in the caller's classes. Never a student.
     Message:
       x-prisma-model: Message
       type: object

@@ -14,7 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Conversations with parents, students and class groups, latest first.
+/// Conversations with parents and class groups, latest first.
 class ChatsScreen extends ConsumerWidget {
   const new({super.key});
 
@@ -50,7 +50,7 @@ class ChatsScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: 12),
                       OptionGrid<ConversationSegment>(
-                        columns: 3,
+                        columns: 2,
                         selected: filter.segment,
                         onSelect: ref
                             .read(chatsFilterProvider.notifier)
@@ -62,8 +62,6 @@ class ChatsScreen extends ConsumerWidget {
                               label: switch (s) {
                                 ConversationSegment.parents =>
                                   l10n.chatsParents,
-                                ConversationSegment.students =>
-                                  l10n.chatsStudents,
                                 ConversationSegment.groups => l10n.chatsGroups,
                               },
                               key: Key('chats-${s.name}'),

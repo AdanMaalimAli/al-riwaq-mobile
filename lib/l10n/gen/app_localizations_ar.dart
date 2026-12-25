@@ -896,9 +896,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatsParents => '⁧أولياء الأمور⁩';
 
   @override
-  String get chatsStudents => '⁧الطلاب⁩';
-
-  @override
   String get chatsGroups => '⁧الحلقات⁩';
 
   @override

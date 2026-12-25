@@ -588,7 +588,6 @@ const _$ConversationTypeEnumMap = {
 
 const _$ConversationSegmentEnumMap = {
   ConversationSegment.parents: 'PARENTS',
-  ConversationSegment.students: 'STUDENTS',
   ConversationSegment.groups: 'GROUPS',
 };
 

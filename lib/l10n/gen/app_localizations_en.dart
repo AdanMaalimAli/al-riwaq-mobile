@@ -889,9 +889,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatsParents => 'Parents';
 
   @override
-  String get chatsStudents => 'Students';
-
-  @override
   String get chatsGroups => 'Groups';
 
   @override

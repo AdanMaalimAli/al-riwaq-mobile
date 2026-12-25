@@ -1190,10 +1190,6 @@
   "@chatsParents": {
     "description": "Chats segment."
   },
-  "chatsStudents": "Students",
-  "@chatsStudents": {
-    "description": "Chats segment."
-  },
   "chatsGroups": "Groups",
   "@chatsGroups": {
     "description": "Chats segment: class groups."

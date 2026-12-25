@@ -162,12 +162,19 @@ Reference screens (design canvas): https://claude.ai/artifact/3E3k6WjPRqNQvYDzeg
 - Hifz writes go through `HifzWriter` (send, or queue in `PendingHifzStore` for `HifzSync`). `hifzUpdatesProvider` holds records saved in this run (null = deleted) and `progressUpdatesProvider` (`features/students/providers/`) the `StudentProgress` the API returned; the profile and Students list lay both over what they fetched. Offline entries have a `pending:` id and can't be edited until sent; progress waits for the API.
 - Progress rule (`hifzProgress()`, used by the mock, for the API to copy): from NEW records only; surah/ayah = end of the latest, percent = share of that ayah's juz covered, juzCompleted = juz fully covered.
 - Chats (`features/chats/`): `ChatRepository` is REST plus `events` (a stream of `ChatMessageReceived` and `ChatConversationRead`, Socket.IO `message.new` and `conversation.read` later). The Socket.IO version must also refetch after a reconnect: the mock never misses an event. `MockChatRepository` answers a direct message: read after 1.5 s, and a parent replies after 4 s; `receive()` simulates an incoming message in tests.
-- Who can chat: a tutor with students actively enrolled in their classes, those students' parents, and their own class groups (not as a substitute); else 404, also for older conversations. The rule is on `MockChats` (`db.chats`, `lib/core/data/mock/mock_chats.dart`). A direct chat is listed once it has a message; every class has one from the start.
+- Who can chat: direct chats only with parents of students actively enrolled in the tutor's classes, plus the chats of their own class groups (not as a substitute); else 404, also for older conversations. See Safeguarding. The rule is on `MockChats` (`db.chats`, `lib/core/data/mock/mock_chats.dart`). A direct chat is listed once it has a message; every class has one from the start.
 - `ChatLive` (listened to in `main.dart`) turns events into `messageUpdatesProvider`, `conversationUpdatesProvider` and `unreadChatsProvider` (Chats tab badge, Home's bell), and marks the conversation on screen as read while the app is in the foreground. Read ticks: a message is read when `Conversation.readUpTo` (everyone else's earliest `lastReadAt`) reaches it.
 - `ChatSync` sends every message, online or not, through `PendingMessageStore`, one at a time in the order written; its state is the queue, shown with a clock. A refused message gives its text back to the input. Show message text through `bidiLines()` (an isolate ends at a line break). Files are not supported yet ("Attachment").
 - Shared pickers in `core/widgets/`: `PassageField`, `PickerField`, `OptionGrid`, `showSearchSheet`, `FilterPill`, `LoadMore`; ayah checks in `checkAyahRange()` (`quran.dart`).
 - Leaving a form with unsaved changes: `PopScope` + `confirmDiscard()` (`lib/core/widgets/confirm_discard.dart`). Put field labels above inputs: `InputDecoration.labelText` truncates.
 - Tests: `test/helpers/app_overrides.dart` (`mockOverrides`, `pumpFullApp`, `mondayNow` = Mon 14 Dec 2026 16:05 Nairobi). Goldens use the test font (boxes) and are per platform (`goldens/windows/`, `goldens/linux/`, via `golden()` in `test/helpers/golden.dart`): rendering differs 1–2% between them. CI compares the Linux set; after a visual change update both before merging: `--update-goldens` locally, and the Linux set by pushing the branch, `gh workflow run update-goldens.yml --ref <branch>`, then `gh run download <run id> -n linux-goldens -D test`, and committing. A failed CI run uploads diffs as `golden-failures`.
+
+## Safeguarding (decided by Adan, Dec 2026)
+
+- No direct chats between staff (tutors and owners) and students. Students are reached only in their class group's chat, where they can post; families through direct chats with parents.
+- Never show a "Message student" action or a Students segment in Chats. The API (now `MockChats.canChatWith`) refuses it with 404, also for conversations that already exist.
+- Parents are not members of class group chats, which are for teaching. They talk to the tutor in direct chats.
+- Later, once `User` has a date of birth: the owner can allow direct chats with adult students (18+), per Markaz. Off by default; no date of birth means not allowed.
 
 ## Roles
 
@@ -175,8 +182,8 @@ Reference screens (design canvas): https://claude.ai/artifact/3E3k6WjPRqNQvYDzeg
 |---|---|---|
 | Platform admin | Whole platform | Web only |
 | Owner | Creates the Markaz and everything in it: courses, classes, schedules, invites tutors/students/parents, assigns one tutor per class, billing, reports. Can teach by assigning themselves | Owner dashboard + teaching tools (phase 2) |
-| Tutor | Only classes assigned to them: start/end class, attendance, assessments, Hifz log, homework, chats with those students. Cannot create courses/classes, invite, or see billing | **Building now** |
-| Student | Own classes, progress, homework, library, chat with tutor | Phase 3 |
+| Tutor | Only classes assigned to them: start/end class, attendance, assessments, Hifz log, homework, chats with those classes and their parents. Cannot create courses/classes, invite, or see billing | **Building now** |
+| Student | Own classes, progress, homework, library, class group chats (no direct chat with the tutor) | Phase 3 |
 | Parent | Linked children's schedule, attendance, progress, shared assessments; chat with tutor. Students and parents are never charged | Phase 3 |
 
 A user can have different roles in different Markaz (one account, many `Membership` rows). Active Markaz comes from the Clerk token's org id.
@@ -253,7 +260,7 @@ This list is the source of truth for step numbers: refer to steps (in code comme
 - One tutor per class (current) or allow two
 - Owner on mobile: everything, or dashboard + teaching with setup on web
 - Live class: external meeting link (current) or built-in video (LiveKit/Agora)
-- Under-13 chat restrictions (needs date of birth on User)
+- An optional announcement-only channel for the parents of a class ("Parents of Group A"); parents stay out of the class chat itself
 - Launch languages: English, Arabic, Somali, Swahili
 
 ## Speed rules

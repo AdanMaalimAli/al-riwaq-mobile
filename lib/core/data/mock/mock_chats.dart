@@ -29,9 +29,9 @@ class MockConversation {
 }
 
 /// The chat part of [MockDb]: conversations, messages and who may chat with
-/// whom. Seeded with five parents, two students and every class group; the
+/// whom. Seeded with five parents and every class group; the
 /// other parents have no conversation until one is opened. The tutor starts
-/// with 7 unread messages.
+/// with 6 unread messages.
 class MockChats {
   new(this.db) {
     _seed();
@@ -42,8 +42,9 @@ class MockChats {
 
   static const String _me = MockDb.tutorId;
 
-  /// A tutor chats only with students actively enrolled in their classes and
-  /// those students' parents; an owner with anyone's.
+  /// Direct chats: a tutor only with parents of students actively enrolled in
+  /// their classes, an owner with any student's. Never with a student, a
+  /// safeguarding rule: they are reached in their class group's chat.
   bool canChatWith(String userId) {
     final students = db.isOwner
         ? {
@@ -51,10 +52,9 @@ class MockChats {
               if (e.active) e.studentId,
           }
         : db.studentIdsOf(_me);
-    return students.contains(userId) ||
-        db.guardians.any(
-          (g) => g.parentId == userId && students.contains(g.studentId),
-        );
+    return db.guardians.any(
+      (g) => g.parentId == userId && students.contains(g.studentId),
+    );
   }
 
   bool canSee(MockConversation c) =>
@@ -76,8 +76,6 @@ class MockChats {
   /// The other person in a DIRECT conversation.
   String otherOf(MockConversation c) =>
       c.memberIds.firstWhere((id) => id != _me);
-
-  bool isParent(String userId) => db.guardians.any((g) => g.parentId == userId);
 
   MockConversation openDirect(String userId, {required DateTime at}) {
     if (!canChatWith(userId)) throw const NotFoundFailure();
@@ -158,11 +156,9 @@ class MockChats {
       classGroup: c.classGroupId == null
           ? null
           : db.classGroupSummary(c.classGroupId!),
-      segment: !direct
-          ? ConversationSegment.groups
-          : isParent(otherOf(c))
+      segment: direct
           ? ConversationSegment.parents
-          : ConversationSegment.students,
+          : ConversationSegment.groups,
       otherUser: direct ? db.userSummary(otherOf(c)) : null,
       lastMessage: c.messages.lastOrNull,
       unreadCount: unread(c),
@@ -242,14 +238,6 @@ class MockChats {
     talk(_direct('user_hussein_adan', created), [
       (_me, 4 * day, 'Zakaria missed two classes this week.'),
       ('user_hussein_adan', 4 * day - 30, 'He was ill, he is better now.'),
-    ]);
-
-    talk(_direct('user_yusuf', created), [
-      ('user_yusuf', 95, 'Ustadh, which ayat do I revise?'),
-    ], unread: 1);
-    talk(_direct('user_zakaria', created), [
-      (_me, 3 * day, 'Read Surah An-Naba twice before class.'),
-      ('user_zakaria', 3 * day - 20, 'In sha Allah.'),
     ]);
 
     talk(conversations['chat_class_tajweed_a']!, [

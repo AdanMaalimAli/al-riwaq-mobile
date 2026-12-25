@@ -49,7 +49,8 @@ abstract interface class ChatRepository {
 
   Future<Result<Conversation>> getConversation(String conversationId);
 
-  /// The direct conversation with [userId], created if needed.
+  /// The direct conversation with a parent, created if needed. Students are
+  /// refused (`NotFoundFailure`): they are reached in class group chats only.
   Future<Result<Conversation>> openConversation(String userId);
 
   /// Newest first.

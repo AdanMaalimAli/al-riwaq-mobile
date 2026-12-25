@@ -7,8 +7,8 @@ import 'package:al_riwaq/core/data/mock/mock_repository.dart';
 import 'package:al_riwaq/core/data/result.dart';
 import 'package:al_riwaq/features/chats/data/chat_repository.dart';
 
-/// Chats in memory. After a message to one person they read it
-/// ([readDelay]), and a parent also answers ([replyDelay]).
+/// Chats in memory. After a direct message the parent reads it ([readDelay])
+/// and answers ([replyDelay]).
 class MockChatRepository extends MockRepository implements ChatRepository {
   new(this.db, {super.latency, DateTime Function()? clock})
     : _clock = clock ?? db.clock;
@@ -161,12 +161,10 @@ class MockChatRepository extends MockRepository implements ChatRepository {
       _chats.read(c, other);
       _events.add(ChatConversationRead(c.id));
     });
-    if (_chats.isParent(other)) {
-      _later(
-        replyDelay,
-        () => receive(c.id, other, _replies[_replyCount++ % _replies.length]),
-      );
-    }
+    _later(
+      replyDelay,
+      () => receive(c.id, other, _replies[_replyCount++ % _replies.length]),
+    );
   }
 
   void _later(Duration delay, void Function() action) {

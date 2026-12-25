@@ -50,7 +50,7 @@ Canvas with the first three screens drawn: https://claude.ai/artifact/3E3k6WjPRq
 - Overall grade chips: Excellent / Good / Needs work. Notes. "Share with parent" switch. Save.
 
 ## Chats
-- Title "Chats", segmented Parents / Students / Groups; rows with avatar, name, last message, time, unread badge.
+- Title "Chats", segmented Parents / Groups (no direct chats with students: see Safeguarding in CLAUDE.md); rows with avatar, name, last message, time, unread badge.
 
 ## More
 - Profile card (initials, name, Markaz · Tutor). List: My classes, Digital Library, Notifications, Settings, Help & Support. Sign out in danger colour. Owner-only items (Subscription, Reports, Tutors) hidden for tutors.

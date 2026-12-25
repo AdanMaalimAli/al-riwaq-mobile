@@ -240,7 +240,6 @@
   "hifzReadOnlyWindow": "\u2067مضى على هذه الحصة أكثر من {days} أيام، فلا يمكن إضافة السجلات أو تعديلها.\u2069",
   "hifzReadOnlyFuture": "\u2067يمكن إضافة السجلات في يوم الحصة.\u2069",
   "chatsParents": "\u2067أولياء الأمور\u2069",
-  "chatsStudents": "\u2067الطلاب\u2069",
   "chatsGroups": "\u2067الحلقات\u2069",
   "chatsSearchHint": "\u2067ابحث في المحادثات\u2069",
   "chatsNoMatches": "\u2067لا توجد محادثات مطابقة\u2069",
