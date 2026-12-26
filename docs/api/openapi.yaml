@@ -159,7 +159,7 @@ paths:
         - $ref: '#/components/parameters/Limit'
       responses:
         '200':
-          description: A page of class groups, ordered by `name`.
+          description: A page of class groups, ordered by course title, then `name`.
           content:
             application/json:
               schema:

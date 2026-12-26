@@ -9,7 +9,7 @@ Owner of the project: Adan (Garissa, Kenya). Prefers decisive output, minimal an
 - Flutter 3.50.3 stable, Dart 3.14, Windows 11, Android emulator `Pixel_8` (API 36).
 - `android/app/build.gradle.kts` uses `ndkVersion = "30.0.16248370"` (NDK 28.2 auto-install fails on this machine).
 - Android label is set per flavor in `android/app/build.gradle.kts` (`appLabel` placeholder). Project name `al_riwaq`, org `com.alriwaq`.
-- Done: build steps 1–11 (theme and tabs, API contract and mocks, Home, Schedule, class screen with Start/End, Attendance, Students, assessments, Hifz log, Chats, More). Next: step 12, sign in (needs the backend).
+- Done: build steps 1–11 (theme and tabs, API contract and mocks, Home, Schedule, class screen with Start/End, Attendance, Students, assessments, Hifz log, Chats, More). Next: step 12, sign in (`GET /me` and Clerk token checks exist in the API; Adan starts it when ready).
 - Targets Android and iOS only: there are no `linux/`, `macos/`, `windows/` or `web/` folders. Don't recreate them (`flutter create` without `--platforms=android,ios` would).
 - On GitHub: `AdanMaalimAli/al-riwaq-mobile` (`origin`). Work on a branch, merge to `main`, push.
 
@@ -60,7 +60,9 @@ node tool/generate_models.mjs && dart run build_runner build   # after editing d
 | App version | `package_info_plus` (Settings shows version and build), through `appVersionProvider` |
 | Links | `url_launcher` (meeting links), called only through `openUrlProvider` (`lib/core/platform/open_url.dart`) so tests can replace it; Android needs the https `<queries>` entry in the manifest |
 
-Backend (separate repo, later): Node + Express + TypeScript, Prisma, PostgreSQL (Neon), Clerk, Socket.IO, Cloudflare R2 for files. REST under `/api/v1`.
+Backend (separate repo, in progress): folder `../al_riwaq_api`, GitHub `AdanMaalimAli/al-riwaq-api` (private); its own `CLAUDE.md` says what is done. Naming: folders use underscores, GitHub repos hyphens, so the web app will be folder `al_riwaq_web`, repo `al-riwaq-web`.
+
+Stack: Node + Express + TypeScript, Prisma, PostgreSQL (Neon), Clerk, Socket.IO, Cloudflare R2 for files. REST under `/api/v1`.
 
 ## Errors and monitoring
 
@@ -204,7 +206,7 @@ A user can have different roles in different Markaz (one account, many `Membersh
 - **HifzRecord** — daily memorisation log line. Type NEW (sabaq), RECENT_REVISION (sabqi), OLD_REVISION (manzil); surah, ayah range, mistakes, quality.
 - **StudentProgress** — cached summary per student per course (percent, current surah/ayah, juz completed, attendance rate).
 
-Full schema: `docs/schema.prisma` (38 tables, validated). System and database design doc: https://claude.ai/artifact/UjfsFCwk2VNJe7LNz88u4B
+Full schema: `docs/schema.prisma` (39 tables), a copy: the API repo's `prisma/schema.prisma` is the source, copied here after each change. `docs/api/openapi.yaml` goes the other way: edit it here, then `npm run contract:sync` in the API repo. System and database design doc: https://claude.ai/artifact/UjfsFCwk2VNJe7LNz88u4B
 
 ## API contract
 
