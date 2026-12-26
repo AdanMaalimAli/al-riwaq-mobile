@@ -62,7 +62,7 @@ node tool/generate_models.mjs && dart run build_runner build   # after editing d
 
 Backend (separate repo, in progress): folder `../al_riwaq_api`, GitHub `AdanMaalimAli/al-riwaq-api` (private); its own `CLAUDE.md` says what is done. Naming: folders use underscores, GitHub repos hyphens, so the web app will be folder `al_riwaq_web`, repo `al-riwaq-web`.
 
-Stack: Node + Express + TypeScript, Prisma, PostgreSQL (Neon), Clerk, Socket.IO, Cloudflare R2 for files. REST under `/api/v1`.
+Stack: Node + Express + TypeScript, Prisma, PostgreSQL, Clerk, Socket.IO. REST under `/api/v1`. Hosted on AWS (decided Dec 2026, not built yet): ECS Fargate, Aurora PostgreSQL, S3 + CloudFront for files, all in Terraform; details under Hosting in the API repo's `CLAUDE.md`.
 
 ## Errors and monitoring
 
@@ -265,6 +265,8 @@ This list is the source of truth for step numbers: refer to steps (in code comme
 
 ## Open decisions (don't assume; ask Adan)
 
+- AWS region, by measured latency: `af-south-1`, `eu-central-1` or `eu-west-1`
+- Legal review of storing children's data under the Kenya Data Protection Act (DPA)
 - Payment provider for Markaz subscriptions (Paystack / Flutterwave / Stripe; M-Pesa matters)
 - One tutor per class (current) or allow two
 - Owner on mobile: everything, or dashboard + teaching with setup on web
