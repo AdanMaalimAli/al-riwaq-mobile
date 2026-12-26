@@ -102,6 +102,26 @@ enum HifzType {
   oldRevision,
 }
 
+enum InvitationStatus {
+  @JsonValue('PENDING')
+  pending,
+  @JsonValue('ACCEPTED')
+  accepted,
+  @JsonValue('REVOKED')
+  revoked,
+  @JsonValue('EXPIRED')
+  expired,
+}
+
+enum InvitedRole {
+  @JsonValue('TUTOR')
+  tutor,
+  @JsonValue('STUDENT')
+  student,
+  @JsonValue('PARENT')
+  parent,
+}
+
 enum LibraryItemType {
   @JsonValue('PDF')
   pdf,
@@ -145,6 +165,17 @@ enum MemberRole {
   parent,
 }
 
+enum SubscriptionStatus {
+  @JsonValue('TRIALING')
+  trialing,
+  @JsonValue('ACTIVE')
+  active,
+  @JsonValue('PAST_DUE')
+  pastDue,
+  @JsonValue('CANCELLED')
+  cancelled,
+}
+
 enum TicketPriority {
   @JsonValue('LOW')
   low,
@@ -182,8 +213,8 @@ enum UserTitle {
 class ApiError({
   /// Machine-readable. Known: UNAUTHENTICATED, FORBIDDEN, NO_ACTIVE_MARKAZ,
   /// MARKAZ_PENDING, MARKAZ_SUSPENDED, SUBSCRIPTION_PAST_DUE, NOT_FOUND,
-  /// VALIDATION_FAILED, CONFLICT, RATE_LIMITED, INTERNAL. Treat others as
-  /// generic.
+  /// VALIDATION_FAILED, CONFLICT, CLASS_FULL, PLAN_LIMIT_REACHED, RATE_LIMITED,
+  /// INTERNAL. Treat others as generic.
   required final String code,
 
   /// For logs and developers. Not shown to users.
@@ -377,6 +408,18 @@ class AttendanceUpsertItem({
 
 @freezed
 @JsonSerializable()
+class ChildLink({
+  required final String id,
+  required final String studentId,
+  required final String? relation,
+  required final UserSummary student,
+}) with _$ChildLink {
+  factory fromJson(Map<String, dynamic> json) => _$ChildLinkFromJson(json);
+  Map<String, dynamic> toJson() => _$ChildLinkToJson(this);
+}
+
+@freezed
+@JsonSerializable()
 class ClassGroup({
   required final String id,
   required final String markazId,
@@ -395,6 +438,22 @@ class ClassGroup({
 }) with _$ClassGroup {
   factory fromJson(Map<String, dynamic> json) => _$ClassGroupFromJson(json);
   Map<String, dynamic> toJson() => _$ClassGroupToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class ClassGroupCreate({
+  /// An active course.
+  required final String courseId,
+
+  /// Short group name only, e.g. "Group A"; clients add the course.
+  required final String name,
+  required final String tutorId,
+  @JsonKey(includeIfNull: false) final int? capacity,
+}) with _$ClassGroupCreate {
+  factory fromJson(Map<String, dynamic> json) =>
+      _$ClassGroupCreateFromJson(json);
+  Map<String, dynamic> toJson() => _$ClassGroupCreateToJson(this);
 }
 
 /// `ClassGroup` plus its active schedule rules and active enrollments.
@@ -449,6 +508,20 @@ class ClassGroupSummary({
   factory fromJson(Map<String, dynamic> json) =>
       _$ClassGroupSummaryFromJson(json);
   Map<String, dynamic> toJson() => _$ClassGroupSummaryToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class ClassGroupUpdate({
+  /// Short group name only, e.g. "Group A"; clients add the course.
+  @JsonKey(includeIfNull: false) final String? name,
+  @JsonKey(includeIfNull: false) final String? tutorId,
+  @JsonKey(includeIfNull: false) final int? capacity,
+  @JsonKey(includeIfNull: false) final bool? active,
+}) with _$ClassGroupUpdate {
+  factory fromJson(Map<String, dynamic> json) =>
+      _$ClassGroupUpdateFromJson(json);
+  Map<String, dynamic> toJson() => _$ClassGroupUpdateToJson(this);
 }
 
 @freezed
@@ -583,6 +656,72 @@ class ConversationPage({
 
 @freezed
 @JsonSerializable()
+class Course({
+  required final String id,
+  required final String markazId,
+  required final String title,
+  required final CourseCategory category,
+  required final String? level,
+  required final String? description,
+  required final String? coverUrl,
+
+  /// Default capacity for its new classes.
+  required final int? capacity,
+  required final bool active,
+  required final DateTime createdAt,
+  required final DateTime updatedAt,
+}) with _$Course {
+  factory fromJson(Map<String, dynamic> json) => _$CourseFromJson(json);
+  Map<String, dynamic> toJson() => _$CourseToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class CourseCreate({
+  required final String title,
+  required final CourseCategory category,
+  @JsonKey(includeIfNull: false) final String? level,
+  @JsonKey(includeIfNull: false) final String? description,
+  @JsonKey(includeIfNull: false) final int? capacity,
+}) with _$CourseCreate {
+  factory fromJson(Map<String, dynamic> json) => _$CourseCreateFromJson(json);
+  Map<String, dynamic> toJson() => _$CourseCreateToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class CourseDetail({
+  required final String id,
+  required final String markazId,
+  required final String title,
+  required final CourseCategory category,
+  required final String? level,
+  required final String? description,
+  required final String? coverUrl,
+
+  /// Default capacity for its new classes.
+  required final int? capacity,
+  required final bool active,
+  required final DateTime createdAt,
+  required final DateTime updatedAt,
+  required final List<LessonDetail> lessons,
+}) with _$CourseDetail {
+  factory fromJson(Map<String, dynamic> json) => _$CourseDetailFromJson(json);
+  Map<String, dynamic> toJson() => _$CourseDetailToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class CoursePage({
+  required final List<Course> items,
+  required final String? nextCursor,
+}) with _$CoursePage {
+  factory fromJson(Map<String, dynamic> json) => _$CoursePageFromJson(json);
+  Map<String, dynamic> toJson() => _$CoursePageToJson(this);
+}
+
+@freezed
+@JsonSerializable()
 class CourseSummary({
   required final String id,
   required final String title,
@@ -591,6 +730,20 @@ class CourseSummary({
 }) with _$CourseSummary {
   factory fromJson(Map<String, dynamic> json) => _$CourseSummaryFromJson(json);
   Map<String, dynamic> toJson() => _$CourseSummaryToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class CourseUpdate({
+  @JsonKey(includeIfNull: false) final String? title,
+  @JsonKey(includeIfNull: false) final CourseCategory? category,
+  @JsonKey(includeIfNull: false) final String? level,
+  @JsonKey(includeIfNull: false) final String? description,
+  @JsonKey(includeIfNull: false) final int? capacity,
+  @JsonKey(includeIfNull: false) final bool? active,
+}) with _$CourseUpdate {
+  factory fromJson(Map<String, dynamic> json) => _$CourseUpdateFromJson(json);
+  Map<String, dynamic> toJson() => _$CourseUpdateToJson(this);
 }
 
 @freezed
@@ -611,6 +764,15 @@ class Enrollment({
 
 @freezed
 @JsonSerializable()
+class EnrollmentCreate({required final List<String> studentIds})
+    with _$EnrollmentCreate {
+  factory fromJson(Map<String, dynamic> json) =>
+      _$EnrollmentCreateFromJson(json);
+  Map<String, dynamic> toJson() => _$EnrollmentCreateToJson(this);
+}
+
+@freezed
+@JsonSerializable()
 class ErrorResponse({required final ApiError error}) with _$ErrorResponse {
   factory fromJson(Map<String, dynamic> json) => _$ErrorResponseFromJson(json);
   Map<String, dynamic> toJson() => _$ErrorResponseToJson(this);
@@ -627,6 +789,17 @@ class Guardian({
 }) with _$Guardian {
   factory fromJson(Map<String, dynamic> json) => _$GuardianFromJson(json);
   Map<String, dynamic> toJson() => _$GuardianToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class GuardianCreate({
+  required final String parentId,
+  required final String studentId,
+  @JsonKey(includeIfNull: false) final String? relation,
+}) with _$GuardianCreate {
+  factory fromJson(Map<String, dynamic> json) => _$GuardianCreateFromJson(json);
+  Map<String, dynamic> toJson() => _$GuardianCreateToJson(this);
 }
 
 /// A created, updated or deleted record, and the student's HIFZ progress after
@@ -717,6 +890,60 @@ class HifzRecordUpdate({
 
 @freezed
 @JsonSerializable()
+class Invitation({
+  required final String id,
+  required final String? email,
+  required final MemberRole role,
+
+  /// The student a PARENT was invited for.
+  required final String? studentId,
+  required final InvitationStatus status,
+  required final String invitedById,
+  required final DateTime expiresAt,
+  required final DateTime createdAt,
+}) with _$Invitation {
+  factory fromJson(Map<String, dynamic> json) => _$InvitationFromJson(json);
+  Map<String, dynamic> toJson() => _$InvitationToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class InvitationCreate({
+  required final String email,
+  required final InvitedRole role,
+
+  /// Only with PARENT.
+  @JsonKey(includeIfNull: false) final String? studentId,
+}) with _$InvitationCreate {
+  factory fromJson(Map<String, dynamic> json) =>
+      _$InvitationCreateFromJson(json);
+  Map<String, dynamic> toJson() => _$InvitationCreateToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class InvitationPage({
+  required final List<Invitation> items,
+  required final String? nextCursor,
+}) with _$InvitationPage {
+  factory fromJson(Map<String, dynamic> json) => _$InvitationPageFromJson(json);
+  Map<String, dynamic> toJson() => _$InvitationPageToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class LessonCreate({
+  required final String title,
+
+  /// Lesson notes (markdown).
+  @JsonKey(includeIfNull: false) final String? content,
+}) with _$LessonCreate {
+  factory fromJson(Map<String, dynamic> json) => _$LessonCreateFromJson(json);
+  Map<String, dynamic> toJson() => _$LessonCreateToJson(this);
+}
+
+@freezed
+@JsonSerializable()
 class LessonDetail({
   required final String id,
   required final String courseId,
@@ -733,6 +960,13 @@ class LessonDetail({
 
 @freezed
 @JsonSerializable()
+class LessonOrder({required final List<String> lessonIds}) with _$LessonOrder {
+  factory fromJson(Map<String, dynamic> json) => _$LessonOrderFromJson(json);
+  Map<String, dynamic> toJson() => _$LessonOrderToJson(this);
+}
+
+@freezed
+@JsonSerializable()
 class LessonSummary({
   required final String id,
   required final int position,
@@ -740,6 +974,18 @@ class LessonSummary({
 }) with _$LessonSummary {
   factory fromJson(Map<String, dynamic> json) => _$LessonSummaryFromJson(json);
   Map<String, dynamic> toJson() => _$LessonSummaryToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class LessonUpdate({
+  @JsonKey(includeIfNull: false) final String? title,
+
+  /// Lesson notes (markdown).
+  @JsonKey(includeIfNull: false) final String? content,
+}) with _$LessonUpdate {
+  factory fromJson(Map<String, dynamic> json) => _$LessonUpdateFromJson(json);
+  Map<String, dynamic> toJson() => _$LessonUpdateToJson(this);
 }
 
 @freezed
@@ -817,6 +1063,85 @@ class Markaz({
 
 @freezed
 @JsonSerializable()
+class MarkazCreate({
+  required final String name,
+  @JsonKey(includeIfNull: false) final String? description,
+
+  /// ISO 3166-1 alpha-2.
+  @JsonKey(includeIfNull: false) final String? country,
+
+  /// IANA timezone.
+  @JsonKey(includeIfNull: false) final String? timezone,
+
+  /// ISO 4217.
+  @JsonKey(includeIfNull: false) final String? currency,
+}) with _$MarkazCreate {
+  factory fromJson(Map<String, dynamic> json) => _$MarkazCreateFromJson(json);
+  Map<String, dynamic> toJson() => _$MarkazCreateToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class MarkazDashboard({
+  /// Active student members.
+  required final int students,
+
+  /// Active TUTOR members; owners who teach are not counted.
+  required final int tutors,
+  required final int parents,
+
+  /// Active courses.
+  required final int courses,
+
+  /// Active classes.
+  required final int classes,
+  required final int pendingInvitations,
+  required final SessionsToday sessionsToday,
+
+  /// Attendance marks of the last 30 days that are PRESENT or LATE.
+  required final int attendedLast30Days,
+
+  /// All attendance marks of the last 30 days.
+  required final int markedLast30Days,
+
+  /// The plan with its limits, and how much of them is used. Null without a
+  /// subscription.
+  required final SubscriptionUsage? subscription,
+}) with _$MarkazDashboard {
+  factory fromJson(Map<String, dynamic> json) =>
+      _$MarkazDashboardFromJson(json);
+  Map<String, dynamic> toJson() => _$MarkazDashboardToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class MarkazDetail({
+  /// Clerk organization id.
+  required final String id,
+  required final String name,
+  required final String slug,
+  required final String? logoUrl,
+  required final String? description,
+
+  /// ISO 3166-1 alpha-2.
+  required final String? country,
+
+  /// IANA timezone; display all times in it.
+  required final String timezone,
+
+  /// ISO 4217.
+  required final String currency,
+  required final MarkazStatus status,
+  required final DateTime createdAt,
+  required final DateTime updatedAt,
+  required final Subscription? subscription,
+}) with _$MarkazDetail {
+  factory fromJson(Map<String, dynamic> json) => _$MarkazDetailFromJson(json);
+  Map<String, dynamic> toJson() => _$MarkazDetailToJson(this);
+}
+
+@freezed
+@JsonSerializable()
 class MarkazSummary({
   required final String id,
   required final String name,
@@ -826,6 +1151,25 @@ class MarkazSummary({
 }) with _$MarkazSummary {
   factory fromJson(Map<String, dynamic> json) => _$MarkazSummaryFromJson(json);
   Map<String, dynamic> toJson() => _$MarkazSummaryToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class MarkazUpdate({
+  @JsonKey(includeIfNull: false) final String? name,
+  @JsonKey(includeIfNull: false) final String? description,
+
+  /// ISO 3166-1 alpha-2.
+  @JsonKey(includeIfNull: false) final String? country,
+
+  /// IANA timezone.
+  @JsonKey(includeIfNull: false) final String? timezone,
+
+  /// ISO 4217.
+  @JsonKey(includeIfNull: false) final String? currency,
+}) with _$MarkazUpdate {
+  factory fromJson(Map<String, dynamic> json) => _$MarkazUpdateFromJson(json);
+  Map<String, dynamic> toJson() => _$MarkazUpdateToJson(this);
 }
 
 @freezed
@@ -994,6 +1338,23 @@ class NotificationsRead({
   Map<String, dynamic> toJson() => _$NotificationsReadToJson(this);
 }
 
+/// A parent as the owner sees them. `childLinks` are the Guardian rows where
+/// they are the parent.
+@freezed
+@JsonSerializable()
+class Parent({
+  required final String id,
+  required final String? firstName,
+  required final String? lastName,
+  required final String? imageUrl,
+  required final String email,
+  required final String? phone,
+  required final List<ChildLink> childLinks,
+}) with _$Parent {
+  factory fromJson(Map<String, dynamic> json) => _$ParentFromJson(json);
+  Map<String, dynamic> toJson() => _$ParentToJson(this);
+}
+
 /// A parent as their child's tutor sees them; includes phone for "Call parent".
 @freezed
 @JsonSerializable()
@@ -1006,6 +1367,47 @@ class ParentContact({
 }) with _$ParentContact {
   factory fromJson(Map<String, dynamic> json) => _$ParentContactFromJson(json);
   Map<String, dynamic> toJson() => _$ParentContactToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class ParentPage({
+  required final List<Parent> items,
+  required final String? nextCursor,
+}) with _$ParentPage {
+  factory fromJson(Map<String, dynamic> json) => _$ParentPageFromJson(json);
+  Map<String, dynamic> toJson() => _$ParentPageToJson(this);
+}
+
+/// Limits are null when unlimited.
+@freezed
+@JsonSerializable()
+class PlanSummary({
+  required final String code,
+  required final String name,
+  required final int? maxStudents,
+  required final int? maxCourses,
+  required final int? maxTutors,
+}) with _$PlanSummary {
+  factory fromJson(Map<String, dynamic> json) => _$PlanSummaryFromJson(json);
+  Map<String, dynamic> toJson() => _$PlanSummaryToJson(this);
+}
+
+/// What counts towards each limit.
+@freezed
+@JsonSerializable()
+class PlanUsage({
+  /// Students in at least one class, each once.
+  required final int maxStudents,
+
+  /// Active courses.
+  required final int maxCourses,
+
+  /// Tutors and pending tutor invitations.
+  required final int maxTutors,
+}) with _$PlanUsage {
+  factory fromJson(Map<String, dynamic> json) => _$PlanUsageFromJson(json);
+  Map<String, dynamic> toJson() => _$PlanUsageToJson(this);
 }
 
 @freezed
@@ -1034,6 +1436,60 @@ class ScheduleRule({
 
 @freezed
 @JsonSerializable()
+class ScheduleRuleCreate({
+  /// 0 = Sunday … 6 = Saturday, Markaz timezone.
+  required final int weekday,
+
+  /// 24 h "HH:mm" in the Markaz timezone.
+  required final String startTime,
+  required final int durationMin,
+  @JsonKey(includeIfNull: false) final ClassMode? mode,
+  @JsonKey(includeIfNull: false) final String? meetingUrl,
+  @JsonKey(includeIfNull: false) final String? location,
+  @JsonKey(includeIfNull: false) final String? startsOn,
+
+  /// Last day, included.
+  @JsonKey(includeIfNull: false) final String? endsOn,
+}) with _$ScheduleRuleCreate {
+  factory fromJson(Map<String, dynamic> json) =>
+      _$ScheduleRuleCreateFromJson(json);
+  Map<String, dynamic> toJson() => _$ScheduleRuleCreateToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class ScheduleRuleUpdate({
+  /// 0 = Sunday … 6 = Saturday, Markaz timezone.
+  @JsonKey(includeIfNull: false) final int? weekday,
+
+  /// 24 h "HH:mm" in the Markaz timezone.
+  @JsonKey(includeIfNull: false) final String? startTime,
+  @JsonKey(includeIfNull: false) final int? durationMin,
+  @JsonKey(includeIfNull: false) final ClassMode? mode,
+  @JsonKey(includeIfNull: false) final String? meetingUrl,
+  @JsonKey(includeIfNull: false) final String? location,
+  @JsonKey(includeIfNull: false) final String? startsOn,
+
+  /// Last day, included.
+  @JsonKey(includeIfNull: false) final String? endsOn,
+}) with _$ScheduleRuleUpdate {
+  factory fromJson(Map<String, dynamic> json) =>
+      _$ScheduleRuleUpdateFromJson(json);
+  Map<String, dynamic> toJson() => _$ScheduleRuleUpdateToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class SessionCancel({
+  /// Shown to the tutor and students.
+  @JsonKey(includeIfNull: false) final String? reason,
+}) with _$SessionCancel {
+  factory fromJson(Map<String, dynamic> json) => _$SessionCancelFromJson(json);
+  Map<String, dynamic> toJson() => _$SessionCancelToJson(this);
+}
+
+@freezed
+@JsonSerializable()
 class SessionHifz({
   /// The session's Markaz day.
   required final String date,
@@ -1045,6 +1501,29 @@ class SessionHifz({
 }) with _$SessionHifz {
   factory fromJson(Map<String, dynamic> json) => _$SessionHifzFromJson(json);
   Map<String, dynamic> toJson() => _$SessionHifzToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class SessionsToday({
+  required final int scheduled,
+  required final int live,
+  required final int done,
+  required final int cancelled,
+}) with _$SessionsToday {
+  factory fromJson(Map<String, dynamic> json) => _$SessionsTodayFromJson(json);
+  Map<String, dynamic> toJson() => _$SessionsTodayToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class SessionUpdate({
+  @JsonKey(includeIfNull: false) final DateTime? startsAt,
+  @JsonKey(includeIfNull: false) final int? durationMin,
+  @JsonKey(includeIfNull: false) final String? tutorId,
+}) with _$SessionUpdate {
+  factory fromJson(Map<String, dynamic> json) => _$SessionUpdateFromJson(json);
+  Map<String, dynamic> toJson() => _$SessionUpdateToJson(this);
 }
 
 /// A student row in the Students list.
@@ -1151,6 +1630,35 @@ class StudentProgressPage({
 
 @freezed
 @JsonSerializable()
+class Subscription({
+  required final SubscriptionStatus status,
+  required final DateTime? trialEndsAt,
+  required final DateTime? currentPeriodEnd,
+
+  /// Writes stop 7 days after this.
+  required final DateTime? pastDueSince,
+  required final bool cancelAtPeriodEnd,
+  required final PlanSummary plan,
+}) with _$Subscription {
+  factory fromJson(Map<String, dynamic> json) => _$SubscriptionFromJson(json);
+  Map<String, dynamic> toJson() => _$SubscriptionToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class SubscriptionUsage({
+  required final SubscriptionStatus status,
+  required final DateTime? trialEndsAt,
+  required final PlanSummary plan,
+  required final PlanUsage used,
+}) with _$SubscriptionUsage {
+  factory fromJson(Map<String, dynamic> json) =>
+      _$SubscriptionUsageFromJson(json);
+  Map<String, dynamic> toJson() => _$SubscriptionUsageToJson(this);
+}
+
+@freezed
+@JsonSerializable()
 class SupportTicket({
   required final String id,
   required final String? markazId,
@@ -1176,6 +1684,36 @@ class SupportTicketCreate({
   factory fromJson(Map<String, dynamic> json) =>
       _$SupportTicketCreateFromJson(json);
   Map<String, dynamic> toJson() => _$SupportTicketCreateToJson(this);
+}
+
+/// Someone who can teach, as the owner sees them.
+@freezed
+@JsonSerializable()
+class Tutor({
+  required final String id,
+  required final String? firstName,
+  required final String? lastName,
+  required final String? imageUrl,
+  required final UserTitle? title,
+  required final String email,
+  required final String? phone,
+  required final MemberRole role,
+
+  /// Active classes they teach.
+  required final int classCount,
+}) with _$Tutor {
+  factory fromJson(Map<String, dynamic> json) => _$TutorFromJson(json);
+  Map<String, dynamic> toJson() => _$TutorToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class TutorPage({
+  required final List<Tutor> items,
+  required final String? nextCursor,
+}) with _$TutorPage {
+  factory fromJson(Map<String, dynamic> json) => _$TutorPageFromJson(json);
+  Map<String, dynamic> toJson() => _$TutorPageToJson(this);
 }
 
 @freezed

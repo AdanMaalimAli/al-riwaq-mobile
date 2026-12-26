@@ -228,6 +228,7 @@ model Markaz {
   updatedAt   DateTime     @updatedAt
   deletedAt   DateTime? // deleted in Clerk; the records are kept
   clerkEventAt DateTime?
+  creationKey String?   @unique // "<user id>:<Idempotency-Key>" of POST /markaz
 
   memberships      Membership[]
   invitations      Invitation[]
@@ -309,7 +310,7 @@ model Guardian {
 
 model Plan {
   id          String   @id @default(cuid())
-  code        String   @unique // STARTER, ACADEMY, INSTITUTE
+  code        String   @unique // TRIAL, STARTER, ACADEMY, INSTITUTE
   name        String
   description String?
   maxStudents Int? // null = unlimited
@@ -522,6 +523,7 @@ model ClassSession {
   classGroupId   String
   tutorId        String // class tutor by default; another tutor when substituting
   scheduleRuleId String?
+  occurrenceOn   DateTime?   @db.Date // the rule's day it stands for; stays when moved
   lessonId       String?
   topic          String?
   startsAt       DateTime // UTC
@@ -546,7 +548,7 @@ model ClassSession {
   homework     Homework[]
   whiteboards  WhiteboardBoard[]
 
-  @@unique([scheduleRuleId, startsAt])
+  @@unique([scheduleRuleId, occurrenceOn])
   @@index([markazId, startsAt])
   @@index([tutorId, startsAt])
 }

@@ -207,11 +207,11 @@ A user can have different roles in different Markaz (one account, many `Membersh
 - **HifzRecord** — daily memorisation log line. Type NEW (sabaq), RECENT_REVISION (sabqi), OLD_REVISION (manzil); surah, ayah range, mistakes, quality.
 - **StudentProgress** — cached summary per student per course (percent, current surah/ayah, juz completed, attendance rate).
 
-Full schema: `docs/schema.prisma` (39 tables), a copy: the API repo's `prisma/schema.prisma` is the source, copied here after each change. `docs/api/openapi.yaml` goes the other way: edit it here, then `npm run contract:sync` in the API repo. System and database design doc: https://claude.ai/artifact/UjfsFCwk2VNJe7LNz88u4B
+Full schema: `docs/schema.prisma` (39 tables), a copy: the API repo's `prisma/schema.prisma` is the source, copied here after each change. `docs/api/openapi.yaml` is a copy too since the owner endpoints: edit it in the API repo, run `npm run contract:copy` there (copies both files), then regenerate the models here. The generator needs named schemas: no inline enums or objects. System and database design doc: https://claude.ai/artifact/UjfsFCwk2VNJe7LNz88u4B
 
 ## API contract
 
-`docs/api/openapi.yaml` (OpenAPI 3.1) is the contract for the tutor endpoints; mock repositories and models must match it. Rules baked into it:
+`docs/api/openapi.yaml` (OpenAPI 3.1, a copy of the API repo's) is the contract for the tutor and owner endpoints; mock repositories and models must match it. Rules baked into it:
 - Field names = Prisma field names. Schemas say which model they mirror with `x-prisma-model`; extra fields carry `x-computed: true` (`studentCount`, `canManage`, `canEdit`, `attendedLast30Days`, `markedLast30Days`).
 - Tutor scope: out-of-scope ids return 404, not 403. Start/end session are idempotent. `POST /assessments` takes an optional `Idempotency-Key`.
 - Checks (also in CI): `npx --yes @redocly/cli@2.96.0 lint` and `node tool/check_api_matches_prisma.mjs`.

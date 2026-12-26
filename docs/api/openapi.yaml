@@ -1,10 +1,10 @@
 openapi: 3.1.0
 info:
-  title: Al-Riwaq API (tutor endpoints)
+  title: Al-Riwaq API
   version: 0.1.0
-  summary: REST API used by the Al-Riwaq mobile app, tutor role.
+  summary: REST API used by the Al-Riwaq apps, for tutors and owners.
   description: |
-    Endpoints the tutor app needs. Field names match `docs/schema.prisma`
+    Endpoints for tutors and owners. Field names match `docs/schema.prisma`
     exactly (camelCase). Responses may embed related records under their
     Prisma relation name (`course`, `tutor`, `student`, `scores`...) so a
     screen renders from one call. Fields that are not Prisma columns or
@@ -21,13 +21,21 @@ info:
     that a substitute teaches.
 
     **Markaz status.** Checked before anything else, on every endpoint
-    except `GET /me`:
+    except `GET /me` and `POST /markaz`:
 
     | State | Owner | Everyone else |
     |---|---|---|
     | `PENDING` (not approved yet) | full access, to set up | 403 `MARKAZ_PENDING` |
-    | `SUSPENDED` | 403 `MARKAZ_SUSPENDED`, except endpoints marked `x-when-suspended: owner` (reading the subscription and billing, support tickets, data export) | 403 `MARKAZ_SUSPENDED` |
-    | Subscription `PAST_DUE` for more than 7 days | read-only: GET works, writes get 403 `SUBSCRIPTION_PAST_DUE` | the same |
+    | `SUSPENDED` | 403 `MARKAZ_SUSPENDED`, except the list below | 403 `MARKAZ_SUSPENDED` |
+    | Subscription `PAST_DUE` for more than 7 days | read-only: GET works, writes get 403 `SUBSCRIPTION_PAST_DUE`, except the list below | read-only, without exceptions |
+
+    An owner can always use these, so a closed Markaz can be put right:
+
+    - `GET /billing/**`: subscription, invoices, payment methods
+    - `/billing/payments/**` and `/billing/payment-methods/**`: pay, and
+      change how
+    - `/support/tickets/**`: open and reply to support tickets
+    - `/markaz/export/**`: export their data
 
     A platform admin is never blocked. `GET /me` says which of these applies
     to the caller in `restriction`, for the banner.
@@ -58,8 +66,22 @@ security:
 tags:
   - name: me
     description: The signed-in user and their Markaz memberships.
+  - name: markaz
+    description: Creating a Markaz, its settings and the owner's dashboard.
+  - name: courses
+    description: Courses and their lessons. Owners change them; a tutor reads those of their classes.
   - name: classes
     description: Class groups (one course, one tutor, enrolled students).
+  - name: schedule
+    description: |
+      Weekly slots. Sessions are generated from them 8 weeks ahead, once a
+      night and at once after a change.
+  - name: invitations
+    description: |
+      Tutors, students and parents join by accepting an email from Clerk.
+      They become a member with the invited role once Clerk reports it.
+  - name: members
+    description: People of the Markaz, for its owner.
   - name: sessions
     description: Dated class occurrences; start and end a class.
   - name: attendance
@@ -184,6 +206,44 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalError'
+    post:
+      tags: [classes]
+      operationId: createClass
+      summary: Create a class
+      description: |
+        OWNER only. A class is one teaching group of a course with one tutor:
+        an active TUTOR or OWNER of the Markaz (else 400). Without `capacity`
+        it takes the course's; null means no limit.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClassGroupCreate'
+      responses:
+        '201':
+          description: The new class.
+          headers:
+            Location:
+              description: URL of the new class.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClassGroupDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
 
   /classes/{classGroupId}:
     parameters:
@@ -203,6 +263,43 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '404':
           $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    patch:
+      tags: [classes]
+      operationId: updateClass
+      summary: Change a class, its tutor included
+      description: |
+        OWNER only. Omitted fields stay.
+
+        - `tutorId`: upcoming sessions go to the new tutor, except those with a
+          substitute.
+        - `capacity`: 409 `CLASS_FULL` when more students are enrolled already.
+        - `active: false` archives it: its upcoming sessions are removed, its
+          history stays. `active: true` brings it back.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClassGroupUpdate'
+      responses:
+        '200':
+          description: The changed class.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClassGroupDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
         '500':
           $ref: '#/components/responses/InternalError'
 
@@ -284,6 +381,42 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '404':
           $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    patch:
+      tags: [sessions]
+      operationId: updateSession
+      summary: Move a session or give it a substitute
+      description: |
+        OWNER only, while it is SCHEDULED (else 409).
+
+        - `startsAt`: the new time, in the future. It keeps its length unless
+          `durationMin` is sent.
+        - `tutorId`: who teaches it, an active TUTOR or OWNER. The class's own
+          tutor ends the substitution.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SessionUpdate'
+      responses:
+        '200':
+          description: The changed session.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClassSession'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
         '500':
           $ref: '#/components/responses/InternalError'
 
@@ -1180,7 +1313,6 @@ paths:
     post:
       tags: [support]
       operationId: createSupportTicket
-      x-when-suspended: owner
       summary: Contact support
       requestBody:
         required: true
@@ -1202,6 +1334,800 @@ paths:
         '500':
           $ref: '#/components/responses/InternalError'
 
+  /markaz:
+    post:
+      tags: [markaz]
+      operationId: createMarkaz
+      x-any-markaz-status: true
+      summary: Create a Markaz
+      description: |
+        Onboarding. The caller becomes its OWNER, it starts PENDING (the
+        platform admin approves it) and with a 14-day trial. Afterwards the
+        client makes `id` the active Clerk organization to get a token for it.
+
+        `Idempotency-Key` is required: a repeat with the same key returns the
+        Markaz made the first time.
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: Client-generated UUID, one per form the owner fills in.
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MarkazCreate'
+      responses:
+        '201':
+          description: The new Markaz.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MarkazDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    get:
+      tags: [markaz]
+      operationId: getMarkaz
+      summary: The active Markaz with its subscription
+      description: |
+        OWNER only.
+      responses:
+        '200':
+          description: The Markaz.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MarkazDetail'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    patch:
+      tags: [markaz]
+      operationId: updateMarkaz
+      summary: Change the Markaz
+      description: |
+        OWNER only. Omitted fields stay; null clears `description` and
+        `country`. A new timezone keeps the clock times of the weekly schedule:
+        upcoming sessions move with it.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MarkazUpdate'
+      responses:
+        '200':
+          description: The changed Markaz.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MarkazDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /courses:
+    get:
+      tags: [courses]
+      operationId: listCourses
+      summary: Courses
+      description: |
+        A TUTOR gets only the courses of their own classes.
+      parameters:
+        - name: active
+          in: query
+          description: Filter on `Course.active`. Omit for both.
+          schema:
+            type: boolean
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: A page of courses, ordered by title.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CoursePage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    post:
+      tags: [courses]
+      operationId: createCourse
+      summary: Create a course
+      description: |
+        OWNER only. 409 `PLAN_LIMIT_REACHED` at the plan's `maxCourses` active courses.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseCreate'
+      responses:
+        '201':
+          description: The new course.
+          headers:
+            Location:
+              description: URL of the new course.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /courses/{courseId}:
+    parameters:
+      - $ref: '#/components/parameters/CourseId'
+    get:
+      tags: [courses]
+      operationId: getCourse
+      summary: One course with its lessons in order
+      responses:
+        '200':
+          description: The course.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseDetail'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    patch:
+      tags: [courses]
+      operationId: updateCourse
+      summary: Change or archive a course
+      description: |
+        OWNER only. Omitted fields stay; null clears. `active: false` archives
+        it: no new classes; existing ones go on. Making it active again counts
+        towards `maxCourses`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseUpdate'
+      responses:
+        '200':
+          description: The changed course.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    delete:
+      tags: [courses]
+      operationId: deleteCourse
+      summary: Delete an unused course
+      description: |
+        OWNER only. 409 when it has classes (archived ones too), assessments or
+        students' progress: those would be lost, so archive it instead.
+      responses:
+        '204':
+          description: Deleted.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /courses/{courseId}/lessons:
+    parameters:
+      - $ref: '#/components/parameters/CourseId'
+    post:
+      tags: [courses]
+      operationId: createLesson
+      summary: Add a lesson at the end
+      description: |
+        OWNER only.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LessonCreate'
+      responses:
+        '201':
+          description: The new lesson.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LessonDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /courses/{courseId}/lessons/order:
+    parameters:
+      - $ref: '#/components/parameters/CourseId'
+    put:
+      tags: [courses]
+      operationId: orderLessons
+      summary: Put the lessons in another order
+      description: |
+        OWNER only. `lessonIds` must be all lessons of the course, once each
+        (else 400).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LessonOrder'
+      responses:
+        '200':
+          description: The course with its lessons in the new order.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /courses/{courseId}/lessons/{lessonId}:
+    parameters:
+      - $ref: '#/components/parameters/CourseId'
+      - $ref: '#/components/parameters/LessonId'
+    patch:
+      tags: [courses]
+      operationId: updateLesson
+      summary: Change a lesson
+      description: |
+        OWNER only. Null clears `content`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LessonUpdate'
+      responses:
+        '200':
+          description: The changed lesson.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LessonDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    delete:
+      tags: [courses]
+      operationId: deleteLesson
+      summary: Delete a lesson
+      description: |
+        OWNER only. The ones after it move up. 409 when a class has been taught
+        with it.
+      responses:
+        '204':
+          description: Deleted.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /tutors:
+    get:
+      tags: [members]
+      operationId: listTutors
+      summary: People who can teach
+      description: |
+        OWNER only. Active TUTOR and OWNER members.
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: A page of tutors, ordered by name.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TutorPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /classes/{classGroupId}/enrollments:
+    parameters:
+      - $ref: '#/components/parameters/ClassGroupId'
+    post:
+      tags: [classes]
+      operationId: enrollStudents
+      summary: Add students to a class
+      description: |
+        OWNER only. All or none: 400 when one is not an active student of the
+        Markaz, 409 `CLASS_FULL` when they don't all fit, 409
+        `PLAN_LIMIT_REACHED` when the Markaz would teach more students than the
+        plan's `maxStudents` (each student counts once, however many classes).
+        Students already in the class stay as they are, so repeating is safe.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EnrollmentCreate'
+      responses:
+        '200':
+          description: The class with its students.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClassGroupDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /classes/{classGroupId}/enrollments/{studentId}:
+    parameters:
+      - $ref: '#/components/parameters/ClassGroupId'
+      - $ref: '#/components/parameters/StudentId'
+    delete:
+      tags: [classes]
+      operationId: endEnrollment
+      summary: Take a student out of a class
+      description: |
+        OWNER only. Their attendance and progress stay. 404 when they were
+        never in it; repeating is safe.
+      responses:
+        '204':
+          description: The student is no longer in the class.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /classes/{classGroupId}/schedule-rules:
+    parameters:
+      - $ref: '#/components/parameters/ClassGroupId'
+    post:
+      tags: [schedule]
+      operationId: createScheduleRule
+      summary: Add a weekly slot to a class
+      description: |
+        OWNER only. Creates its sessions for the next 8 weeks. `startsOn` is
+        today unless given. 409 when the class is archived or has a slot at that
+        weekday and time already.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScheduleRuleCreate'
+      responses:
+        '201':
+          description: The new slot.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScheduleRule'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /schedule-rules/{scheduleRuleId}:
+    parameters:
+      - $ref: '#/components/parameters/ScheduleRuleId'
+    patch:
+      tags: [schedule]
+      operationId: updateScheduleRule
+      summary: Change a weekly slot
+      description: |
+        OWNER only. Omitted fields stay; null clears. Its upcoming sessions
+        change with it, keeping their substitute and lesson. Sessions moved or
+        cancelled one by one stay as they are.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScheduleRuleUpdate'
+      responses:
+        '200':
+          description: The changed slot.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScheduleRule'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    delete:
+      tags: [schedule]
+      operationId: deleteScheduleRule
+      summary: Remove a weekly slot
+      description: |
+        OWNER only. Its upcoming sessions are removed; past ones stay.
+      responses:
+        '204':
+          description: Removed.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /sessions/{sessionId}/cancel:
+    parameters:
+      - $ref: '#/components/parameters/SessionId'
+    post:
+      tags: [sessions]
+      operationId: cancelSession
+      summary: Cancel a session (SCHEDULED → CANCELLED)
+      description: |
+        OWNER only. Idempotent: cancelling again returns it unchanged. LIVE or
+        DONE → 409.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SessionCancel'
+      responses:
+        '200':
+          description: The session, now CANCELLED.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClassSession'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /invitations:
+    get:
+      tags: [invitations]
+      operationId: listInvitations
+      summary: Invitations
+      description: |
+        OWNER only.
+      parameters:
+        - name: status
+          in: query
+          description: E.g. PENDING. Omit for all.
+          schema:
+            $ref: '#/components/schemas/InvitationStatus'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: A page of invitations, newest first.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvitationPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    post:
+      tags: [invitations]
+      operationId: createInvitation
+      summary: Invite someone by email
+      description: |
+        OWNER only. Valid for 30 days. A PARENT may be invited for a student
+        (`studentId`): accepting links the two.
+
+        409 `CONFLICT` when the person is a member or has a pending invitation
+        already (link a parent who is a member with `POST /guardians`); 409
+        `PLAN_LIMIT_REACHED` when tutors and pending tutor invitations would pass
+        the plan's `maxTutors`.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvitationCreate'
+      responses:
+        '201':
+          description: The invitation; the email is on its way.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invitation'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /invitations/{invitationId}:
+    parameters:
+      - $ref: '#/components/parameters/InvitationId'
+    delete:
+      tags: [invitations]
+      operationId: revokeInvitation
+      summary: Revoke an invitation
+      description: |
+        OWNER only. Its link stops working. Repeating is safe; 409 when it was
+        accepted already.
+      responses:
+        '204':
+          description: Revoked.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /invitations/{invitationId}/resend:
+    parameters:
+      - $ref: '#/components/parameters/InvitationId'
+    post:
+      tags: [invitations]
+      operationId: resendInvitation
+      summary: Send the email again
+      description: |
+        OWNER only. For PENDING and EXPIRED ones (else 409). The old link stops
+        working and the 30 days start again.
+      responses:
+        '200':
+          description: The invitation with its new `expiresAt`.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invitation'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /parents:
+    get:
+      tags: [members]
+      operationId: listParents
+      summary: Parents and their children
+      description: |
+        OWNER only. Active PARENT members.
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: A page of parents, ordered by name.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParentPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /guardians:
+    post:
+      tags: [members]
+      operationId: linkGuardian
+      summary: Link a parent to a student
+      description: |
+        OWNER only. Both must be active members of the Markaz with those roles
+        (else 400). Linking them again returns the same link, with the new
+        `relation` if sent.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GuardianCreate'
+      responses:
+        '201':
+          description: The link.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Guardian'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /guardians/{guardianId}:
+    parameters:
+      - $ref: '#/components/parameters/GuardianId'
+    delete:
+      tags: [members]
+      operationId: unlinkGuardian
+      summary: Unlink a parent from a student
+      description: |
+        OWNER only. The parent no longer sees the student, and tutors no longer
+        see them as a contact.
+      responses:
+        '204':
+          description: Unlinked.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /markaz/dashboard:
+    get:
+      tags: [markaz]
+      operationId: getMarkazDashboard
+      summary: Numbers for the owner's home
+      description: |
+        OWNER only. "Today" is the day in the Markaz timezone.
+      responses:
+        '200':
+          description: The numbers now.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MarkazDashboard'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
 
 components:
   securitySchemes:
@@ -1212,7 +2138,8 @@ components:
       description: |
         Clerk session token. Its organization claim selects the active
         Markaz. A token without an active organization gets 403
-        `NO_ACTIVE_MARKAZ` on every endpoint except `GET /me`.
+        `NO_ACTIVE_MARKAZ` on every endpoint except `GET /me` and
+        `POST /markaz`.
 
   parameters:
     Cursor:
@@ -1280,6 +2207,36 @@ components:
       required: true
       schema:
         type: string
+    CourseId:
+      name: courseId
+      in: path
+      required: true
+      schema:
+        type: string
+    LessonId:
+      name: lessonId
+      in: path
+      required: true
+      schema:
+        type: string
+    ScheduleRuleId:
+      name: scheduleRuleId
+      in: path
+      required: true
+      schema:
+        type: string
+    InvitationId:
+      name: invitationId
+      in: path
+      required: true
+      schema:
+        type: string
+    GuardianId:
+      name: guardianId
+      in: path
+      required: true
+      schema:
+        type: string
 
   responses:
     BadRequest:
@@ -1328,7 +2285,8 @@ components:
               code: NOT_FOUND
               message: Session not found.
     Conflict:
-      description: The record's state doesn't allow this (`CONFLICT`).
+      description: The record's state doesn't allow this (`CONFLICT`), a class has no
+        room (`CLASS_FULL`) or the plan's limit is reached (`PLAN_LIMIT_REACHED`).
       content:
         application/json:
           schema:
@@ -1368,6 +2326,7 @@ components:
             Machine-readable. Known: UNAUTHENTICATED, FORBIDDEN,
             NO_ACTIVE_MARKAZ, MARKAZ_PENDING, MARKAZ_SUSPENDED,
             SUBSCRIPTION_PAST_DUE, NOT_FOUND, VALIDATION_FAILED, CONFLICT,
+            CLASS_FULL, PLAN_LIMIT_REACHED,
             RATE_LIMITED, INTERNAL. Treat others as generic.
           examples: [NOT_FOUND]
         message:
@@ -2903,3 +3862,708 @@ components:
           uniqueItems: true
           items:
             $ref: '#/components/schemas/AssessmentScoreInput'
+
+    # ── Markaz settings ───────────────────────────────────────
+    MarkazDetail:
+      x-prisma-model: Markaz
+      type: object
+      additionalProperties: false
+      required: [id, name, slug, logoUrl, description, country, timezone, currency, status, createdAt, updatedAt, subscription]
+      properties:
+        id:
+          type: string
+          description: Clerk organization id.
+        name:
+          type: string
+        slug:
+          type: string
+        logoUrl:
+          type: [string, 'null']
+          format: uri
+        description:
+          type: [string, 'null']
+        country:
+          type: [string, 'null']
+          description: ISO 3166-1 alpha-2.
+          pattern: '^[A-Z]{2}$'
+        timezone:
+          type: string
+          description: IANA timezone; display all times in it.
+          examples: [Africa/Nairobi]
+        currency:
+          type: string
+          description: ISO 4217.
+          pattern: '^[A-Z]{3}$'
+        status:
+          $ref: '#/components/schemas/MarkazStatus'
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        subscription:
+          oneOf:
+            - $ref: '#/components/schemas/Subscription'
+            - type: 'null'
+    Subscription:
+      x-prisma-model: Subscription
+      type: object
+      additionalProperties: false
+      required: [status, trialEndsAt, currentPeriodEnd, pastDueSince, cancelAtPeriodEnd, plan]
+      properties:
+        status:
+          $ref: '#/components/schemas/SubscriptionStatus'
+        trialEndsAt:
+          type: [string, 'null']
+          format: date-time
+        currentPeriodEnd:
+          type: [string, 'null']
+          format: date-time
+        pastDueSince:
+          type: [string, 'null']
+          format: date-time
+          description: Writes stop 7 days after this.
+        cancelAtPeriodEnd:
+          type: boolean
+        plan:
+          $ref: '#/components/schemas/PlanSummary'
+    SubscriptionStatus:
+      type: string
+      enum: [TRIALING, ACTIVE, PAST_DUE, CANCELLED]
+    PlanSummary:
+      x-prisma-model: Plan
+      description: Limits are null when unlimited.
+      type: object
+      additionalProperties: false
+      required: [code, name, maxStudents, maxCourses, maxTutors]
+      properties:
+        code:
+          type: string
+        name:
+          type: string
+        maxStudents:
+          type: [integer, 'null']
+        maxCourses:
+          type: [integer, 'null']
+        maxTutors:
+          type: [integer, 'null']
+    MarkazCreate:
+      type: object
+      additionalProperties: false
+      required: [name]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+          pattern: '\S'
+        description:
+          type: [string, 'null']
+          maxLength: 1000
+        country:
+          type: [string, 'null']
+          description: ISO 3166-1 alpha-2.
+          pattern: '^[A-Z]{2}$'
+        timezone:
+          type: string
+          description: IANA timezone.
+        currency:
+          type: string
+          description: ISO 4217.
+          pattern: '^[A-Z]{3}$'
+    MarkazUpdate:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+          pattern: '\S'
+        description:
+          type: [string, 'null']
+          maxLength: 1000
+        country:
+          type: [string, 'null']
+          description: ISO 3166-1 alpha-2.
+          pattern: '^[A-Z]{2}$'
+        timezone:
+          type: string
+          description: IANA timezone.
+        currency:
+          type: string
+          description: ISO 4217.
+          pattern: '^[A-Z]{3}$'
+
+    # ── Courses and lessons ───────────────────────────────────
+    Course:
+      x-prisma-model: Course
+      type: object
+      additionalProperties: false
+      required: [id, markazId, title, category, level, description, coverUrl, capacity, active, createdAt, updatedAt]
+      properties:
+        id:
+          type: string
+        markazId:
+          type: string
+        title:
+          type: string
+        category:
+          $ref: '#/components/schemas/CourseCategory'
+        level:
+          type: [string, 'null']
+        description:
+          type: [string, 'null']
+        coverUrl:
+          type: [string, 'null']
+          format: uri
+        capacity:
+          type: [integer, 'null']
+          minimum: 1
+          description: Default capacity for its new classes.
+        active:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    CourseDetail:
+      x-prisma-model: Course
+      type: object
+      additionalProperties: false
+      required: [id, markazId, title, category, level, description, coverUrl, capacity, active, createdAt, updatedAt, lessons]
+      properties:
+        id:
+          type: string
+        markazId:
+          type: string
+        title:
+          type: string
+        category:
+          $ref: '#/components/schemas/CourseCategory'
+        level:
+          type: [string, 'null']
+        description:
+          type: [string, 'null']
+        coverUrl:
+          type: [string, 'null']
+          format: uri
+        capacity:
+          type: [integer, 'null']
+          minimum: 1
+          description: Default capacity for its new classes.
+        active:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        lessons:
+          type: array
+          items:
+            $ref: '#/components/schemas/LessonDetail'
+    CoursePage:
+      type: object
+      additionalProperties: false
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Course'
+        nextCursor:
+          $ref: '#/components/schemas/NextCursor'
+    CourseCreate:
+      type: object
+      additionalProperties: false
+      required: [title, category]
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 100
+          pattern: '\S'
+        category:
+          $ref: '#/components/schemas/CourseCategory'
+        level:
+          type: [string, 'null']
+          maxLength: 50
+        description:
+          type: [string, 'null']
+          maxLength: 2000
+        capacity:
+          type: [integer, 'null']
+          minimum: 1
+          maximum: 1000
+    CourseUpdate:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 100
+          pattern: '\S'
+        category:
+          $ref: '#/components/schemas/CourseCategory'
+        level:
+          type: [string, 'null']
+          maxLength: 50
+        description:
+          type: [string, 'null']
+          maxLength: 2000
+        capacity:
+          type: [integer, 'null']
+          minimum: 1
+          maximum: 1000
+        active:
+          type: boolean
+    LessonCreate:
+      type: object
+      additionalProperties: false
+      required: [title]
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+          pattern: '\S'
+        content:
+          type: [string, 'null']
+          maxLength: 20000
+          description: Lesson notes (markdown).
+    LessonUpdate:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+          pattern: '\S'
+        content:
+          type: [string, 'null']
+          maxLength: 20000
+          description: Lesson notes (markdown).
+    LessonOrder:
+      type: object
+      additionalProperties: false
+      required: [lessonIds]
+      properties:
+        lessonIds:
+          type: array
+          maxItems: 1000
+          items:
+            type: string
+
+    # ── Managing classes ──────────────────────────────────────
+    ClassGroupCreate:
+      type: object
+      additionalProperties: false
+      required: [courseId, name, tutorId]
+      properties:
+        courseId:
+          type: string
+          description: An active course.
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+          pattern: '\S'
+          description: Short group name only, e.g. "Group A"; clients add the course.
+        tutorId:
+          type: string
+        capacity:
+          type: [integer, 'null']
+          minimum: 1
+          maximum: 1000
+    ClassGroupUpdate:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+          pattern: '\S'
+          description: Short group name only, e.g. "Group A"; clients add the course.
+        tutorId:
+          type: string
+        capacity:
+          type: [integer, 'null']
+          minimum: 1
+          maximum: 1000
+        active:
+          type: boolean
+    Tutor:
+      x-prisma-model: User
+      description: Someone who can teach, as the owner sees them.
+      type: object
+      additionalProperties: false
+      required: [id, firstName, lastName, imageUrl, title, email, phone, role, classCount]
+      properties:
+        id:
+          type: string
+        firstName:
+          type: [string, 'null']
+        lastName:
+          type: [string, 'null']
+        imageUrl:
+          type: [string, 'null']
+          format: uri
+        title:
+          oneOf:
+            - $ref: '#/components/schemas/UserTitle'
+            - type: 'null'
+        email:
+          type: string
+        phone:
+          type: [string, 'null']
+        role:
+          x-computed: true
+          $ref: '#/components/schemas/MemberRole'
+        classCount:
+          x-computed: true
+          type: integer
+          minimum: 0
+          description: Active classes they teach.
+    TutorPage:
+      type: object
+      additionalProperties: false
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tutor'
+        nextCursor:
+          $ref: '#/components/schemas/NextCursor'
+
+    # ── Enrolling ─────────────────────────────────────────────
+    EnrollmentCreate:
+      type: object
+      additionalProperties: false
+      required: [studentIds]
+      properties:
+        studentIds:
+          type: array
+          minItems: 1
+          maxItems: 100
+          uniqueItems: true
+          items:
+            type: string
+
+    # ── Changing the schedule ─────────────────────────────────
+    ScheduleRuleCreate:
+      type: object
+      additionalProperties: false
+      required: [weekday, startTime, durationMin]
+      properties:
+        weekday:
+          type: integer
+          minimum: 0
+          maximum: 6
+          description: 0 = Sunday … 6 = Saturday, Markaz timezone.
+        startTime:
+          type: string
+          pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+          description: 24 h "HH:mm" in the Markaz timezone.
+        durationMin:
+          type: integer
+          minimum: 5
+          maximum: 600
+        mode:
+          $ref: '#/components/schemas/ClassMode'
+        meetingUrl:
+          type: [string, 'null']
+          format: uri
+          pattern: '^https://'
+          maxLength: 1000
+        location:
+          type: [string, 'null']
+          maxLength: 200
+        startsOn:
+          type: string
+          format: date
+        endsOn:
+          type: [string, 'null']
+          format: date
+          description: Last day, included.
+    ScheduleRuleUpdate:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        weekday:
+          type: integer
+          minimum: 0
+          maximum: 6
+          description: 0 = Sunday … 6 = Saturday, Markaz timezone.
+        startTime:
+          type: string
+          pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+          description: 24 h "HH:mm" in the Markaz timezone.
+        durationMin:
+          type: integer
+          minimum: 5
+          maximum: 600
+        mode:
+          $ref: '#/components/schemas/ClassMode'
+        meetingUrl:
+          type: [string, 'null']
+          format: uri
+          pattern: '^https://'
+          maxLength: 1000
+        location:
+          type: [string, 'null']
+          maxLength: 200
+        startsOn:
+          type: string
+          format: date
+        endsOn:
+          type: [string, 'null']
+          format: date
+          description: Last day, included.
+    SessionUpdate:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        startsAt:
+          type: string
+          format: date-time
+        durationMin:
+          type: integer
+          minimum: 5
+          maximum: 600
+        tutorId:
+          type: string
+    SessionCancel:
+      type: object
+      additionalProperties: false
+      properties:
+        reason:
+          type: [string, 'null']
+          maxLength: 500
+          description: Shown to the tutor and students.
+
+    # ── Invitations ───────────────────────────────────────────
+    InvitationStatus:
+      type: string
+      enum: [PENDING, ACCEPTED, REVOKED, EXPIRED]
+    Invitation:
+      x-prisma-model: Invitation
+      type: object
+      additionalProperties: false
+      required: [id, email, role, studentId, status, invitedById, expiresAt, createdAt]
+      properties:
+        id:
+          type: string
+        email:
+          type: [string, 'null']
+        role:
+          $ref: '#/components/schemas/MemberRole'
+        studentId:
+          type: [string, 'null']
+          description: The student a PARENT was invited for.
+        status:
+          $ref: '#/components/schemas/InvitationStatus'
+        invitedById:
+          type: string
+        expiresAt:
+          type: string
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+    InvitationPage:
+      type: object
+      additionalProperties: false
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Invitation'
+        nextCursor:
+          $ref: '#/components/schemas/NextCursor'
+    InvitedRole:
+      type: string
+      enum: [TUTOR, STUDENT, PARENT]
+    InvitationCreate:
+      type: object
+      additionalProperties: false
+      required: [email, role]
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        role:
+          $ref: '#/components/schemas/InvitedRole'
+        studentId:
+          type: string
+          description: Only with PARENT.
+
+    # ── Parents ───────────────────────────────────────────────
+    Parent:
+      x-prisma-model: User
+      description: A parent as the owner sees them. `childLinks` are the Guardian rows where they are the parent.
+      type: object
+      additionalProperties: false
+      required: [id, firstName, lastName, imageUrl, email, phone, childLinks]
+      properties:
+        id:
+          type: string
+        firstName:
+          type: [string, 'null']
+        lastName:
+          type: [string, 'null']
+        imageUrl:
+          type: [string, 'null']
+          format: uri
+        email:
+          type: string
+        phone:
+          type: [string, 'null']
+        childLinks:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChildLink'
+    ChildLink:
+      x-prisma-model: Guardian
+      type: object
+      additionalProperties: false
+      required: [id, studentId, relation, student]
+      properties:
+        id:
+          type: string
+        studentId:
+          type: string
+        relation:
+          type: [string, 'null']
+        student:
+          $ref: '#/components/schemas/UserSummary'
+    ParentPage:
+      type: object
+      additionalProperties: false
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Parent'
+        nextCursor:
+          $ref: '#/components/schemas/NextCursor'
+    GuardianCreate:
+      type: object
+      additionalProperties: false
+      required: [parentId, studentId]
+      properties:
+        parentId:
+          type: string
+        studentId:
+          type: string
+        relation:
+          type: [string, 'null']
+          maxLength: 50
+          examples: [father, mother, guardian]
+
+    # ── The owner's dashboard ─────────────────────────────────
+    MarkazDashboard:
+      type: object
+      additionalProperties: false
+      required: [students, tutors, parents, courses, classes, pendingInvitations, sessionsToday, attendedLast30Days, markedLast30Days, subscription]
+      properties:
+        students:
+          type: integer
+          minimum: 0
+          description: Active student members.
+        tutors:
+          type: integer
+          minimum: 0
+          description: Active TUTOR members; owners who teach are not counted.
+        parents:
+          type: integer
+          minimum: 0
+        courses:
+          type: integer
+          minimum: 0
+          description: Active courses.
+        classes:
+          type: integer
+          minimum: 0
+          description: Active classes.
+        pendingInvitations:
+          type: integer
+          minimum: 0
+        sessionsToday:
+          $ref: '#/components/schemas/SessionsToday'
+        attendedLast30Days:
+          type: integer
+          minimum: 0
+          description: Attendance marks of the last 30 days that are PRESENT or LATE.
+        markedLast30Days:
+          type: integer
+          minimum: 0
+          description: All attendance marks of the last 30 days.
+        subscription:
+          description: The plan with its limits, and how much of them is used. Null without a subscription.
+          oneOf:
+            - $ref: '#/components/schemas/SubscriptionUsage'
+            - type: 'null'
+    SubscriptionUsage:
+      type: object
+      additionalProperties: false
+      required: [status, trialEndsAt, plan, used]
+      properties:
+        status:
+          $ref: '#/components/schemas/SubscriptionStatus'
+        trialEndsAt:
+          type: [string, 'null']
+          format: date-time
+        plan:
+          $ref: '#/components/schemas/PlanSummary'
+        used:
+          $ref: '#/components/schemas/PlanUsage'
+    SessionsToday:
+      type: object
+      additionalProperties: false
+      required: [scheduled, live, done, cancelled]
+      properties:
+        scheduled:
+          type: integer
+          minimum: 0
+        live:
+          type: integer
+          minimum: 0
+        done:
+          type: integer
+          minimum: 0
+        cancelled:
+          type: integer
+          minimum: 0
+    PlanUsage:
+      type: object
+      description: What counts towards each limit.
+      additionalProperties: false
+      required: [maxStudents, maxCourses, maxTutors]
+      properties:
+        maxStudents:
+          type: integer
+          description: Students in at least one class, each once.
+        maxCourses:
+          type: integer
+          description: Active courses.
+        maxTutors:
+          type: integer
+          description: Tutors and pending tutor invitations.
