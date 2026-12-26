@@ -10461,7 +10461,9 @@ mixin _$MeResponse {
             ) &&
             (identical(other.activeMarkaz, _this.activeMarkaz) ||
                 other.activeMarkaz == _this.activeMarkaz) &&
-            (identical(other.role, _this.role) || other.role == _this.role));
+            (identical(other.role, _this.role) || other.role == _this.role) &&
+            (identical(other.restriction, _this.restriction) ||
+                other.restriction == _this.restriction));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -10474,13 +10476,14 @@ mixin _$MeResponse {
       const DeepCollectionEquality().hash(_this.memberships),
       _this.activeMarkaz,
       _this.role,
+      _this.restriction,
     );
   }
 
   @override
   String toString() {
     final _this = this as MeResponse;
-    return 'MeResponse(user: ${_this.user}, memberships: ${_this.memberships}, activeMarkaz: ${_this.activeMarkaz}, role: ${_this.role})';
+    return 'MeResponse(user: ${_this.user}, memberships: ${_this.memberships}, activeMarkaz: ${_this.activeMarkaz}, role: ${_this.role}, restriction: ${_this.restriction})';
   }
 }
 
@@ -10496,6 +10499,7 @@ abstract mixin class $MeResponseCopyWith<$Res> {
     List<Membership> memberships,
     Markaz? activeMarkaz,
     MemberRole? role,
+    MarkazRestriction? restriction,
   });
 
   $UserCopyWith<$Res> get user;
@@ -10518,6 +10522,7 @@ class _$MeResponseCopyWithImpl<$Res> implements $MeResponseCopyWith<$Res> {
     Object? memberships = null,
     Object? activeMarkaz = freezed,
     Object? role = freezed,
+    Object? restriction = freezed,
   }) {
     return _then(
       MeResponse(
@@ -10537,6 +10542,10 @@ class _$MeResponseCopyWithImpl<$Res> implements $MeResponseCopyWith<$Res> {
             ? _self.role
             : role // ignore: cast_nullable_to_non_nullable
                   as MemberRole?,
+        restriction: freezed == restriction
+            ? _self.restriction
+            : restriction // ignore: cast_nullable_to_non_nullable
+                  as MarkazRestriction?,
       ),
     );
   }

@@ -1575,5 +1575,17 @@
   "supportDiscard": "Your message hasn't been sent.",
   "@supportDiscard": {
     "description": "Dialog when leaving."
+  },
+  "bannerPending": "This Markaz is waiting for approval.",
+  "@bannerPending": {
+    "description": "Banner above the tab bar for everyone but the owner."
+  },
+  "bannerSuspended": "This Markaz is suspended.",
+  "@bannerSuspended": {
+    "description": "Banner above the tab bar."
+  },
+  "bannerPastDue": "The subscription is overdue. You can view everything, but not make changes.",
+  "@bannerPastDue": {
+    "description": "Banner above the tab bar. Everything is read-only."
   }
 }

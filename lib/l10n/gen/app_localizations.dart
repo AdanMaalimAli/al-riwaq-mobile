@@ -2026,6 +2026,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your message hasn\'t been sent.'**
   String get supportDiscard;
+
+  /// Banner above the tab bar for everyone but the owner.
+  ///
+  /// In en, this message translates to:
+  /// **'This Markaz is waiting for approval.'**
+  String get bannerPending;
+
+  /// Banner above the tab bar.
+  ///
+  /// In en, this message translates to:
+  /// **'This Markaz is suspended.'**
+  String get bannerSuspended;
+
+  /// Banner above the tab bar. Everything is read-only.
+  ///
+  /// In en, this message translates to:
+  /// **'The subscription is overdue. You can view everything, but not make changes.'**
+  String get bannerPastDue;
 }
 
 class _AppLocalizationsDelegate

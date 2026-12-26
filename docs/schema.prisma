@@ -183,6 +183,7 @@ model User {
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
   deletedAt     DateTime?
+  clerkEventAt  DateTime? // time of the last Clerk event applied; older ones are skipped
 
   memberships         Membership[]
   invitationsSent     Invitation[]             @relation("InvitedBy")
@@ -225,6 +226,8 @@ model Markaz {
   status      MarkazStatus @default(PENDING)
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
+  deletedAt   DateTime? // deleted in Clerk; the records are kept
+  clerkEventAt DateTime?
 
   memberships      Membership[]
   invitations      Invitation[]
@@ -258,6 +261,7 @@ model Membership {
   role      MemberRole
   active    Boolean    @default(true)
   joinedAt  DateTime   @default(now())
+  clerkEventAt DateTime?
 
   markaz Markaz @relation(fields: [markazId], references: [id], onDelete: Cascade)
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -344,6 +348,7 @@ model Subscription {
   trialEndsAt        DateTime?
   currentPeriodStart DateTime?
   currentPeriodEnd   DateTime?
+  pastDueSince       DateTime? // required with PAST_DUE; read-only 7 days after it
   cancelAtPeriodEnd  Boolean            @default(false)
   provider           String? // paystack, stripe, flutterwave
   providerRef        String?            @unique

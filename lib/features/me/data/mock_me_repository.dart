@@ -19,6 +19,7 @@ class MockMeRepository extends MockRepository implements MeRepository {
         ..sort((a, b) => a.markaz.name.compareTo(b.markaz.name)),
       activeMarkaz: db.markaz,
       role: db.membership.role,
+      restriction: db.restriction,
     ),
   );
 }

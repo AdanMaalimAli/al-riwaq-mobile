@@ -20,6 +20,18 @@ info:
     A tutor may also read (not change) a session of their own class group
     that a substitute teaches.
 
+    **Markaz status.** Checked before anything else, on every endpoint
+    except `GET /me`:
+
+    | State | Owner | Everyone else |
+    |---|---|---|
+    | `PENDING` (not approved yet) | full access, to set up | 403 `MARKAZ_PENDING` |
+    | `SUSPENDED` | 403 `MARKAZ_SUSPENDED`, except endpoints marked `x-when-suspended: owner` (reading the subscription and billing, support tickets, data export) | 403 `MARKAZ_SUSPENDED` |
+    | Subscription `PAST_DUE` for more than 7 days | read-only: GET works, writes get 403 `SUBSCRIPTION_PAST_DUE` | the same |
+
+    A platform admin is never blocked. `GET /me` says which of these applies
+    to the caller in `restriction`, for the banner.
+
     **Starting and ending classes.** Only the session's tutor
     (`ClassSession.tutorId`, which is the substitute when there is one) or
     an OWNER may start or end it. Anyone else who can see it gets 403.
@@ -84,6 +96,7 @@ paths:
     get:
       tags: [me]
       operationId: getMe
+      x-any-markaz-status: true
       summary: Signed-in user, their memberships and the active Markaz
       responses:
         '200':
@@ -131,6 +144,7 @@ paths:
                   createdAt: '2026-02-01T08:00:00Z'
                   updatedAt: '2026-02-01T08:00:00Z'
                 role: TUTOR
+                restriction: null
         '401':
           $ref: '#/components/responses/Unauthorized'
         '500':
@@ -1166,6 +1180,7 @@ paths:
     post:
       tags: [support]
       operationId: createSupportTicket
+      x-when-suspended: owner
       summary: Contact support
       requestBody:
         required: true
@@ -1291,7 +1306,9 @@ components:
               code: UNAUTHENTICATED
               message: Session expired.
     Forbidden:
-      description: The caller's role may not do this (`FORBIDDEN`, `NO_ACTIVE_MARKAZ`).
+      description: The caller's role may not do this or the Markaz's status doesn't
+        allow it (`FORBIDDEN`, `NO_ACTIVE_MARKAZ`, `MARKAZ_PENDING`,
+        `MARKAZ_SUSPENDED`, `SUBSCRIPTION_PAST_DUE`).
       content:
         application/json:
           schema:
@@ -1349,7 +1366,8 @@ components:
           type: string
           description: |
             Machine-readable. Known: UNAUTHENTICATED, FORBIDDEN,
-            NO_ACTIVE_MARKAZ, NOT_FOUND, VALIDATION_FAILED, CONFLICT,
+            NO_ACTIVE_MARKAZ, MARKAZ_PENDING, MARKAZ_SUSPENDED,
+            SUBSCRIPTION_PAST_DUE, NOT_FOUND, VALIDATION_FAILED, CONFLICT,
             RATE_LIMITED, INTERNAL. Treat others as generic.
           examples: [NOT_FOUND]
         message:
@@ -1381,6 +1399,10 @@ components:
     MarkazStatus:
       type: string
       enum: [PENDING, ACTIVE, SUSPENDED]
+    MarkazRestriction:
+      type: string
+      description: The error code of the requests it refuses.
+      enum: [MARKAZ_PENDING, MARKAZ_SUSPENDED, SUBSCRIPTION_PAST_DUE]
     MemberRole:
       type: string
       enum: [OWNER, TUTOR, STUDENT, PARENT]
@@ -1567,7 +1589,7 @@ components:
     MeResponse:
       type: object
       additionalProperties: false
-      required: [user, memberships, activeMarkaz, role]
+      required: [user, memberships, activeMarkaz, role, restriction]
       properties:
         user:
           $ref: '#/components/schemas/User'
@@ -1585,6 +1607,13 @@ components:
           description: The caller's role in `activeMarkaz`, or null if none.
           oneOf:
             - $ref: '#/components/schemas/MemberRole'
+            - type: 'null'
+        restriction:
+          description: |
+            What limits the caller in `activeMarkaz` now, or null. Clients
+            show it as a banner. The owner of a PENDING Markaz has none.
+          oneOf:
+            - $ref: '#/components/schemas/MarkazRestriction'
             - type: 'null'
 
     # ── Courses and classes ───────────────────────────────────

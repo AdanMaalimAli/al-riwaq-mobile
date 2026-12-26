@@ -1176,4 +1176,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supportDiscard => 'Your message hasn\'t been sent.';
+
+  @override
+  String get bannerPending => 'This Markaz is waiting for approval.';
+
+  @override
+  String get bannerSuspended => 'This Markaz is suspended.';
+
+  @override
+  String get bannerPastDue =>
+      'The subscription is overdue. You can view everything, but not make changes.';
 }

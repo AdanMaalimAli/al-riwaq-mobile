@@ -992,6 +992,10 @@ MeResponse _$MeResponseFromJson(Map<String, dynamic> json) => MeResponse(
       ? null
       : Markaz.fromJson(json['activeMarkaz'] as Map<String, dynamic>),
   role: $enumDecodeNullable(_$MemberRoleEnumMap, json['role']),
+  restriction: $enumDecodeNullable(
+    _$MarkazRestrictionEnumMap,
+    json['restriction'],
+  ),
 );
 
 Map<String, dynamic> _$MeResponseToJson(MeResponse instance) =>
@@ -1000,7 +1004,14 @@ Map<String, dynamic> _$MeResponseToJson(MeResponse instance) =>
       'memberships': instance.memberships.map((e) => e.toJson()).toList(),
       'activeMarkaz': instance.activeMarkaz?.toJson(),
       'role': _$MemberRoleEnumMap[instance.role],
+      'restriction': _$MarkazRestrictionEnumMap[instance.restriction],
     };
+
+const _$MarkazRestrictionEnumMap = {
+  MarkazRestriction.markazPending: 'MARKAZ_PENDING',
+  MarkazRestriction.markazSuspended: 'MARKAZ_SUSPENDED',
+  MarkazRestriction.subscriptionPastDue: 'SUBSCRIPTION_PAST_DUE',
+};
 
 Message _$MessageFromJson(Map<String, dynamic> json) => Message(
   id: json['id'] as String,

@@ -115,6 +115,16 @@ enum LibraryItemType {
   link,
 }
 
+/// The error code of the requests it refuses.
+enum MarkazRestriction {
+  @JsonValue('MARKAZ_PENDING')
+  markazPending,
+  @JsonValue('MARKAZ_SUSPENDED')
+  markazSuspended,
+  @JsonValue('SUBSCRIPTION_PAST_DUE')
+  subscriptionPastDue,
+}
+
 enum MarkazStatus {
   @JsonValue('PENDING')
   pending,
@@ -171,8 +181,9 @@ enum UserTitle {
 @JsonSerializable()
 class ApiError({
   /// Machine-readable. Known: UNAUTHENTICATED, FORBIDDEN, NO_ACTIVE_MARKAZ,
-  /// NOT_FOUND, VALIDATION_FAILED, CONFLICT, RATE_LIMITED, INTERNAL. Treat
-  /// others as generic.
+  /// MARKAZ_PENDING, MARKAZ_SUSPENDED, SUBSCRIPTION_PAST_DUE, NOT_FOUND,
+  /// VALIDATION_FAILED, CONFLICT, RATE_LIMITED, INTERNAL. Treat others as
+  /// generic.
   required final String code,
 
   /// For logs and developers. Not shown to users.
@@ -845,6 +856,10 @@ class MeResponse({
 
   /// The caller's role in `activeMarkaz`, or null if none.
   required final MemberRole? role,
+
+  /// What limits the caller in `activeMarkaz` now, or null. Clients show it as
+  /// a banner. The owner of a PENDING Markaz has none.
+  required final MarkazRestriction? restriction,
 }) with _$MeResponse {
   factory fromJson(Map<String, dynamic> json) => _$MeResponseFromJson(json);
   Map<String, dynamic> toJson() => _$MeResponseToJson(this);

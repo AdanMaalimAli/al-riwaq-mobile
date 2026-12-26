@@ -1195,4 +1195,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get supportDiscard => '⁧لم تُرسل رسالتك.⁩';
+
+  @override
+  String get bannerPending => '⁧هذا المركز في انتظار الموافقة.⁩';
+
+  @override
+  String get bannerSuspended => '⁧هذا المركز موقوف.⁩';
+
+  @override
+  String get bannerPastDue =>
+      '⁧الاشتراك متأخر السداد. يمكنك عرض كل شيء دون إجراء تغييرات.⁩';
 }

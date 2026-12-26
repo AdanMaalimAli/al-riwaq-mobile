@@ -46,6 +46,9 @@ class MockDb {
   late final Markaz markaz;
   late Membership membership;
 
+  /// What the API would say limits the caller, for the banner; set in tests.
+  MarkazRestriction? restriction;
+
   /// The caller's memberships in other Markaz.
   final List<Membership> otherMemberships = [];
   final List<LibraryItem> library = [];
