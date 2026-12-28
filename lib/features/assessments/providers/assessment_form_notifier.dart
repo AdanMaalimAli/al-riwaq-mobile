@@ -1,8 +1,7 @@
-import 'dart:math';
-
 import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/data/paging.dart';
 import 'package:al_riwaq/core/data/result.dart';
+import 'package:al_riwaq/core/data/uuid.dart';
 import 'package:al_riwaq/core/time/clock.dart';
 import 'package:al_riwaq/core/time/markaz_time.dart';
 import 'package:al_riwaq/features/assessments/data/assessments_repository.dart';
@@ -249,7 +248,7 @@ class AssessmentFormNotifier extends AsyncNotifier<AssessmentFormState> {
     final sync = ref.read(assessmentSyncProvider.notifier);
     final updates = ref.read(assessmentUpdatesProvider.notifier);
     final now = ref.read(clockProvider)().toUtc();
-    final key = _idempotencyKey ??= _newKey();
+    final key = _idempotencyKey ??= newUuid();
     final body = form.draft.toCreate(
       courseId: form.courseId,
       sessionId: form.session?.id,
@@ -358,14 +357,6 @@ class AssessmentFormNotifier extends AsyncNotifier<AssessmentFormState> {
       scores: localScores(id, body.scores ?? const []),
       canEdit: true,
     );
-  }
-
-  static String _newKey() {
-    final random = Random.secure();
-    return [
-      for (var i = 0; i < 16; i++)
-        random.nextInt(256).toRadixString(16).padLeft(2, '0'),
-    ].join();
   }
 }
 

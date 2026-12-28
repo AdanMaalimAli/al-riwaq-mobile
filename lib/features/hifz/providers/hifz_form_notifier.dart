@@ -1,7 +1,6 @@
-import 'dart:math';
-
 import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/data/result.dart';
+import 'package:al_riwaq/core/data/uuid.dart';
 import 'package:al_riwaq/core/time/clock.dart';
 import 'package:al_riwaq/core/time/markaz_time.dart';
 import 'package:al_riwaq/features/hifz/data/hifz_repository.dart';
@@ -195,7 +194,7 @@ class HifzFormNotifier extends AsyncNotifier<HifzFormState> {
       null => await writer.create(
         args.studentId,
         current.draft.toCreate(),
-        idempotencyKey: _idempotencyKey ??= _newKey(),
+        idempotencyKey: _idempotencyKey ??= newUuid(),
         me: current.me,
       ),
       final record => await writer.update(
@@ -220,14 +219,6 @@ class HifzFormNotifier extends AsyncNotifier<HifzFormState> {
       );
     }
     return result;
-  }
-
-  static String _newKey() {
-    final random = Random.secure();
-    return [
-      for (var i = 0; i < 16; i++)
-        random.nextInt(256).toRadixString(16).padLeft(2, '0'),
-    ].join();
   }
 }
 

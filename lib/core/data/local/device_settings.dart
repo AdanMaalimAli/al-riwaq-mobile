@@ -11,6 +11,9 @@ enum SettingKey {
 
   /// "true" after signing out.
   signedOut,
+
+  /// Id of who signed in last: whose offline queues are on the device.
+  lastUser,
 }
 
 /// Small settings of this device. All are read once at startup

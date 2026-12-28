@@ -1,6 +1,6 @@
 # Al-Riwaq (الرواق) — Flutter mobile app
 
-Multi-tenant SaaS for independent Islamic tutors. Each academy is a **Markaz**. This repo is the **Flutter mobile app**. Web app and API come later; for now the app runs on **mock data** shaped exactly like the planned database and API, so the real backend drops in without touching screens.
+Multi-tenant SaaS for independent Islamic tutors. Each academy is a **Markaz**. This repo is the **Flutter mobile app**. It runs on **mock data** (`config/dev.json`) or signs in with Clerk and uses the **local API** (`config/dev-api.json`); screens are the same. The web app comes later.
 
 Owner of the project: Adan (Garissa, Kenya). Prefers decisive output, minimal and functional UI, no decorative or explanatory clutter.
 
@@ -9,7 +9,7 @@ Owner of the project: Adan (Garissa, Kenya). Prefers decisive output, minimal an
 - Flutter 3.50.3 stable, Dart 3.14, Windows 11, Android emulator `Pixel_8` (API 36).
 - `android/app/build.gradle.kts` uses `ndkVersion = "30.0.16248370"` (NDK 28.2 auto-install fails on this machine).
 - Android label is set per flavor in `android/app/build.gradle.kts` (`appLabel` placeholder). Project name `al_riwaq`, org `com.alriwaq`.
-- Done: build steps 1–11 (theme and tabs, API contract and mocks, Home, Schedule, class screen with Start/End, Attendance, Students, assessments, Hifz log, Chats, More). Next: step 12, sign in (`GET /me` and Clerk token checks exist in the API; Adan starts it when ready).
+- Done: build steps 1–13 (theme and tabs, API contract and mocks, Home, Schedule, class screen with Start/End, Attendance, Students, assessments, Hifz log, Chats, More, sign in, create Markaz). Everything runs locally for now.
 - Targets Android and iOS only: there are no `linux/`, `macos/`, `windows/` or `web/` folders. Don't recreate them (`flutter create` without `--platforms=android,ios` would).
 - On GitHub: `AdanMaalimAli/al-riwaq-mobile` (`origin`). Work on a branch, merge to `main`, push.
 
@@ -18,6 +18,7 @@ Owner of the project: Adan (Garissa, Kenya). Prefers decisive output, minimal an
 ```powershell
 flutter emulators --launch Pixel_8
 flutter run --flavor dev --dart-define-from-file=config/dev.json          # daily work; r = hot reload, R = hot restart
+flutter run --flavor dev --dart-define-from-file=config/dev-api.json      # Clerk sign-in and the local API (see Sign-in and the API)
 flutter run --flavor staging --dart-define-from-file=config/staging.json
 flutter run --flavor prod --dart-define-from-file=config/prod.json --release
 flutter build appbundle --flavor prod --dart-define-from-file=config/prod.json
@@ -38,7 +39,7 @@ node tool/generate_models.mjs && dart run build_runner build   # after editing d
 | prod | `com.alriwaq.al_riwaq` | الرواق | `config/prod.json` |
 
 - `--flavor` and the env file must match; `AppConfig.fromEnvironment()` (`lib/core/config/app_config.dart`) throws at startup otherwise. Read config through `appConfigProvider`.
-- Env files are compiled into the app: no secrets in them. Keys: `APP_ENV`, `API_BASE_URL`, `USE_MOCK_DATA`, `SENTRY_DSN`.
+- Env files are compiled into the app: no secrets in them. Keys: `APP_ENV`, `API_BASE_URL`, `USE_MOCK_DATA`, `CLERK_PUBLISHABLE_KEY` (public by design; required when `USE_MOCK_DATA` is false), `SENTRY_DSN`. `config/dev-api.json` is the dev flavor on the local API.
 - Staging/prod `API_BASE_URL` are placeholders until the API is deployed. Dev points at `10.0.2.2:3000` (the host machine from the Android emulator).
 - iOS flavors (Xcode schemes) not set up yet; needs a Mac.
 - Installing on a phone: `flutter run --flavor dev --dart-define-from-file=config/dev.json -d <device>` (`flutter devices` lists ids), or `flutter build apk --debug --flavor dev --dart-define-from-file=config/dev.json` and install `app-dev-debug.apk`. There are no `abiFilters`: built APKs carry arm64-v8a, armeabi-v7a and x86_64. `flutter run` builds only the target device's ABI, so an APK left over from an emulator run is x86_64-only and fails on a phone with `INSTALL_FAILED_NO_MATCHING_ABIS`. Never install an unflavored `app-debug.apk` (stale, pre-flavors). If `flutter clean` can't delete `build/`, a `flutter run` session or Gradle daemon is holding it: quit it (`q`) or use `flutter clean --stop-gradle`.
@@ -50,10 +51,10 @@ node tool/generate_models.mjs && dart run build_runner build   # after editing d
 | State | `flutter_riverpod` (providers, `AsyncNotifier` for screens that load data) |
 | Routing | `go_router`, `StatefulShellRoute.indexedStack` for bottom tabs |
 | Models | `freezed` 4 (primary constructors) + `json_serializable`, generated from the OpenAPI spec |
-| HTTP (later) | `dio` with a Clerk bearer token interceptor |
-| Auth (later) | Clerk. `clerk_flutter` is a community beta: keep every Clerk call inside one `AuthRepository` so it can be swapped |
+| HTTP | `dio`, only in `ApiClient` (`lib/core/api/api_client.dart`), which adds the Clerk token and turns errors into `Failure`s |
+| Auth | Clerk through `clerk_auth`, the SDK under `clerk_flutter` (its ready-made screens, webview and image picker aren't needed). A beta, pinned exactly: only `lib/features/auth/data/clerk_auth_repository.dart` and `secure_persistor.dart` may import it. `http` is there for its types |
 | Local database | `drift` (SQLite; `drift_flutter` opens the file, `drift_dev` generates code). `AppDatabase` in `lib/core/data/local/`; the offline attendance, assessment, Hifz and message queues and the device settings so far (schema version 5; a new table needs a version bump, an `onUpgrade` step, and the old version's tables added to `test/core/data/local/app_database_test.dart`) |
-| Storage (later) | `flutter_secure_storage` for tokens |
+| Storage | `flutter_secure_storage` for the Clerk session |
 | Push (later) | Firebase Cloud Messaging only (`firebase_messaging`); no other Firebase products |
 | Realtime (later) | `socket_io_client` against the API's Socket.IO |
 | Font | Inter via `google_fonts` |
@@ -64,10 +65,21 @@ Backend (separate repo, in progress): folder `../al_riwaq_api`, GitHub `AdanMaal
 
 Stack: Node + Express + TypeScript, Prisma, PostgreSQL, Clerk, Socket.IO. REST under `/api/v1`. Hosted on AWS (decided Dec 2026, not built yet): ECS Fargate, Aurora PostgreSQL, S3 + CloudFront for files, all in Terraform; details under Hosting in the API repo's `CLAUDE.md`.
 
+## Sign-in and the API
+
+- Try it: in `../al_riwaq_api` set `AUTH_MODE=clerk` in `.env`, run `npm run db` and `npm run dev`, then run the app on the emulator with `config/dev-api.json`. Test accounts: an email containing `+clerk_test` and phone numbers `+1 555 555 0100` to `0199` get no message; their code is 424242.
+- `AuthRepository`: `ClerkAuthRepository` or `MockAuthRepository` (any 6-digit code but 000000). Sign-in is by one-time code (email or phone), without a password. The sign-up form asks for a phone number and password only when the Clerk dashboard requires them.
+- Routing (`createRouter`): signed out → `/sign-in`; signed in without an active Markaz → `/start`, which opens the user's Markaz or shows Create Markaz; else the tabs. `MainShell` goes to `/start` when `GET /me` says the token's Markaz isn't theirs any more.
+- Create Markaz: `POST /markaz`, then `SessionController.switchMarkaz(id)` makes it the active Clerk organization, then `AppScope.restart()`.
+- `apiOverrides` (`lib/core/api/api_overrides.dart`) swaps every mock for its `Api…Repository`; a new area must be added there and in its test. Chats, notifications, library and support aren't in the API yet: `Unavailable…Repository` gives empty lists and fails writes.
+- After signing in, `SessionController.signedIn` deletes the offline queues unless the same user is back (`SettingKey.lastUser`).
+- `Failure.keepsQueued` (offline, signed out, Markaz read-only or closed) decides whether a queued entry waits; other failures drop it.
+- `Idempotency-Key` must be a UUID: `newUuid()`.
+
 ## Errors and monitoring
 
 - Repositories return `Result<T>` (`lib/core/data/result.dart`): `Ok(value)` or `Err(failure)`. Wrap calls in `guard(() async => ...)`; unknown exceptions become `UnexpectedFailure` and go to Sentry.
-- `Failure` is sealed: `NetworkFailure`, `UnauthorizedFailure` (401), `ForbiddenFailure` (403), `NotFoundFailure` (404), `ServerFailure` (other API `{ error: { code, message } }`), `UnexpectedFailure`. No UI text in failures.
+- `Failure` is sealed: `NetworkFailure`, `UnauthorizedFailure` (401), `ForbiddenFailure` (403), `RestrictedFailure` (403 because the Markaz is closed or read-only), `NotFoundFailure` (404), `ServerFailure` (other API `{ error: { code, message } }`), `UnexpectedFailure`. No UI text in failures.
 - Providers call `result.getOrThrow()` so the failure lands in `AsyncValue.error`; screens show `ErrorRetryView(error: e, onRetry: () => ref.invalidate(provider))`.
 - Sentry (`lib/core/observability/error_reporting.dart`) starts only when `APP_ENV` is not dev and `SENTRY_DSN` is set in the env file. `sendDefaultPii` stays false (students are children).
 
@@ -93,7 +105,7 @@ lib/
 
 Rules:
 - Screens never build data themselves. Screen → provider → repository.
-- Every repository is an abstract class with a `Mock…Repository` now and an `Api…Repository` later. Swap with one provider override.
+- Every repository is an abstract class with a `Mock…Repository` and an `Api…Repository`, swapped with one provider override (`apiOverrides`).
 - Models mirror the Prisma models in `docs/schema.prisma` (same field names, camelCase). Ids are strings.
 - Dates: store/transport UTC ISO strings; display in the Markaz timezone (default `Africa/Nairobi`).
 - Money: integer minor units + ISO currency code.
@@ -148,9 +160,9 @@ Reference screens (design canvas): https://claude.ai/artifact/3E3k6WjPRqNQvYDzeg
 - Navigation: tabs `context.go(AppRoutes.x)`, detail screens `context.push(AppRoutes.classDetail(id))` (no tab bar). Routes in `lib/core/router/app_router.dart`; the router is `routerProvider`.
 - Home "To assess" = students in today's (not cancelled) classes with no assessment in the last 7 days (confirmed by Adan).
 - Notifications: Home's bell and More open `/notifications`; both show `unreadNotificationsProvider`, which `ChatLive` refreshes when messages arrive or are read. A chat has at most one unread `message.new`, and reading the chat reads it. Tapping one marks it read and opens `data` (session, conversation or student). A preference that is off means none are created.
-- Markaz status: `MeResponse.restriction` (rules in the contract's description) shows as `RestrictionBanner` above the tab bar. When the API is connected, a 403 `SUBSCRIPTION_PAST_DUE` or `MARKAZ_*` must keep queued offline entries, not drop them like other refusals.
+- Markaz status: `MeResponse.restriction` (rules in the contract's description) shows as `RestrictionBanner` above the tab bar.
 - App restart: `AppScope` (`lib/core/app_scope.dart`) holds the `ProviderScope`; `restart()` drops all state and is called after signing in, signing out and switching Markaz.
-- Sign out and switching go through `SessionController`: it tries to send the queues (5 s), then counts what is left. Sign out warns, then deletes the queues and keeps the language; switching is refused until everything is sent, since queued items belong to the old Markaz. A new offline queue must be added there. `AuthRepository` is the only place for Clerk (step 12); `SignedOutScreen` stands in for sign-in.
+- Sign out and switching go through `SessionController`: it tries to send the queues (5 s), then counts what is left. Sign out warns, then deletes the queues and keeps the language; switching is refused until everything is sent, since queued items belong to the old Markaz. A new offline queue must be added there.
 - More: owner rows (Subscription, Reports, Tutors) show only for owners, as "Coming soon". The library viewer is a placeholder until files are stored. Pushed list screens use `AsyncBody` and `PagedListView` (`core/widgets/async_body.dart`), app bar titles `WrappingTitle`.
 - Quick actions show only actions whose screens exist (Attendance, Assess, Parents); add Whiteboard later, removing the spacer that keeps the four-column grid.
 - Names with titles: `User.title` (USTADH, USTADHA, SHEIKH, SHAYKHA, or null) via `l10n.titledName(title, firstName)` (`lib/l10n/user_title.dart`); null shows the first name alone.
@@ -220,7 +232,7 @@ Full schema: `docs/schema.prisma` (39 tables), a copy: the API repo's `prisma/sc
 
 - API models live in `lib/core/api/api_models.dart`, **generated** from `docs/api/openapi.yaml` by `tool/generate_models.mjs`. Never edit it (or its `.freezed.dart`/`.g.dart`) by hand: change the spec and regenerate. CI fails if they drift.
 - Optional fields are omitted from JSON when null, so in PATCH bodies null means "leave unchanged". To clear a field, list it separately, as `updateAssessment(…, clear: {AssessmentField.notes})` does (`AssessmentPatch`).
-- One repository per API area in `lib/features/<area>/data/`: an `abstract interface class …Repository` returning `Future<Result<T>>`, its Riverpod provider, and `Mock…Repository`. Areas: me, classes, sessions, attendance, students, assessments, hifz, chats (`ChatRepository`), notifications, library, support; `AuthRepository` is separate (no `Result`).
+- One repository per API area in `lib/features/<area>/data/`: an `abstract interface class …Repository` returning `Future<Result<T>>`, its Riverpod provider, and `Mock…Repository`. Areas: me, markaz, classes, sessions, attendance, students, assessments, hifz, chats (`ChatRepository`), notifications, library, support; `AuthRepository` is separate (no `Result`).
 - Mocks share one `MockDb` (`lib/core/data/mock/mock_db.dart`): Al-Noor Islamic Academy, tutor Ahmed Hassan (signed in) and tutor Omar Farah, 2 courses, 4 class groups with short names (Ahmed: Tajweed Level 2 Group A, Hifz Juz 30 Groups A and B; Omar: Hifz Juz 30 Group C), 10 students, 9 parents (Sumaya has none), three Mon–Sun weeks of sessions (last, current, next; Markaz time; 13 of Ahmed's a week), attendance for ended sessions, progress for every student, 25 assessments (2–4 each; the 19 added in step 7 are older than 7 days so Home's "To assess" keeps its students). The current week also has one CANCELLED session (Friday's Tajweed) and one substitution (Ahmed teaches Omar's Group C on Thursday 10:00), so every session state shows. Two weeks out is empty (use it for empty-state tests). Ahmed also owns a second, empty Markaz (`MockDb.secondMarkazId`); `mockDbProvider` keeps one `MockDb` per Markaz. Notifications are on `db.notifications`. Mocks mutate it, wait `MockRepository.defaultLatency` (350 ms), and enforce the spec's rules (scope 404s, 409s, validation, idempotency).
 - Hifz records are seeded daily up to yesterday (Yusuf: today) and add up to each student's Hifz progress; Hifz progress is never set by hand.
 - `MockDb.lessonDetails` holds notes and one material for Tajweed lessons 1–2 (lesson 3 notes only); Hifz sessions have a topic but no lesson. `MockDb.classGroupDetail(id)` builds `ClassGroupDetail` for both `GET /classes/:id` and `GET /sessions/:id`. Class-screen test helpers: `test/features/sessions/session_fakes.dart` (`GatedSessions` holds or fails start/end; `Sessions` ids; `coverBy`); attendance: `test/features/attendance/attendance_fakes.dart` (`ControlledAttendance`: `offline`, `failure`, `puts`). Session access rules for every mock live on `MockDb` (`visibleSession`, `canManage`, `manageableSession`).
@@ -261,7 +273,8 @@ This list is the source of truth for step numbers: refer to steps (in code comme
 9. ✅ Hifz log: entry form, quick class list, history, progress update
 10. ✅ Chats list + conversation (mock; Socket.IO when the API exists)
 11. ✅ More: profile, library, notifications, settings, help, sign out
-12. Sign in (Clerk) — after backend exists
+12. ✅ Sign in and sign up (Clerk), API client and `Api…Repository` for every area the API has
+13. ✅ Onboarding: create a Markaz
 
 ## Open decisions (don't assume; ask Adan)
 

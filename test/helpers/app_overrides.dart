@@ -18,6 +18,8 @@ import 'package:al_riwaq/features/hifz/data/mock_hifz_repository.dart';
 import 'package:al_riwaq/features/hifz/data/pending_hifz_store.dart';
 import 'package:al_riwaq/features/library/data/library_repository.dart';
 import 'package:al_riwaq/features/library/data/mock_library_repository.dart';
+import 'package:al_riwaq/features/markaz/data/markaz_repository.dart';
+import 'package:al_riwaq/features/markaz/data/mock_markaz_repository.dart';
 import 'package:al_riwaq/features/me/data/me_repository.dart';
 import 'package:al_riwaq/features/me/data/mock_me_repository.dart';
 import 'package:al_riwaq/features/notifications/data/mock_notifications_repository.dart';
@@ -64,6 +66,8 @@ List<Override> mockOverrides(
   NotificationsRepository? notifications,
   LibraryRepository? library,
   SupportRepository? support,
+  MeRepository? me,
+  MarkazRepository? markaz,
 }) => [
   mockDbProvider.overrideWithValue(db),
   deviceSettingsProvider.overrideWithValue(
@@ -72,7 +76,10 @@ List<Override> mockOverrides(
   appVersionProvider.overrideWith((ref) => '1.0.0 (1)'),
   clockProvider.overrideWithValue(clock ?? () => now ?? db.now),
   meRepositoryProvider.overrideWithValue(
-    MockMeRepository(db, latency: latency),
+    me ?? MockMeRepository(db, latency: latency),
+  ),
+  markazRepositoryProvider.overrideWithValue(
+    markaz ?? MockMarkazRepository(db, latency: latency),
   ),
   classesRepositoryProvider.overrideWithValue(
     MockClassesRepository(db, latency: latency),

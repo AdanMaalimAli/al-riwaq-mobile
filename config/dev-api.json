@@ -1,0 +1,7 @@
+{
+  "APP_ENV": "dev",
+  "API_BASE_URL": "http://10.0.2.2:3000/api/v1",
+  "USE_MOCK_DATA": false,
+  "CLERK_PUBLISHABLE_KEY": "pk_test_d2VsbC10aWdlci05NDgzLmNsZXJrLmFjY291bnRzLmRldiQ",
+  "SENTRY_DSN": ""
+}

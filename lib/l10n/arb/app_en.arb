@@ -509,6 +509,10 @@
   "@sessionEndConfirmBody": {
     "description": "Confirm dialog text."
   },
+  "actionBack": "Back",
+  "@actionBack": {
+    "description": "Button that returns to the previous step."
+  },
   "actionCancel": "Cancel",
   "@actionCancel": {
     "description": "Dismisses a dialog without doing anything."
@@ -1353,10 +1357,6 @@
   "@signOutAnyway": {
     "description": "Confirm button when something is lost."
   },
-  "signedOutTitle": "You are signed out",
-  "@signedOutTitle": {
-    "description": "Screen after signing out."
-  },
   "signIn": "Sign in",
   "@signIn": {
     "description": "Button."
@@ -1587,5 +1587,175 @@
   "bannerPastDue": "The subscription is overdue. You can view everything, but not make changes.",
   "@bannerPastDue": {
     "description": "Banner above the tab bar. Everything is read-only."
+  },
+  "signInTagline": "Teach your Markaz from anywhere",
+  "@signInTagline": {
+    "description": "Under the app name on the sign-in screen."
+  },
+  "signInHint": "We send you a one-time code. No password needed.",
+  "@signInHint": {
+    "description": "Sign-in screen."
+  },
+  "signInIdentifier": "Email or phone number",
+  "@signInIdentifier": {
+    "description": "Label of the only field on the sign-in screen."
+  },
+  "signInContinue": "Continue",
+  "@signInContinue": {
+    "description": "Sends the code."
+  },
+  "signInNew": "New here? Create an account",
+  "@signInNew": {
+    "description": "Opens the sign-up form."
+  },
+  "signInHaveAccount": "I already have an account",
+  "@signInHaveAccount": {
+    "description": "Back from the sign-up form."
+  },
+  "signUpTitle": "Create an account",
+  "@signUpTitle": {
+    "description": "Heading of the sign-up form."
+  },
+  "signUpFirstName": "First name",
+  "@signUpFirstName": {
+    "description": "Field label."
+  },
+  "signUpLastName": "Last name",
+  "@signUpLastName": {
+    "description": "Field label."
+  },
+  "signUpEmail": "Email",
+  "@signUpEmail": {
+    "description": "Field label."
+  },
+  "signUpPhone": "Phone number",
+  "@signUpPhone": {
+    "description": "Field label."
+  },
+  "signUpPassword": "Password",
+  "@signUpPassword": {
+    "description": "Field label."
+  },
+  "signUpPasswordHelp": "{count, plural, one{At least {count} character} other{At least {count} characters}}",
+  "@signUpPasswordHelp": {
+    "description": "Under the password field.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "codeTitle": "Enter the code",
+  "@codeTitle": {
+    "description": "Heading of the one-time code step."
+  },
+  "codeSentEmail": "We sent a 6-digit code to this email:",
+  "@codeSentEmail": {
+    "description": "The address follows on its own line."
+  },
+  "codeSentPhone": "We sent a 6-digit code to this number:",
+  "@codeSentPhone": {
+    "description": "The phone number follows on its own line."
+  },
+  "codeAuthenticator": "Enter the 6-digit code from your authenticator app.",
+  "@codeAuthenticator": {
+    "description": "Second step of signing in."
+  },
+  "codeVerify": "Verify",
+  "@codeVerify": {
+    "description": "Button that checks the code."
+  },
+  "codeResend": "Send a new code",
+  "@codeResend": {
+    "description": "Button on the code step."
+  },
+  "codeResent": "A new code is on its way",
+  "@codeResent": {
+    "description": "Snackbar."
+  },
+  "authNoAccount": "No account uses this email or number. Check it, or create an account.",
+  "@authNoAccount": {
+    "description": "Sign-in error."
+  },
+  "authAccountExists": "An account with this email or number already exists. Sign in instead.",
+  "@authAccountExists": {
+    "description": "Sign-up error."
+  },
+  "authInvalid": "Check the email and phone number. A phone number needs its country code, like +254 712 345 678.",
+  "@authInvalid": {
+    "description": "Sign-in or sign-up error."
+  },
+  "authCodeWrong": "That code is not right. Check it and try again.",
+  "@authCodeWrong": {
+    "description": "One-time code error."
+  },
+  "authCodeExpired": "This code no longer works. Send a new one.",
+  "@authCodeExpired": {
+    "description": "One-time code error."
+  },
+  "authPasswordLeaked": "This password has appeared in a data leak. Choose a different one.",
+  "@authPasswordLeaked": {
+    "description": "Sign-up error."
+  },
+  "authPasswordWeak": "Choose a longer password that is harder to guess.",
+  "@authPasswordWeak": {
+    "description": "Sign-up error."
+  },
+  "authPhoneUnsupported": "We can't send codes to this phone number. Use your email instead.",
+  "@authPhoneUnsupported": {
+    "description": "Sign-in or sign-up error."
+  },
+  "authTooMany": "Too many tries. Wait a few minutes, then try again.",
+  "@authTooMany": {
+    "description": "Sign-in or sign-up error."
+  },
+  "startTitle": "Create your Markaz",
+  "@startTitle": {
+    "description": "Heading of the screen after signing in without a Markaz."
+  },
+  "startInvited": "Were you invited to a Markaz? Open the link in the invitation email first.",
+  "@startInvited": {
+    "description": "Under the heading."
+  },
+  "startLoading": "Opening your Markaz",
+  "@startLoading": {
+    "description": "Read by screen readers while loading."
+  },
+  "startName": "Name of the Markaz",
+  "@startName": {
+    "description": "Field label."
+  },
+  "startCountry": "Country",
+  "@startCountry": {
+    "description": "Field label and sheet title."
+  },
+  "startCountrySearch": "Search countries",
+  "@startCountrySearch": {
+    "description": "Placeholder."
+  },
+  "startTimezone": "Time zone",
+  "@startTimezone": {
+    "description": "Field label and sheet title. All class times use it."
+  },
+  "startTimezoneSearch": "Search cities",
+  "@startTimezoneSearch": {
+    "description": "Placeholder; time zones are named after cities."
+  },
+  "startNoMatches": "Nothing found",
+  "@startNoMatches": {
+    "description": "Empty search in a picker."
+  },
+  "startCreate": "Create Markaz",
+  "@startCreate": {
+    "description": "Button."
+  },
+  "countryName": "{code, select, KE{Kenya} SO{Somalia} ET{Ethiopia} DJ{Djibouti} UG{Uganda} TZ{Tanzania} RW{Rwanda} SD{Sudan} ZA{South Africa} NG{Nigeria} EG{Egypt} SA{Saudi Arabia} AE{United Arab Emirates} QA{Qatar} KW{Kuwait} BH{Bahrain} OM{Oman} YE{Yemen} JO{Jordan} TR{Türkiye} PK{Pakistan} IN{India} BD{Bangladesh} MY{Malaysia} ID{Indonesia} GB{United Kingdom} SE{Sweden} US{United States} CA{Canada} AU{Australia} other{Another country}}",
+  "@countryName": {
+    "description": "Country by ISO code.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
   }
 }

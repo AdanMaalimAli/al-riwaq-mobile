@@ -1,43 +1,51 @@
 import 'package:al_riwaq/core/data/local/device_settings.dart';
+import 'package:al_riwaq/core/data/result.dart';
+import 'package:al_riwaq/features/auth/data/mock_auth_repository.dart';
+import 'package:al_riwaq/features/auth/domain/auth_step.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Who is signed in, and to which Markaz. Clerk goes behind this in step 12;
-/// no other file may call it. After any change the caller restarts the app
-/// (`AppScope.restart`).
+/// Who is signed in, and to which Markaz. `ClerkAuthRepository` is the only
+/// file that may call Clerk. After signing in or out, or switching Markaz,
+/// the caller restarts the app (`AppScope.restart`).
 abstract interface class AuthRepository {
   bool get isSignedIn;
 
-  Future<void> signIn();
+  String? get userId;
+
+  /// The Markaz in the token (Clerk's active organization). Null for someone
+  /// who has none yet.
+  String? get activeMarkazId;
+
+  /// Fires when the session turns out to be over (revoked, expired, account
+  /// deleted). [isSignedIn] is false by then.
+  Stream<void> get sessionEnded;
+
+  /// A bearer token for the API. Throws a [Failure].
+  Future<String> token();
+
+  /// Sends a one-time code to an email address or phone number.
+  Future<Result<AuthStep>> signIn(String identifier);
+
+  Future<Result<SignUpFields>> signUpFields();
+
+  Future<Result<AuthStep>> signUp(NewAccount account);
+
+  /// Answers the last [AuthCodeNeeded].
+  Future<Result<AuthStep>> submitCode(String code);
+
+  Future<Result<void>> resendCode();
+
+  /// Makes [markazId] the active one.
+  Future<Result<void>> switchMarkaz(String markazId);
 
   Future<void> signOut();
-
-  /// Makes [markazId] the one in the token (Clerk's active organization).
-  Future<void> switchMarkaz(String markazId);
 }
 
-/// Always Ahmed; remembers signing out and the Markaz on the device.
-class MockAuthRepository implements AuthRepository {
-  new(this._settings);
-
-  final DeviceSettings _settings;
-
-  @override
-  bool get isSignedIn => _settings[SettingKey.signedOut] != 'true';
-
-  @override
-  Future<void> signIn() => _settings.set(SettingKey.signedOut, null);
-
-  @override
-  Future<void> signOut() async {
-    await _settings.set(SettingKey.signedOut, 'true');
-    await _settings.set(SettingKey.activeMarkaz, null);
-  }
-
-  @override
-  Future<void> switchMarkaz(String markazId) =>
-      _settings.set(SettingKey.activeMarkaz, markazId);
-}
-
+/// Overridden in `main()` when the app uses the API.
 final authRepositoryProvider = Provider<AuthRepository>(
   (ref) => MockAuthRepository(ref.watch(deviceSettingsProvider)),
+);
+
+final sessionEndedProvider = StreamProvider<void>(
+  (ref) => ref.watch(authRepositoryProvider).sessionEnded,
 );

@@ -2,5 +2,6 @@
   "APP_ENV": "prod",
   "API_BASE_URL": "https://api.example.com/api/v1",
   "USE_MOCK_DATA": false,
+  "CLERK_PUBLISHABLE_KEY": "",
   "SENTRY_DSN": ""
 }

@@ -1,3 +1,4 @@
+import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/data/failure.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
@@ -39,11 +40,25 @@ class ErrorRetryView extends StatelessWidget {
   }
 }
 
+/// Why the Markaz is closed or read-only.
+String restrictionMessage(
+  AppLocalizations l10n,
+  MarkazRestriction restriction,
+) => switch (restriction) {
+  MarkazRestriction.markazPending => l10n.bannerPending,
+  MarkazRestriction.markazSuspended => l10n.bannerSuspended,
+  MarkazRestriction.subscriptionPastDue => l10n.bannerPastDue,
+};
+
 /// Localized, user-facing text for an error. Never shows raw exception text.
 String failureMessage(AppLocalizations l10n, Object error) => switch (error) {
   NetworkFailure() => l10n.errorNetwork,
   UnauthorizedFailure() => l10n.errorUnauthorized,
   ForbiddenFailure() => l10n.errorForbidden,
+  RestrictedFailure(:final restriction) => restrictionMessage(
+    l10n,
+    restriction,
+  ),
   NotFoundFailure() => l10n.errorNotFound,
   ServerFailure() => l10n.errorServer,
   UnexpectedFailure() || _ => l10n.errorUnexpected,

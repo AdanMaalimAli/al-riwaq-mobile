@@ -665,6 +665,12 @@ abstract class AppLocalizations {
   /// **'The class will be marked as ended for everyone.'**
   String get sessionEndConfirmBody;
 
+  /// Button that returns to the previous step.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get actionBack;
+
   /// Dismisses a dialog without doing anything.
   ///
   /// In en, this message translates to:
@@ -1745,12 +1751,6 @@ abstract class AppLocalizations {
   /// **'Delete and sign out'**
   String get signOutAnyway;
 
-  /// Screen after signing out.
-  ///
-  /// In en, this message translates to:
-  /// **'You are signed out'**
-  String get signedOutTitle;
-
   /// Button.
   ///
   /// In en, this message translates to:
@@ -2044,6 +2044,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The subscription is overdue. You can view everything, but not make changes.'**
   String get bannerPastDue;
+
+  /// Under the app name on the sign-in screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Teach your Markaz from anywhere'**
+  String get signInTagline;
+
+  /// Sign-in screen.
+  ///
+  /// In en, this message translates to:
+  /// **'We send you a one-time code. No password needed.'**
+  String get signInHint;
+
+  /// Label of the only field on the sign-in screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or phone number'**
+  String get signInIdentifier;
+
+  /// Sends the code.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get signInContinue;
+
+  /// Opens the sign-up form.
+  ///
+  /// In en, this message translates to:
+  /// **'New here? Create an account'**
+  String get signInNew;
+
+  /// Back from the sign-up form.
+  ///
+  /// In en, this message translates to:
+  /// **'I already have an account'**
+  String get signInHaveAccount;
+
+  /// Heading of the sign-up form.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account'**
+  String get signUpTitle;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get signUpFirstName;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Last name'**
+  String get signUpLastName;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get signUpEmail;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get signUpPhone;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get signUpPassword;
+
+  /// Under the password field.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{At least {count} character} other{At least {count} characters}}'**
+  String signUpPasswordHelp(int count);
+
+  /// Heading of the one-time code step.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code'**
+  String get codeTitle;
+
+  /// The address follows on its own line.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a 6-digit code to this email:'**
+  String get codeSentEmail;
+
+  /// The phone number follows on its own line.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a 6-digit code to this number:'**
+  String get codeSentPhone;
+
+  /// Second step of signing in.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code from your authenticator app.'**
+  String get codeAuthenticator;
+
+  /// Button that checks the code.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get codeVerify;
+
+  /// Button on the code step.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a new code'**
+  String get codeResend;
+
+  /// Snackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'A new code is on its way'**
+  String get codeResent;
+
+  /// Sign-in error.
+  ///
+  /// In en, this message translates to:
+  /// **'No account uses this email or number. Check it, or create an account.'**
+  String get authNoAccount;
+
+  /// Sign-up error.
+  ///
+  /// In en, this message translates to:
+  /// **'An account with this email or number already exists. Sign in instead.'**
+  String get authAccountExists;
+
+  /// Sign-in or sign-up error.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the email and phone number. A phone number needs its country code, like +254 712 345 678.'**
+  String get authInvalid;
+
+  /// One-time code error.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is not right. Check it and try again.'**
+  String get authCodeWrong;
+
+  /// One-time code error.
+  ///
+  /// In en, this message translates to:
+  /// **'This code no longer works. Send a new one.'**
+  String get authCodeExpired;
+
+  /// Sign-up error.
+  ///
+  /// In en, this message translates to:
+  /// **'This password has appeared in a data leak. Choose a different one.'**
+  String get authPasswordLeaked;
+
+  /// Sign-up error.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a longer password that is harder to guess.'**
+  String get authPasswordWeak;
+
+  /// Sign-in or sign-up error.
+  ///
+  /// In en, this message translates to:
+  /// **'We can\'t send codes to this phone number. Use your email instead.'**
+  String get authPhoneUnsupported;
+
+  /// Sign-in or sign-up error.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Wait a few minutes, then try again.'**
+  String get authTooMany;
+
+  /// Heading of the screen after signing in without a Markaz.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your Markaz'**
+  String get startTitle;
+
+  /// Under the heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Were you invited to a Markaz? Open the link in the invitation email first.'**
+  String get startInvited;
+
+  /// Read by screen readers while loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening your Markaz'**
+  String get startLoading;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the Markaz'**
+  String get startName;
+
+  /// Field label and sheet title.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get startCountry;
+
+  /// Placeholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Search countries'**
+  String get startCountrySearch;
+
+  /// Field label and sheet title. All class times use it.
+  ///
+  /// In en, this message translates to:
+  /// **'Time zone'**
+  String get startTimezone;
+
+  /// Placeholder; time zones are named after cities.
+  ///
+  /// In en, this message translates to:
+  /// **'Search cities'**
+  String get startTimezoneSearch;
+
+  /// Empty search in a picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found'**
+  String get startNoMatches;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Markaz'**
+  String get startCreate;
+
+  /// Country by ISO code.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, KE{Kenya} SO{Somalia} ET{Ethiopia} DJ{Djibouti} UG{Uganda} TZ{Tanzania} RW{Rwanda} SD{Sudan} ZA{South Africa} NG{Nigeria} EG{Egypt} SA{Saudi Arabia} AE{United Arab Emirates} QA{Qatar} KW{Kuwait} BH{Bahrain} OM{Oman} YE{Yemen} JO{Jordan} TR{Türkiye} PK{Pakistan} IN{India} BD{Bangladesh} MY{Malaysia} ID{Indonesia} GB{United Kingdom} SE{Sweden} US{United States} CA{Canada} AU{Australia} other{Another country}}'**
+  String countryName(String code);
 }
 
 class _AppLocalizationsDelegate

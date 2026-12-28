@@ -398,6 +398,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'The class will be marked as ended for everyone.';
 
   @override
+  String get actionBack => 'Back';
+
+  @override
   String get actionCancel => 'Cancel';
 
   @override
@@ -1020,9 +1023,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signOutAnyway => 'Delete and sign out';
 
   @override
-  String get signedOutTitle => 'You are signed out';
-
-  @override
   String get signIn => 'Sign in';
 
   @override
@@ -1186,4 +1186,176 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get bannerPastDue =>
       'The subscription is overdue. You can view everything, but not make changes.';
+
+  @override
+  String get signInTagline => 'Teach your Markaz from anywhere';
+
+  @override
+  String get signInHint => 'We send you a one-time code. No password needed.';
+
+  @override
+  String get signInIdentifier => 'Email or phone number';
+
+  @override
+  String get signInContinue => 'Continue';
+
+  @override
+  String get signInNew => 'New here? Create an account';
+
+  @override
+  String get signInHaveAccount => 'I already have an account';
+
+  @override
+  String get signUpTitle => 'Create an account';
+
+  @override
+  String get signUpFirstName => 'First name';
+
+  @override
+  String get signUpLastName => 'Last name';
+
+  @override
+  String get signUpEmail => 'Email';
+
+  @override
+  String get signUpPhone => 'Phone number';
+
+  @override
+  String get signUpPassword => 'Password';
+
+  @override
+  String signUpPasswordHelp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'At least $count characters',
+      one: 'At least $count character',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get codeTitle => 'Enter the code';
+
+  @override
+  String get codeSentEmail => 'We sent a 6-digit code to this email:';
+
+  @override
+  String get codeSentPhone => 'We sent a 6-digit code to this number:';
+
+  @override
+  String get codeAuthenticator =>
+      'Enter the 6-digit code from your authenticator app.';
+
+  @override
+  String get codeVerify => 'Verify';
+
+  @override
+  String get codeResend => 'Send a new code';
+
+  @override
+  String get codeResent => 'A new code is on its way';
+
+  @override
+  String get authNoAccount =>
+      'No account uses this email or number. Check it, or create an account.';
+
+  @override
+  String get authAccountExists =>
+      'An account with this email or number already exists. Sign in instead.';
+
+  @override
+  String get authInvalid =>
+      'Check the email and phone number. A phone number needs its country code, like +254 712 345 678.';
+
+  @override
+  String get authCodeWrong => 'That code is not right. Check it and try again.';
+
+  @override
+  String get authCodeExpired => 'This code no longer works. Send a new one.';
+
+  @override
+  String get authPasswordLeaked =>
+      'This password has appeared in a data leak. Choose a different one.';
+
+  @override
+  String get authPasswordWeak =>
+      'Choose a longer password that is harder to guess.';
+
+  @override
+  String get authPhoneUnsupported =>
+      'We can\'t send codes to this phone number. Use your email instead.';
+
+  @override
+  String get authTooMany =>
+      'Too many tries. Wait a few minutes, then try again.';
+
+  @override
+  String get startTitle => 'Create your Markaz';
+
+  @override
+  String get startInvited =>
+      'Were you invited to a Markaz? Open the link in the invitation email first.';
+
+  @override
+  String get startLoading => 'Opening your Markaz';
+
+  @override
+  String get startName => 'Name of the Markaz';
+
+  @override
+  String get startCountry => 'Country';
+
+  @override
+  String get startCountrySearch => 'Search countries';
+
+  @override
+  String get startTimezone => 'Time zone';
+
+  @override
+  String get startTimezoneSearch => 'Search cities';
+
+  @override
+  String get startNoMatches => 'Nothing found';
+
+  @override
+  String get startCreate => 'Create Markaz';
+
+  @override
+  String countryName(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'KE': 'Kenya',
+      'SO': 'Somalia',
+      'ET': 'Ethiopia',
+      'DJ': 'Djibouti',
+      'UG': 'Uganda',
+      'TZ': 'Tanzania',
+      'RW': 'Rwanda',
+      'SD': 'Sudan',
+      'ZA': 'South Africa',
+      'NG': 'Nigeria',
+      'EG': 'Egypt',
+      'SA': 'Saudi Arabia',
+      'AE': 'United Arab Emirates',
+      'QA': 'Qatar',
+      'KW': 'Kuwait',
+      'BH': 'Bahrain',
+      'OM': 'Oman',
+      'YE': 'Yemen',
+      'JO': 'Jordan',
+      'TR': 'Türkiye',
+      'PK': 'Pakistan',
+      'IN': 'India',
+      'BD': 'Bangladesh',
+      'MY': 'Malaysia',
+      'ID': 'Indonesia',
+      'GB': 'United Kingdom',
+      'SE': 'Sweden',
+      'US': 'United States',
+      'CA': 'Canada',
+      'AU': 'Australia',
+      'other': 'Another country',
+    });
+    return '$_temp0';
+  }
 }

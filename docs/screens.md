@@ -4,7 +4,10 @@ Phone frame 390×844. Background #F7F5EF, 16px side padding, white cards with #E
 
 Canvas with the first three screens drawn: https://claude.ai/artifact/3E3k6WjPRqNQvYDzegMDpy
 
-## Sign in (later, Clerk)
+## Sign in
+Built with one-time codes only (email or phone), without the password and "Forgot password?" below: one field and Continue, then the code; "New here? Create an account" opens the sign-up form.
+
+Original design:
 - Top half deep green #032F27: gold rounded square logo, "Al-Riwaq / الرواق", tagline "Teach your Markaz from anywhere".
 - Bottom sheet #F7F5EF, top radius 24: "Sign in", subtitle; Email or phone; Password with show toggle; "Forgot password?"; primary "Sign in"; divider "or"; outlined "Get a one-time code"; "New tutor? Start your Markaz".
 

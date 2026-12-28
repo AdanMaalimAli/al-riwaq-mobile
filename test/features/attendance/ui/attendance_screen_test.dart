@@ -286,7 +286,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(key('attendance-offline'), findsOneWidget);
 
-    repo.offline = false;
+    // Read-only until the subscription is paid: kept as well.
+    repo
+      ..offline = false
+      ..failure = const RestrictedFailure(
+        MarkazRestriction.subscriptionPastDue,
+      );
+    await container(tester).read(attendanceSyncProvider.notifier).sync();
+    await tester.pumpAndSettle();
+    expect(await store.all(), hasLength(1));
+
+    repo.failure = null;
     await container(tester).read(attendanceSyncProvider.notifier).sync();
     await tester.pumpAndSettle();
 

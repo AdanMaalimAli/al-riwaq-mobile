@@ -12,7 +12,7 @@ import 'package:material_ui/material_ui.dart';
 /// Sends Hifz changes queued offline; works like `AttendanceSync`. State:
 /// keys still queued.
 ///
-/// A network failure leaves the queue for the next try. Any other failure
+/// [Failure.keepsQueued] leaves the queue for the next try. Any other failure
 /// means the API refused the change, so it is dropped, reported, and no
 /// longer shown.
 class HifzSync extends Notifier<Set<String>> {
@@ -73,7 +73,7 @@ class HifzSync extends Notifier<Set<String>> {
         HifzOperation.delete => await repo.deleteRecord(pending.recordId!),
       };
       if (!ref.mounted) return;
-      if (result case Err(failure: NetworkFailure())) {
+      if (result case Err(:final failure) when failure.keepsQueued) {
         _schedule();
         return;
       }

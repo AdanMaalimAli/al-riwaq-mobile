@@ -45,9 +45,7 @@ class SettingsScreen extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 20),
-          SectionHeading(l10n.homeNotifications),
           const _NotificationToggles(),
-          const SizedBox(height: 20),
           MenuCard(
             children: [
               MenuRow(
@@ -85,9 +83,13 @@ class _NotificationToggles extends ConsumerWidget {
       );
     }
 
-    return ref
-        .watch(notificationPreferencesProvider)
-        .when(
+    final preferences = ref.watch(notificationPreferencesProvider);
+    if (preferences.value case []) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionHeading(l10n.homeNotifications),
+        preferences.when(
           loading: () => const SkeletonBox(height: 224, radius: 14),
           error: (error, _) => ErrorRetryView(
             error: error,
@@ -106,7 +108,10 @@ class _NotificationToggles extends ConsumerWidget {
                   ),
             ],
           ),
-        );
+        ),
+        const SizedBox(height: 20),
+      ],
+    );
   }
 
   static String? _label(AppLocalizations l10n, String type) => switch (type) {

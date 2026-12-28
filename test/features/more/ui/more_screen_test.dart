@@ -170,9 +170,7 @@ void main() {
   });
 
   group('sign out', () {
-    testWidgets('asks, then shows the signed-out screen; sign in again', (
-      tester,
-    ) async {
+    testWidgets('asks, then shows sign in; sign in again', (tester) async {
       await openMore(tester);
       await tap(tester, 'more-sign-out');
       expect(find.text('Sign out?'), findsOneWidget);
@@ -181,7 +179,7 @@ void main() {
 
       await tap(tester, 'more-sign-out');
       await tap(tester, 'sign-out-confirm');
-      expect(find.text('You are signed out'), findsOneWidget);
+      expect(find.byKey(const Key('sign-in-identifier')), findsOneWidget);
       expect(settings[SettingKey.signedOut], 'true');
 
       // No way back in by a link.
@@ -189,9 +187,16 @@ void main() {
           .read(routerProvider)
           .go(AppRoutes.students);
       await tester.pumpAndSettle();
-      expect(find.text('You are signed out'), findsOneWidget);
+      expect(find.byKey(const Key('sign-in-identifier')), findsOneWidget);
 
-      await tap(tester, 'sign-in');
+      await tester.enterText(
+        find.byKey(const Key('sign-in-identifier')),
+        'ahmed@example.com',
+      );
+      await tester.pump();
+      await tap(tester, 'sign-in-continue');
+      await tester.enterText(find.byKey(const Key('code-field')), '123456');
+      await tester.pumpAndSettle();
       expect(find.text('Ustadh Ahmed'), findsOneWidget);
     });
 
@@ -222,7 +227,7 @@ void main() {
 
       await tap(tester, 'more-sign-out');
       await tap(tester, 'sign-out-confirm');
-      expect(find.text('You are signed out'), findsOneWidget);
+      expect(find.byKey(const Key('sign-in-identifier')), findsOneWidget);
       expect(await attendance.all(), isEmpty);
       expect(await messages.all(), isEmpty);
       expect(settings[SettingKey.language], 'english');

@@ -1,5 +1,5 @@
-import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
+import 'package:al_riwaq/core/widgets/error_retry_view.dart';
 import 'package:al_riwaq/features/me/providers/me_provider.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,13 +13,8 @@ class RestrictionBanner extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final text = switch (ref.watch(meProvider).value?.restriction) {
-      null => null,
-      MarkazRestriction.markazPending => l10n.bannerPending,
-      MarkazRestriction.markazSuspended => l10n.bannerSuspended,
-      MarkazRestriction.subscriptionPastDue => l10n.bannerPastDue,
-    };
-    if (text == null) return const SizedBox.shrink();
+    final restriction = ref.watch(meProvider).value?.restriction;
+    if (restriction == null) return const SizedBox.shrink();
     return Semantics(
       container: true,
       liveRegion: true,
@@ -28,7 +23,7 @@ class RestrictionBanner extends ConsumerWidget {
         color: AppColors.dangerBg,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         child: Text(
-          text,
+          restrictionMessage(l10n, restriction),
           style: Theme.of(context).textTheme.bodyMedium
               ?.copyWith(color: AppColors.dangerText),
         ),

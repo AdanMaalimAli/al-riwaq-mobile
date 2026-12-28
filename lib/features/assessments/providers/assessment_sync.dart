@@ -11,7 +11,7 @@ import 'package:material_ui/material_ui.dart';
 /// Sends assessments queued offline; works like `AttendanceSync`. State:
 /// keys still queued.
 ///
-/// A network failure leaves the queue for the next try. Any other failure
+/// [Failure.keepsQueued] leaves the queue for the next try. Any other failure
 /// means the API refused the entry, so it is dropped, reported, and no
 /// longer shown.
 class AssessmentSync extends Notifier<Set<String>> {
@@ -66,7 +66,7 @@ class AssessmentSync extends Notifier<Set<String>> {
             )
           : await repo.updateAssessment(id, patch!.body, clear: patch.clear);
       if (!ref.mounted) return;
-      if (result case Err(failure: NetworkFailure())) {
+      if (result case Err(:final failure) when failure.keepsQueued) {
         _schedule();
         return;
       }

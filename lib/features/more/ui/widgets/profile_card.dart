@@ -1,16 +1,10 @@
 import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/widgets/initials_avatar.dart';
+import 'package:al_riwaq/features/me/domain/usable_memberships.dart';
 import 'package:al_riwaq/l10n/bidi.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
-
-/// Memberships this app has screens for (students and parents: phase 3).
-List<Membership> _usable(MeResponse me) => [
-  for (final m in me.memberships)
-    if (m.active && (m.role == MemberRole.tutor || m.role == MemberRole.owner))
-      m,
-];
 
 String _roleName(AppLocalizations l10n, MemberRole? role) =>
     role == MemberRole.owner ? l10n.moreOwner : l10n.moreTutor;
@@ -73,7 +67,7 @@ class ProfileCard extends StatelessWidget {
                 ),
               ],
             ),
-            if (_usable(me).length > 1) ...[
+            if (usableMemberships(me).length > 1) ...[
               const SizedBox(height: 14),
               OutlinedButton.icon(
                 key: const Key('more-switch-markaz'),
@@ -112,7 +106,7 @@ Future<String?> showMarkazSheet(BuildContext context, MeResponse me) =>
                 ),
               ),
               const SizedBox(height: 8),
-              for (final m in _usable(me))
+              for (final m in usableMemberships(me))
                 ListTile(
                   key: Key('markaz-${m.markazId}'),
                   contentPadding: EdgeInsets.zero,

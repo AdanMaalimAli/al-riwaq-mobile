@@ -1,8 +1,8 @@
 import 'dart:async';
-import 'dart:math';
 
 import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/data/result.dart';
+import 'package:al_riwaq/core/data/uuid.dart';
 import 'package:al_riwaq/core/observability/error_reporting.dart';
 import 'package:al_riwaq/core/time/clock.dart';
 import 'package:al_riwaq/features/chats/data/chat_repository.dart';
@@ -16,8 +16,8 @@ import 'package:material_ui/material_ui.dart';
 /// a time, so they arrive in the order written and none is lost offline.
 /// State: the queue, shown with a clock until sent.
 ///
-/// A network failure keeps the queue for the next try (every 30 s, on resume,
-/// on start). Any other failure means the API refused that message.
+/// [Failure.keepsQueued] keeps the queue for the next try (every 30 s, on
+/// resume, on start). Any other failure means the API refused that message.
 class ChatSync extends Notifier<List<PendingMessage>> {
   static const retryEvery = Duration(seconds: 30);
 
@@ -48,7 +48,7 @@ class ChatSync extends Notifier<List<PendingMessage>> {
   /// refused it; null when it was sent or waits for a connection.
   Future<Failure?> send(String conversationId, String text) async {
     final message = PendingMessage(
-      key: _newKey(),
+      key: newUuid(),
       conversationId: conversationId,
       body: text,
       queuedAt: ref.read(clockProvider)().toUtc(),
@@ -91,7 +91,9 @@ class ChatSync extends Notifier<List<PendingMessage>> {
         MessageCreate(body: pending.body),
         idempotencyKey: pending.key,
       );
-      if (result case Err(failure: NetworkFailure())) return false;
+      if (result case Err(:final failure) when failure.keepsQueued) {
+        return false;
+      }
       await store.remove(pending.key);
       if (!ref.mounted) return false;
       switch (result) {
@@ -125,14 +127,6 @@ class ChatSync extends Notifier<List<PendingMessage>> {
     _timer?.cancel();
     if (state.isEmpty) return;
     _timer = Timer(retryEvery, () => unawaited(sync()));
-  }
-
-  static String _newKey() {
-    final random = Random.secure();
-    return [
-      for (var i = 0; i < 16; i++)
-        random.nextInt(256).toRadixString(16).padLeft(2, '0'),
-    ].join();
   }
 }
 

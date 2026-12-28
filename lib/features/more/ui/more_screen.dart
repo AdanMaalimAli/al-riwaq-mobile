@@ -1,5 +1,6 @@
 import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/app_scope.dart';
+import 'package:al_riwaq/core/data/result.dart';
 import 'package:al_riwaq/core/router/app_router.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
@@ -58,8 +59,18 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
       return;
     }
     final app = AppScope.of(context);
-    await ref.read(sessionControllerProvider).switchMarkaz(id);
-    app.restart();
+    setState(() => _busy = true);
+    final result = await ref.read(sessionControllerProvider).switchMarkaz(id);
+    switch (result) {
+      case Ok():
+        app.restart();
+      case Err(:final failure):
+        if (!mounted) return;
+        setState(() => _busy = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(failureMessage(context.l10n, failure))),
+        );
+    }
   }
 
   @override

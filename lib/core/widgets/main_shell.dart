@@ -1,5 +1,7 @@
+import 'package:al_riwaq/core/router/app_router.dart';
 import 'package:al_riwaq/features/chats/providers/unread_chats.dart';
 import 'package:al_riwaq/features/chats/ui/widgets/unread_badge.dart';
+import 'package:al_riwaq/features/me/providers/me_provider.dart';
 import 'package:al_riwaq/features/me/ui/restriction_banner.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -24,6 +26,13 @@ class MainShell extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final unread = ref.watch(unreadChatsProvider).value ?? 0;
+    // The token's Markaz isn't theirs any more (they were removed from it, or
+    // it was deleted): choose another or create one.
+    ref.listen(meProvider, (_, me) {
+      if (me.value case final me? when me.activeMarkaz == null) {
+        context.go(AppRoutes.start);
+      }
+    });
     return Scaffold(
       body: navigationShell,
       bottomNavigationBar: Column(

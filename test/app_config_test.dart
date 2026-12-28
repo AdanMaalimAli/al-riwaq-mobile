@@ -8,11 +8,23 @@ void main() {
         env: 'staging',
         apiBaseUrl: 'https://staging.test/api/v1',
         useMockData: false,
+        clerkPublishableKey: 'pk_test_x',
         sentryDsn: '',
         flavor: 'staging',
       );
       expect(config.env, AppEnv.staging);
       expect(config.isProd, isFalse);
+    });
+
+    test('needs a Clerk key when it uses the API', () {
+      AppConfig parse({required bool mock}) => AppConfig.parse(
+        env: 'dev',
+        apiBaseUrl: 'http://localhost/api/v1',
+        useMockData: mock,
+        sentryDsn: '',
+      );
+      expect(() => parse(mock: false), throwsStateError);
+      expect(parse(mock: true).useMockData, isTrue);
     });
 
     test('rejects a missing env file', () {

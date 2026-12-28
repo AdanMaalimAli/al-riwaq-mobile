@@ -403,6 +403,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sessionEndConfirmBody => '⁧ستُعلَّم الحصة كمنتهية للجميع.⁩';
 
   @override
+  String get actionBack => '⁧رجوع⁩';
+
+  @override
   String get actionCancel => '⁧إلغاء⁩';
 
   @override
@@ -1036,9 +1039,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get signOutAnyway => '⁧حذف وتسجيل الخروج⁩';
 
   @override
-  String get signedOutTitle => '⁧تم تسجيل خروجك⁩';
-
-  @override
   String get signIn => '⁧تسجيل الدخول⁩';
 
   @override
@@ -1205,4 +1205,176 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get bannerPastDue =>
       '⁧الاشتراك متأخر السداد. يمكنك عرض كل شيء دون إجراء تغييرات.⁩';
+
+  @override
+  String get signInTagline => '⁧أدر مركزك من أي مكان⁩';
+
+  @override
+  String get signInHint => '⁧نرسل إليك رمزًا لمرة واحدة، دون كلمة مرور.⁩';
+
+  @override
+  String get signInIdentifier => '⁧البريد الإلكتروني أو رقم الهاتف⁩';
+
+  @override
+  String get signInContinue => '⁧متابعة⁩';
+
+  @override
+  String get signInNew => '⁧مستخدم جديد؟ أنشئ حسابًا⁩';
+
+  @override
+  String get signInHaveAccount => '⁧لدي حساب بالفعل⁩';
+
+  @override
+  String get signUpTitle => '⁧إنشاء حساب⁩';
+
+  @override
+  String get signUpFirstName => '⁧الاسم الأول⁩';
+
+  @override
+  String get signUpLastName => '⁧اسم العائلة⁩';
+
+  @override
+  String get signUpEmail => '⁧البريد الإلكتروني⁩';
+
+  @override
+  String get signUpPhone => '⁧رقم الهاتف⁩';
+
+  @override
+  String get signUpPassword => '⁧كلمة المرور⁩';
+
+  @override
+  String signUpPasswordHelp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count حرف على الأقل',
+      many: '$count حرفًا على الأقل',
+      few: '$count أحرف على الأقل',
+    );
+    return '⁧$_temp0⁩';
+  }
+
+  @override
+  String get codeTitle => '⁧أدخل الرمز⁩';
+
+  @override
+  String get codeSentEmail => '⁧أرسلنا رمزًا من 6 أرقام إلى هذا البريد:⁩';
+
+  @override
+  String get codeSentPhone => '⁧أرسلنا رمزًا من 6 أرقام إلى هذا الرقم:⁩';
+
+  @override
+  String get codeAuthenticator =>
+      '⁧أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة.⁩';
+
+  @override
+  String get codeVerify => '⁧تحقق⁩';
+
+  @override
+  String get codeResend => '⁧إرسال رمز جديد⁩';
+
+  @override
+  String get codeResent => '⁧أُرسل رمز جديد⁩';
+
+  @override
+  String get authNoAccount =>
+      '⁧لا يوجد حساب بهذا البريد أو الرقم. تحقق منه أو أنشئ حسابًا.⁩';
+
+  @override
+  String get authAccountExists =>
+      '⁧يوجد حساب بهذا البريد أو الرقم. سجّل الدخول بدلًا من ذلك.⁩';
+
+  @override
+  String get authInvalid =>
+      '⁧تحقق من البريد ورقم الهاتف. يحتاج رقم الهاتف إلى رمز الدولة، مثل ⁦+254 712 345 678⁩.⁩';
+
+  @override
+  String get authCodeWrong => '⁧الرمز غير صحيح. تحقق منه وحاول مرة أخرى.⁩';
+
+  @override
+  String get authCodeExpired => '⁧لم يعد هذا الرمز صالحًا. أرسل رمزًا جديدًا.⁩';
+
+  @override
+  String get authPasswordLeaked =>
+      '⁧ظهرت كلمة المرور هذه في تسريب بيانات. اختر كلمة أخرى.⁩';
+
+  @override
+  String get authPasswordWeak => '⁧اختر كلمة مرور أطول ويصعب تخمينها.⁩';
+
+  @override
+  String get authPhoneUnsupported =>
+      '⁧لا يمكننا إرسال رموز إلى هذا الرقم. استخدم بريدك الإلكتروني.⁩';
+
+  @override
+  String get authTooMany =>
+      '⁧محاولات كثيرة. انتظر بضع دقائق ثم حاول مرة أخرى.⁩';
+
+  @override
+  String get startTitle => '⁧أنشئ مركزك⁩';
+
+  @override
+  String get startInvited =>
+      '⁧هل دُعيت إلى مركز؟ افتح الرابط في رسالة الدعوة أولًا.⁩';
+
+  @override
+  String get startLoading => '⁧جارٍ فتح مركزك⁩';
+
+  @override
+  String get startName => '⁧اسم المركز⁩';
+
+  @override
+  String get startCountry => '⁧الدولة⁩';
+
+  @override
+  String get startCountrySearch => '⁧ابحث عن دولة⁩';
+
+  @override
+  String get startTimezone => '⁧المنطقة الزمنية⁩';
+
+  @override
+  String get startTimezoneSearch => '⁧ابحث عن مدينة⁩';
+
+  @override
+  String get startNoMatches => '⁧لا توجد نتائج⁩';
+
+  @override
+  String get startCreate => '⁧إنشاء المركز⁩';
+
+  @override
+  String countryName(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'KE': 'كينيا',
+      'SO': 'الصومال',
+      'ET': 'إثيوبيا',
+      'DJ': 'جيبوتي',
+      'UG': 'أوغندا',
+      'TZ': 'تنزانيا',
+      'RW': 'رواندا',
+      'SD': 'السودان',
+      'ZA': 'جنوب أفريقيا',
+      'NG': 'نيجيريا',
+      'EG': 'مصر',
+      'SA': 'السعودية',
+      'AE': 'الإمارات',
+      'QA': 'قطر',
+      'KW': 'الكويت',
+      'BH': 'البحرين',
+      'OM': 'عُمان',
+      'YE': 'اليمن',
+      'JO': 'الأردن',
+      'TR': 'تركيا',
+      'PK': 'باكستان',
+      'IN': 'الهند',
+      'BD': 'بنغلاديش',
+      'MY': 'ماليزيا',
+      'ID': 'إندونيسيا',
+      'GB': 'المملكة المتحدة',
+      'SE': 'السويد',
+      'US': 'الولايات المتحدة',
+      'CA': 'كندا',
+      'AU': 'أستراليا',
+      'other': 'دولة أخرى',
+    });
+    return '⁧$_temp0⁩';
+  }
 }

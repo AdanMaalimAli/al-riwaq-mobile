@@ -1,0 +1,44 @@
+import 'package:al_riwaq/core/app_scope.dart';
+import 'package:al_riwaq/core/widgets/async_body.dart';
+import 'package:al_riwaq/features/auth/providers/session_controller.dart';
+import 'package:al_riwaq/features/markaz/providers/start_notifier.dart';
+import 'package:al_riwaq/features/markaz/ui/widgets/create_markaz_form.dart';
+import 'package:al_riwaq/l10n/l10n.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// After signing in without an active Markaz: opens theirs, or offers to
+/// create one.
+class StartScreen extends ConsumerWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    ref.listen(startProvider, (_, start) {
+      if (start.value == StartState.ready) AppScope.of(context).restart();
+    });
+    return Scaffold(
+      appBar: AppBar(
+        actions: [
+          TextButton(
+            key: const Key('start-sign-out'),
+            onPressed: () async {
+              final app = AppScope.of(context);
+              await ref.read(sessionControllerProvider).signOut();
+              app.restart();
+            },
+            child: Text(l10n.signOut),
+          ),
+          const SizedBox(width: 8),
+        ],
+      ),
+      body: AsyncBody(
+        value: ref.watch(startProvider),
+        loadingLabel: l10n.startLoading,
+        onRetry: () => ref.invalidate(startProvider),
+        builder: (_) => const CreateMarkazForm(),
+      ),
+    );
+  }
+}

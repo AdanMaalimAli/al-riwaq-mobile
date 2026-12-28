@@ -1,9 +1,10 @@
-import 'package:timezone/data/latest_10y.dart' as tzdata;
+import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 bool _initialized = false;
 
-/// Loads the IANA timezone database. Call once before using [markazTime]
+/// Loads the IANA timezone database, with every name the API accepts (the
+/// smaller sets lack Africa/Mogadishu and others). Call once before using [markazTime]
 /// (main() and the test config do).
 void initTimeZones() {
   if (_initialized) return;
@@ -58,3 +59,9 @@ DateTime startOfWeek(DateTime date, int firstWeekday) =>
 /// The UTC instant [date] begins in the Markaz [timezone].
 DateTime markazDayStart(String timezone, DateTime date) =>
     markazToUtc(timezone, date.year, date.month, date.day);
+
+/// Every time zone named after a city ("Africa/Nairobi"), sorted.
+List<String> timezoneNames() => [
+  for (final name in tz.timeZoneDatabase.locations.keys)
+    if (name.contains('/') && !name.startsWith('Etc/')) name,
+]..sort();

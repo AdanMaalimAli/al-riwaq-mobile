@@ -2,7 +2,7 @@ import 'package:al_riwaq/core/widgets/main_shell.dart';
 import 'package:al_riwaq/features/assessments/ui/assessment_form_screen.dart';
 import 'package:al_riwaq/features/attendance/ui/attendance_screen.dart';
 import 'package:al_riwaq/features/auth/data/auth_repository.dart';
-import 'package:al_riwaq/features/auth/ui/signed_out_screen.dart';
+import 'package:al_riwaq/features/auth/ui/sign_in_screen.dart';
 import 'package:al_riwaq/features/chats/ui/chats_screen.dart';
 import 'package:al_riwaq/features/chats/ui/conversation_screen.dart';
 import 'package:al_riwaq/features/classes/ui/class_group_screen.dart';
@@ -13,6 +13,7 @@ import 'package:al_riwaq/features/hifz/ui/session_hifz_screen.dart';
 import 'package:al_riwaq/features/home/ui/home_screen.dart';
 import 'package:al_riwaq/features/library/ui/library_item_screen.dart';
 import 'package:al_riwaq/features/library/ui/library_screen.dart';
+import 'package:al_riwaq/features/markaz/ui/start_screen.dart';
 import 'package:al_riwaq/features/more/ui/more_screen.dart';
 import 'package:al_riwaq/features/notifications/ui/notifications_screen.dart';
 import 'package:al_riwaq/features/schedule/ui/schedule_screen.dart';
@@ -36,7 +37,10 @@ abstract final class AppRoutes {
   static const chats = '/chats';
   static const more = '/more';
 
-  static const signedOut = '/signed-out';
+  static const signIn = '/sign-in';
+
+  /// Signed in without an active Markaz.
+  static const start = '/start';
   static const myClasses = '/classes';
   static String classGroup(String classGroupId) => '/classes/$classGroupId';
   static const library = '/library';
@@ -92,13 +96,23 @@ abstract final class AppRoutes {
 
 /// Tutor app: five tabs, each keeps its own navigation stack, plus detail
 /// screens pushed over them.
-GoRouter createRouter({bool signedIn = true}) => GoRouter(
-  initialLocation: signedIn ? AppRoutes.home : AppRoutes.signedOut,
-  // Signing in or out starts the app over (AppScope), so this can't change.
-  redirect: (context, state) =>
-      signedIn || state.matchedLocation == AppRoutes.signedOut
-      ? null
-      : AppRoutes.signedOut,
+GoRouter createRouter({
+  bool signedIn = true,
+  bool hasMarkaz = true,
+}) => GoRouter(
+  initialLocation: switch ((signedIn, hasMarkaz)) {
+    (false, _) => AppRoutes.signIn,
+    (true, false) => AppRoutes.start,
+    (true, true) => AppRoutes.home,
+  },
+  // Signing in or out and switching Markaz start the app over (AppScope), so
+  // these can't change.
+  redirect: (context, state) {
+    final here = state.matchedLocation;
+    if (!signedIn) return here == AppRoutes.signIn ? null : AppRoutes.signIn;
+    if (!hasMarkaz) return here == AppRoutes.start ? null : AppRoutes.start;
+    return here == AppRoutes.signIn ? AppRoutes.home : null;
+  },
   routes: [
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) =>
@@ -147,8 +161,12 @@ GoRouter createRouter({bool signedIn = true}) => GoRouter(
       ],
     ),
     GoRoute(
-      path: AppRoutes.signedOut,
-      builder: (context, state) => const SignedOutScreen(),
+      path: AppRoutes.signIn,
+      builder: (context, state) => const SignInScreen(),
+    ),
+    GoRoute(
+      path: AppRoutes.start,
+      builder: (context, state) => const StartScreen(),
     ),
     GoRoute(
       path: AppRoutes.myClasses,
@@ -274,8 +292,10 @@ GoRouter createRouter({bool signedIn = true}) => GoRouter(
 
 /// One router per ProviderScope, so tests each get a fresh one.
 final routerProvider = Provider<GoRouter>((ref) {
+  final auth = ref.watch(authRepositoryProvider);
   final router = createRouter(
-    signedIn: ref.watch(authRepositoryProvider).isSignedIn,
+    signedIn: auth.isSignedIn,
+    hasMarkaz: auth.activeMarkazId != null,
   );
   ref.onDispose(router.dispose);
   return router;

@@ -14,7 +14,8 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// Tries when the app starts, when it comes back to the foreground, every
 /// [retryEvery] while something is queued, and when [sync] is called. A
-/// network failure leaves the queue for the next try; any other failure
+/// failure that isn't about the entry ([Failure.keepsQueued]: offline, signed
+/// out, the Markaz is read-only) leaves the queue for the next try; any other
 /// means the API refused it (403, 409, 400), which retrying can't fix, so
 /// the entry is dropped and reported.
 class AttendanceSync extends Notifier<Set<String>> {
@@ -64,7 +65,7 @@ class AttendanceSync extends Notifier<Set<String>> {
       );
       if (!ref.mounted) return;
       switch (result) {
-        case Err(failure: NetworkFailure()):
+        case Err(:final failure) when failure.keepsQueued:
           _schedule();
           return;
         case Err(:final failure):
