@@ -1,8 +1,10 @@
 import 'package:al_riwaq/core/theme/app_colors.dart';
+import 'package:al_riwaq/core/widgets/section_title.dart';
+import 'package:al_riwaq/core/widgets/stat_tile.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Shortcuts, laid out in four columns. Only actions whose screens exist are
+/// Shortcuts side by side. Only actions whose screens exist are
 /// shown (Whiteboard comes later). A null callback shows
 /// the action disabled: there is no class to act on.
 class QuickActions extends StatelessWidget {
@@ -23,17 +25,9 @@ class QuickActions extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          l10n.homeQuickActions,
-          style: const TextStyle(
-            color: AppColors.text,
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        const SizedBox(height: 12),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        SectionTitle(l10n.homeQuickActions),
+        const SizedBox(height: 4),
+        StatRow(
           children: [
             _Action(
               icon: Icons.fact_check_outlined,
@@ -50,8 +44,6 @@ class QuickActions extends StatelessWidget {
               label: l10n.quickParents,
               onTap: onParents,
             ),
-            // Keeps the four-column grid while one slot is empty.
-            const Spacer(),
           ],
         ),
       ],
@@ -69,31 +61,26 @@ class _Action extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enabled = onTap != null;
-    return Expanded(
-      child: Opacity(
-        opacity: enabled ? 1 : 0.45,
+    return Opacity(
+      opacity: enabled ? 1 : 0.45,
+      child: Card(
+        clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(14),
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
             child: Column(
               children: [
-                Container(
-                  width: 52,
-                  height: 52,
-                  decoration: BoxDecoration(
-                    color: AppColors.surface,
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: AppColors.border),
-                  ),
-                  child: Icon(icon, color: AppColors.emerald),
-                ),
-                const SizedBox(height: 6),
+                Icon(icon, color: AppColors.emerald, size: 24),
+                const SizedBox(height: 8),
                 Text(
                   label,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(color: AppColors.text, fontSize: 12),
+                  style: const TextStyle(
+                    color: AppColors.text,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ],
             ),

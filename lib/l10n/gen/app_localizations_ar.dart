@@ -1377,4 +1377,81 @@ class AppLocalizationsAr extends AppLocalizations {
     });
     return '⁧$_temp0⁩';
   }
+
+  @override
+  String get ownerToday => '⁧اليوم⁩';
+
+  @override
+  String get ownerYourMarkaz => '⁧مركزك⁩';
+
+  @override
+  String get ownerTodayClasses => '⁧حصص اليوم⁩';
+
+  @override
+  String get ownerTutors => '⁧المعلمون⁩';
+
+  @override
+  String get ownerCourses => '⁧الدورات⁩';
+
+  @override
+  String get ownerClasses => '⁧الفصول⁩';
+
+  @override
+  String get ownerPlan => '⁧باقتك⁩';
+
+  @override
+  String get ownerPlanActive => '⁧نشطة⁩';
+
+  @override
+  String get ownerPlanPastDue => '⁧الدفع متأخر⁩';
+
+  @override
+  String get ownerPlanCancelled => '⁧ملغاة⁩';
+
+  @override
+  String get ownerTrialEnded => '⁧انتهت الفترة التجريبية⁩';
+
+  @override
+  String ownerTrialDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بقي $count يوم في الفترة التجريبية',
+      many: 'بقي $count يومًا في الفترة التجريبية',
+      few: 'بقيت $count أيام في الفترة التجريبية',
+      two: 'بقي يومان في الفترة التجريبية',
+      one: 'بقي يوم واحد في الفترة التجريبية',
+      zero: 'تنتهي الفترة التجريبية اليوم',
+    );
+    return '⁧$_temp0⁩';
+  }
+
+  @override
+  String ownerInvitations(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دعوة بلا رد',
+      many: '$count دعوة بلا رد',
+      few: '$count دعوات بلا رد',
+      two: 'دعوتان بلا رد',
+      one: 'دعوة واحدة بلا رد',
+    );
+    return '⁧$_temp0⁩';
+  }
+
+  @override
+  String ownerAttendance(int attended, int marked) {
+    return '⁧حضر $attended من $marked في آخر 30 يومًا⁩';
+  }
+
+  @override
+  String ownerPercent(int percent) {
+    return '⁧$percent%⁩';
+  }
+
+  @override
+  String ownerUsage(int used, int max) {
+    return '⁧$used من $max⁩';
+  }
 }

@@ -1,6 +1,7 @@
 import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/config/layout_direction.dart';
 import 'package:al_riwaq/core/data/mock/mock_db.dart';
+import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
 import 'package:al_riwaq/features/schedule/ui/widgets/schedule_skeleton.dart';
 import 'package:flutter_riverpod/misc.dart';
@@ -87,9 +88,10 @@ void main() {
       expect(text('6:00'), findsOneWidget);
       expect(text('Online · 45 min · 6 students'), findsOneWidget);
 
-      // Done: grey and struck through.
+      // Done: grey, but only a cancelled class is struck through.
       final done = styleOf(tester, 'Hifz Juz 30 · Group A');
-      expect(done.decoration, TextDecoration.lineThrough);
+      expect(done.color, AppColors.textSecondary);
+      expect(done.decoration, isNull);
       // Next: 2px emerald border and a countdown pill.
       expect(
         find.descendant(of: session(tajweedMon), matching: text('IN 25 MIN')),
@@ -177,7 +179,7 @@ void main() {
         'Tajweed Level 2 · Group A',
         'Hifz Juz 30 · Group B',
       ]) {
-        expect(styleOf(tester, name).decoration, TextDecoration.lineThrough);
+        expect(styleOf(tester, name).color, AppColors.textSecondary);
       }
     });
   });

@@ -6,9 +6,10 @@ import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:al_riwaq/l10n/user_title.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Avatar, greeting with the tutor's name, and the notification bell.
+/// Avatar, name and the notification bell, on dark green.
 class HomeHeader extends StatelessWidget {
   const new({
+    required this.overline,
     required this.firstName,
     required this.lastName,
     required this.title,
@@ -17,6 +18,8 @@ class HomeHeader extends StatelessWidget {
     super.key,
   });
 
+  /// Above the name: the greeting, or the Markaz for its owner.
+  final String overline;
   final String? firstName;
   final String? lastName;
   final UserTitle? title;
@@ -30,25 +33,26 @@ class HomeHeader extends StatelessWidget {
     final l10n = context.l10n;
     return Row(
       children: [
-        InitialsAvatar(firstName: firstName, lastName: lastName),
+        InitialsAvatar(firstName: firstName, lastName: lastName, onDark: true),
         const SizedBox(width: 12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                l10n.homeGreeting,
+                overline,
                 style: const TextStyle(
-                  color: AppColors.textSecondary,
+                  color: AppColors.goldLight,
                   fontSize: 13,
                 ),
               ),
               Text(
                 l10n.titledName(title, firstName ?? ''),
                 style: const TextStyle(
-                  color: AppColors.text,
+                  color: Colors.white,
                   fontSize: 20,
                   fontWeight: FontWeight.w700,
+                  letterSpacing: -0.3,
                 ),
               ),
             ],
@@ -63,10 +67,8 @@ class HomeHeader extends StatelessWidget {
                   l10n.notificationsUnread(unread),
                 ]),
           child: Material(
-            color: AppColors.surface,
-            shape: const CircleBorder(
-              side: BorderSide(color: AppColors.border),
-            ),
+            color: AppColors.emerald,
+            shape: const CircleBorder(),
             clipBehavior: Clip.antiAlias,
             child: InkWell(
               key: const Key('home-bell'),
@@ -77,11 +79,11 @@ class HomeHeader extends StatelessWidget {
                   child: Badge(
                     key: const Key('home-bell-dot'),
                     isLabelVisible: unread > 0,
-                    backgroundColor: AppColors.dangerText,
+                    backgroundColor: AppColors.gold,
                     smallSize: 8,
                     child: const Icon(
                       Icons.notifications_none,
-                      color: AppColors.text,
+                      color: Colors.white,
                       size: 22,
                     ),
                   ),

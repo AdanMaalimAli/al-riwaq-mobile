@@ -18,6 +18,7 @@ import 'package:al_riwaq/features/hifz/providers/hifz_sync.dart';
 import 'package:al_riwaq/features/notifications/providers/unread_notifications.dart';
 import 'package:al_riwaq/features/settings/providers/language.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -26,6 +27,11 @@ Future<void> main() async {
   // Fails fast if the env file is missing or doesn't match --flavor.
   final config = AppConfig.fromEnvironment();
   initTimeZones();
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks([
+      'Inter',
+    ], await rootBundle.loadString('assets/fonts/inter/LICENSE.txt'));
+  });
   await runWithErrorReporting(config, () async {
     WidgetsFlutterBinding.ensureInitialized();
     // Read before the first frame, so the app opens in the chosen language.

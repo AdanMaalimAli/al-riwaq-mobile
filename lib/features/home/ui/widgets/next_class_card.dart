@@ -2,11 +2,12 @@ import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/time/time_format.dart';
 import 'package:al_riwaq/features/classes/domain/class_group_name.dart';
+import 'package:al_riwaq/features/home/ui/widgets/home_frame.dart';
 import 'package:al_riwaq/l10n/bidi.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Emerald card for the live or next class, with Start class / Attendance.
+/// The live or next class, on dark green, with Start class / Attendance.
 class NextClassCard extends StatelessWidget {
   const new({
     required this.session,
@@ -45,13 +46,8 @@ class NextClassCard extends StatelessWidget {
         bidiText(topic),
     ]);
 
-    return Container(
+    return HomeHero(
       key: const Key('home-next-class'),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.emerald,
-        borderRadius: BorderRadius.circular(14),
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -76,19 +72,22 @@ class NextClassCard extends StatelessWidget {
             session.classGroup.displayName,
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 20,
+              fontSize: 24,
+              height: 1.25,
               fontWeight: FontWeight.w700,
+              letterSpacing: -0.5,
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 6),
           Text(
             details,
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.82),
-              fontSize: 13,
+              fontSize: 14,
+              height: 1.4,
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 18),
           Row(
             children: [
               Expanded(
@@ -110,7 +109,7 @@ class NextClassCard extends StatelessWidget {
                   style: OutlinedButton.styleFrom(
                     foregroundColor: Colors.white,
                     side: BorderSide(
-                      color: Colors.white.withValues(alpha: 0.6),
+                      color: Colors.white.withValues(alpha: 0.35),
                     ),
                   ),
                   child: Text(l10n.homeAttendance),

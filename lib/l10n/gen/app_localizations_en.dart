@@ -1358,4 +1358,75 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get ownerToday => 'TODAY';
+
+  @override
+  String get ownerYourMarkaz => 'Your Markaz';
+
+  @override
+  String get ownerTodayClasses => 'Today\'s classes';
+
+  @override
+  String get ownerTutors => 'Tutors';
+
+  @override
+  String get ownerCourses => 'Courses';
+
+  @override
+  String get ownerClasses => 'Classes';
+
+  @override
+  String get ownerPlan => 'Your plan';
+
+  @override
+  String get ownerPlanActive => 'Active';
+
+  @override
+  String get ownerPlanPastDue => 'Payment overdue';
+
+  @override
+  String get ownerPlanCancelled => 'Cancelled';
+
+  @override
+  String get ownerTrialEnded => 'Trial ended';
+
+  @override
+  String ownerTrialDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days left in trial',
+      one: '1 day left in trial',
+      zero: 'Trial ends today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ownerInvitations(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invitations not answered yet',
+      one: '1 invitation not answered yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ownerAttendance(int attended, int marked) {
+    return '$attended of $marked attended in the last 30 days';
+  }
+
+  @override
+  String ownerPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String ownerUsage(int used, int max) {
+    return '$used of $max';
+  }
 }

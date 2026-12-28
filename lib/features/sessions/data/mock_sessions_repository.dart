@@ -29,7 +29,7 @@ class MockSessionsRepository extends MockRepository
         db.sessions.values
             .where(
               (s) =>
-                  s.tutorId == MockDb.tutorId &&
+                  (db.isOwner || s.tutorId == MockDb.tutorId) &&
                   !s.startsAt.isBefore(from) &&
                   s.startsAt.isBefore(to) &&
                   (classGroupId == null || s.classGroupId == classGroupId) &&

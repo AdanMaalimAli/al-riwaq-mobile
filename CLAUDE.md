@@ -9,7 +9,7 @@ Owner of the project: Adan (Garissa, Kenya). Prefers decisive output, minimal an
 - Flutter 3.50.3 stable, Dart 3.14, Windows 11, Android emulator `Pixel_8` (API 36).
 - `android/app/build.gradle.kts` uses `ndkVersion = "30.0.16248370"` (NDK 28.2 auto-install fails on this machine).
 - Android label is set per flavor in `android/app/build.gradle.kts` (`appLabel` placeholder). Project name `al_riwaq`, org `com.alriwaq`.
-- Done: build steps 1–13 (theme and tabs, API contract and mocks, Home, Schedule, class screen with Start/End, Attendance, Students, assessments, Hifz log, Chats, More, sign in, create Markaz). Everything runs locally for now.
+- Done: build steps 1–14 (theme and tabs, API contract and mocks, Home, Schedule, class screen with Start/End, Attendance, Students, assessments, Hifz log, Chats, More, sign in, create Markaz, owner dashboard). Everything runs locally for now.
 - Targets Android and iOS only: there are no `linux/`, `macos/`, `windows/` or `web/` folders. Don't recreate them (`flutter create` without `--platforms=android,ios` would).
 - On GitHub: `AdanMaalimAli/al-riwaq-mobile` (`origin`). Work on a branch, merge to `main`, push.
 
@@ -57,7 +57,7 @@ node tool/generate_models.mjs && dart run build_runner build   # after editing d
 | Storage | `flutter_secure_storage` for the Clerk session |
 | Push (later) | Firebase Cloud Messaging only (`firebase_messaging`); no other Firebase products |
 | Realtime (later) | `socket_io_client` against the API's Socket.IO |
-| Font | Inter via `google_fonts` |
+| Font | Inter, bundled in `assets/fonts/inter/` (400, 500, 600, 700). A weight without its own file is faked by Android and looks smeared: add the file before using another weight |
 | App version | `package_info_plus` (Settings shows version and build), through `appVersionProvider` |
 | Links | `url_launcher` (meeting links), called only through `openUrlProvider` (`lib/core/platform/open_url.dart`) so tests can replace it; Android needs the https `<queries>` entry in the manifest |
 
@@ -158,13 +158,15 @@ Reference screens (design canvas): https://claude.ai/artifact/3E3k6WjPRqNQvYDzeg
 - "Now" comes from `clockProvider`; "today" is the Markaz day (`markazTime`), never the device's. Format times with `MarkazTimeFormat`.
 - Digits are Western (0–9) in every locale for now; Arabic date data defaults to Arabic-Indic, which mixed both on one line. Confirmed by Adan.
 - Navigation: tabs `context.go(AppRoutes.x)`, detail screens `context.push(AppRoutes.classDetail(id))` (no tab bar). Routes in `lib/core/router/app_router.dart`; the router is `routerProvider`.
+- Two homes (decided by Adan, Dec 2026: owners do all setup on mobile, and have a different dashboard from tutors). `HomeScreen` picks by `meProvider`'s role: `_TutorHome` (`homeProvider`) or `OwnerHome` (`ownerHomeProvider`: `GET /markaz/dashboard`, every session today, tutor names from `GET /classes`). Both use `HomeFrame` (fixed dark green header, light status bar icons) and `HomeHero`. Dashboard parts: `SectionTitle`, `StatTile`, `StatRow`, `IconBadge` in `core/widgets/`.
+- The mocks give an owner every session and class, like the API; `db.membership.role` decides.
 - Home "To assess" = students in today's (not cancelled) classes with no assessment in the last 7 days (confirmed by Adan).
 - Notifications: Home's bell and More open `/notifications`; both show `unreadNotificationsProvider`, which `ChatLive` refreshes when messages arrive or are read. A chat has at most one unread `message.new`, and reading the chat reads it. Tapping one marks it read and opens `data` (session, conversation or student). A preference that is off means none are created.
 - Markaz status: `MeResponse.restriction` (rules in the contract's description) shows as `RestrictionBanner` above the tab bar.
 - App restart: `AppScope` (`lib/core/app_scope.dart`) holds the `ProviderScope`; `restart()` drops all state and is called after signing in, signing out and switching Markaz.
 - Sign out and switching go through `SessionController`: it tries to send the queues (5 s), then counts what is left. Sign out warns, then deletes the queues and keeps the language; switching is refused until everything is sent, since queued items belong to the old Markaz. A new offline queue must be added there.
 - More: owner rows (Subscription, Reports, Tutors) show only for owners, as "Coming soon". The library viewer is a placeholder until files are stored. Pushed list screens use `AsyncBody` and `PagedListView` (`core/widgets/async_body.dart`), app bar titles `WrappingTitle`.
-- Quick actions show only actions whose screens exist (Attendance, Assess, Parents); add Whiteboard later, removing the spacer that keeps the four-column grid.
+- Quick actions show only actions whose screens exist (Attendance, Assess, Parents); add Whiteboard later.
 - Names with titles: `User.title` (USTADH, USTADHA, SHEIKH, SHAYKHA, or null) via `l10n.titledName(title, firstName)` (`lib/l10n/user_title.dart`); null shows the first name alone.
 - Session status (done/live/next/later/not started/cancelled) comes from `classifySessions()` in `lib/features/sessions/domain/session_timeline.dart`, shared by Home and Schedule; page through lists with `collectPages()` / `fetchAllSessions()`.
 - Calendar dates are date-only `DateTime.utc(y, m, d)` in the Markaz calendar: `markazDate`, `addDays`, `startOfWeek`, `markazDayStart` (`markaz_time.dart`); format with `MarkazDateFormat`.
@@ -200,8 +202,8 @@ Reference screens (design canvas): https://claude.ai/artifact/3E3k6WjPRqNQvYDzeg
 | Role | Scope | Mobile app |
 |---|---|---|
 | Platform admin | Whole platform | Web only |
-| Owner | Creates the Markaz and everything in it: courses, classes, schedules, invites tutors/students/parents, assigns one tutor per class, billing, reports. Can teach by assigning themselves | Owner dashboard + teaching tools (phase 2) |
-| Tutor | Only classes assigned to them: start/end class, attendance, assessments, Hifz log, homework, chats with those classes and their parents. Cannot create courses/classes, invite, or see billing | **Building now** |
+| Owner | Creates the Markaz and everything in it: courses, classes, schedules, invites tutors/students/parents, assigns one tutor per class, billing, reports. Can teach by assigning themselves | Own dashboard, all setup and teaching tools (**building now**, steps 14+) |
+| Tutor | Only classes assigned to them: start/end class, attendance, assessments, Hifz log, homework, chats with those classes and their parents. Cannot create courses/classes, invite, or see billing | Built (steps 1–13) |
 | Student | Own classes, progress, homework, library, class group chats (no direct chat with the tutor) | Phase 3 |
 | Parent | Linked children's schedule, attendance, progress, shared assessments; chat with tutor. Students and parents are never charged | Phase 3 |
 
@@ -258,7 +260,7 @@ Full schema: `docs/schema.prisma` (39 tables), a copy: the API repo's `prisma/sc
 
 Lists return `{ items, nextCursor }`; errors return `{ error: { code, message } }`.
 
-## Tutor app — build order
+## Build order
 
 This list is the source of truth for step numbers: refer to steps (in code comments, commits and conversation) by these numbers.
 
@@ -275,6 +277,10 @@ This list is the source of truth for step numbers: refer to steps (in code comme
 11. ✅ More: profile, library, notifications, settings, help, sign out
 12. ✅ Sign in and sign up (Clerk), API client and `Api…Repository` for every area the API has
 13. ✅ Onboarding: create a Markaz
+14. ✅ Owner dashboard, and the redesign of Home
+15. Owner: courses (list, create, edit, archive)
+16. Owner: tutors and invitations (tutors, students, parents)
+17. Owner: classes, weekly schedule and enrolments
 
 ## Open decisions (don't assume; ask Adan)
 
@@ -282,7 +288,6 @@ This list is the source of truth for step numbers: refer to steps (in code comme
 - Legal review of storing children's data under the Kenya Data Protection Act (DPA)
 - Payment provider for Markaz subscriptions (Paystack / Flutterwave / Stripe; M-Pesa matters)
 - One tutor per class (current) or allow two
-- Owner on mobile: everything, or dashboard + teaching with setup on web
 - Live class: external meeting link (current) or built-in video (LiveKit/Agora)
 - An optional announcement-only channel for the parents of a class ("Parents of Group A"); parents stay out of the class chat itself
 - Launch languages: English, Arabic, Somali, Swahili

@@ -9,8 +9,8 @@ import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One session: time column, divider, class name and details, status.
-/// Done and cancelled are grey and struck through; next and live get an
-/// emerald border.
+/// Done and cancelled are grey (cancelled struck through too); next and live
+/// get an emerald border.
 class SessionCard extends StatelessWidget {
   const new({
     required this.item,
@@ -114,7 +114,9 @@ class SessionCard extends StatelessWidget {
                         color: mainColor,
                         fontSize: 15,
                         fontWeight: FontWeight.w600,
-                        decoration: muted ? TextDecoration.lineThrough : null,
+                        decoration: item.status == SessionTimeStatus.cancelled
+                            ? TextDecoration.lineThrough
+                            : null,
                         decorationColor: AppColors.textSecondary,
                       ),
                     ),

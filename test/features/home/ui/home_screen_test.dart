@@ -27,7 +27,9 @@ void main() {
       expect(find.byType(HomeSkeleton), findsOneWidget);
       expect(find.bySemanticsLabel('Loading'), findsOneWidget);
 
-      // Me, then sessions, then today's rosters: three round trips.
+      // Me first: the role decides which home loads. Then sessions, then
+      // the rosters.
+      await tester.pump(const Duration(milliseconds: 300));
       await tester.pump(const Duration(milliseconds: 1000));
       await tester.pumpAndSettle();
 

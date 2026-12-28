@@ -8,7 +8,7 @@ import 'package:al_riwaq/features/assessments/providers/assessment_updates.dart'
 import 'package:al_riwaq/features/attendance/data/attendance_repository.dart';
 import 'package:al_riwaq/features/attendance/domain/attendance_rules.dart';
 import 'package:al_riwaq/features/attendance/providers/attendance_updates.dart';
-import 'package:al_riwaq/features/me/data/me_repository.dart';
+import 'package:al_riwaq/features/me/providers/me_provider.dart';
 import 'package:al_riwaq/features/sessions/data/sessions_repository.dart';
 import 'package:al_riwaq/features/sessions/domain/session_timeline.dart';
 import 'package:al_riwaq/features/sessions/providers/session_updates.dart';
@@ -82,7 +82,7 @@ class HomeNotifier extends AsyncNotifier<HomeState> {
     // Watch every dependency before the first await, so swapping a
     // repository (mock → API) rebuilds Home.
     final now = ref.watch(clockProvider)().toUtc();
-    final meRepo = ref.watch(meRepositoryProvider);
+    final meF = ref.watch(meProvider.future);
     final sessionsRepo = ref.watch(sessionsRepositoryProvider);
     final studentsRepo = ref.watch(studentsRepositoryProvider);
     final assessmentsRepo = ref.watch(assessmentsRepositoryProvider);
@@ -100,7 +100,7 @@ class HomeNotifier extends AsyncNotifier<HomeState> {
       ..listen(attendanceUpdatesProvider, (_, _) => recompose())
       ..listen(assessmentUpdatesProvider, (_, _) => recompose());
 
-    final me = (await meRepo.getMe()).getOrThrow();
+    final me = await meF;
     final timezone = me.activeMarkaz?.timezone ?? _defaultTimezone;
     final local = markazTime(now, timezone);
     final dayStart = markazToUtc(timezone, local.year, local.month, local.day);

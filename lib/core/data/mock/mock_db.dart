@@ -49,6 +49,9 @@ class MockDb {
   /// What the API would say limits the caller, for the banner; set in tests.
   MarkazRestriction? restriction;
 
+  /// Invitations nobody has answered yet.
+  int pendingInvitations = 0;
+
   /// The caller's memberships in other Markaz.
   final List<Membership> otherMemberships = [];
   final List<LibraryItem> library = [];

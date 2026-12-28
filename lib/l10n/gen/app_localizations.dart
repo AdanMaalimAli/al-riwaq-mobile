@@ -2284,6 +2284,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{code, select, KE{Kenya} SO{Somalia} ET{Ethiopia} DJ{Djibouti} UG{Uganda} TZ{Tanzania} RW{Rwanda} SD{Sudan} ZA{South Africa} NG{Nigeria} EG{Egypt} SA{Saudi Arabia} AE{United Arab Emirates} QA{Qatar} KW{Kuwait} BH{Bahrain} OM{Oman} YE{Yemen} JO{Jordan} TR{Türkiye} PK{Pakistan} IN{India} BD{Bangladesh} MY{Malaysia} ID{Indonesia} GB{United Kingdom} SE{Sweden} US{United States} CA{Canada} AU{Australia} other{Another country}}'**
   String countryName(String code);
+
+  /// Above the number of classes on the owner's home, before the date.
+  ///
+  /// In en, this message translates to:
+  /// **'TODAY'**
+  String get ownerToday;
+
+  /// Section with the numbers of students, tutors, courses and classes.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Markaz'**
+  String get ownerYourMarkaz;
+
+  /// Every class in the Markaz today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s classes'**
+  String get ownerTodayClasses;
+
+  /// Number of tutors.
+  ///
+  /// In en, this message translates to:
+  /// **'Tutors'**
+  String get ownerTutors;
+
+  /// Number of courses.
+  ///
+  /// In en, this message translates to:
+  /// **'Courses'**
+  String get ownerCourses;
+
+  /// Number of classes (groups).
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get ownerClasses;
+
+  /// Section with the subscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan'**
+  String get ownerPlan;
+
+  /// Subscription status.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get ownerPlanActive;
+
+  /// Subscription status.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment overdue'**
+  String get ownerPlanPastDue;
+
+  /// Subscription status.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get ownerPlanCancelled;
+
+  /// Subscription status.
+  ///
+  /// In en, this message translates to:
+  /// **'Trial ended'**
+  String get ownerTrialEnded;
+
+  /// On the owner's home.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Trial ends today} =1{1 day left in trial} other{{count} days left in trial}}'**
+  String ownerTrialDays(int count);
+
+  /// On the owner's home.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 invitation not answered yet} other{{count} invitations not answered yet}}'**
+  String ownerInvitations(int count);
+
+  /// On the owner's home.
+  ///
+  /// In en, this message translates to:
+  /// **'{attended} of {marked} attended in the last 30 days'**
+  String ownerAttendance(int attended, int marked);
+
+  /// On the owner's home.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String ownerPercent(int percent);
+
+  /// On the owner's home.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {max}'**
+  String ownerUsage(int used, int max);
 }
 
 class _AppLocalizationsDelegate

@@ -39,6 +39,7 @@ class MainShell extends ConsumerWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           const RestrictionBanner(),
+          const Divider(height: 1),
           NavigationBar(
             selectedIndex: navigationShell.currentIndex,
             onDestinationSelected: _onTap,

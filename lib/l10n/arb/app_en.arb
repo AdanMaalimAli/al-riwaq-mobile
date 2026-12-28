@@ -1757,5 +1757,100 @@
         "type": "String"
       }
     }
+  },
+  "ownerToday": "TODAY",
+  "@ownerToday": {
+    "description": "Above the number of classes on the owner's home, before the date."
+  },
+  "ownerYourMarkaz": "Your Markaz",
+  "@ownerYourMarkaz": {
+    "description": "Section with the numbers of students, tutors, courses and classes."
+  },
+  "ownerTodayClasses": "Today's classes",
+  "@ownerTodayClasses": {
+    "description": "Every class in the Markaz today."
+  },
+  "ownerTutors": "Tutors",
+  "@ownerTutors": {
+    "description": "Number of tutors."
+  },
+  "ownerCourses": "Courses",
+  "@ownerCourses": {
+    "description": "Number of courses."
+  },
+  "ownerClasses": "Classes",
+  "@ownerClasses": {
+    "description": "Number of classes (groups)."
+  },
+  "ownerPlan": "Your plan",
+  "@ownerPlan": {
+    "description": "Section with the subscription."
+  },
+  "ownerPlanActive": "Active",
+  "@ownerPlanActive": {
+    "description": "Subscription status."
+  },
+  "ownerPlanPastDue": "Payment overdue",
+  "@ownerPlanPastDue": {
+    "description": "Subscription status."
+  },
+  "ownerPlanCancelled": "Cancelled",
+  "@ownerPlanCancelled": {
+    "description": "Subscription status."
+  },
+  "ownerTrialEnded": "Trial ended",
+  "@ownerTrialEnded": {
+    "description": "Subscription status."
+  },
+  "ownerTrialDays": "{count, plural, =0{Trial ends today} =1{1 day left in trial} other{{count} days left in trial}}",
+  "@ownerTrialDays": {
+    "description": "On the owner's home.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ownerInvitations": "{count, plural, =1{1 invitation not answered yet} other{{count} invitations not answered yet}}",
+  "@ownerInvitations": {
+    "description": "On the owner's home.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ownerAttendance": "{attended} of {marked} attended in the last 30 days",
+  "@ownerAttendance": {
+    "description": "On the owner's home.",
+    "placeholders": {
+      "attended": {
+        "type": "int"
+      },
+      "marked": {
+        "type": "int"
+      }
+    }
+  },
+  "ownerPercent": "{percent}%",
+  "@ownerPercent": {
+    "description": "On the owner's home.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "ownerUsage": "{used} of {max}",
+  "@ownerUsage": {
+    "description": "On the owner's home.",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
   }
 }

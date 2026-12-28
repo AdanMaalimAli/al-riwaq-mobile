@@ -1,5 +1,6 @@
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/time/time_format.dart';
+import 'package:al_riwaq/core/widgets/section_title.dart';
 import 'package:al_riwaq/core/widgets/status_chip.dart';
 import 'package:al_riwaq/features/attendance/domain/attendance_rules.dart';
 import 'package:al_riwaq/features/classes/domain/class_group_name.dart';
@@ -16,9 +17,16 @@ class TodaySchedule extends StatelessWidget {
     required this.timeFormat,
     required this.onSeeAll,
     required this.onOpen,
+    this.title,
+    this.tutorNames = const {},
     super.key,
   });
 
+  /// "Today's schedule" when null.
+  final String? title;
+
+  /// By user id; shown for an owner, who sees everyone's classes.
+  final Map<String, String> tutorNames;
   final List<TimedSession> sessions;
 
   /// Counts by session id: a marked class shows "Attended 10 of 12".
@@ -33,27 +41,10 @@ class TodaySchedule extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                l10n.homeTodaySchedule,
-                style: const TextStyle(
-                  color: AppColors.text,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-            TextButton(
-              onPressed: onSeeAll,
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.emerald,
-                minimumSize: const Size(44, 44),
-              ),
-              child: Text(l10n.homeSeeAll),
-            ),
-          ],
+        SectionTitle(
+          title ?? l10n.homeTodaySchedule,
+          actionLabel: l10n.homeSeeAll,
+          onAction: onSeeAll,
         ),
         const SizedBox(height: 4),
         Card(
@@ -64,6 +55,7 @@ class TodaySchedule extends StatelessWidget {
                 if (i > 0) const Divider(height: 1),
                 _ScheduleRow(
                   item: item,
+                  tutorName: tutorNames[item.session.tutorId],
                   attendance: attendance[item.session.id],
                   timeFormat: timeFormat,
                   onTap: () => onOpen(item.session.id),
@@ -80,12 +72,14 @@ class TodaySchedule extends StatelessWidget {
 class _ScheduleRow extends StatelessWidget {
   const new({
     required this.item,
+    required this.tutorName,
     required this.attendance,
     required this.timeFormat,
     required this.onTap,
   });
 
   final TimedSession item;
+  final String? tutorName;
   final AttendanceSummary? attendance;
   final MarkazTimeFormat timeFormat;
   final VoidCallback onTap;
@@ -119,7 +113,7 @@ class _ScheduleRow extends StatelessWidget {
         key: Key('home-session-${s.id}'),
         onTap: onTap,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 64),
+          constraints: const BoxConstraints(minHeight: 68),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             child: Row(
@@ -156,13 +150,14 @@ class _ScheduleRow extends StatelessWidget {
                         s.classGroup.displayName,
                         style: const TextStyle(
                           color: AppColors.text,
-                          fontSize: 14,
+                          fontSize: 15,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      const SizedBox(height: 2),
+                      const SizedBox(height: 3),
                       Text(
                         l10n.join([
+                          if (tutorName case final name?) bidiText(name),
                           switch (attendance) {
                             final a? when a.taken =>
                               l10n.sessionAttendanceSummary(
@@ -171,7 +166,7 @@ class _ScheduleRow extends StatelessWidget {
                               ),
                             _ => l10n.studentCount(s.classGroup.studentCount),
                           },
-                          l10n.durationMinutes(minutes),
+                          if (tutorName == null) l10n.durationMinutes(minutes),
                         ]),
                         style: const TextStyle(
                           color: AppColors.textSecondary,

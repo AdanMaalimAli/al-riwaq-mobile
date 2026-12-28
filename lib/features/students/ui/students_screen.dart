@@ -1,9 +1,11 @@
+import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/router/app_router.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/widgets/empty_state.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
 import 'package:al_riwaq/core/widgets/load_more.dart';
 import 'package:al_riwaq/core/widgets/skeleton.dart';
+import 'package:al_riwaq/features/me/providers/me_provider.dart';
 import 'package:al_riwaq/features/students/providers/students_notifier.dart';
 import 'package:al_riwaq/features/students/ui/widgets/student_card.dart';
 import 'package:al_riwaq/features/students/ui/widgets/students_filters.dart';
@@ -20,6 +22,7 @@ class StudentsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final isOwner = ref.watch(meProvider).value?.role == MemberRole.owner;
     final students = ref.watch(studentsProvider);
     final notifier = ref.read(studentsProvider.notifier);
     final total = students.hasError ? null : students.value?.total;
@@ -41,7 +44,7 @@ class StudentsScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        l10n.studentsTitle,
+                        isOwner ? l10n.homeStatStudents : l10n.studentsTitle,
                         style: const TextStyle(
                           color: AppColors.text,
                           fontSize: 22,

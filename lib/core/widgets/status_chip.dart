@@ -14,6 +14,9 @@ enum StatusChipStyle {
   /// Green: live, present.
   success,
 
+  /// Gold: runs out, needs a look.
+  gold,
+
   /// Red: cancelled, absent.
   danger,
 }
@@ -40,6 +43,7 @@ class StatusChip extends StatelessWidget {
         AppColors.border,
       ),
       StatusChipStyle.success => (AppColors.successBg, AppColors.emerald, null),
+      StatusChipStyle.gold => (AppColors.goldLight, AppColors.deepGreen, null),
       StatusChipStyle.danger => (
         AppColors.dangerBg,
         AppColors.dangerText,

@@ -369,5 +369,21 @@
   "startTimezoneSearch": "\u2067ابحث عن مدينة\u2069",
   "startNoMatches": "\u2067لا توجد نتائج\u2069",
   "startCreate": "\u2067إنشاء المركز\u2069",
-  "countryName": "\u2067{code, select, KE{كينيا} SO{الصومال} ET{إثيوبيا} DJ{جيبوتي} UG{أوغندا} TZ{تنزانيا} RW{رواندا} SD{السودان} ZA{جنوب أفريقيا} NG{نيجيريا} EG{مصر} SA{السعودية} AE{الإمارات} QA{قطر} KW{الكويت} BH{البحرين} OM{عُمان} YE{اليمن} JO{الأردن} TR{تركيا} PK{باكستان} IN{الهند} BD{بنغلاديش} MY{ماليزيا} ID{إندونيسيا} GB{المملكة المتحدة} SE{السويد} US{الولايات المتحدة} CA{كندا} AU{أستراليا} other{دولة أخرى}}\u2069"
+  "countryName": "\u2067{code, select, KE{كينيا} SO{الصومال} ET{إثيوبيا} DJ{جيبوتي} UG{أوغندا} TZ{تنزانيا} RW{رواندا} SD{السودان} ZA{جنوب أفريقيا} NG{نيجيريا} EG{مصر} SA{السعودية} AE{الإمارات} QA{قطر} KW{الكويت} BH{البحرين} OM{عُمان} YE{اليمن} JO{الأردن} TR{تركيا} PK{باكستان} IN{الهند} BD{بنغلاديش} MY{ماليزيا} ID{إندونيسيا} GB{المملكة المتحدة} SE{السويد} US{الولايات المتحدة} CA{كندا} AU{أستراليا} other{دولة أخرى}}\u2069",
+  "ownerToday": "\u2067اليوم\u2069",
+  "ownerYourMarkaz": "\u2067مركزك\u2069",
+  "ownerTodayClasses": "\u2067حصص اليوم\u2069",
+  "ownerTutors": "\u2067المعلمون\u2069",
+  "ownerCourses": "\u2067الدورات\u2069",
+  "ownerClasses": "\u2067الفصول\u2069",
+  "ownerPlan": "\u2067باقتك\u2069",
+  "ownerPlanActive": "\u2067نشطة\u2069",
+  "ownerPlanPastDue": "\u2067الدفع متأخر\u2069",
+  "ownerPlanCancelled": "\u2067ملغاة\u2069",
+  "ownerTrialEnded": "\u2067انتهت الفترة التجريبية\u2069",
+  "ownerTrialDays": "\u2067{count, plural, =0{تنتهي الفترة التجريبية اليوم} =1{بقي يوم واحد في الفترة التجريبية} =2{بقي يومان في الفترة التجريبية} few{بقيت {count} أيام في الفترة التجريبية} many{بقي {count} يومًا في الفترة التجريبية} other{بقي {count} يوم في الفترة التجريبية}}\u2069",
+  "ownerInvitations": "\u2067{count, plural, =1{دعوة واحدة بلا رد} =2{دعوتان بلا رد} few{{count} دعوات بلا رد} many{{count} دعوة بلا رد} other{{count} دعوة بلا رد}}\u2069",
+  "ownerAttendance": "\u2067حضر {attended} من {marked} في آخر 30 يومًا\u2069",
+  "ownerPercent": "\u2067{percent}%\u2069",
+  "ownerUsage": "\u2067{used} من {max}\u2069"
 }

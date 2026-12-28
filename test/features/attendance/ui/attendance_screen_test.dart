@@ -102,7 +102,9 @@ void main() {
     expect(key('attendance-skeleton'), findsOneWidget);
     expect(find.bySemanticsLabel('Loading attendance'), findsOneWidget);
 
-    // Home, underneath, finishes loading too (no timers left).
+    // Home, underneath, finishes loading too (no timers left); it starts
+    // once the role is known.
+    await tester.pump(const Duration(milliseconds: 300));
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
 

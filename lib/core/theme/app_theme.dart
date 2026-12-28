@@ -1,13 +1,28 @@
 import 'package:al_riwaq/core/theme/app_colors.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AppTheme {
   new _();
 
+  /// Material spaces these out for Roboto; Inter needs none.
+  static TextTheme _unspaced(TextTheme t) {
+    TextStyle? plain(TextStyle? style) => style?.copyWith(letterSpacing: 0);
+    return t.copyWith(
+      bodyLarge: plain(t.bodyLarge),
+      bodyMedium: plain(t.bodyMedium),
+      bodySmall: plain(t.bodySmall),
+      labelLarge: plain(t.labelLarge),
+      labelMedium: plain(t.labelMedium),
+      labelSmall: plain(t.labelSmall),
+      titleMedium: plain(t.titleMedium),
+      titleSmall: plain(t.titleSmall),
+    );
+  }
+
   static ThemeData get light {
     final base = ThemeData(
       useMaterial3: true,
+      fontFamily: 'Inter',
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.emerald,
         primary: AppColors.emerald,
@@ -22,7 +37,7 @@ class AppTheme {
     );
 
     return base.copyWith(
-      textTheme: GoogleFonts.interTextTheme(base.textTheme)
+      textTheme: _unspaced(base.textTheme)
           .apply(bodyColor: AppColors.text, displayColor: AppColors.text),
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.background,
@@ -30,6 +45,13 @@ class AppTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
+        titleTextStyle: TextStyle(
+          fontFamily: 'Inter',
+          color: AppColors.text,
+          fontSize: 20,
+          fontWeight: FontWeight.w700,
+          letterSpacing: -0.3,
+        ),
       ),
       cardTheme: CardThemeData(
         color: AppColors.surface,
@@ -49,7 +71,8 @@ class AppTheme {
             borderRadius: BorderRadius.circular(12),
           ),
           // A button textStyle replaces the text theme's, so name Inter here.
-          textStyle: GoogleFonts.inter(
+          textStyle: const TextStyle(
+            fontFamily: 'Inter',
             fontWeight: FontWeight.w600,
             fontSize: 15,
           ),
@@ -64,7 +87,8 @@ class AppTheme {
             borderRadius: BorderRadius.circular(12),
           ),
           // A button textStyle replaces the text theme's, so name Inter here.
-          textStyle: GoogleFonts.inter(
+          textStyle: const TextStyle(
+            fontFamily: 'Inter',
             fontWeight: FontWeight.w600,
             fontSize: 15,
           ),
@@ -98,6 +122,7 @@ class AppTheme {
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final selected = states.contains(WidgetState.selected);
           return TextStyle(
+            fontFamily: 'Inter',
             fontSize: 11,
             fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
             color: selected ? AppColors.emerald : AppColors.textSecondary,

@@ -17,10 +17,11 @@ class MockClassesRepository extends MockRepository
     String? cursor,
     int limit = 20,
   }) => run(() {
-    // The caller is a TUTOR: always only their own classes, whatever `mine`.
+    // A TUTOR gets only their own classes, whatever `mine`.
     final all =
-        db
-            .classGroupsOf(MockDb.tutorId)
+        (mine || !db.isOwner
+                ? db.classGroupsOf(MockDb.tutorId)
+                : db.classGroups.values)
             .where((g) => active == null || g.active == active)
             .toList()
           // As shown: by course, then group ("Hifz Juz 30 · Group A" …).
@@ -35,7 +36,7 @@ class MockClassesRepository extends MockRepository
   @override
   Future<Result<ClassGroupDetail>> getClass(String classGroupId) => run(() {
     final g = db.classGroups[classGroupId];
-    if (g == null || g.tutorId != MockDb.tutorId) {
+    if (g == null || (!db.isOwner && g.tutorId != MockDb.tutorId)) {
       throw const NotFoundFailure();
     }
     return db.classGroupDetail(g.id);

@@ -4,7 +4,7 @@ import 'package:al_riwaq/core/data/result.dart';
 import 'package:al_riwaq/features/markaz/data/mock_markaz_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// `POST /markaz`.
+/// `POST /markaz`, `GET /markaz/dashboard`.
 abstract interface class MarkazRepository {
   /// Makes the user the OWNER of a new Markaz on a trial. Its id must then be
   /// made the active one (`SessionController.switchMarkaz`).
@@ -14,6 +14,9 @@ abstract interface class MarkazRepository {
     MarkazCreate body, {
     required String idempotencyKey,
   });
+
+  /// Numbers for the owner's home; 403 for anyone else.
+  Future<Result<MarkazDashboard>> getDashboard();
 }
 
 final markazRepositoryProvider = Provider<MarkazRepository>(

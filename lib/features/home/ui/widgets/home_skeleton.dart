@@ -1,4 +1,5 @@
 import 'package:al_riwaq/core/widgets/skeleton.dart';
+import 'package:al_riwaq/features/home/ui/widgets/home_frame.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -12,48 +13,40 @@ class HomeSkeleton extends StatelessWidget {
       label: context.l10n.homeLoading,
       container: true,
       child: ExcludeSemantics(
-        child: ListView(
-          key: const Key('home-skeleton'),
-          physics: const NeverScrollableScrollPhysics(),
-          padding: const EdgeInsets.all(16),
-          children: [
-            const Row(
-              children: [
-                SkeletonBox(height: 44, circle: true),
-                SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SkeletonBox(width: 110, height: 12),
-                      SizedBox(height: 8),
-                      SkeletonBox(width: 160, height: 18),
+        child: HomeFrame(
+          header: const SizedBox(height: 48),
+          child: ListView(
+            key: const Key('home-skeleton'),
+            physics: const NeverScrollableScrollPhysics(),
+            padding: EdgeInsets.zero,
+            children: [
+              const HomeHero(child: SizedBox(height: 130)),
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Row(
+                      children: [
+                        Expanded(child: SkeletonBox(height: 112, radius: 14)),
+                        SizedBox(width: 10),
+                        Expanded(child: SkeletonBox(height: 112, radius: 14)),
+                        SizedBox(width: 10),
+                        Expanded(child: SkeletonBox(height: 112, radius: 14)),
+                      ],
+                    ),
+                    const SizedBox(height: 24),
+                    const SkeletonBox(width: 140, height: 16),
+                    const SizedBox(height: 12),
+                    for (var i = 0; i < 3; i++) ...[
+                      const SkeletonBox(height: 56, radius: 14),
+                      const SizedBox(height: 8),
                     ],
-                  ),
+                  ],
                 ),
-                SkeletonBox(height: 44, circle: true),
-              ],
-            ),
-            const SizedBox(height: 16),
-            const SkeletonBox(height: 168, radius: 14),
-            const SizedBox(height: 16),
-            const Row(
-              children: [
-                Expanded(child: SkeletonBox(height: 72, radius: 14)),
-                SizedBox(width: 12),
-                Expanded(child: SkeletonBox(height: 72, radius: 14)),
-                SizedBox(width: 12),
-                Expanded(child: SkeletonBox(height: 72, radius: 14)),
-              ],
-            ),
-            const SizedBox(height: 24),
-            const SkeletonBox(width: 140, height: 16),
-            const SizedBox(height: 12),
-            for (var i = 0; i < 3; i++) ...[
-              const SkeletonBox(height: 56, radius: 14),
-              const SizedBox(height: 8),
+              ),
             ],
-          ],
+          ),
         ),
       ),
     );

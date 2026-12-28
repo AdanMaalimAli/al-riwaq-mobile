@@ -81,7 +81,9 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
     void open(String route) => context.push(route);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.moreTitle)),
+      appBar: AppBar(
+        title: Text(l10n.moreTitle, style: const TextStyle(fontSize: 22)),
+      ),
       body: ListView(
         key: const Key('more-content'),
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),

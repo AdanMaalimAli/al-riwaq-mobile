@@ -11,7 +11,14 @@ Original design:
 - Top half deep green #032F27: gold rounded square logo, "Al-Riwaq / الرواق", tagline "Teach your Markaz from anywhere".
 - Bottom sheet #F7F5EF, top radius 24: "Sign in", subtitle; Email or phone; Password with show toggle; "Forgot password?"; primary "Sign in"; divider "or"; outlined "Get a one-time code"; "New tutor? Start your Markaz".
 
+## Owner home
+1. Fixed dark green header: initials, Markaz name, titled name, bell.
+2. Today, on dark green: date, number of classes, then Done / Live / Later (and Not started, when there are any).
+3. "Your Markaz": Students, Tutors, Courses, Classes; unanswered invitations.
+4. "Today's classes": every class with its tutor. 5. Attendance over 30 days. 6. Plan: status or trial days, limits used.
+
 ## Home
+Now drawn like the owner home: the header and next class are on dark green. Original design:
 1. Header: avatar initials circle (emerald, gold-light text), "Assalamu alaikum," + "Ustadh Ahmed" (20/700), bell button with red unread dot.
 2. Next class card (emerald background, white text): label "NEXT CLASS · IN 25 MIN" in gold-light, "Online" pill; course name 20/700; "4:30 – 5:15 PM · 12 students · <topic>"; two buttons: gold "Start class" → Class detail, outlined "Attendance" → Attendance.
 3. Three stat tiles: Classes today, Students, To assess (gold-dark number).
@@ -22,7 +29,7 @@ Original design:
 - Title "Schedule", month subtitle, emerald square "+" button (owner only; hide for tutor).
 - Week strip: 7 day buttons (Mon–Sun), selected = emerald filled; small dot under days that have sessions.
 - "Today · Monday 14 Dec" + "5 classes · 3h 40m".
-- Session cards: left time column (time + AM/PM), divider, course name + "Online · 45 min · 12 students". Done sessions: name struck through, grey. Next session: 2px emerald border + "IN 25 MIN" pill. Tap → Class detail.
+- Session cards: left time column (time + AM/PM), divider, course name + "Online · 45 min · 12 students". Done sessions: grey; cancelled: struck through too. Next session: 2px emerald border + "IN 25 MIN" pill. Tap → Class detail.
 
 ## Class detail
 - Back; course + group name; "Today · 4:30–5:15 PM · Online".

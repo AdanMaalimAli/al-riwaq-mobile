@@ -21,4 +21,9 @@ class ApiMarkazRepository implements MarkazRepository {
       ),
     ),
   );
+
+  @override
+  Future<Result<MarkazDashboard>> getDashboard() => guard(
+    () async => MarkazDashboard.fromJson(await _api.get('/markaz/dashboard')),
+  );
 }
