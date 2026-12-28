@@ -28,6 +28,16 @@ class PageFrame extends StatelessWidget {
             decoration: BoxDecoration(
               color: AppColors.deepGreen,
               borderRadius: rounded ? pageEdge : null,
+              // Reaches under the hero: where they meet between two pixels,
+              // the page would show through as a thin line.
+              boxShadow: rounded
+                  ? null
+                  : const [
+                      BoxShadow(
+                        color: AppColors.deepGreen,
+                        offset: Offset(0, 1),
+                      ),
+                    ],
             ),
             child: SafeArea(
               bottom: false,
@@ -54,8 +64,14 @@ class PageHero extends StatelessWidget {
 
   final Widget? child;
 
-  /// `AppBar.shape` above a hero: square, so the two join.
-  static const appBarShape = Border();
+  /// `AppBar.shape` above a hero: square, and a pixel over it, so the two
+  /// join without a line between them.
+  static const appBarShape = RoundedRectangleBorder(
+    side: BorderSide(
+      color: AppColors.deepGreen,
+      strokeAlign: BorderSide.strokeAlignOutside,
+    ),
+  );
 
   @override
   Widget build(BuildContext context) => Container(
