@@ -10,8 +10,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Asks for the 6-digit code; checks it once the last digit is typed. Signing
-/// up may ask twice: for the email, then for the phone number.
+/// Asks for the 6-digit code; checks it once the last digit is typed. An
+/// account with a second factor is asked twice.
 class CodeForm extends ConsumerStatefulWidget {
   const new({super.key});
 

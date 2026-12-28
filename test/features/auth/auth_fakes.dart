@@ -21,10 +21,10 @@ class FakeAuth implements AuthRepository {
   List<AuthCodeNeeded> steps = const [
     AuthCodeNeeded(CodeChannel.email, sentTo: 'new@example.com'),
   ];
-  SignUpFields fields = (phone: false, password: false, passwordLength: 8);
+  SignUpFields fields = (password: false, passwordLength: 8);
   Failure? failure;
 
-  final identifiers = <String>[];
+  final emails = <String>[];
   final accounts = <NewAccount>[];
   final codes = <String>[];
   final switches = <String>[];
@@ -51,8 +51,8 @@ class FakeAuth implements AuthRepository {
   Future<String> token() async => 'jwt';
 
   @override
-  Future<Result<AuthStep>> signIn(String identifier) async {
-    identifiers.add(identifier);
+  Future<Result<AuthStep>> signIn(String email) async {
+    emails.add(email);
     _step = 0;
     return _answer(steps.first);
   }

@@ -109,13 +109,11 @@ class ClerkAuthRepository implements AuthRepository {
   // ── Signing in and up ──────────────────────────────────────────────
 
   @override
-  Future<Result<AuthStep>> signIn(String identifier) => _run(() async {
+  Future<Result<AuthStep>> signIn(String email) => _run(() async {
     await _startOver();
     _signingUp = false;
-    _strategy = identifier.contains('@')
-        ? Strategy.emailCode
-        : Strategy.phoneCode;
-    await _auth.attemptSignIn(strategy: _strategy, identifier: identifier);
+    _strategy = Strategy.emailCode;
+    await _auth.attemptSignIn(strategy: _strategy, identifier: email);
     return await _next();
   });
 
@@ -126,7 +124,6 @@ class ClerkAuthRepository implements AuthRepository {
     bool required(UserAttribute a) => attributes[a]?.isRequired ?? false;
     final length = _auth.env.user.passwordSettings.minLength;
     return (
-      phone: required(UserAttribute.phoneNumber),
       password: required(UserAttribute.password),
       // 8 is Clerk's own minimum.
       passwordLength: length > 0 ? length : 8,
@@ -143,7 +140,6 @@ class ClerkAuthRepository implements AuthRepository {
       firstName: account.firstName,
       lastName: account.lastName,
       emailAddress: account.email,
-      phoneNumber: account.phone,
       password: account.password,
       passwordConfirmation: account.password,
     );
@@ -176,18 +172,15 @@ class ClerkAuthRepository implements AuthRepository {
     if (signUp == null || signUp.missingFields.isNotEmpty) {
       throw const ServerFailure(code: 'sign_up_incomplete');
     }
-    final byPhone = !signUp.unverified(Field.emailAddress);
-    if (byPhone && !signUp.unverified(Field.phoneNumber)) {
+    // Verified, yet not finished: Clerk asks for something the form doesn't.
+    if (!signUp.unverified(Field.emailAddress)) {
       throw const ServerFailure(code: 'sign_up_incomplete');
     }
-    _strategy = byPhone ? Strategy.phoneCode : Strategy.emailCode;
+    _strategy = Strategy.emailCode;
     if (!signUp.isVerifying(_strategy)) {
       await _auth.attemptSignUp(strategy: _strategy);
     }
-    return AuthCodeNeeded(
-      byPhone ? CodeChannel.phone : CodeChannel.email,
-      sentTo: byPhone ? signUp.phoneNumber : signUp.emailAddress,
-    );
+    return AuthCodeNeeded(CodeChannel.email, sentTo: signUp.emailAddress);
   }
 
   Future<AuthStep> _nextInSignIn() async {
@@ -196,10 +189,7 @@ class ClerkAuthRepository implements AuthRepository {
       throw const ServerFailure(code: 'sign_in_incomplete');
     }
     if (signIn.needsFirstFactor) {
-      return AuthCodeNeeded(
-        _strategy == Strategy.phoneCode ? CodeChannel.phone : CodeChannel.email,
-        sentTo: signIn.identifier,
-      );
+      return AuthCodeNeeded(CodeChannel.email, sentTo: signIn.identifier);
     }
     // A second factor, for accounts that turned it on.
     const usable = {

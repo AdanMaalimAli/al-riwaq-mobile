@@ -7,7 +7,7 @@ import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Name and email, plus a phone number and password if Clerk requires them.
+/// Name and email, plus a password if Clerk requires one.
 class SignUpForm extends ConsumerStatefulWidget {
   const new({super.key});
 
@@ -19,13 +19,12 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
   final _firstName = TextEditingController();
   final _lastName = TextEditingController();
   final _email = TextEditingController();
-  final _phone = TextEditingController();
   final _password = TextEditingController();
   bool _showPassword = false;
 
   @override
   void dispose() {
-    for (final c in [_firstName, _lastName, _email, _phone, _password]) {
+    for (final c in [_firstName, _lastName, _email, _password]) {
       c.dispose();
     }
     super.dispose();
@@ -35,7 +34,6 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
     _firstName,
     _lastName,
     _email,
-    if (fields.phone) _phone,
     if (fields.password) _password,
   ].every((c) => c.text.trim().isNotEmpty);
 
@@ -43,7 +41,6 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
     firstName: _firstName.text.trim(),
     lastName: _lastName.text.trim(),
     email: _email.text.trim(),
-    phone: fields.phone ? normalizeIdentifier(_phone.text) : null,
     password: fields.password ? _password.text : null,
   ));
 
@@ -106,14 +103,6 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
           autofill: AutofillHints.email,
           keyboard: TextInputType.emailAddress,
         ),
-        if (fields.phone)
-          field(
-            'sign-up-phone',
-            l10n.signUpPhone,
-            _phone,
-            autofill: AutofillHints.telephoneNumber,
-            keyboard: TextInputType.phone,
-          ),
         if (fields.password)
           field(
             'sign-up-password',

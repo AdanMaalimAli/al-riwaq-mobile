@@ -1213,7 +1213,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get signInHint => '⁧نرسل إليك رمزًا لمرة واحدة، دون كلمة مرور.⁩';
 
   @override
-  String get signInIdentifier => '⁧البريد الإلكتروني أو رقم الهاتف⁩';
+  String get signInIdentifier => '⁧البريد الإلكتروني⁩';
 
   @override
   String get signInContinue => '⁧متابعة⁩';
@@ -1235,9 +1235,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get signUpEmail => '⁧البريد الإلكتروني⁩';
-
-  @override
-  String get signUpPhone => '⁧رقم الهاتف⁩';
 
   @override
   String get signUpPassword => '⁧كلمة المرور⁩';
@@ -1278,15 +1275,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authNoAccount =>
-      '⁧لا يوجد حساب بهذا البريد أو الرقم. تحقق منه أو أنشئ حسابًا.⁩';
+      '⁧لا يوجد حساب بهذا البريد. تحقق منه أو أنشئ حسابًا.⁩';
 
   @override
   String get authAccountExists =>
-      '⁧يوجد حساب بهذا البريد أو الرقم. سجّل الدخول بدلًا من ذلك.⁩';
+      '⁧يوجد حساب بهذا البريد. سجّل الدخول بدلًا من ذلك.⁩';
 
   @override
-  String get authInvalid =>
-      '⁧تحقق من البريد ورقم الهاتف. يحتاج رقم الهاتف إلى رمز الدولة، مثل ⁦+254 712 345 678⁩.⁩';
+  String get authInvalid => '⁧تحقق من البريد الإلكتروني.⁩';
 
   @override
   String get authCodeWrong => '⁧الرمز غير صحيح. تحقق منه وحاول مرة أخرى.⁩';
@@ -1300,10 +1296,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authPasswordWeak => '⁧اختر كلمة مرور أطول ويصعب تخمينها.⁩';
-
-  @override
-  String get authPhoneUnsupported =>
-      '⁧لا يمكننا إرسال رموز إلى هذا الرقم. استخدم بريدك الإلكتروني.⁩';
 
   @override
   String get authTooMany =>

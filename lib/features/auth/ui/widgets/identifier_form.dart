@@ -7,7 +7,7 @@ import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// First step: the email or phone number to send a code to.
+/// First step: the email to send a code to.
 class IdentifierForm extends ConsumerStatefulWidget {
   const new({super.key});
 
@@ -48,12 +48,9 @@ class _IdentifierFormState extends ConsumerState<IdentifierForm> {
             controller: _identifier,
             enabled: !busy,
             keyboardType: TextInputType.emailAddress,
-            // Addresses and numbers read left to right in Arabic too.
+            // Addresses read left to right in Arabic too.
             textDirection: TextDirection.ltr,
-            autofillHints: const [
-              AutofillHints.email,
-              AutofillHints.telephoneNumber,
-            ],
+            autofillHints: const [AutofillHints.email],
             autocorrect: false,
             textInputAction: TextInputAction.done,
             onChanged: (_) => setState(() {}),

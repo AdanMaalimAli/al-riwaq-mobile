@@ -1194,7 +1194,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signInHint => 'We send you a one-time code. No password needed.';
 
   @override
-  String get signInIdentifier => 'Email or phone number';
+  String get signInIdentifier => 'Email';
 
   @override
   String get signInContinue => 'Continue';
@@ -1216,9 +1216,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signUpEmail => 'Email';
-
-  @override
-  String get signUpPhone => 'Phone number';
 
   @override
   String get signUpPassword => 'Password';
@@ -1258,15 +1255,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authNoAccount =>
-      'No account uses this email or number. Check it, or create an account.';
+      'No account uses this email. Check it, or create an account.';
 
   @override
   String get authAccountExists =>
-      'An account with this email or number already exists. Sign in instead.';
+      'An account with this email already exists. Sign in instead.';
 
   @override
-  String get authInvalid =>
-      'Check the email and phone number. A phone number needs its country code, like +254 712 345 678.';
+  String get authInvalid => 'Check the email address.';
 
   @override
   String get authCodeWrong => 'That code is not right. Check it and try again.';
@@ -1281,10 +1277,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get authPasswordWeak =>
       'Choose a longer password that is harder to guess.';
-
-  @override
-  String get authPhoneUnsupported =>
-      'We can\'t send codes to this phone number. Use your email instead.';
 
   @override
   String get authTooMany =>

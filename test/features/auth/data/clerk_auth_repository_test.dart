@@ -278,7 +278,6 @@ void main() {
   test('says which fields the sign-up form needs', () async {
     final auth = await start();
     expect(ok(await auth.signUpFields()), (
-      phone: true,
       password: false,
       passwordLength: 15,
     ));

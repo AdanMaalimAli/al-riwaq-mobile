@@ -5,7 +5,7 @@ Phone frame 390×844. Background #F7F5EF, 16px side padding, white cards with #E
 Canvas with the first three screens drawn: https://claude.ai/artifact/3E3k6WjPRqNQvYDzegMDpy
 
 ## Sign in
-Built with one-time codes only (email or phone), without the password and "Forgot password?" below: one field and Continue, then the code; "New here? Create an account" opens the sign-up form.
+Built with one-time codes by email only, without the password and "Forgot password?" below: one field and Continue, then the code; "New here? Create an account" opens the sign-up form.
 
 Original design:
 - Top half deep green #032F27: gold rounded square logo, "Al-Riwaq / الرواق", tagline "Teach your Markaz from anywhere".

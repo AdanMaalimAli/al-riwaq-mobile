@@ -1596,7 +1596,7 @@
   "@signInHint": {
     "description": "Sign-in screen."
   },
-  "signInIdentifier": "Email or phone number",
+  "signInIdentifier": "Email",
   "@signInIdentifier": {
     "description": "Label of the only field on the sign-in screen."
   },
@@ -1626,10 +1626,6 @@
   },
   "signUpEmail": "Email",
   "@signUpEmail": {
-    "description": "Field label."
-  },
-  "signUpPhone": "Phone number",
-  "@signUpPhone": {
     "description": "Field label."
   },
   "signUpPassword": "Password",
@@ -1673,15 +1669,15 @@
   "@codeResent": {
     "description": "Snackbar."
   },
-  "authNoAccount": "No account uses this email or number. Check it, or create an account.",
+  "authNoAccount": "No account uses this email. Check it, or create an account.",
   "@authNoAccount": {
     "description": "Sign-in error."
   },
-  "authAccountExists": "An account with this email or number already exists. Sign in instead.",
+  "authAccountExists": "An account with this email already exists. Sign in instead.",
   "@authAccountExists": {
     "description": "Sign-up error."
   },
-  "authInvalid": "Check the email and phone number. A phone number needs its country code, like +254 712 345 678.",
+  "authInvalid": "Check the email address.",
   "@authInvalid": {
     "description": "Sign-in or sign-up error."
   },
@@ -1700,10 +1696,6 @@
   "authPasswordWeak": "Choose a longer password that is harder to guess.",
   "@authPasswordWeak": {
     "description": "Sign-up error."
-  },
-  "authPhoneUnsupported": "We can't send codes to this phone number. Use your email instead.",
-  "@authPhoneUnsupported": {
-    "description": "Sign-in or sign-up error."
   },
   "authTooMany": "Too many tries. Wait a few minutes, then try again.",
   "@authTooMany": {

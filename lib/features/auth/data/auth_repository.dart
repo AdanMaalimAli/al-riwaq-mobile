@@ -23,8 +23,9 @@ abstract interface class AuthRepository {
   /// A bearer token for the API. Throws a [Failure].
   Future<String> token();
 
-  /// Sends a one-time code to an email address or phone number.
-  Future<Result<AuthStep>> signIn(String identifier);
+  /// Sends a one-time code to an email address. Not to phones: Clerk can't
+  /// send codes to Kenyan numbers.
+  Future<Result<AuthStep>> signIn(String email);
 
   Future<Result<SignUpFields>> signUpFields();
 

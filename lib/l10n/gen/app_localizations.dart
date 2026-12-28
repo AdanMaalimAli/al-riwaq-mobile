@@ -2060,7 +2060,7 @@ abstract class AppLocalizations {
   /// Label of the only field on the sign-in screen.
   ///
   /// In en, this message translates to:
-  /// **'Email or phone number'**
+  /// **'Email'**
   String get signInIdentifier;
 
   /// Sends the code.
@@ -2104,12 +2104,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Email'**
   String get signUpEmail;
-
-  /// Field label.
-  ///
-  /// In en, this message translates to:
-  /// **'Phone number'**
-  String get signUpPhone;
 
   /// Field label.
   ///
@@ -2168,19 +2162,19 @@ abstract class AppLocalizations {
   /// Sign-in error.
   ///
   /// In en, this message translates to:
-  /// **'No account uses this email or number. Check it, or create an account.'**
+  /// **'No account uses this email. Check it, or create an account.'**
   String get authNoAccount;
 
   /// Sign-up error.
   ///
   /// In en, this message translates to:
-  /// **'An account with this email or number already exists. Sign in instead.'**
+  /// **'An account with this email already exists. Sign in instead.'**
   String get authAccountExists;
 
   /// Sign-in or sign-up error.
   ///
   /// In en, this message translates to:
-  /// **'Check the email and phone number. A phone number needs its country code, like +254 712 345 678.'**
+  /// **'Check the email address.'**
   String get authInvalid;
 
   /// One-time code error.
@@ -2206,12 +2200,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a longer password that is harder to guess.'**
   String get authPasswordWeak;
-
-  /// Sign-in or sign-up error.
-  ///
-  /// In en, this message translates to:
-  /// **'We can\'t send codes to this phone number. Use your email instead.'**
-  String get authPhoneUnsupported;
 
   /// Sign-in or sign-up error.
   ///

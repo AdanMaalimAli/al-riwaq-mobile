@@ -67,8 +67,8 @@ Stack: Node + Express + TypeScript, Prisma, PostgreSQL, Clerk, Socket.IO. REST u
 
 ## Sign-in and the API
 
-- Try it: in `../al_riwaq_api` set `AUTH_MODE=clerk` in `.env`, run `npm run db` and `npm run dev`, then run the app on the emulator with `config/dev-api.json`. Test accounts: an email containing `+clerk_test` and phone numbers `+1 555 555 0100` to `0199` get no message; their code is 424242.
-- `AuthRepository`: `ClerkAuthRepository` or `MockAuthRepository` (any 6-digit code but 000000). Sign-in is by one-time code (email or phone), without a password. The sign-up form asks for a phone number and password only when the Clerk dashboard requires them.
+- Try it: in `../al_riwaq_api` set `AUTH_MODE=clerk` in `.env`, run `npm run db` and `npm run dev`, then run the app on the emulator with `config/dev-api.json`. Test accounts: an email containing `+clerk_test` gets no message; its code is 424242.
+- `AuthRepository`: `ClerkAuthRepository` or `MockAuthRepository` (any 6-digit code but 000000). Sign-in is by a one-time code to an email address, without a password. No phone numbers (decided by Adan, Dec 2026): Clerk can't send codes to Kenyan numbers, so phone must not be required in the Clerk dashboard, or sign-up fails with `sign_up_incomplete`. The sign-up form asks for a password only when the dashboard requires one.
 - Routing (`createRouter`): signed out → `/sign-in`; signed in without an active Markaz → `/start`, which opens the user's Markaz or shows Create Markaz; else the tabs. `MainShell` goes to `/start` when `GET /me` says the token's Markaz isn't theirs any more.
 - Create Markaz: `POST /markaz`, then `SessionController.switchMarkaz(id)` makes it the active Clerk organization, then `AppScope.restart()`.
 - `apiOverrides` (`lib/core/api/api_overrides.dart`) swaps every mock for its `Api…Repository`; a new area must be added there and in its test. Chats, notifications, library and support aren't in the API yet: `Unavailable…Repository` gives empty lists and fails writes.

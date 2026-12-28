@@ -30,16 +30,12 @@ class MockAuthRepository implements AuthRepository {
   Future<String> token() async => 'mock';
 
   @override
-  Future<Result<AuthStep>> signIn(String identifier) async => Ok(
-    AuthCodeNeeded(
-      identifier.contains('@') ? CodeChannel.email : CodeChannel.phone,
-      sentTo: identifier,
-    ),
-  );
+  Future<Result<AuthStep>> signIn(String email) async =>
+      Ok(AuthCodeNeeded(CodeChannel.email, sentTo: email));
 
   @override
   Future<Result<SignUpFields>> signUpFields() async =>
-      const Ok((phone: false, password: false, passwordLength: 8));
+      const Ok((password: false, passwordLength: 8));
 
   @override
   Future<Result<AuthStep>> signUp(NewAccount account) => signIn(account.email);

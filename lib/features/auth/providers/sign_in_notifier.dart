@@ -12,7 +12,7 @@ class SignInState {
     this.busy = false,
     this.failure,
     this.code,
-    this.fields = (phone: false, password: false, passwordLength: 8),
+    this.fields = (password: false, passwordLength: 8),
   });
 
   final SignInStage stage;
@@ -53,8 +53,8 @@ class SignInNotifier extends Notifier<SignInState> {
   @override
   SignInState build() => const SignInState();
 
-  Future<void> signIn(String identifier) =>
-      _advance(() => _auth.signIn(normalizeIdentifier(identifier)));
+  Future<void> signIn(String email) =>
+      _advance(() => _auth.signIn(email.trim()));
 
   Future<void> signUp(NewAccount account) =>
       _advance(() => _auth.signUp(account));

@@ -58,9 +58,9 @@ void main() {
           .onPressed,
       isNull,
     );
-    await type(tester, 'sign-in-identifier', '0712 345 678');
+    await type(tester, 'sign-in-identifier', ' a@example.com ');
     await tap(tester, 'sign-in-continue');
-    expect(auth.identifiers, ['+254712345678']);
+    expect(auth.emails, ['a@example.com']);
     expect(find.text('Enter the code'), findsWidgets);
 
     await tap(tester, 'code-resend');
@@ -98,14 +98,13 @@ void main() {
     expect(find.text('a@example.com'), findsOneWidget);
   });
 
-  testWidgets('signs up with what Clerk requires, one code after the other', (
+  testWidgets('signs up with an email and the password Clerk requires', (
     tester,
   ) async {
     auth
-      ..fields = (phone: true, password: true, passwordLength: 15)
+      ..fields = (password: true, passwordLength: 15)
       ..steps = const [
         AuthCodeNeeded(CodeChannel.email, sentTo: 'k@example.com'),
-        AuthCodeNeeded(CodeChannel.phone, sentTo: '+254712345678'),
       ];
     await open(tester);
     await tap(tester, 'open-sign-up');
@@ -113,7 +112,7 @@ void main() {
     await type(tester, 'sign-up-first-name', 'Khadija');
     await type(tester, 'sign-up-last-name', 'Ali');
     await type(tester, 'sign-up-email', 'k@example.com');
-    await type(tester, 'sign-up-phone', '0712345678');
+    expect(find.textContaining('Phone'), findsNothing);
     await tap(tester, 'sign-up-continue');
     expect(auth.accounts, isEmpty, reason: 'The password is missing');
     await type(tester, 'sign-up-password', 'a long secret');
@@ -122,23 +121,19 @@ void main() {
       firstName: 'Khadija',
       lastName: 'Ali',
       email: 'k@example.com',
-      phone: '+254712345678',
       password: 'a long secret',
     ));
 
     expect(find.text('k@example.com'), findsOneWidget);
     await type(tester, 'code-field', '111111');
-    expect(find.text('+254712345678'), findsOneWidget);
-    expect(find.text('111111'), findsNothing);
-    await type(tester, 'code-field', '222222');
-    expect(auth.codes, ['111111', '222222']);
+    expect(auth.codes, ['111111']);
     expect(find.text('Ustadh Ahmed'), findsOneWidget);
   });
 
   testWidgets('going back keeps what was typed', (tester) async {
     await open(tester);
     await tap(tester, 'open-sign-up');
-    expect(find.byKey(const Key('sign-up-phone')), findsNothing);
+    expect(find.byKey(const Key('sign-up-password')), findsNothing);
     await type(tester, 'sign-up-first-name', 'Khadija');
     await type(tester, 'sign-up-last-name', 'Ali');
     await type(tester, 'sign-up-email', 'k@example.com');
@@ -162,7 +157,7 @@ void main() {
 
   for (final locale in [en, ar]) {
     testWidgets('looks right in ${locale.languageCode}', (tester) async {
-      auth.fields = (phone: true, password: true, passwordLength: 15);
+      auth.fields = (password: true, passwordLength: 15);
       final suffix = locale == ar ? '_ar' : '';
       await open(tester, locale: locale);
       expectNoTruncatedText(tester);

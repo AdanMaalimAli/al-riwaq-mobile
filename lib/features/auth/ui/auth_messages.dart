@@ -15,8 +15,6 @@ String authMessage(AppLocalizations l10n, Failure failure) => switch (failure) {
     'form_param_format_invalid' ||
     'form_param_value_invalid' ||
     'form_identifier_invalid' => l10n.authInvalid,
-    'unsupported_country_code' ||
-    'form_strategy_not_allowed_for_country' => l10n.authPhoneUnsupported,
     'too_many_requests' || 'user_locked' => l10n.authTooMany,
     'form_password_pwned' => l10n.authPasswordLeaked,
     _ when code.startsWith('form_password') => l10n.authPasswordWeak,
