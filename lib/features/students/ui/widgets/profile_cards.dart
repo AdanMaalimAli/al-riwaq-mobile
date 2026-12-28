@@ -1,6 +1,7 @@
 import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/quran/quran.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
+import 'package:al_riwaq/core/widgets/motion.dart';
 import 'package:al_riwaq/features/students/domain/student_list_item.dart';
 import 'package:al_riwaq/l10n/bidi.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
@@ -97,16 +98,7 @@ class ProgressCard extends StatelessWidget {
             valueStyle: _strongStyle.copyWith(color: AppColors.goldDark),
           ),
           const SizedBox(height: 8),
-          // The percent is already read out above.
-          ExcludeSemantics(
-            child: LinearProgressIndicator(
-              value: p.percent / 100,
-              minHeight: 8,
-              borderRadius: BorderRadius.circular(4),
-              color: AppColors.emerald,
-              backgroundColor: AppColors.neutralBg,
-            ),
-          ),
+          AnimatedBar(value: p.percent / 100, height: 8),
           if (p.currentSurah case final surah?) ...[
             const SizedBox(height: 12),
             _LabelValue(
@@ -151,7 +143,7 @@ class AttendanceCard extends StatelessWidget {
     return _ProfileCard(
       title: l10n.studentAttendance30Days,
       children: [
-        if (rate case final rate?)
+        if (rate case final rate?) ...[
           _LabelValue(
             label: l10n.studentPercent(rate),
             value: l10n.sessionAttendanceSummary(attended, total),
@@ -160,8 +152,10 @@ class AttendanceCard extends StatelessWidget {
               fontSize: 20,
               fontWeight: FontWeight.w700,
             ),
-          )
-        else
+          ),
+          const SizedBox(height: 10),
+          AnimatedBar(value: rate / 100, height: 8),
+        ] else
           Text(l10n.studentNoAttendance, style: _strongStyle),
       ],
     );

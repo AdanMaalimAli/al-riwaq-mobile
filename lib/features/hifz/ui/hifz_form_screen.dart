@@ -66,7 +66,7 @@ class HifzFormScreen extends ConsumerWidget {
           data: (state) =>
               _Form(state: state, notifier: ref.read(provider.notifier)),
           loading: () => const Padding(
-            padding: EdgeInsets.fromLTRB(16, 8, 16, 24),
+            padding: EdgeInsets.fromLTRB(16, 18, 16, 24),
             child: SkeletonBox(height: 300, radius: 14),
           ),
           error: (error, _) => ErrorRetryView(
@@ -142,7 +142,7 @@ class _Form extends StatelessWidget {
 
     return SingleChildScrollView(
       key: const Key('hifz-form'),
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -381,7 +381,7 @@ class _SaveBar extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+          padding: const EdgeInsets.fromLTRB(16, 18, 16, 12),
           child: Row(
             children: [
               if (showAnother) ...[

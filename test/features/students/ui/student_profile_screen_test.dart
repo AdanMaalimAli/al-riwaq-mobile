@@ -71,7 +71,7 @@ void main() {
     final bars = tester.widgetList<LinearProgressIndicator>(
       find.byType(LinearProgressIndicator),
     );
-    expect(bars.map((b) => b.value), [0.64, 0.6]);
+    expect(bars.map((b) => b.value), [0.64, 0.6, 0.89]);
 
     final marks = [
       for (final rows in db.attendance.values) ?rows['user_yusuf']?.status.name,

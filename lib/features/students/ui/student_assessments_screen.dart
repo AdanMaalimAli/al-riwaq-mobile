@@ -40,7 +40,7 @@ class StudentAssessmentsScreen extends ConsumerWidget {
               onRefresh: ref.read(provider.notifier).refresh,
               child: ListView(
                 physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
                 children: [
                   if (state.assessments.isEmpty)
                     EmptyState(
@@ -56,7 +56,7 @@ class StudentAssessmentsScreen extends ConsumerWidget {
               ),
             ),
             loading: () => const Padding(
-              padding: EdgeInsets.fromLTRB(16, 8, 16, 24),
+              padding: EdgeInsets.fromLTRB(16, 18, 16, 24),
               child: SkeletonBox(height: 200, radius: 14),
             ),
             error: (error, _) => ErrorRetryView(

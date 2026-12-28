@@ -4,6 +4,7 @@ import 'package:al_riwaq/core/data/result.dart';
 import 'package:al_riwaq/core/router/app_router.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
+import 'package:al_riwaq/core/widgets/page_frame.dart';
 import 'package:al_riwaq/core/widgets/skeleton.dart';
 import 'package:al_riwaq/features/auth/providers/session_controller.dart';
 import 'package:al_riwaq/features/chats/ui/widgets/unread_badge.dart';
@@ -82,100 +83,111 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.moreTitle, style: const TextStyle(fontSize: 22)),
+        shape: PageHero.appBarShape,
+        title: Text(l10n.moreTitle, style: const TextStyle(fontSize: 24)),
       ),
       body: ListView(
         key: const Key('more-content'),
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+        padding: EdgeInsets.zero,
         children: [
-          me.when(
-            data: (me) => ProfileCard(
-              me: me,
-              onSwitch: _busy ? null : () => _switchMarkaz(me),
-            ),
-            loading: () => const SkeletonBox(height: 92, radius: 14),
-            error: (error, _) => ErrorRetryView(
-              error: error,
-              onRetry: () => ref.invalidate(meProvider),
+          PageHero(
+            child: me.when(
+              data: (me) => ProfileCard(
+                me: me,
+                onSwitch: _busy ? null : () => _switchMarkaz(me),
+              ),
+              loading: () => const SkeletonBox(height: 92, radius: 14),
+              error: (error, _) => Card(
+                child: ErrorRetryView(
+                  error: error,
+                  onRetry: () => ref.invalidate(meProvider),
+                ),
+              ),
             ),
           ),
-          const SizedBox(height: 16),
-          MenuCard(
-            children: [
-              MenuRow(
-                key: const Key('more-classes'),
-                icon: Icons.menu_book_outlined,
-                label: l10n.moreMyClasses,
-                onTap: () => open(AppRoutes.myClasses),
-              ),
-              MenuRow(
-                key: const Key('more-library'),
-                icon: Icons.local_library_outlined,
-                label: l10n.moreLibrary,
-                onTap: () => open(AppRoutes.library),
-              ),
-              MenuRow(
-                key: const Key('more-notifications'),
-                icon: Icons.notifications_none,
-                label: l10n.homeNotifications,
-                badge: unread == 0
-                    ? null
-                    : UnreadBadge(
-                        count: unread,
-                        semanticsLabel: l10n.notificationsUnread(unread),
-                      ),
-                onTap: () => open(AppRoutes.notifications),
-              ),
-              MenuRow(
-                key: const Key('more-settings'),
-                icon: Icons.settings_outlined,
-                label: l10n.moreSettings,
-                onTap: () => open(AppRoutes.settings),
-              ),
-              MenuRow(
-                key: const Key('more-help'),
-                icon: Icons.help_outline,
-                label: l10n.moreHelp,
-                onTap: () => open(AppRoutes.help),
-              ),
-            ],
-          ),
-          if (me.value?.role == MemberRole.owner) ...[
-            const SizedBox(height: 16),
-            // Owner screens are phase 2.
-            MenuCard(
-              key: const Key('more-owner'),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+            child: Column(
               children: [
-                MenuRow(
-                  icon: Icons.credit_card,
-                  label: l10n.moreSubscription,
-                  note: l10n.comingSoon,
+                MenuCard(
+                  children: [
+                    MenuRow(
+                      key: const Key('more-classes'),
+                      icon: Icons.menu_book_outlined,
+                      label: l10n.moreMyClasses,
+                      onTap: () => open(AppRoutes.myClasses),
+                    ),
+                    MenuRow(
+                      key: const Key('more-library'),
+                      icon: Icons.local_library_outlined,
+                      label: l10n.moreLibrary,
+                      onTap: () => open(AppRoutes.library),
+                    ),
+                    MenuRow(
+                      key: const Key('more-notifications'),
+                      icon: Icons.notifications_none,
+                      label: l10n.homeNotifications,
+                      badge: unread == 0
+                          ? null
+                          : UnreadBadge(
+                              count: unread,
+                              semanticsLabel: l10n.notificationsUnread(unread),
+                            ),
+                      onTap: () => open(AppRoutes.notifications),
+                    ),
+                    MenuRow(
+                      key: const Key('more-settings'),
+                      icon: Icons.settings_outlined,
+                      label: l10n.moreSettings,
+                      onTap: () => open(AppRoutes.settings),
+                    ),
+                    MenuRow(
+                      key: const Key('more-help'),
+                      icon: Icons.help_outline,
+                      label: l10n.moreHelp,
+                      onTap: () => open(AppRoutes.help),
+                    ),
+                  ],
                 ),
-                MenuRow(
-                  icon: Icons.bar_chart,
-                  label: l10n.moreReports,
-                  note: l10n.comingSoon,
-                ),
-                MenuRow(
-                  icon: Icons.people_outline,
-                  label: l10n.moreTutors,
-                  note: l10n.comingSoon,
+                if (me.value?.role == MemberRole.owner) ...[
+                  const SizedBox(height: 16),
+                  // Owner screens are phase 2.
+                  MenuCard(
+                    key: const Key('more-owner'),
+                    children: [
+                      MenuRow(
+                        icon: Icons.credit_card,
+                        label: l10n.moreSubscription,
+                        note: l10n.comingSoon,
+                      ),
+                      MenuRow(
+                        icon: Icons.bar_chart,
+                        label: l10n.moreReports,
+                        note: l10n.comingSoon,
+                      ),
+                      MenuRow(
+                        icon: Icons.people_outline,
+                        label: l10n.moreTutors,
+                        note: l10n.comingSoon,
+                      ),
+                    ],
+                  ),
+                ],
+                const SizedBox(height: 16),
+                MenuCard(
+                  children: [
+                    MenuRow(
+                      key: const Key('more-sign-out'),
+                      icon: Icons.logout,
+                      label: l10n.signOut,
+                      color: AppColors.dangerText,
+                      busy: _busy,
+                      onTap: _busy ? null : _signOut,
+                    ),
+                  ],
                 ),
               ],
             ),
-          ],
-          const SizedBox(height: 16),
-          MenuCard(
-            children: [
-              MenuRow(
-                key: const Key('more-sign-out'),
-                icon: Icons.logout,
-                label: l10n.signOut,
-                color: AppColors.dangerText,
-                busy: _busy,
-                onTap: _busy ? null : _signOut,
-              ),
-            ],
           ),
         ],
       ),

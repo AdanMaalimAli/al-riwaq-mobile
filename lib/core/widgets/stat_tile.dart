@@ -1,4 +1,5 @@
 import 'package:al_riwaq/core/theme/app_colors.dart';
+import 'package:al_riwaq/core/widgets/motion.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -26,37 +27,40 @@ class StatTile extends StatelessWidget {
     final number = NumberFormat.decimalPattern(
       Localizations.localeOf(context).toLanguageTag(),
     );
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: MergeSemantics(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                IconBadge(icon: icon, highlighted: highlighted),
-                const SizedBox(height: 12),
-                Text(
-                  number.format(value),
-                  style: TextStyle(
-                    color: highlighted ? AppColors.goldDark : AppColors.text,
-                    fontSize: 24,
-                    height: 1.15,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: -0.5,
+    return Pressable(
+      enabled: onTap != null,
+      child: Card(
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: MergeSemantics(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  IconBadge(icon: icon, highlighted: highlighted),
+                  const SizedBox(height: 12),
+                  Text(
+                    number.format(value),
+                    style: TextStyle(
+                      color: highlighted ? AppColors.goldDark : AppColors.text,
+                      fontSize: 24,
+                      height: 1.15,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -0.5,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  label,
-                  style: const TextStyle(
-                    color: AppColors.textSecondary,
-                    fontSize: 13,
+                  const SizedBox(height: 2),
+                  Text(
+                    label,
+                    style: const TextStyle(
+                      color: AppColors.textSecondary,
+                      fontSize: 13,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

@@ -4,6 +4,8 @@ import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/widgets/async_body.dart';
 import 'package:al_riwaq/core/widgets/empty_state.dart';
 import 'package:al_riwaq/core/widgets/filter_pill.dart';
+import 'package:al_riwaq/core/widgets/motion.dart';
+import 'package:al_riwaq/core/widgets/stat_tile.dart';
 import 'package:al_riwaq/features/library/providers/library_notifier.dart';
 import 'package:al_riwaq/features/library/ui/widgets/library_labels.dart';
 import 'package:al_riwaq/l10n/bidi.dart';
@@ -34,7 +36,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+            padding: const EdgeInsets.fromLTRB(16, 18, 16, 0),
             child: Wrap(
               spacing: 8,
               children: [
@@ -84,22 +86,28 @@ class _ItemCard extends StatelessWidget {
   final LibraryItem item;
 
   @override
-  Widget build(BuildContext context) => Card(
-    clipBehavior: Clip.antiAlias,
-    child: ListTile(
-      key: Key('library-${item.id}'),
-      leading: Icon(libraryIcon(item.type), color: AppColors.emerald),
-      title: Text(
-        bidiText(item.title),
-        style: const TextStyle(
-          color: AppColors.text,
-          fontSize: 15,
-          fontWeight: FontWeight.w600,
+  Widget build(BuildContext context) => Pressable(
+    child: Card(
+      clipBehavior: Clip.antiAlias,
+      child: ListTile(
+        key: Key('library-${item.id}'),
+        leading: IconBadge(
+          icon: libraryIcon(item.type),
+          highlighted: item.type == LibraryItemType.audio,
+          size: 40,
         ),
+        title: Text(
+          bidiText(item.title),
+          style: const TextStyle(
+            color: AppColors.text,
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        subtitle: Text(libraryDetails(context.l10n, item)),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => context.push(AppRoutes.libraryItem(item.id)),
       ),
-      subtitle: Text(libraryDetails(context.l10n, item)),
-      trailing: const Icon(Icons.chevron_right),
-      onTap: () => context.push(AppRoutes.libraryItem(item.id)),
     ),
   );
 }

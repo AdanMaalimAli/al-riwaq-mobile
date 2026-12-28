@@ -49,7 +49,7 @@ class _Content extends StatelessWidget {
     final dates = MarkazDateFormat(locale);
     final enrollments = state.group.enrollments;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+      padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
       children: [
         SectionHeading(l10n.classSchedule),
         Card(

@@ -5,6 +5,7 @@ import 'package:al_riwaq/core/widgets/busy_button.dart';
 import 'package:al_riwaq/core/widgets/error_note.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
 import 'package:al_riwaq/core/widgets/labeled_field.dart';
+import 'package:al_riwaq/core/widgets/page_frame.dart';
 import 'package:al_riwaq/core/widgets/picker_field.dart';
 import 'package:al_riwaq/core/widgets/search_sheet.dart';
 import 'package:al_riwaq/features/markaz/domain/countries.dart';
@@ -112,62 +113,74 @@ class _CreateMarkazFormState extends ConsumerState<CreateMarkazForm> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      padding: EdgeInsets.zero,
       children: [
-        Semantics(
-          header: true,
-          child: Text(
-            l10n.startTitle,
-            style: const TextStyle(
-              color: AppColors.text,
-              fontSize: 20,
-              fontWeight: FontWeight.w700,
-            ),
+        PageHero(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              PageTitle(l10n.startTitle),
+              const SizedBox(height: 6),
+              Text(
+                l10n.startInvited,
+                style: const TextStyle(
+                  color: AppColors.goldLight,
+                  fontSize: 14,
+                ),
+              ),
+            ],
           ),
         ),
-        const SizedBox(height: 6),
-        Text(
-          l10n.startInvited,
-          style: const TextStyle(color: AppColors.textSecondary, fontSize: 14),
-        ),
-        const SizedBox(height: 20),
-        LabeledField(
-          label: l10n.startName,
-          child: TextField(
-            key: const Key('markaz-name'),
-            controller: _name,
-            enabled: !_busy,
-            maxLength: 100,
-            textCapitalization: TextCapitalization.words,
-            decoration: const InputDecoration(counterText: ''),
-            onChanged: (_) => setState(() {}),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 20, 16, 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              LabeledField(
+                label: l10n.startName,
+                child: TextField(
+                  key: const Key('markaz-name'),
+                  controller: _name,
+                  enabled: !_busy,
+                  maxLength: 100,
+                  textCapitalization: TextCapitalization.words,
+                  decoration: const InputDecoration(
+                    counterText: '',
+                    prefixIcon: Icon(Icons.mosque_outlined),
+                  ),
+                  onChanged: (_) => setState(() {}),
+                ),
+              ),
+              LabeledField(
+                label: l10n.startCountry,
+                child: PickerField(
+                  key: const Key('markaz-country'),
+                  icon: Icons.public,
+                  value: l10n.countryName(_country?.code ?? ''),
+                  placeholder: '',
+                  onTap: _busy ? null : _pickCountry,
+                ),
+              ),
+              LabeledField(
+                label: l10n.startTimezone,
+                child: PickerField(
+                  key: const Key('markaz-timezone'),
+                  icon: Icons.schedule,
+                  value: _zoneLabel(_timezone),
+                  placeholder: '',
+                  onTap: _busy ? null : _pickTimezone,
+                ),
+              ),
+              if (_failure case final failure?)
+                ErrorNote(failureMessage(l10n, failure)),
+              BusyButton(
+                key: const Key('markaz-create'),
+                label: l10n.startCreate,
+                busy: _busy,
+                onPressed: _name.text.trim().isEmpty ? null : _create,
+              ),
+            ],
           ),
-        ),
-        LabeledField(
-          label: l10n.startCountry,
-          child: PickerField(
-            key: const Key('markaz-country'),
-            value: l10n.countryName(_country?.code ?? ''),
-            placeholder: '',
-            onTap: _busy ? null : _pickCountry,
-          ),
-        ),
-        LabeledField(
-          label: l10n.startTimezone,
-          child: PickerField(
-            key: const Key('markaz-timezone'),
-            value: _zoneLabel(_timezone),
-            placeholder: '',
-            onTap: _busy ? null : _pickTimezone,
-          ),
-        ),
-        if (_failure case final failure?)
-          ErrorNote(failureMessage(l10n, failure)),
-        BusyButton(
-          key: const Key('markaz-create'),
-          label: l10n.startCreate,
-          busy: _busy,
-          onPressed: _name.text.trim().isEmpty ? null : _create,
         ),
       ],
     );

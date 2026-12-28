@@ -140,7 +140,7 @@ class _Form extends StatelessWidget {
 
     return SingleChildScrollView(
       key: const Key('assessment-form'),
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -399,7 +399,7 @@ class _SaveBar extends StatelessWidget {
     child: SafeArea(
       top: false,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+        padding: const EdgeInsets.fromLTRB(16, 18, 16, 12),
         child: FilledButton(
           key: const Key('assessment-save'),
           onPressed: onSave,
@@ -425,7 +425,7 @@ class _FormSkeleton extends StatelessWidget {
     child: ListView(
       key: const Key('assessment-skeleton'),
       physics: const NeverScrollableScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
       children: const [
         SkeletonBox(height: 52, radius: 12),
         SizedBox(height: 20),

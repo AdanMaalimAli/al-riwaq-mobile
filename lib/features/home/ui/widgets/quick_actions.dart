@@ -1,4 +1,5 @@
 import 'package:al_riwaq/core/theme/app_colors.dart';
+import 'package:al_riwaq/core/widgets/motion.dart';
 import 'package:al_riwaq/core/widgets/section_title.dart';
 import 'package:al_riwaq/core/widgets/stat_tile.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
@@ -63,26 +64,29 @@ class _Action extends StatelessWidget {
     final enabled = onTap != null;
     return Opacity(
       opacity: enabled ? 1 : 0.45,
-      child: Card(
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
-            child: Column(
-              children: [
-                Icon(icon, color: AppColors.emerald, size: 24),
-                const SizedBox(height: 8),
-                Text(
-                  label,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: AppColors.text,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w500,
+      child: Pressable(
+        enabled: enabled,
+        child: Card(
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
+              child: Column(
+                children: [
+                  IconBadge(icon: icon, size: 40),
+                  const SizedBox(height: 8),
+                  Text(
+                    label,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: AppColors.text,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

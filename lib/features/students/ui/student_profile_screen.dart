@@ -5,6 +5,7 @@ import 'package:al_riwaq/core/router/app_router.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/widgets/empty_state.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
+import 'package:al_riwaq/core/widgets/page_frame.dart';
 import 'package:al_riwaq/core/widgets/skeleton.dart';
 import 'package:al_riwaq/features/chats/providers/conversation_opener.dart';
 import 'package:al_riwaq/features/hifz/ui/widgets/hifz_today_card.dart';
@@ -29,7 +30,10 @@ class StudentProfileScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final provider = studentProfileProvider(studentId);
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.studentProfileTitle)),
+      appBar: AppBar(
+        shape: ref.watch(provider).hasValue ? PageHero.appBarShape : null,
+        title: Text(context.l10n.studentProfileTitle),
+      ),
       body: ref
           .watch(provider)
           .when(
@@ -125,63 +129,74 @@ class StudentProfileScreen extends ConsumerWidget {
     return ListView(
       key: const Key('student-content'),
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      padding: EdgeInsets.zero,
       children: [
-        ProfileHeader(
-          state: state,
-          onMessage: state.guardians.isEmpty
-              ? null
-              : () => _message(context, ref, state.guardians),
-          onCall: phone == null ? null : () => _call(context, ref, phone),
-        ),
-        const SizedBox(height: 20),
-        ProgressCard(progress: state.student.progress),
-        if (state.hifzToday case final today?) ...[
-          const SizedBox(height: 12),
-          HifzTodayCard(studentId: studentId, records: today),
-        ],
-        const SizedBox(height: 12),
-        AttendanceCard(
-          rate: state.attendanceRate,
-          attended: state.student.attendedLast30Days,
-          total: state.student.markedLast30Days,
-        ),
-        const SizedBox(height: 20),
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                l10n.studentRecentAssessments,
-                style: const TextStyle(
-                  color: AppColors.text,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-            if (state.latestAssessments.isNotEmpty)
-              TextButton(
-                key: const Key('student-see-all'),
-                onPressed: () =>
-                    context.push(AppRoutes.studentAssessments(studentId)),
-                style: TextButton.styleFrom(minimumSize: const Size(44, 44)),
-                child: Text(l10n.homeSeeAll),
-              ),
-          ],
-        ),
-        const SizedBox(height: 4),
-        if (state.latestAssessments.isEmpty)
-          EmptyState(
-            icon: Icons.grading_outlined,
-            label: l10n.studentNoAssessments,
-          )
-        else
-          AssessmentsCard(
-            assessments: state.latestAssessments,
-            timezone: state.timezone,
+        PageHero(
+          child: ProfileHeader(
+            state: state,
+            onMessage: state.guardians.isEmpty
+                ? null
+                : () => _message(context, ref, state.guardians),
+            onCall: phone == null ? null : () => _call(context, ref, phone),
           ),
-        const SizedBox(height: 12),
-        ParentCard(guardians: state.guardians),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ProgressCard(progress: state.student.progress),
+              if (state.hifzToday case final today?) ...[
+                const SizedBox(height: 12),
+                HifzTodayCard(studentId: studentId, records: today),
+              ],
+              const SizedBox(height: 12),
+              AttendanceCard(
+                rate: state.attendanceRate,
+                attended: state.student.attendedLast30Days,
+                total: state.student.markedLast30Days,
+              ),
+              const SizedBox(height: 20),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l10n.studentRecentAssessments,
+                      style: const TextStyle(
+                        color: AppColors.text,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  if (state.latestAssessments.isNotEmpty)
+                    TextButton(
+                      key: const Key('student-see-all'),
+                      onPressed: () =>
+                          context.push(AppRoutes.studentAssessments(studentId)),
+                      style: TextButton.styleFrom(
+                        minimumSize: const Size(44, 44),
+                      ),
+                      child: Text(l10n.homeSeeAll),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 4),
+              if (state.latestAssessments.isEmpty)
+                EmptyState(
+                  icon: Icons.grading_outlined,
+                  label: l10n.studentNoAssessments,
+                )
+              else
+                AssessmentsCard(
+                  assessments: state.latestAssessments,
+                  timezone: state.timezone,
+                ),
+              const SizedBox(height: 12),
+              ParentCard(guardians: state.guardians),
+            ],
+          ),
+        ),
       ],
     );
   }
@@ -216,7 +231,7 @@ class _ProfileSkeleton extends StatelessWidget {
       child: ListView(
         key: const Key('student-skeleton'),
         physics: const NeverScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
         children: const [
           Row(
             children: [

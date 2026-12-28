@@ -1,4 +1,6 @@
 import 'package:al_riwaq/core/theme/app_colors.dart';
+import 'package:al_riwaq/core/widgets/motion.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One choice of an [OptionGrid].
@@ -11,6 +13,7 @@ class OptionGrid<T> extends StatelessWidget {
     required this.selected,
     required this.columns,
     required this.onSelect,
+    this.onDark = false,
     super.key,
   });
 
@@ -20,6 +23,9 @@ class OptionGrid<T> extends StatelessWidget {
 
   /// Null: read-only.
   final ValueChanged<T>? onSelect;
+
+  /// On a dark green header: gold when selected.
+  final bool onDark;
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +57,22 @@ class OptionGrid<T> extends StatelessWidget {
   Widget _cell(GridOption<T> option) {
     final isSelected = option.value == selected;
     final select = onSelect;
-    final onTap = select == null ? null : () => select(option.value);
+    final onTap = select == null
+        ? null
+        : () {
+            HapticFeedback.selectionClick().ignore();
+            select(option.value);
+          };
+    final (background, border, text) = switch ((isSelected, onDark)) {
+      (true, false) => (
+        AppColors.emerald,
+        AppColors.emerald,
+        AppColors.goldLight,
+      ),
+      (false, false) => (AppColors.surface, AppColors.border, AppColors.text),
+      (true, true) => (AppColors.gold, AppColors.gold, AppColors.deepGreen),
+      (false, true) => (AppColors.emerald, AppColors.emerald, Colors.white),
+    };
     return Semantics(
       key: option.key,
       button: true,
@@ -60,15 +81,9 @@ class OptionGrid<T> extends StatelessWidget {
       label: option.semantics ?? option.label,
       onTap: onTap,
       excludeSemantics: true,
-      child: Material(
-        color: isSelected ? AppColors.emerald : AppColors.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-          side: BorderSide(
-            color: isSelected ? AppColors.emerald : AppColors.border,
-          ),
-        ),
-        clipBehavior: Clip.antiAlias,
+      child: ChoiceSurface(
+        color: background,
+        border: border,
         child: InkWell(
           onTap: onTap,
           child: ConstrainedBox(
@@ -80,7 +95,7 @@ class OptionGrid<T> extends StatelessWidget {
                   option.label,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: isSelected ? AppColors.goldLight : AppColors.text,
+                    color: text,
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                   ),

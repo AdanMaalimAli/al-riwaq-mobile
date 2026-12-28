@@ -1,7 +1,7 @@
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/time/time_format.dart';
+import 'package:al_riwaq/core/widgets/page_frame.dart';
 import 'package:al_riwaq/features/home/providers/owner_home_notifier.dart';
-import 'package:al_riwaq/features/home/ui/widgets/home_frame.dart';
 import 'package:al_riwaq/l10n/bidi.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
@@ -25,7 +25,7 @@ class OwnerToday extends StatelessWidget {
       if (state.notStarted > 0)
         (l10n.sessionNotStarted, state.notStarted, AppColors.dangerBg),
     ];
-    return HomeHero(
+    return PageHero(
       key: const Key('owner-today'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

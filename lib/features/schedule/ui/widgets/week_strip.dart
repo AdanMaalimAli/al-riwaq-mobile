@@ -1,7 +1,9 @@
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/time/time_format.dart';
+import 'package:al_riwaq/core/widgets/motion.dart';
 import 'package:al_riwaq/features/schedule/providers/schedule_notifier.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Seven day buttons. Swipe towards the start of the layout direction for
@@ -82,27 +84,24 @@ class _DayButton extends StatelessWidget {
     final l10n = context.l10n;
     final full = dateFormat.full(day.date);
     final numberColor = selected
-        ? AppColors.surface
+        ? AppColors.deepGreen
         : isToday
-        ? AppColors.emerald
-        : AppColors.text;
+        ? AppColors.gold
+        : Colors.white;
     return Semantics(
       button: true,
       selected: selected,
       label: day.hasClasses ? l10n.scheduleDayHasClasses(full) : full,
       excludeSemantics: true,
-      child: Material(
-        color: selected ? AppColors.emerald : AppColors.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-          side: BorderSide(
-            color: selected ? AppColors.emerald : AppColors.border,
-          ),
-        ),
-        clipBehavior: Clip.antiAlias,
+      child: ChoiceSurface(
+        color: selected ? AppColors.gold : AppColors.emerald,
+        border: selected || isToday ? AppColors.gold : AppColors.emerald,
         child: InkWell(
           key: Key('schedule-day-${_iso(day.date)}'),
-          onTap: onTap,
+          onTap: () {
+            HapticFeedback.selectionClick().ignore();
+            onTap();
+          },
           child: ConstrainedBox(
             // At least 66; taller if the font needs it (Arabic falls back
             // to a taller font than Inter).
@@ -122,8 +121,8 @@ class _DayButton extends StatelessWidget {
                       maxLines: 1,
                       style: TextStyle(
                         color: selected
-                            ? AppColors.goldLight
-                            : AppColors.textSecondary,
+                            ? AppColors.deepGreen
+                            : AppColors.goldLight,
                         fontSize: 11,
                       ),
                     ),
@@ -148,8 +147,8 @@ class _DayButton extends StatelessWidget {
                       ? DecoratedBox(
                           decoration: BoxDecoration(
                             color: selected
-                                ? AppColors.goldLight
-                                : AppColors.emerald,
+                                ? AppColors.deepGreen
+                                : AppColors.gold,
                             shape: BoxShape.circle,
                           ),
                         )

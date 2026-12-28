@@ -1,9 +1,11 @@
 import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/widgets/initials_avatar.dart';
+import 'package:al_riwaq/core/widgets/motion.dart';
 import 'package:al_riwaq/features/attendance/providers/attendance_notifier.dart';
 import 'package:al_riwaq/l10n/bidi.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Initials, name (and note), and the P / A / L toggles. Long-press adds a
@@ -98,7 +100,12 @@ class AttendanceStudentRow extends StatelessWidget {
                   label: label,
                   selected: row.status == status,
                   colors: colors,
-                  onTap: enabled ? () => onMark(status) : null,
+                  onTap: enabled
+                      ? () {
+                          HapticFeedback.selectionClick().ignore();
+                          onMark(status);
+                        }
+                      : null,
                 ),
               ],
             ],
@@ -155,13 +162,10 @@ class _Toggle extends StatelessWidget {
       label: label,
       onTap: onTap,
       excludeSemantics: true,
-      child: Material(
+      child: ChoiceSurface(
         color: selected ? bg : AppColors.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
-          side: BorderSide(color: selected ? border : AppColors.border),
-        ),
-        clipBehavior: Clip.antiAlias,
+        border: selected ? border : AppColors.border,
+        radius: 10,
         child: InkWell(
           onTap: onTap,
           child: SizedBox.square(

@@ -4,6 +4,7 @@ import 'package:al_riwaq/core/time/time_format.dart';
 import 'package:al_riwaq/core/widgets/confirm_discard.dart';
 import 'package:al_riwaq/core/widgets/empty_state.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
+import 'package:al_riwaq/core/widgets/motion.dart';
 import 'package:al_riwaq/core/widgets/read_only_notice.dart';
 import 'package:al_riwaq/core/widgets/skeleton.dart';
 import 'package:al_riwaq/features/attendance/domain/attendance_rules.dart';
@@ -92,7 +93,7 @@ class _AttendanceScreenState extends ConsumerState<AttendanceScreen> {
 
     return ListView(
       key: const Key('attendance-content'),
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
       children: [
         Text(
           l10n.join([state.detail.classGroup.displayName, date]),
@@ -105,6 +106,12 @@ class _AttendanceScreenState extends ConsumerState<AttendanceScreen> {
         ),
         const SizedBox(height: 12),
         AttendanceSummaryChips(summary: state.summary),
+        const SizedBox(height: 12),
+        AnimatedBar(
+          value: state.rows.isEmpty
+              ? 0
+              : 1 - state.summary.notMarked / state.rows.length,
+        ),
         if (state.readOnly case final reason?) ...[
           const SizedBox(height: 12),
           ReadOnlyNotice(
@@ -237,7 +244,7 @@ class _SaveBar extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+          padding: const EdgeInsets.fromLTRB(16, 18, 16, 12),
           child: FilledButton(
             key: const Key('attendance-save'),
             onPressed: state.dirty && !state.saving ? onSave : null,
@@ -384,7 +391,7 @@ class _AttendanceSkeleton extends StatelessWidget {
     return ListView(
       key: const Key('attendance-skeleton'),
       physics: const NeverScrollableScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
       children: [
         const SkeletonBox(width: 220, height: 14),
         const SizedBox(height: 16),

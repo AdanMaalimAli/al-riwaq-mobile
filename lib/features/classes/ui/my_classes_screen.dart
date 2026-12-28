@@ -2,6 +2,8 @@ import 'package:al_riwaq/core/router/app_router.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/widgets/async_body.dart';
 import 'package:al_riwaq/core/widgets/empty_state.dart';
+import 'package:al_riwaq/core/widgets/motion.dart';
+import 'package:al_riwaq/core/widgets/stat_tile.dart';
 import 'package:al_riwaq/features/classes/domain/class_group_name.dart';
 import 'package:al_riwaq/features/classes/providers/my_classes.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
@@ -38,21 +40,27 @@ class MyClassesScreen extends ConsumerWidget {
           ),
           itemBuilder: (context, i) {
             final group = groups[i];
-            return Card(
-              clipBehavior: Clip.antiAlias,
-              child: ListTile(
-                key: Key('class-${group.id}'),
-                title: Text(
-                  group.displayName,
-                  style: const TextStyle(
-                    color: AppColors.text,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
+            return Pressable(
+              child: Card(
+                clipBehavior: Clip.antiAlias,
+                child: ListTile(
+                  key: Key('class-${group.id}'),
+                  leading: const IconBadge(
+                    icon: Icons.menu_book_outlined,
+                    size: 40,
                   ),
+                  title: Text(
+                    group.displayName,
+                    style: const TextStyle(
+                      color: AppColors.text,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  subtitle: Text(l10n.studentCount(group.studentCount)),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push(AppRoutes.classGroup(group.id)),
                 ),
-                subtitle: Text(l10n.studentCount(group.studentCount)),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => context.push(AppRoutes.classGroup(group.id)),
               ),
             );
           },

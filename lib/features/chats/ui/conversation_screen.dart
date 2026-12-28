@@ -78,7 +78,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
                 softWrap: true,
                 overflow: TextOverflow.visible,
                 style: const TextStyle(
-                  color: AppColors.text,
+                  color: Colors.white,
                   fontSize: 17,
                   height: 1.2,
                   fontWeight: FontWeight.w700,
@@ -133,7 +133,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
       key: const Key('chat-messages'),
       controller: _scroll,
       reverse: true,
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+      padding: const EdgeInsets.fromLTRB(16, 18, 16, 12),
       itemCount: state.items.length + (state.hasMore ? 1 : 0),
       itemBuilder: (context, i) {
         if (i == state.items.length) {

@@ -86,7 +86,7 @@ class _HifzHistoryScreenState extends ConsumerState<HifzHistoryScreen> {
                 container: true,
                 child: ListView(
                   physics: const NeverScrollableScrollPhysics(),
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+                  padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
                   children: const [
                     SkeletonBox(height: 120, radius: 14),
                     SizedBox(height: 16),
@@ -113,7 +113,7 @@ class _HifzHistoryScreenState extends ConsumerState<HifzHistoryScreen> {
       Localizations.localeOf(context).toLanguageTag(),
     );
     final hasMore = state.nextCursor != null;
-    const padding = EdgeInsets.fromLTRB(16, 12, 16, 24);
+    const padding = EdgeInsets.fromLTRB(16, 18, 16, 24);
     if (state.days.isEmpty && !hasMore) {
       return ListView(
         physics: const AlwaysScrollableScrollPhysics(),

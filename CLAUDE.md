@@ -137,6 +137,11 @@ Palette (`lib/core/theme/app_colors.dart`):
 
 Rules: cards = white, 1px border, radius 14; buttons radius 12, height 48; touch targets ≥ 44px; 16px screen padding; Inter; no gradients, shadows or emoji; icons are outline style.
 
+Look of every page (asked for by Adan, Dec 2026):
+- Dark green header with light status bar icons. Tabs use `PageFrame` with `PageTitle` (`core/widgets/page_frame.dart`); pushed screens get it from the app bar theme. Where the top of the page matters most (Home, class, student, More, Create Markaz), a `PageHero` continues it, with `AppBar.shape: PageHero.appBarShape`. On dark green, text is white or goldLight and what is selected is gold (`onDark` on `FilterPill` and `OptionGrid`).
+- Motion (`core/widgets/motion.dart`): `Pressable` around cards that open something, `EaseIn` for list items, `AnimatedBar` for progress, `ChoiceSurface` for things to select (with `HapticFeedback.selectionClick`). Short, never looping (`pumpAndSettle` would hang), and off when the device asks for less motion.
+- Icons of rows and tiles sit in an `IconBadge`. `BrandMark` is the logo.
+
 Arabic layout (decided by Adan, Dec 2026): Arabic translates the words only; the layout stays left-to-right as in English, so icons, the tab bar, arrows and the week strip don't move. One setting controls it: `mirrorLayoutForRtl` in `lib/core/config/layout_direction.dart` (default false). `AppLayoutDirection`, the `MaterialApp` builder, forces `TextDirection.ltr` app-wide when it is false; true gives the normal RTL mirror. Read direction from `Directionality.of(context)` and use start/end (`EdgeInsetsDirectional`, `AlignmentDirectional`), never the locale, so both settings work; one schedule test keeps the mirrored layout covered. Text must not be cut off: Arabic runs longer than English, so labels, names and paragraphs wrap (no `maxLines`/ellipsis on translated text or names, no fixed heights around text); Arabic screen tests call `expectNoTruncatedText`.
 
 ## Localization
@@ -158,7 +163,7 @@ Reference screens (design canvas): https://claude.ai/artifact/3E3k6WjPRqNQvYDzeg
 - "Now" comes from `clockProvider`; "today" is the Markaz day (`markazTime`), never the device's. Format times with `MarkazTimeFormat`.
 - Digits are Western (0–9) in every locale for now; Arabic date data defaults to Arabic-Indic, which mixed both on one line. Confirmed by Adan.
 - Navigation: tabs `context.go(AppRoutes.x)`, detail screens `context.push(AppRoutes.classDetail(id))` (no tab bar). Routes in `lib/core/router/app_router.dart`; the router is `routerProvider`.
-- Two homes (decided by Adan, Dec 2026: owners do all setup on mobile, and have a different dashboard from tutors). `HomeScreen` picks by `meProvider`'s role: `_TutorHome` (`homeProvider`) or `OwnerHome` (`ownerHomeProvider`: `GET /markaz/dashboard`, every session today, tutor names from `GET /classes`). Both use `HomeFrame` (fixed dark green header, light status bar icons) and `HomeHero`. Dashboard parts: `SectionTitle`, `StatTile`, `StatRow`, `IconBadge` in `core/widgets/`.
+- Two homes (decided by Adan, Dec 2026: owners do all setup on mobile, and have a different dashboard from tutors). `HomeScreen` picks by `meProvider`'s role: `_TutorHome` (`homeProvider`) or `OwnerHome` (`ownerHomeProvider`: `GET /markaz/dashboard`, every session today, tutor names from `GET /classes`). Both use `PageFrame` and `PageHero`. Dashboard parts: `SectionTitle`, `StatTile`, `StatRow`, `IconBadge` in `core/widgets/`.
 - The mocks give an owner every session and class, like the API; `db.membership.role` decides.
 - Home "To assess" = students in today's (not cancelled) classes with no assessment in the last 7 days (confirmed by Adan).
 - Notifications: Home's bell and More open `/notifications`; both show `unreadNotificationsProvider`, which `ChatLive` refreshes when messages arrive or are read. A chat has at most one unread `message.new`, and reading the chat reads it. Tapping one marks it read and opens `data` (session, conversation or student). A preference that is off means none are created.

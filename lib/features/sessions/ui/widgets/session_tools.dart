@@ -1,4 +1,6 @@
 import 'package:al_riwaq/core/theme/app_colors.dart';
+import 'package:al_riwaq/core/widgets/motion.dart';
+import 'package:al_riwaq/core/widgets/stat_tile.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -97,42 +99,48 @@ class _Tile extends StatelessWidget {
   Widget build(BuildContext context) {
     final enabled = onTap != null;
     return Expanded(
-      child: Card(
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 96),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
-              child: Column(
-                children: [
-                  Icon(
-                    icon,
-                    color: enabled
-                        ? AppColors.emerald
-                        : AppColors.textSecondary,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    label,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: enabled ? AppColors.text : AppColors.textSecondary,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
+      child: Pressable(
+        enabled: enabled,
+        child: Card(
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 96),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                  vertical: 14,
+                ),
+                child: Column(
+                  children: [
+                    Opacity(
+                      opacity: enabled ? 1 : 0.5,
+                      child: IconBadge(icon: icon, size: 40),
                     ),
-                  ),
-                  if (note != null)
+                    const SizedBox(height: 8),
                     Text(
-                      note!,
+                      label,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: AppColors.textSecondary,
-                        fontSize: 11,
+                      style: TextStyle(
+                        color: enabled
+                            ? AppColors.text
+                            : AppColors.textSecondary,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
-                ],
+                    if (note != null)
+                      Text(
+                        note!,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: AppColors.textSecondary,
+                          fontSize: 11,
+                        ),
+                      ),
+                  ],
+                ),
               ),
             ),
           ),

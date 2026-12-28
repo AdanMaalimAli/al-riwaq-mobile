@@ -1,5 +1,6 @@
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
 import 'package:al_riwaq/core/widgets/load_more.dart';
+import 'package:al_riwaq/core/widgets/motion.dart';
 import 'package:al_riwaq/core/widgets/skeleton.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -73,12 +74,14 @@ class PagedListView extends StatelessWidget {
     onRefresh: onRefresh,
     child: ListView.separated(
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
       itemCount: itemCount == 0 ? 1 : itemCount + (hasMore ? 1 : 0),
       separatorBuilder: (_, _) => const SizedBox(height: 10),
       itemBuilder: (context, i) {
         if (itemCount == 0) return empty;
-        if (i < itemCount) return itemBuilder(context, i);
+        if (i < itemCount) {
+          return EaseIn(index: i, child: itemBuilder(context, i));
+        }
         return LoadMore(
           failed: loadMoreFailed,
           failedText: loadMoreFailedText,

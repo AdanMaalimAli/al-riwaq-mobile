@@ -1,5 +1,7 @@
 import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
+import 'package:al_riwaq/core/widgets/motion.dart';
+import 'package:al_riwaq/core/widgets/stat_tile.dart';
 import 'package:al_riwaq/l10n/bidi.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:al_riwaq/l10n/short_time.dart';
@@ -23,72 +25,80 @@ class NotificationCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final unread = item.readAt == null;
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      color: unread ? AppColors.goldTint : null,
-      child: InkWell(
-        key: Key('notification-${item.id}'),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(_icon(item.type), size: 22, color: AppColors.emerald),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      bidiText(item.title),
-                      style: TextStyle(
-                        color: AppColors.text,
-                        fontSize: 15,
-                        fontWeight: unread ? FontWeight.w700 : FontWeight.w500,
-                      ),
-                    ),
-                    if (item.body case final body?)
+    return Pressable(
+      child: Card(
+        clipBehavior: Clip.antiAlias,
+        color: unread ? AppColors.goldTint : null,
+        child: InkWell(
+          key: Key('notification-${item.id}'),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                IconBadge(
+                  icon: _icon(item.type),
+                  highlighted: unread,
+                  size: 38,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
                       Text(
-                        bidiLines(body),
-                        style: const TextStyle(
-                          color: AppColors.textSecondary,
-                          fontSize: 14,
+                        bidiText(item.title),
+                        style: TextStyle(
+                          color: AppColors.text,
+                          fontSize: 15,
+                          fontWeight: unread
+                              ? FontWeight.w700
+                              : FontWeight.w500,
                         ),
                       ),
-                    const SizedBox(height: 4),
-                    Text(
-                      shortTimeLabel(
-                        context,
-                        item.createdAt,
-                        timezone: timezone,
-                        today: today,
+                      if (item.body case final body?)
+                        Text(
+                          bidiLines(body),
+                          style: const TextStyle(
+                            color: AppColors.textSecondary,
+                            fontSize: 14,
+                          ),
+                        ),
+                      const SizedBox(height: 4),
+                      Text(
+                        shortTimeLabel(
+                          context,
+                          item.createdAt,
+                          timezone: timezone,
+                          today: today,
+                        ),
+                        style: const TextStyle(
+                          color: AppColors.textSecondary,
+                          fontSize: 12,
+                        ),
                       ),
-                      style: const TextStyle(
-                        color: AppColors.textSecondary,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              if (unread) ...[
-                const SizedBox(width: 8),
-                Semantics(
-                  label: context.l10n.notificationUnread,
-                  child: Container(
-                    key: Key('notification-dot-${item.id}'),
-                    margin: const EdgeInsets.only(top: 6),
-                    width: 8,
-                    height: 8,
-                    decoration: const BoxDecoration(
-                      color: AppColors.dangerText,
-                      shape: BoxShape.circle,
-                    ),
+                    ],
                   ),
                 ),
+                if (unread) ...[
+                  const SizedBox(width: 8),
+                  Semantics(
+                    label: context.l10n.notificationUnread,
+                    child: Container(
+                      key: Key('notification-dot-${item.id}'),
+                      margin: const EdgeInsets.only(top: 6),
+                      width: 8,
+                      height: 8,
+                      decoration: const BoxDecoration(
+                        color: AppColors.dangerText,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),

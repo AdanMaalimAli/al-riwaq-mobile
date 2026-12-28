@@ -79,25 +79,39 @@ class _CodeFormState extends ConsumerState<CodeForm> {
         const SizedBox(height: 20),
         LabeledField(
           label: l10n.codeTitle,
-          child: TextField(
-            key: const Key('code-field'),
-            controller: _code,
-            autofocus: true,
-            // Not disabled while checking: that would close the keyboard.
-            readOnly: busy,
-            keyboardType: TextInputType.number,
-            textDirection: TextDirection.ltr,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 24, letterSpacing: 8),
-            inputFormatters: [
-              FilteringTextInputFormatter.digitsOnly,
-              LengthLimitingTextInputFormatter(_length),
+          child: Stack(
+            children: [
+              _CodeBoxes(code: _code, length: _length),
+              Positioned.fill(
+                child: TextField(
+                  key: const Key('code-field'),
+                  controller: _code,
+                  autofocus: true,
+                  // Not disabled while checking: that would close the keyboard.
+                  readOnly: busy,
+                  keyboardType: TextInputType.number,
+                  textDirection: TextDirection.ltr,
+                  // The boxes under it show the digits.
+                  showCursor: false,
+                  style: const TextStyle(color: Colors.transparent),
+                  decoration: const InputDecoration(
+                    filled: false,
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                  ),
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                    LengthLimitingTextInputFormatter(_length),
+                  ],
+                  autofillHints: const [AutofillHints.oneTimeCode],
+                  onChanged: (_) async {
+                    setState(() {});
+                    await _verify();
+                  },
+                ),
+              ),
             ],
-            autofillHints: const [AutofillHints.oneTimeCode],
-            onChanged: (_) async {
-              setState(() {});
-              await _verify();
-            },
           ),
         ),
       ],
@@ -123,4 +137,57 @@ class _CodeFormState extends ConsumerState<CodeForm> {
       ],
     );
   }
+}
+
+/// One box per digit; the next one to type is outlined.
+class _CodeBoxes extends StatelessWidget {
+  const new({required this.code, required this.length});
+
+  final TextEditingController code;
+  final int length;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: ValueListenableBuilder(
+      valueListenable: code,
+      builder: (context, value, _) {
+        final digits = value.text;
+        return Row(
+          textDirection: TextDirection.ltr,
+          children: [
+            for (var i = 0; i < length; i++) ...[
+              if (i > 0) const SizedBox(width: 8),
+              Expanded(
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 150),
+                  height: 58,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: i < digits.length
+                        ? AppColors.successBg
+                        : AppColors.surface,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: i <= digits.length
+                          ? AppColors.emerald
+                          : AppColors.border,
+                      width: i == digits.length ? 2 : 1,
+                    ),
+                  ),
+                  child: Text(
+                    i < digits.length ? digits[i] : '',
+                    style: const TextStyle(
+                      color: AppColors.emerald,
+                      fontSize: 24,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ],
+        );
+      },
+    ),
+  );
 }

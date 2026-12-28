@@ -1,8 +1,8 @@
 import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/time/time_format.dart';
+import 'package:al_riwaq/core/widgets/page_frame.dart';
 import 'package:al_riwaq/features/classes/domain/class_group_name.dart';
-import 'package:al_riwaq/features/home/ui/widgets/home_frame.dart';
 import 'package:al_riwaq/l10n/bidi.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
@@ -46,7 +46,7 @@ class NextClassCard extends StatelessWidget {
         bidiText(topic),
     ]);
 
-    return HomeHero(
+    return PageHero(
       key: const Key('home-next-class'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

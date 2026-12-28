@@ -59,7 +59,7 @@ class SessionHeader extends StatelessWidget {
           d.classGroup.displayName,
           key: const Key('session-title'),
           style: const TextStyle(
-            color: AppColors.text,
+            color: Colors.white,
             fontSize: 22,
             fontWeight: FontWeight.w700,
           ),
@@ -127,15 +127,12 @@ class _InfoRow extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 18, color: AppColors.textSecondary),
+        Icon(icon, size: 18, color: AppColors.goldLight),
         const SizedBox(width: 8),
         Expanded(
           child: Text(
             text,
-            style: const TextStyle(
-              color: AppColors.textSecondary,
-              fontSize: 14,
-            ),
+            style: const TextStyle(color: AppColors.goldLight, fontSize: 14),
           ),
         ),
       ],

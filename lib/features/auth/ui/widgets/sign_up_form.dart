@@ -1,5 +1,7 @@
+import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/widgets/busy_button.dart';
 import 'package:al_riwaq/core/widgets/labeled_field.dart';
+import 'package:al_riwaq/core/widgets/motion.dart';
 import 'package:al_riwaq/features/auth/domain/auth_step.dart';
 import 'package:al_riwaq/features/auth/providers/sign_in_notifier.dart';
 import 'package:al_riwaq/features/auth/ui/widgets/auth_form.dart';
@@ -82,28 +84,39 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
     return AuthForm(
       title: l10n.signUpTitle,
       fields: [
-        field(
-          'sign-up-first-name',
-          l10n.signUpFirstName,
-          _firstName,
-          autofill: AutofillHints.givenName,
-          name: true,
-        ),
-        field(
-          'sign-up-last-name',
-          l10n.signUpLastName,
-          _lastName,
-          autofill: AutofillHints.familyName,
-          name: true,
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Expanded(
+              child: field(
+                'sign-up-first-name',
+                l10n.signUpFirstName,
+                _firstName,
+                autofill: AutofillHints.givenName,
+                name: true,
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: field(
+                'sign-up-last-name',
+                l10n.signUpLastName,
+                _lastName,
+                autofill: AutofillHints.familyName,
+                name: true,
+              ),
+            ),
+          ],
         ),
         field(
           'sign-up-email',
           l10n.signUpEmail,
           _email,
           autofill: AutofillHints.email,
+          decoration: emailDecoration(_email.text),
           keyboard: TextInputType.emailAddress,
         ),
-        if (fields.password)
+        if (fields.password) ...[
           field(
             'sign-up-password',
             l10n.signUpPassword,
@@ -111,7 +124,7 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
             autofill: AutofillHints.newPassword,
             obscure: !_showPassword,
             decoration: InputDecoration(
-              helperText: l10n.signUpPasswordHelp(fields.passwordLength),
+              prefixIcon: const Icon(Icons.lock_outline),
               suffixIcon: IconButton(
                 icon: Icon(
                   _showPassword
@@ -122,6 +135,11 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
               ),
             ),
           ),
+          _PasswordLength(
+            length: _password.text.length,
+            minimum: fields.passwordLength,
+          ),
+        ],
       ],
       actions: [
         BusyButton(
@@ -137,6 +155,50 @@ class _SignUpFormState extends ConsumerState<SignUpForm> {
           child: Text(l10n.signInHaveAccount, textAlign: TextAlign.center),
         ),
       ],
+    );
+  }
+}
+
+/// Fills up while typing; green with a tick once long enough.
+class _PasswordLength extends StatelessWidget {
+  const new({required this.length, required this.minimum});
+
+  final int length;
+  final int minimum;
+
+  @override
+  Widget build(BuildContext context) {
+    final enough = length >= minimum;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 20),
+      child: Column(
+        children: [
+          AnimatedBar(
+            value: length / minimum,
+            color: enough ? AppColors.success : AppColors.gold,
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Icon(
+                enough ? Icons.check_circle : Icons.circle_outlined,
+                size: 18,
+                color: enough ? AppColors.success : AppColors.textSecondary,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  context.l10n.signUpPasswordHelp(minimum),
+                  style: TextStyle(
+                    color: enough ? AppColors.emerald : AppColors.textSecondary,
+                    fontSize: 13,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

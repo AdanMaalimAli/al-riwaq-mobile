@@ -43,7 +43,7 @@ class SessionHifzScreen extends ConsumerWidget {
               child: ListView(
                 key: const Key('session-hifz'),
                 physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
                 children: [
                   Text(
                     l10n.join([
@@ -94,7 +94,7 @@ class SessionHifzScreen extends ConsumerWidget {
               label: l10n.hifzLoading,
               container: true,
               child: const Padding(
-                padding: EdgeInsets.fromLTRB(16, 8, 16, 24),
+                padding: EdgeInsets.fromLTRB(16, 18, 16, 24),
                 child: SkeletonBox(height: 300, radius: 14),
               ),
             ),

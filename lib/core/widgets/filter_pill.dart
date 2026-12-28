@@ -7,6 +7,7 @@ class FilterPill extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onTap,
+    this.onDark = false,
     super.key,
   });
 
@@ -14,22 +15,35 @@ class FilterPill extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
+  /// On a dark green header: gold when selected.
+  final bool onDark;
+
   @override
-  Widget build(BuildContext context) => ChoiceChip(
-    label: Text(label),
-    selected: selected,
-    onSelected: (_) => onTap(),
-    showCheckmark: false,
-    materialTapTargetSize: MaterialTapTargetSize.padded,
-    backgroundColor: AppColors.surface,
-    selectedColor: AppColors.emerald,
-    labelStyle: TextStyle(
-      color: selected ? AppColors.goldLight : AppColors.text,
-      fontSize: 13,
-      fontWeight: FontWeight.w600,
-    ),
-    shape: StadiumBorder(
-      side: BorderSide(color: selected ? AppColors.emerald : AppColors.border),
-    ),
-  );
+  Widget build(BuildContext context) {
+    final (background, text) = switch ((selected, onDark)) {
+      (true, false) => (AppColors.emerald, AppColors.goldLight),
+      (false, false) => (AppColors.surface, AppColors.text),
+      (true, true) => (AppColors.gold, AppColors.deepGreen),
+      (false, true) => (AppColors.emerald, Colors.white),
+    };
+    return ChoiceChip(
+      label: Text(label),
+      selected: selected,
+      onSelected: (_) => onTap(),
+      showCheckmark: false,
+      materialTapTargetSize: MaterialTapTargetSize.padded,
+      backgroundColor: background,
+      selectedColor: background,
+      labelStyle: TextStyle(
+        color: text,
+        fontSize: 13,
+        fontWeight: FontWeight.w600,
+      ),
+      shape: StadiumBorder(
+        side: BorderSide(
+          color: selected || onDark ? background : AppColors.border,
+        ),
+      ),
+    );
+  }
 }

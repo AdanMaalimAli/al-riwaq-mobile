@@ -23,7 +23,7 @@ class SettingsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: WrappingTitle(l10n.moreSettings)),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+        padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
         children: [
           SectionHeading(l10n.settingsLanguage),
           MenuCard(

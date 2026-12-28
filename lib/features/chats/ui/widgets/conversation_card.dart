@@ -1,5 +1,6 @@
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/widgets/initials_avatar.dart';
+import 'package:al_riwaq/core/widgets/motion.dart';
 import 'package:al_riwaq/features/chats/providers/conversation_notifier.dart';
 import 'package:al_riwaq/features/chats/providers/conversations_notifier.dart';
 import 'package:al_riwaq/features/chats/ui/chat_labels.dart';
@@ -28,82 +29,88 @@ class ConversationCard extends StatelessWidget {
     final unread = c.unreadCount;
     final at = row.lastAt;
     const secondary = TextStyle(color: AppColors.textSecondary, fontSize: 13);
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Row(
-            children: [
-              InitialsAvatar(
-                firstName: c.classGroup?.course.title ?? c.otherUser?.firstName,
-                lastName: c.classGroup?.name ?? c.otherUser?.lastName,
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      conversationName(c),
-                      style: const TextStyle(
-                        color: AppColors.text,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Row(
-                      children: [
-                        if (row.pending != null) ...[
-                          const DeliveryIcon(
-                            status: DeliveryStatus.pending,
-                            color: AppColors.textSecondary,
-                          ),
-                          const SizedBox(width: 4),
-                        ],
-                        Expanded(
-                          // A preview of someone's text, so it may be cut.
-                          child: Text(
-                            _preview(context),
-                            key: Key('chat-preview-${c.id}'),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: unread == 0
-                                ? secondary
-                                : secondary.copyWith(
-                                    color: AppColors.text,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                          ),
+    return Pressable(
+      child: Card(
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Row(
+              children: [
+                InitialsAvatar(
+                  firstName:
+                      c.classGroup?.course.title ?? c.otherUser?.firstName,
+                  lastName: c.classGroup?.name ?? c.otherUser?.lastName,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        conversationName(c),
+                        style: const TextStyle(
+                          color: AppColors.text,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
                         ),
-                      ],
-                    ),
+                      ),
+                      const SizedBox(height: 2),
+                      Row(
+                        children: [
+                          if (row.pending != null) ...[
+                            const DeliveryIcon(
+                              status: DeliveryStatus.pending,
+                              color: AppColors.textSecondary,
+                            ),
+                            const SizedBox(width: 4),
+                          ],
+                          Expanded(
+                            // A preview of someone's text, so it may be cut.
+                            child: Text(
+                              _preview(context),
+                              key: Key('chat-preview-${c.id}'),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: unread == 0
+                                  ? secondary
+                                  : secondary.copyWith(
+                                      color: AppColors.text,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    if (at != null)
+                      Text(
+                        shortTimeLabel(
+                          context,
+                          at,
+                          timezone: state.timezone,
+                          today: state.today,
+                        ),
+                        style: secondary.copyWith(fontSize: 12),
+                      ),
+                    if (unread > 0) ...[
+                      const SizedBox(height: 6),
+                      UnreadBadge(
+                        key: Key('chat-unread-${c.id}'),
+                        count: unread,
+                      ),
+                    ],
                   ],
                 ),
-              ),
-              const SizedBox(width: 8),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  if (at != null)
-                    Text(
-                      shortTimeLabel(
-                        context,
-                        at,
-                        timezone: state.timezone,
-                        today: state.today,
-                      ),
-                      style: secondary.copyWith(fontSize: 12),
-                    ),
-                  if (unread > 0) ...[
-                    const SizedBox(height: 6),
-                    UnreadBadge(key: Key('chat-unread-${c.id}'), count: unread),
-                  ],
-                ],
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

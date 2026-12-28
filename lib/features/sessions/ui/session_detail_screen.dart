@@ -4,6 +4,7 @@ import 'package:al_riwaq/core/platform/open_url.dart';
 import 'package:al_riwaq/core/router/app_router.dart';
 import 'package:al_riwaq/core/time/time_format.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
+import 'package:al_riwaq/core/widgets/page_frame.dart';
 import 'package:al_riwaq/core/widgets/skeleton.dart';
 import 'package:al_riwaq/features/sessions/providers/session_detail_notifier.dart';
 import 'package:al_riwaq/features/sessions/ui/widgets/lesson_plan_card.dart';
@@ -51,46 +52,59 @@ class SessionDetailScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.classDetailTitle)),
+      appBar: AppBar(
+        shape: data == null ? null : PageHero.appBarShape,
+        title: Text(l10n.classDetailTitle),
+      ),
       body: session.when(
         data: (state) => ListView(
           key: const Key('session-content'),
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          padding: EdgeInsets.zero,
           children: [
-            SessionHeader(
-              state: state,
-              timeFormat: timeFormat!,
-              dateFormat: MarkazDateFormat(locale),
-            ),
-            const SizedBox(height: 20),
-            LessonPlanCard(
-              topic: state.detail.topic,
-              lesson: state.detail.lesson,
-            ),
-            const SizedBox(height: 12),
-            StudentsCard(students: state.students),
-            if (state.showAttendance) ...[
-              const SizedBox(height: 12),
-              SessionTools(
-                onAttendance: () =>
-                    context.push(AppRoutes.attendance(sessionId)),
-                // Not for a substitute or a read-only viewer.
-                onNewAssessment: state.canAssess
-                    ? () => context.push(
-                        AppRoutes.newAssessment(sessionId: sessionId),
-                      )
-                    : null,
-                onHifz: state.showHifz
-                    ? () => context.push(AppRoutes.sessionHifz(sessionId))
-                    : null,
-                // After the class the bottom bar shows the counts instead.
-                attendanceNote: switch (state.attendance) {
-                  final a? when a.taken && state.status != ClassStatus.done =>
-                    l10n.sessionAttendanceSummary(a.attended, a.total),
-                  _ => null,
-                },
+            PageHero(
+              child: SessionHeader(
+                state: state,
+                timeFormat: timeFormat!,
+                dateFormat: MarkazDateFormat(locale),
               ),
-            ],
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  LessonPlanCard(
+                    topic: state.detail.topic,
+                    lesson: state.detail.lesson,
+                  ),
+                  const SizedBox(height: 12),
+                  StudentsCard(students: state.students),
+                  if (state.showAttendance) ...[
+                    const SizedBox(height: 12),
+                    SessionTools(
+                      onAttendance: () =>
+                          context.push(AppRoutes.attendance(sessionId)),
+                      // Not for a substitute or a read-only viewer.
+                      onNewAssessment: state.canAssess
+                          ? () => context.push(
+                              AppRoutes.newAssessment(sessionId: sessionId),
+                            )
+                          : null,
+                      onHifz: state.showHifz
+                          ? () => context.push(AppRoutes.sessionHifz(sessionId))
+                          : null,
+                      // After class the bottom bar shows the counts instead.
+                      attendanceNote: switch (state.attendance) {
+                        final a?
+                            when a.taken && state.status != ClassStatus.done =>
+                          l10n.sessionAttendanceSummary(a.attended, a.total),
+                        _ => null,
+                      },
+                    ),
+                  ],
+                ],
+              ),
+            ),
           ],
         ),
         loading: () => const _SessionSkeleton(),

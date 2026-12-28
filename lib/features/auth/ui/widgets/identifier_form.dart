@@ -47,6 +47,7 @@ class _IdentifierFormState extends ConsumerState<IdentifierForm> {
             key: const Key('sign-in-identifier'),
             controller: _identifier,
             enabled: !busy,
+            decoration: emailDecoration(_identifier.text),
             keyboardType: TextInputType.emailAddress,
             // Addresses read left to right in Arabic too.
             textDirection: TextDirection.ltr,

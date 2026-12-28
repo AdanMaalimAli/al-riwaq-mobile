@@ -37,7 +37,7 @@ class AuthForm extends ConsumerWidget {
               title,
               style: const TextStyle(
                 color: AppColors.text,
-                fontSize: 20,
+                fontSize: 24,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -51,3 +51,11 @@ class AuthForm extends ConsumerWidget {
     );
   }
 }
+
+/// An envelope, and a tick once [text] looks like an address.
+InputDecoration emailDecoration(String text) => InputDecoration(
+  prefixIcon: const Icon(Icons.mail_outline),
+  suffixIcon: RegExp(r'^\S+@\S+\.\S{2,}$').hasMatch(text.trim())
+      ? const Icon(Icons.check_circle, color: AppColors.success)
+      : null,
+);

@@ -1,9 +1,10 @@
 import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/router/app_router.dart';
-import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/widgets/empty_state.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
 import 'package:al_riwaq/core/widgets/load_more.dart';
+import 'package:al_riwaq/core/widgets/motion.dart';
+import 'package:al_riwaq/core/widgets/page_frame.dart';
 import 'package:al_riwaq/core/widgets/skeleton.dart';
 import 'package:al_riwaq/features/me/providers/me_provider.dart';
 import 'package:al_riwaq/features/students/providers/students_notifier.dart';
@@ -27,87 +28,68 @@ class StudentsScreen extends ConsumerWidget {
     final notifier = ref.read(studentsProvider.notifier);
     final total = students.hasError ? null : students.value?.total;
 
-    return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: RefreshIndicator(
-          color: Theme.of(context).colorScheme.primary,
-          onRefresh: notifier.refresh,
-          child: CustomScrollView(
-            key: const Key('students-content'),
-            physics: const AlwaysScrollableScrollPhysics(),
-            slivers: [
-              SliverPadding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-                sliver: SliverToBoxAdapter(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        isOwner ? l10n.homeStatStudents : l10n.studentsTitle,
-                        style: const TextStyle(
-                          color: AppColors.text,
-                          fontSize: 22,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      Text(
-                        total == null ? '' : l10n.studentCount(total),
-                        key: const Key('students-count'),
-                        style: const TextStyle(
-                          color: AppColors.textSecondary,
-                          fontSize: 13,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      const StudentsFilters(),
-                    ],
+    return PageFrame(
+      header: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          PageTitle(
+            isOwner ? l10n.homeStatStudents : l10n.studentsTitle,
+            subtitle: total == null ? '' : l10n.studentCount(total),
+            subtitleKey: const Key('students-count'),
+          ),
+          const SizedBox(height: 14),
+          const StudentsFilters(),
+        ],
+      ),
+      child: RefreshIndicator(
+        color: Theme.of(context).colorScheme.primary,
+        onRefresh: notifier.refresh,
+        child: CustomScrollView(
+          key: const Key('students-content'),
+          physics: const AlwaysScrollableScrollPhysics(),
+          slivers: [
+            ...students.when(
+              data: (state) => [
+                if (state.items.isEmpty)
+                  _padded(
+                    SliverToBoxAdapter(
+                      child: ref.watch(studentsFilterProvider).isActive
+                          ? EmptyState(
+                              icon: Icons.search_off,
+                              label: l10n.studentsNoMatches,
+                            )
+                          : EmptyState(
+                              icon: Icons.people_outline,
+                              label: l10n.studentsEmpty,
+                            ),
+                    ),
+                  )
+                else
+                  _padded(_list(context, state, notifier.loadMore)),
+              ],
+              loading: () => [
+                _padded(const SliverToBoxAdapter(child: _ListSkeleton())),
+              ],
+              error: (error, _) => [
+                SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: ErrorRetryView(
+                    error: error,
+                    onRetry: () => ref
+                      ..invalidate(studentCoursesProvider)
+                      ..invalidate(studentsProvider),
                   ),
                 ),
-              ),
-              ...students.when(
-                data: (state) => [
-                  if (state.items.isEmpty)
-                    _padded(
-                      SliverToBoxAdapter(
-                        child: ref.watch(studentsFilterProvider).isActive
-                            ? EmptyState(
-                                icon: Icons.search_off,
-                                label: l10n.studentsNoMatches,
-                              )
-                            : EmptyState(
-                                icon: Icons.people_outline,
-                                label: l10n.studentsEmpty,
-                              ),
-                      ),
-                    )
-                  else
-                    _padded(_list(context, state, notifier.loadMore)),
-                ],
-                loading: () => [
-                  _padded(const SliverToBoxAdapter(child: _ListSkeleton())),
-                ],
-                error: (error, _) => [
-                  SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: ErrorRetryView(
-                      error: error,
-                      onRetry: () => ref
-                        ..invalidate(studentCoursesProvider)
-                        ..invalidate(studentsProvider),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
+              ],
+            ),
+          ],
         ),
       ),
     );
   }
 
   static Widget _padded(Widget sliver) => SliverPadding(
-    padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+    padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
     sliver: sliver,
   );
 
@@ -129,9 +111,13 @@ class StudentsScreen extends ConsumerWidget {
           );
         }
         final item = state.items[i];
-        return StudentCard(
-          item: item,
-          onTap: () => context.push(AppRoutes.studentProfile(item.student.id)),
+        return EaseIn(
+          index: i,
+          child: StudentCard(
+            item: item,
+            onTap: () =>
+                context.push(AppRoutes.studentProfile(item.student.id)),
+          ),
         );
       },
     );

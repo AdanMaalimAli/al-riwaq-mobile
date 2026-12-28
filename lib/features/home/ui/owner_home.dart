@@ -1,8 +1,8 @@
 import 'package:al_riwaq/core/router/app_router.dart';
 import 'package:al_riwaq/core/time/time_format.dart';
+import 'package:al_riwaq/core/widgets/page_frame.dart';
 import 'package:al_riwaq/core/widgets/section_title.dart';
 import 'package:al_riwaq/features/home/providers/owner_home_notifier.dart';
-import 'package:al_riwaq/features/home/ui/widgets/home_frame.dart';
 import 'package:al_riwaq/features/home/ui/widgets/home_header.dart';
 import 'package:al_riwaq/features/home/ui/widgets/owner_cards.dart';
 import 'package:al_riwaq/features/home/ui/widgets/owner_today.dart';
@@ -24,7 +24,8 @@ class OwnerHome extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final dashboard = state.dashboard;
-    return HomeFrame(
+    return PageFrame(
+      rounded: false,
       header: HomeHeader(
         overline: bidiText(state.markazName),
         firstName: state.user.firstName,

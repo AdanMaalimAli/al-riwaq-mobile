@@ -7,7 +7,7 @@ import 'package:al_riwaq/features/me/data/mock_me_repository.dart';
 import 'package:al_riwaq/main.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart' show FilledButton;
+import 'package:material_ui/material_ui.dart' show FilledButton, Icons;
 
 import '../../../helpers/app_overrides.dart';
 import '../../../helpers/golden.dart';
@@ -36,6 +36,7 @@ void main() {
 
   Future<void> tap(WidgetTester tester, String key) async {
     await tester.ensureVisible(find.byKey(Key(key)));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(Key(key)));
     await tester.pumpAndSettle();
   }
@@ -70,6 +71,10 @@ void main() {
     // Checked at the sixth digit.
     await type(tester, 'code-field', '12345');
     expect(auth.codes, isEmpty);
+    // One box per digit.
+    for (final digit in ['1', '2', '3', '4', '5']) {
+      expect(find.text(digit), findsOneWidget);
+    }
     await type(tester, 'code-field', '123456');
     expect(auth.codes, ['123456']);
     expect(find.text('Ustadh Ahmed'), findsOneWidget);
@@ -115,6 +120,10 @@ void main() {
     expect(find.textContaining('Phone'), findsNothing);
     await tap(tester, 'sign-up-continue');
     expect(auth.accounts, isEmpty, reason: 'The password is missing');
+    // The email looks right; the password gets its tick once long enough.
+    expect(find.byIcon(Icons.check_circle), findsOneWidget);
+    await type(tester, 'sign-up-password', 'fifteen letters');
+    expect(find.byIcon(Icons.check_circle), findsNWidgets(2));
     await type(tester, 'sign-up-password', 'a long secret');
     await tap(tester, 'sign-up-continue');
     expect(auth.accounts.single, (

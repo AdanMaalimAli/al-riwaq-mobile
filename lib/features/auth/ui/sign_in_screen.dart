@@ -1,5 +1,7 @@
 import 'package:al_riwaq/core/app_scope.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
+import 'package:al_riwaq/core/widgets/brand_mark.dart';
+import 'package:al_riwaq/core/widgets/motion.dart';
 import 'package:al_riwaq/features/auth/providers/sign_in_notifier.dart';
 import 'package:al_riwaq/features/auth/ui/widgets/code_form.dart';
 import 'package:al_riwaq/features/auth/ui/widgets/identifier_form.dart';
@@ -15,7 +17,6 @@ class SignInScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
     final stage = ref.watch(signInProvider.select((s) => s.stage));
     ref.listen(signInProvider.select((s) => s.stage), (_, stage) {
       if (stage == SignInStage.signedIn) AppScope.of(context).restart();
@@ -35,31 +36,7 @@ class SignInScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 32, 16, 28),
-                  child: Column(
-                    children: [
-                      Text(
-                        l10n.appTitle,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          color: AppColors.gold,
-                          fontSize: 32,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        l10n.signInTagline,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          color: AppColors.goldLight,
-                          fontSize: 15,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                _Brand(compact: MediaQuery.viewInsetsOf(context).bottom > 0),
                 Expanded(
                   child: ClipRRect(
                     borderRadius: const BorderRadius.vertical(
@@ -67,22 +44,25 @@ class SignInScreen extends ConsumerWidget {
                     ),
                     child: ColoredBox(
                       color: AppColors.background,
-                      child: IndexedStack(
-                        // Keeps what was typed when going back.
-                        index: switch (stage) {
-                          SignInStage.identifier => 0,
-                          SignInStage.signUp => 1,
-                          SignInStage.code || SignInStage.signedIn => 2,
-                        },
-                        children: [
-                          const IdentifierForm(),
-                          const SignUpForm(),
-                          if (stage == SignInStage.code ||
-                              stage == SignInStage.signedIn)
-                            const CodeForm()
-                          else
-                            const SizedBox.shrink(),
-                        ],
+                      child: EaseIn(
+                        replay: stage,
+                        child: IndexedStack(
+                          // Keeps what was typed when going back.
+                          index: switch (stage) {
+                            SignInStage.identifier => 0,
+                            SignInStage.signUp => 1,
+                            SignInStage.code || SignInStage.signedIn => 2,
+                          },
+                          children: [
+                            const IdentifierForm(),
+                            const SignUpForm(),
+                            if (stage == SignInStage.code ||
+                                stage == SignInStage.signedIn)
+                              const CodeForm()
+                            else
+                              const SizedBox.shrink(),
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -90,6 +70,55 @@ class SignInScreen extends ConsumerWidget {
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Logo, name and tagline; only the name while the keyboard needs the room.
+class _Brand extends StatelessWidget {
+  const new({required this.compact});
+
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AnimatedSize(
+      duration: const Duration(milliseconds: 200),
+      curve: Curves.easeOut,
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(
+          16,
+          compact ? 10 : 28,
+          16,
+          compact ? 14 : 26,
+        ),
+        child: Column(
+          children: [
+            if (!compact) ...[const BrandMark(), const SizedBox(height: 14)],
+            Text(
+              l10n.appTitle,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: compact ? 20 : 28,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            if (!compact) ...[
+              const SizedBox(height: 4),
+              Text(
+                l10n.signInTagline,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: AppColors.goldLight,
+                  fontSize: 14,
+                ),
+              ),
+            ],
+          ],
         ),
       ),
     );

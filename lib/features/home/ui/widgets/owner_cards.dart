@@ -1,5 +1,6 @@
 import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
+import 'package:al_riwaq/core/widgets/motion.dart';
 import 'package:al_riwaq/core/widgets/stat_tile.dart';
 import 'package:al_riwaq/core/widgets/status_chip.dart';
 import 'package:al_riwaq/l10n/bidi.dart';
@@ -223,13 +224,8 @@ class _Bar extends StatelessWidget {
   final bool full;
 
   @override
-  Widget build(BuildContext context) => ExcludeSemantics(
-    child: LinearProgressIndicator(
-      value: value.clamp(0, 1),
-      minHeight: 6,
-      borderRadius: BorderRadius.circular(3),
-      backgroundColor: AppColors.neutralBg,
-      color: full ? AppColors.gold : AppColors.emerald,
-    ),
+  Widget build(BuildContext context) => AnimatedBar(
+    value: value,
+    color: full ? AppColors.gold : AppColors.emerald,
   );
 }

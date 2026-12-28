@@ -1,5 +1,7 @@
 import 'package:al_riwaq/core/app_scope.dart';
+import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/widgets/async_body.dart';
+import 'package:al_riwaq/core/widgets/page_frame.dart';
 import 'package:al_riwaq/features/auth/providers/session_controller.dart';
 import 'package:al_riwaq/features/markaz/providers/start_notifier.dart';
 import 'package:al_riwaq/features/markaz/ui/widgets/create_markaz_form.dart';
@@ -20,9 +22,11 @@ class StartScreen extends ConsumerWidget {
     });
     return Scaffold(
       appBar: AppBar(
+        shape: PageHero.appBarShape,
         actions: [
           TextButton(
             key: const Key('start-sign-out'),
+            style: TextButton.styleFrom(foregroundColor: AppColors.gold),
             onPressed: () async {
               final app = AppScope.of(context);
               await ref.read(sessionControllerProvider).signOut();

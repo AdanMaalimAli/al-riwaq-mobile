@@ -47,6 +47,7 @@ class ProfileHeader extends StatelessWidget {
               firstName: student.firstName,
               lastName: student.lastName,
               size: 64,
+              onDark: true,
             ),
             const SizedBox(width: 16),
             Expanded(
@@ -56,8 +57,8 @@ class ProfileHeader extends StatelessWidget {
                   Text(
                     bidiText(personName(student.firstName, student.lastName)),
                     style: const TextStyle(
-                      color: AppColors.text,
-                      fontSize: 20,
+                      color: Colors.white,
+                      fontSize: 22,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -73,7 +74,7 @@ class ProfileHeader extends StatelessWidget {
                         ),
                       ]),
                       style: const TextStyle(
-                        color: AppColors.textSecondary,
+                        color: AppColors.goldLight,
                         fontSize: 13,
                       ),
                     ),
@@ -89,11 +90,17 @@ class ProfileHeader extends StatelessWidget {
             children: [
               if (onMessage != null)
                 Expanded(
-                  child: FilledButton(
+                  child: FilledButton.icon(
                     key: const Key('student-message-parent'),
                     onPressed: onMessage,
-                    style: _buttonStyle,
-                    child: Text(
+                    style: _buttonStyle.copyWith(
+                      backgroundColor: WidgetStateProperty.all(AppColors.gold),
+                      foregroundColor: WidgetStateProperty.all(
+                        AppColors.deepGreen,
+                      ),
+                    ),
+                    icon: const Icon(Icons.chat_bubble_outline, size: 18),
+                    label: Text(
                       l10n.studentMessageParent,
                       textAlign: TextAlign.center,
                     ),
@@ -103,11 +110,17 @@ class ProfileHeader extends StatelessWidget {
                 const SizedBox(width: 12),
               if (onCall != null)
                 Expanded(
-                  child: OutlinedButton(
+                  child: OutlinedButton.icon(
                     key: const Key('student-call-parent'),
                     onPressed: onCall,
-                    style: _buttonStyle,
-                    child: Text(
+                    style: _buttonStyle.copyWith(
+                      foregroundColor: WidgetStateProperty.all(Colors.white),
+                      side: WidgetStateProperty.all(
+                        const BorderSide(color: Colors.white54),
+                      ),
+                    ),
+                    icon: const Icon(Icons.call_outlined, size: 18),
+                    label: Text(
                       l10n.studentCallParent,
                       textAlign: TextAlign.center,
                     ),

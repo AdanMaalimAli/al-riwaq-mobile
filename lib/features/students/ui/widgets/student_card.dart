@@ -1,5 +1,6 @@
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/widgets/initials_avatar.dart';
+import 'package:al_riwaq/core/widgets/motion.dart';
 import 'package:al_riwaq/features/classes/domain/class_group_name.dart';
 import 'package:al_riwaq/features/students/domain/student_list_item.dart';
 import 'package:al_riwaq/l10n/bidi.dart';
@@ -27,57 +28,65 @@ class StudentCard extends StatelessWidget {
         l10n.studentPercent(p.percent),
       ]),
     };
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        key: Key('student-${student.id}'),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Row(
-            children: [
-              InitialsAvatar(
-                firstName: student.firstName,
-                lastName: student.lastName,
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      bidiText(personName(student.firstName, student.lastName)),
-                      style: const TextStyle(
-                        color: AppColors.text,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    if (item.classGroup case final group?) ...[
-                      const SizedBox(height: 2),
+    return Pressable(
+      child: Card(
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          key: Key('student-${student.id}'),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Row(
+              children: [
+                InitialsAvatar(
+                  firstName: student.firstName,
+                  lastName: student.lastName,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
                       Text(
-                        group.displayName,
+                        bidiText(
+                          personName(student.firstName, student.lastName),
+                        ),
                         style: const TextStyle(
-                          color: AppColors.textSecondary,
-                          fontSize: 13,
+                          color: AppColors.text,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
-                    ],
-                    const SizedBox(height: 2),
-                    Text(
-                      progressLine,
-                      style: const TextStyle(
-                        color: AppColors.goldDark,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
+                      if (item.classGroup case final group?) ...[
+                        const SizedBox(height: 2),
+                        Text(
+                          group.displayName,
+                          style: const TextStyle(
+                            color: AppColors.textSecondary,
+                            fontSize: 13,
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 2),
+                      Text(
+                        progressLine,
+                        style: const TextStyle(
+                          color: AppColors.goldDark,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                  ],
+                      if (progress case final p?) ...[
+                        const SizedBox(height: 8),
+                        AnimatedBar(value: p.percent / 100),
+                      ],
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              const Icon(Icons.chevron_right, color: AppColors.textSecondary),
-            ],
+                const SizedBox(width: 8),
+                const Icon(Icons.chevron_right, color: AppColors.textSecondary),
+              ],
+            ),
           ),
         ),
       ),

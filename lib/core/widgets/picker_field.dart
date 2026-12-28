@@ -7,12 +7,14 @@ class PickerField extends StatelessWidget {
     required this.value,
     required this.placeholder,
     required this.onTap,
+    this.icon,
     super.key,
   });
 
   /// Null shows [placeholder].
   final String? value;
   final String placeholder;
+  final IconData? icon;
 
   /// Null: read-only.
   final VoidCallback? onTap;
@@ -33,6 +35,10 @@ class PickerField extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
           child: Row(
             children: [
+              if (icon case final icon?) ...[
+                Icon(icon, size: 22, color: AppColors.emerald),
+                const SizedBox(width: 12),
+              ],
               Expanded(
                 child: Text(
                   value ?? placeholder,

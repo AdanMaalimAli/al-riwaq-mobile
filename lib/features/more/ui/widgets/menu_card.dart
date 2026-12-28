@@ -1,4 +1,5 @@
 import 'package:al_riwaq/core/theme/app_colors.dart';
+import 'package:al_riwaq/core/widgets/stat_tile.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Rows in one card, with lines between them.
@@ -54,7 +55,10 @@ class MenuRow extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         child: Row(
           children: [
-            Icon(icon, size: 22, color: color ?? AppColors.emerald),
+            if (color == null)
+              IconBadge(icon: icon, size: 36)
+            else
+              SizedBox(width: 36, child: Icon(icon, size: 22, color: color)),
             const SizedBox(width: 14),
             Expanded(
               child: Text(

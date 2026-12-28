@@ -62,7 +62,7 @@ class _StudentsFiltersState extends ConsumerState<StudentsFilters> {
           ),
         ),
         if (courses.length > 1) ...[
-          const SizedBox(height: 8),
+          const SizedBox(height: 10),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
@@ -70,6 +70,7 @@ class _StudentsFiltersState extends ConsumerState<StudentsFilters> {
                 FilterPill(
                   key: const Key('students-course-all'),
                   label: l10n.studentsFilterAll,
+                  onDark: true,
                   selected: filter.courseId == null,
                   onTap: () => notifier.selectCourse(null),
                 ),
@@ -78,6 +79,7 @@ class _StudentsFiltersState extends ConsumerState<StudentsFilters> {
                   FilterPill(
                     key: Key('students-course-${c.id}'),
                     label: bidiText(c.title),
+                    onDark: true,
                     selected: filter.courseId == c.id,
                     onTap: () => notifier.selectCourse(c.id),
                   ),

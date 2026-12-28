@@ -1,6 +1,7 @@
 import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/time/time_format.dart';
+import 'package:al_riwaq/core/widgets/motion.dart';
 import 'package:al_riwaq/core/widgets/status_chip.dart';
 import 'package:al_riwaq/features/classes/domain/class_group_name.dart';
 import 'package:al_riwaq/features/sessions/domain/session_timeline.dart';
@@ -63,80 +64,82 @@ class SessionCard extends StatelessWidget {
       ClassMode.inPerson => l10n.classModeInPerson,
     };
 
-    return Card(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
-        side: highlighted
-            ? const BorderSide(color: AppColors.emerald, width: 2)
-            : const BorderSide(color: AppColors.border),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        key: Key('schedule-session-${s.id}'),
-        onTap: onTap,
-        child: Padding(
-          // Same outer size with the 2px border as with the 1px one.
-          padding: EdgeInsets.all(highlighted ? 13 : 14),
-          child: Row(
-            children: [
-              SizedBox(
-                width: 52,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      timeFormat.hourMinute(s.startsAt),
-                      style: TextStyle(
-                        color: mainColor,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
+    return Pressable(
+      child: Card(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: highlighted
+              ? const BorderSide(color: AppColors.emerald, width: 2)
+              : const BorderSide(color: AppColors.border),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          key: Key('schedule-session-${s.id}'),
+          onTap: onTap,
+          child: Padding(
+            // Same outer size with the 2px border as with the 1px one.
+            padding: EdgeInsets.all(highlighted ? 13 : 14),
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 52,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        timeFormat.hourMinute(s.startsAt),
+                        style: TextStyle(
+                          color: mainColor,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                    Text(
-                      timeFormat.period(s.startsAt),
-                      style: const TextStyle(
-                        color: AppColors.textSecondary,
-                        fontSize: 11,
+                      Text(
+                        timeFormat.period(s.startsAt),
+                        style: const TextStyle(
+                          color: AppColors.textSecondary,
+                          fontSize: 11,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-              Container(width: 1, height: 38, color: AppColors.border),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      s.classGroup.displayName,
-                      style: TextStyle(
-                        color: mainColor,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        decoration: item.status == SessionTimeStatus.cancelled
-                            ? TextDecoration.lineThrough
-                            : null,
-                        decorationColor: AppColors.textSecondary,
+                Container(width: 1, height: 38, color: AppColors.border),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        s.classGroup.displayName,
+                        style: TextStyle(
+                          color: mainColor,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          decoration: item.status == SessionTimeStatus.cancelled
+                              ? TextDecoration.lineThrough
+                              : null,
+                          decorationColor: AppColors.textSecondary,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      l10n.join([
-                        mode,
-                        l10n.durationMinutes(item.minutes),
-                        l10n.studentCount(s.classGroup.studentCount),
-                      ]),
-                      style: const TextStyle(
-                        color: AppColors.textSecondary,
-                        fontSize: 12,
+                      const SizedBox(height: 2),
+                      Text(
+                        l10n.join([
+                          mode,
+                          l10n.durationMinutes(item.minutes),
+                          l10n.studentCount(s.classGroup.studentCount),
+                        ]),
+                        style: const TextStyle(
+                          color: AppColors.textSecondary,
+                          fontSize: 12,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-              if (chip != null) ...[const SizedBox(width: 8), chip],
-            ],
+                if (chip != null) ...[const SizedBox(width: 8), chip],
+              ],
+            ),
           ),
         ),
       ),

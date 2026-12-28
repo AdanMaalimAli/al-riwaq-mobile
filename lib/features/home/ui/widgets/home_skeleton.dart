@@ -1,5 +1,5 @@
+import 'package:al_riwaq/core/widgets/page_frame.dart';
 import 'package:al_riwaq/core/widgets/skeleton.dart';
-import 'package:al_riwaq/features/home/ui/widgets/home_frame.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -13,14 +13,15 @@ class HomeSkeleton extends StatelessWidget {
       label: context.l10n.homeLoading,
       container: true,
       child: ExcludeSemantics(
-        child: HomeFrame(
+        child: PageFrame(
+          rounded: false,
           header: const SizedBox(height: 48),
           child: ListView(
             key: const Key('home-skeleton'),
             physics: const NeverScrollableScrollPhysics(),
             padding: EdgeInsets.zero,
             children: [
-              const HomeHero(child: SizedBox(height: 130)),
+              const PageHero(child: SizedBox(height: 130)),
               Padding(
                 padding: const EdgeInsets.all(16),
                 child: Column(

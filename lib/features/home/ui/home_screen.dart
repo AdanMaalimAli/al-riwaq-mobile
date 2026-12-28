@@ -3,11 +3,11 @@ import 'package:al_riwaq/core/router/app_router.dart';
 import 'package:al_riwaq/core/time/time_format.dart';
 import 'package:al_riwaq/core/widgets/empty_state.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
+import 'package:al_riwaq/core/widgets/page_frame.dart';
 import 'package:al_riwaq/features/chats/providers/conversations_notifier.dart';
 import 'package:al_riwaq/features/home/providers/home_notifier.dart';
 import 'package:al_riwaq/features/home/providers/owner_home_notifier.dart';
 import 'package:al_riwaq/features/home/ui/owner_home.dart';
-import 'package:al_riwaq/features/home/ui/widgets/home_frame.dart';
 import 'package:al_riwaq/features/home/ui/widgets/home_header.dart';
 import 'package:al_riwaq/features/home/ui/widgets/home_skeleton.dart';
 import 'package:al_riwaq/features/home/ui/widgets/home_stats.dart';
@@ -91,7 +91,8 @@ class _TutorHome extends ConsumerWidget {
     void openClass(String id) => context.push(AppRoutes.classDetail(id));
     void openAttendance(String id) => context.push(AppRoutes.attendance(id));
 
-    return HomeFrame(
+    return PageFrame(
+      rounded: false,
       header: HomeHeader(
         overline: l10n.homeGreeting,
         firstName: state.tutorFirstName,
@@ -119,7 +120,7 @@ class _TutorHome extends ConsumerWidget {
                 onAttendance: () => openAttendance(next.session.id),
               )
             else
-              const HomeHero(),
+              const PageHero(),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
               child: Column(

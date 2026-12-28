@@ -1,4 +1,5 @@
 import 'package:al_riwaq/core/theme/app_colors.dart';
+import 'package:al_riwaq/core/widgets/page_frame.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -29,26 +30,10 @@ class ScheduleHeader extends StatelessWidget {
     return Row(
       children: [
         Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                l10n.scheduleTitle,
-                style: const TextStyle(
-                  color: AppColors.text,
-                  fontSize: 22,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              Text(
-                month,
-                key: const Key('schedule-month'),
-                style: const TextStyle(
-                  color: AppColors.textSecondary,
-                  fontSize: 13,
-                ),
-              ),
-            ],
+          child: PageTitle(
+            l10n.scheduleTitle,
+            subtitle: month,
+            subtitleKey: const Key('schedule-month'),
           ),
         ),
         if (onToday != null)
@@ -56,7 +41,7 @@ class ScheduleHeader extends StatelessWidget {
             key: const Key('schedule-today'),
             onPressed: onToday,
             style: TextButton.styleFrom(
-              foregroundColor: AppColors.emerald,
+              foregroundColor: AppColors.gold,
               minimumSize: const Size(44, 44),
             ),
             child: Text(l10n.scheduleToday),
@@ -67,13 +52,13 @@ class ScheduleHeader extends StatelessWidget {
           key: const Key('schedule-previous-week'),
           tooltip: l10n.schedulePreviousWeek,
           onPressed: onPreviousWeek,
-          icon: const Icon(Icons.chevron_left, color: AppColors.text),
+          icon: const Icon(Icons.chevron_left, color: Colors.white),
         ),
         IconButton(
           key: const Key('schedule-next-week'),
           tooltip: l10n.scheduleNextWeek,
           onPressed: onNextWeek,
-          icon: const Icon(Icons.chevron_right, color: AppColors.text),
+          icon: const Icon(Icons.chevron_right, color: Colors.white),
         ),
         if (onAdd != null) ...[
           const SizedBox(width: 4),
@@ -84,8 +69,8 @@ class ScheduleHeader extends StatelessWidget {
               tooltip: l10n.scheduleAddClass,
               onPressed: onAdd,
               style: IconButton.styleFrom(
-                backgroundColor: AppColors.emerald,
-                foregroundColor: AppColors.surface,
+                backgroundColor: AppColors.gold,
+                foregroundColor: AppColors.deepGreen,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
