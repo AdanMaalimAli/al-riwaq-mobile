@@ -139,6 +139,7 @@ Rules: cards = white, 1px border, radius 14; buttons radius 12, height 48; touch
 
 Look of every page (asked for by Adan, Dec 2026):
 - Dark green header with light status bar icons. Tabs use `PageFrame` with `PageTitle` (`core/widgets/page_frame.dart`); pushed screens get it from the app bar theme. Where the top of the page matters most (Home, class, student, More, No Markaz yet), a `PageHero` continues it, with `AppBar.shape: PageHero.appBarShape`. On dark green, text is white or goldLight and what is selected is gold (`onDark` on `FilterPill` and `OptionGrid`).
+- Tab bar (asked for by Adan, Dec 2026): `NotchTabBar` (`core/widgets/notch_tab_bar.dart`). The active icon sits in an emerald circle above the bar, which dips around it; both slide to the next tab. The page shows behind the raised part (`MainShell`, `extendBody`), so lists on tabs need at least 24 px of bottom padding.
 - Motion (`core/widgets/motion.dart`): `Pressable` around cards that open something, `EaseIn` for list items, `AnimatedBar` for progress, `ChoiceSurface` for things to select (with `HapticFeedback.selectionClick`). Short, never looping (`pumpAndSettle` would hang), and off when the device asks for less motion.
 - Icons of rows and tiles sit in an `IconBadge`. `BrandMark` is the logo.
 

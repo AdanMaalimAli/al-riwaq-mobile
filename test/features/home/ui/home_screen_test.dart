@@ -3,6 +3,7 @@ import 'package:al_riwaq/core/data/mock/mock_db.dart';
 import 'package:al_riwaq/core/data/result.dart';
 import 'package:al_riwaq/core/time/time_format.dart';
 import 'package:al_riwaq/core/widgets/initials_avatar.dart';
+import 'package:al_riwaq/core/widgets/notch_tab_bar.dart';
 import 'package:al_riwaq/features/home/ui/widgets/home_skeleton.dart';
 import 'package:al_riwaq/features/sessions/data/mock_sessions_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -159,7 +160,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.widgetWithText(AppBar, 'Class'), findsOneWidget);
-      expect(find.byType(NavigationBar), findsNothing);
+      expect(find.byType(NotchTabBar), findsNothing);
       await tester.pageBack();
       await tester.pumpAndSettle();
       expect(find.text('Ustadh Ahmed'), findsOneWidget);

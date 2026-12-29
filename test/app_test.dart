@@ -1,4 +1,5 @@
 import 'package:al_riwaq/core/data/mock/mock_db.dart';
+import 'package:al_riwaq/core/widgets/notch_tab_bar.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -14,7 +15,12 @@ void main() {
   ) async {
     await pumpApp(tester);
 
-    expect(find.byType(NavigationDestination), findsNWidgets(5));
+    for (final tab in ['Home', 'Schedule', 'Students', 'Chats', 'More']) {
+      expect(
+        find.descendant(of: find.byType(NotchTabBar), matching: find.text(tab)),
+        findsOneWidget,
+      );
+    }
     expect(find.text('Ustadh Ahmed'), findsOneWidget);
 
     await tester.tap(find.text('Schedule'));
@@ -39,7 +45,7 @@ void main() {
 
     expect(findText('المزيد'), findsWidgets);
     expect(
-      Directionality.of(tester.element(find.byType(NavigationBar))),
+      Directionality.of(tester.element(find.byType(NotchTabBar))),
       TextDirection.ltr,
     );
     // Tabs keep their English order: Home on the left, More on the right.
@@ -57,7 +63,7 @@ void main() {
 
     expect(find.text('More'), findsWidgets);
     expect(
-      Directionality.of(tester.element(find.byType(NavigationBar))),
+      Directionality.of(tester.element(find.byType(NotchTabBar))),
       TextDirection.ltr,
     );
   });

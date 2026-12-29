@@ -1,4 +1,5 @@
 import 'package:al_riwaq/core/router/app_router.dart';
+import 'package:al_riwaq/core/widgets/notch_tab_bar.dart';
 import 'package:al_riwaq/features/chats/providers/unread_chats.dart';
 import 'package:al_riwaq/features/chats/ui/widgets/unread_badge.dart';
 import 'package:al_riwaq/features/me/providers/me_provider.dart';
@@ -33,49 +34,66 @@ class MainShell extends ConsumerWidget {
         context.go(AppRoutes.start);
       }
     });
+    final hasBanner = ref.watch(meProvider).value?.restriction != null;
     return Scaffold(
-      body: navigationShell,
+      // The page ends at the bar, behind the raised circle. A banner covers
+      // that strip, so then it ends above the banner.
+      extendBody: true,
+      body: Builder(
+        builder: (context) => Padding(
+          padding: EdgeInsets.only(
+            bottom:
+                MediaQuery.paddingOf(context).bottom -
+                (hasBanner ? 0 : NotchTabBar.rise),
+          ),
+          child: MediaQuery.removePadding(
+            context: context,
+            removeBottom: true,
+            child: navigationShell,
+          ),
+        ),
+      ),
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           const RestrictionBanner(),
-          const Divider(height: 1),
-          NavigationBar(
+          NotchTabBar(
             selectedIndex: navigationShell.currentIndex,
-            onDestinationSelected: _onTap,
-            destinations: [
-              NavigationDestination(
-                icon: const Icon(Icons.home_outlined),
-                selectedIcon: const Icon(Icons.home),
+            onSelected: _onTap,
+            tabs: [
+              (
+                icon: Icons.home_outlined,
+                selectedIcon: Icons.home,
                 label: context.l10n.tabHome,
+                badge: null,
               ),
-              NavigationDestination(
-                icon: const Icon(Icons.calendar_today_outlined),
-                selectedIcon: const Icon(Icons.calendar_today),
+              (
+                icon: Icons.calendar_today_outlined,
+                selectedIcon: Icons.calendar_today,
                 label: context.l10n.tabSchedule,
+                badge: null,
               ),
-              NavigationDestination(
-                icon: const Icon(Icons.people_outline),
-                selectedIcon: const Icon(Icons.people),
+              (
+                icon: Icons.people_outline,
+                selectedIcon: Icons.people,
                 label: context.l10n.tabStudents,
+                badge: null,
               ),
-              NavigationDestination(
-                icon: UnreadBadge(
-                  key: const Key('tab-chats-badge'),
-                  count: unread,
-                  child: const Icon(Icons.chat_bubble_outline),
-                ),
-                selectedIcon: UnreadBadge(
-                  key: const Key('tab-chats-badge'),
-                  count: unread,
-                  child: const Icon(Icons.chat_bubble),
-                ),
+              (
+                icon: Icons.chat_bubble_outline,
+                selectedIcon: Icons.chat_bubble,
                 label: context.l10n.tabChats,
+                badge: (icon) => UnreadBadge(
+                  key: const Key('tab-chats-badge'),
+                  count: unread,
+                  child: icon,
+                ),
               ),
-              NavigationDestination(
-                icon: const Icon(Icons.menu),
-                selectedIcon: const Icon(Icons.menu_open),
+              (
+                icon: Icons.menu,
+                selectedIcon: Icons.menu_open,
                 label: context.l10n.tabMore,
+                badge: null,
               ),
             ],
           ),

@@ -1,6 +1,7 @@
 import 'package:al_riwaq/core/data/failure.dart';
 import 'package:al_riwaq/core/data/mock/mock_db.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
+import 'package:al_riwaq/core/widgets/notch_tab_bar.dart';
 import 'package:al_riwaq/features/students/providers/students_notifier.dart';
 import 'package:al_riwaq/features/students/ui/student_profile_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -32,7 +33,7 @@ void main() {
     );
     await tester.tap(
       find.descendant(
-        of: find.byType(NavigationBar),
+        of: find.byType(NotchTabBar),
         matching: findText(locale == ar ? 'الطلاب' : 'Students'),
       ),
     );
@@ -209,7 +210,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(StudentProfileScreen), findsOneWidget);
-    expect(find.byType(NavigationBar), findsNothing);
+    expect(find.byType(NotchTabBar), findsNothing);
     expect(findText('Aisha Mohamed'), findsOneWidget);
   });
 

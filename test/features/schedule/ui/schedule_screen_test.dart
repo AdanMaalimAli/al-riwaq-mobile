@@ -3,6 +3,7 @@ import 'package:al_riwaq/core/config/layout_direction.dart';
 import 'package:al_riwaq/core/data/mock/mock_db.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
+import 'package:al_riwaq/core/widgets/notch_tab_bar.dart';
 import 'package:al_riwaq/features/schedule/ui/widgets/schedule_skeleton.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -112,7 +113,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.widgetWithText(AppBar, 'Class'), findsOneWidget);
-      expect(find.byType(NavigationBar), findsNothing);
+      expect(find.byType(NotchTabBar), findsNothing);
     });
 
     testWidgets('owners get the + button', (tester) async {
