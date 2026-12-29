@@ -206,7 +206,7 @@ Reference screens (design canvas): https://claude.ai/artifact/3E3k6WjPRqNQvYDzeg
 
 | Role | Scope | Mobile app |
 |---|---|---|
-| Platform admin | Whole platform. Creates each Markaz for its owner | Web only |
+| Platform admin | Whole platform. Only creates each Markaz for its owner; approves nothing and does no work inside it (decided by Adan, Dec 2026) | Web only |
 | Owner | Runs a Markaz the platform admin created for them, and creates everything in it: courses, classes, schedules, invites tutors/students/parents, assigns one tutor per class, billing, reports. Can teach by assigning themselves | Own dashboard, all setup and teaching tools (**building now**, steps 14+) |
 | Tutor | Only classes assigned to them: start/end class, attendance, assessments, Hifz log, homework, chats with those classes and their parents. Cannot create courses/classes, invite, or see billing | Built (steps 1–13) |
 | Student | Own classes, progress, homework, library, class group chats (no direct chat with the tutor) | Phase 3 |
