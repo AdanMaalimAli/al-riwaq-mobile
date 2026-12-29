@@ -58,6 +58,12 @@ class MockDb {
   final Map<String, SupportTicket> tickets = {};
   final users = <String, User>{};
   final courses = <String, CourseSummary>{};
+
+  /// Archived ones too. Change them with [saveCourse].
+  final courseDetails = <String, CourseDetail>{};
+
+  /// Active courses the plan allows.
+  static const maxCourses = 5;
   final lessons = <String, LessonSummary>{};
 
   /// Lesson notes and materials, by lesson id.
@@ -91,6 +97,25 @@ class MockDb {
   /// "Now" for the repositories: the seed time, fixed so results are
   /// deterministic (a started class is stamped with it).
   DateTime clock() => now;
+
+  /// Adds or changes a course, also where its classes and progress show it.
+  void saveCourse(CourseDetail course) {
+    final CourseDetail(:id, :title, :category, :level) = course;
+    final summary = CourseSummary(
+      id: id,
+      title: title,
+      category: category,
+      level: level,
+    );
+    courseDetails[id] = course;
+    courses[id] = summary;
+    classGroups.updateAll(
+      (_, g) => g.courseId == id ? g.copyWith(course: summary) : g,
+    );
+    for (final (i, p) in progress.indexed) {
+      if (p.courseId == id) progress[i] = p.copyWith(course: summary);
+    }
+  }
 
   // ── Views ────────────────────────────────────────────────────────────
 
@@ -335,18 +360,28 @@ class MockDb {
       );
     }
 
-    courses['course_hifz30'] = CourseSummary(
-      id: 'course_hifz30',
-      title: 'Hifz Juz 30',
-      category: CourseCategory.hifz,
-      level: 'Juz 30',
-    );
-    courses['course_tajweed2'] = CourseSummary(
-      id: 'course_tajweed2',
-      title: 'Tajweed Level 2',
-      category: CourseCategory.tajweed,
-      level: 'Level 2',
-    );
+    const courseRows = [
+      ('course_hifz30', 'Hifz Juz 30', CourseCategory.hifz, 'Juz 30'),
+      ('course_tajweed2', 'Tajweed Level 2', CourseCategory.tajweed, 'Level 2'),
+    ];
+    for (final (id, title, category, level) in courseRows) {
+      saveCourse(
+        CourseDetail(
+          id: id,
+          markazId: markazId,
+          title: title,
+          category: category,
+          level: level,
+          description: null,
+          coverUrl: null,
+          capacity: 12,
+          active: true,
+          createdAt: _created,
+          updatedAt: _created,
+          lessons: const [],
+        ),
+      );
+    }
     const tajweedLessons = [
       'Noon saakin and tanween: izhar',
       'Noon saakin and tanween: idgham',

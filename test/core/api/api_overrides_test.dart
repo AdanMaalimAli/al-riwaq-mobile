@@ -7,6 +7,7 @@ import 'package:al_riwaq/features/attendance/data/attendance_repository.dart';
 import 'package:al_riwaq/features/auth/data/auth_repository.dart';
 import 'package:al_riwaq/features/chats/data/chat_repository.dart';
 import 'package:al_riwaq/features/classes/data/classes_repository.dart';
+import 'package:al_riwaq/features/courses/data/courses_repository.dart';
 import 'package:al_riwaq/features/hifz/data/hifz_repository.dart';
 import 'package:al_riwaq/features/library/data/library_repository.dart';
 import 'package:al_riwaq/features/markaz/data/markaz_repository.dart';
@@ -42,6 +43,7 @@ void main() {
       meRepositoryProvider,
       markazRepositoryProvider,
       classesRepositoryProvider,
+      coursesRepositoryProvider,
       sessionsRepositoryProvider,
       attendanceRepositoryProvider,
       studentsRepositoryProvider,

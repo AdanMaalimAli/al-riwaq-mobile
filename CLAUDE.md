@@ -9,7 +9,7 @@ Owner of the project: Adan (Garissa, Kenya). Prefers decisive output, minimal an
 - Flutter 3.50.3 stable, Dart 3.14, Windows 11, Android emulator `Pixel_8` (API 36).
 - `android/app/build.gradle.kts` uses `ndkVersion = "30.0.16248370"` (NDK 28.2 auto-install fails on this machine).
 - Android label is set per flavor in `android/app/build.gradle.kts` (`appLabel` placeholder). Project name `al_riwaq`, org `com.alriwaq`.
-- Done: build steps 1–14 (theme and tabs, API contract and mocks, Home, Schedule, class screen with Start/End, Attendance, Students, assessments, Hifz log, Chats, More, sign in, owner dashboard). Everything runs locally for now.
+- Done: build steps 1–15 (theme and tabs, API contract and mocks, Home, Schedule, class screen with Start/End, Attendance, Students, assessments, Hifz log, Chats, More, sign in, owner dashboard, courses). Everything runs locally for now.
 - Targets Android and iOS only: there are no `linux/`, `macos/`, `windows/` or `web/` folders. Don't recreate them (`flutter create` without `--platforms=android,ios` would).
 - On GitHub: `AdanMaalimAli/al-riwaq-mobile` (`origin`). Work on a branch, merge to `main`, push.
 
@@ -170,7 +170,8 @@ Reference screens (design canvas): https://claude.ai/artifact/3E3k6WjPRqNQvYDzeg
 - Markaz status: `MeResponse.restriction` (rules in the contract's description) shows as `RestrictionBanner` above the tab bar.
 - App restart: `AppScope` (`lib/core/app_scope.dart`) holds the `ProviderScope`; `restart()` drops all state and is called after signing in, signing out and switching Markaz.
 - Sign out and switching go through `SessionController`: it tries to send the queues (5 s), then counts what is left. Sign out warns, then deletes the queues and keeps the language; switching is refused until everything is sent, since queued items belong to the old Markaz. A new offline queue must be added there.
-- More: owner rows (Subscription, Reports, Tutors) show only for owners, as "Coming soon". The library viewer is a placeholder until files are stored. Pushed list screens use `AsyncBody` and `PagedListView` (`core/widgets/async_body.dart`), app bar titles `WrappingTitle`.
+- More: owner rows show only for owners: Courses opens, Subscription, Reports and Tutors are "Coming soon". The library viewer is a placeholder until files are stored. Pushed list screens use `AsyncBody` and `PagedListView` (`core/widgets/async_body.dart`), app bar titles `WrappingTitle`.
+- Courses (`features/courses/`, owners only): `/courses` (active or archived, all fetched once by `coursesProvider`) and one form for `/courses/new` and `/courses/:id`, which also archives. Writes go through `CoursesNotifier`, which refreshes the other screens that show course names or counts. Not offline: they need a connection. `updateCourse(…, clear: {CourseField.level})` empties a field. 409 `PLAN_LIMIT_REACHED` has its own text (`courseFailureMessage`). Lessons have no screens yet, though the API has the endpoints.
 - Quick actions show only actions whose screens exist (Attendance, Assess, Parents); add Whiteboard later.
 - Names with titles: `User.title` (USTADH, USTADHA, SHEIKH, SHAYKHA, or null) via `l10n.titledName(title, firstName)` (`lib/l10n/user_title.dart`); null shows the first name alone.
 - Session status (done/live/next/later/not started/cancelled) comes from `classifySessions()` in `lib/features/sessions/domain/session_timeline.dart`, shared by Home and Schedule; page through lists with `collectPages()` / `fetchAllSessions()`.
@@ -239,7 +240,7 @@ Full schema: `docs/schema.prisma` (39 tables), a copy: the API repo's `prisma/sc
 
 - API models live in `lib/core/api/api_models.dart`, **generated** from `docs/api/openapi.yaml` by `tool/generate_models.mjs`. Never edit it (or its `.freezed.dart`/`.g.dart`) by hand: change the spec and regenerate. CI fails if they drift.
 - Optional fields are omitted from JSON when null, so in PATCH bodies null means "leave unchanged". To clear a field, list it separately, as `updateAssessment(…, clear: {AssessmentField.notes})` does (`AssessmentPatch`).
-- One repository per API area in `lib/features/<area>/data/`: an `abstract interface class …Repository` returning `Future<Result<T>>`, its Riverpod provider, and `Mock…Repository`. Areas: me, markaz, classes, sessions, attendance, students, assessments, hifz, chats (`ChatRepository`), notifications, library, support; `AuthRepository` is separate (no `Result`).
+- One repository per API area in `lib/features/<area>/data/`: an `abstract interface class …Repository` returning `Future<Result<T>>`, its Riverpod provider, and `Mock…Repository`. Areas: me, markaz, courses, classes, sessions, attendance, students, assessments, hifz, chats (`ChatRepository`), notifications, library, support; `AuthRepository` is separate (no `Result`).
 - Mocks share one `MockDb` (`lib/core/data/mock/mock_db.dart`): Al-Noor Islamic Academy, tutor Ahmed Hassan (signed in) and tutor Omar Farah, 2 courses, 4 class groups with short names (Ahmed: Tajweed Level 2 Group A, Hifz Juz 30 Groups A and B; Omar: Hifz Juz 30 Group C), 10 students, 9 parents (Sumaya has none), three Mon–Sun weeks of sessions (last, current, next; Markaz time; 13 of Ahmed's a week), attendance for ended sessions, progress for every student, 25 assessments (2–4 each; the 19 added in step 7 are older than 7 days so Home's "To assess" keeps its students). The current week also has one CANCELLED session (Friday's Tajweed) and one substitution (Ahmed teaches Omar's Group C on Thursday 10:00), so every session state shows. Two weeks out is empty (use it for empty-state tests). Ahmed also owns a second, empty Markaz (`MockDb.secondMarkazId`); `mockDbProvider` keeps one `MockDb` per Markaz. Notifications are on `db.notifications`. Mocks mutate it, wait `MockRepository.defaultLatency` (350 ms), and enforce the spec's rules (scope 404s, 409s, validation, idempotency).
 - Hifz records are seeded daily up to yesterday (Yusuf: today) and add up to each student's Hifz progress; Hifz progress is never set by hand.
 - `MockDb.lessonDetails` holds notes and one material for Tajweed lessons 1–2 (lesson 3 notes only); Hifz sessions have a topic but no lesson. `MockDb.classGroupDetail(id)` builds `ClassGroupDetail` for both `GET /classes/:id` and `GET /sessions/:id`. Class-screen test helpers: `test/features/sessions/session_fakes.dart` (`GatedSessions` holds or fails start/end; `Sessions` ids; `coverBy`); attendance: `test/features/attendance/attendance_fakes.dart` (`ControlledAttendance`: `offline`, `failure`, `puts`). Session access rules for every mock live on `MockDb` (`visibleSession`, `canManage`, `manageableSession`).
@@ -283,7 +284,7 @@ This list is the source of truth for step numbers: refer to steps (in code comme
 12. ✅ Sign in and sign up (Clerk), API client and `Api…Repository` for every area the API has
 13. ✅ Onboarding: signing in opens the Markaz the platform admin created (the create form was removed, Dec 2026)
 14. ✅ Owner dashboard, and the redesign of Home
-15. Owner: courses (list, create, edit, archive)
+15. ✅ Owner: courses (list, create, edit, archive)
 16. Owner: tutors and invitations (tutors, students, parents)
 17. Owner: classes, weekly schedule and enrolments
 

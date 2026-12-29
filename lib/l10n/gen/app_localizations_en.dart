@@ -1365,4 +1365,89 @@ class AppLocalizationsEn extends AppLocalizations {
   String ownerUsage(int used, int max) {
     return '$used of $max';
   }
+
+  @override
+  String get courseNew => 'New course';
+
+  @override
+  String get courseEdit => 'Course';
+
+  @override
+  String get coursesActive => 'Active';
+
+  @override
+  String get coursesArchived => 'Archived';
+
+  @override
+  String get coursesLoading => 'Loading courses';
+
+  @override
+  String get coursesEmpty => 'No courses yet';
+
+  @override
+  String get coursesArchivedEmpty => 'No archived courses';
+
+  @override
+  String get courseTitle => 'Name';
+
+  @override
+  String get courseSubject => 'Subject';
+
+  @override
+  String get courseLevel => 'Level (optional)';
+
+  @override
+  String get courseCapacity => 'Students per class (optional)';
+
+  @override
+  String get courseNoLimit => 'No limit';
+
+  @override
+  String courseCapacityRange(int max) {
+    return 'Enter a number from 1 to $max.';
+  }
+
+  @override
+  String get courseDescription => 'Description (optional)';
+
+  @override
+  String get courseCreate => 'Create course';
+
+  @override
+  String get courseSave => 'Save';
+
+  @override
+  String get courseDiscard => 'The course hasn\'t been saved.';
+
+  @override
+  String get courseArchive => 'Archive course';
+
+  @override
+  String get courseRestore => 'Make active again';
+
+  @override
+  String get courseArchiveTitle => 'Archive this course?';
+
+  @override
+  String get courseArchiveBody =>
+      'It gets no new classes. Its current classes go on.';
+
+  @override
+  String get coursePlanLimit =>
+      'Your plan has no room for another active course. Archive one first.';
+
+  @override
+  String courseCategory(String category) {
+    String _temp0 = intl.Intl.selectLogic(category, {
+      'hifz': 'Hifz',
+      'tajweed': 'Tajweed',
+      'arabic': 'Arabic',
+      'qaida': 'Qaida',
+      'fiqh': 'Fiqh',
+      'aqidah': 'Aqidah',
+      'seerah': 'Seerah',
+      'other': 'Other',
+    });
+    return '$_temp0';
+  }
 }

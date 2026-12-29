@@ -9,6 +9,8 @@ import 'package:al_riwaq/features/auth/data/auth_repository.dart';
 import 'package:al_riwaq/features/chats/data/chat_repository.dart';
 import 'package:al_riwaq/features/classes/data/api_classes_repository.dart';
 import 'package:al_riwaq/features/classes/data/classes_repository.dart';
+import 'package:al_riwaq/features/courses/data/api_courses_repository.dart';
+import 'package:al_riwaq/features/courses/data/courses_repository.dart';
 import 'package:al_riwaq/features/hifz/data/api_hifz_repository.dart';
 import 'package:al_riwaq/features/hifz/data/hifz_repository.dart';
 import 'package:al_riwaq/features/library/data/library_repository.dart';
@@ -46,6 +48,9 @@ List<Override> apiOverrides(AuthRepository auth) => [
   ),
   classesRepositoryProvider.overrideWith(
     (ref) => ApiClassesRepository(ref.watch(apiClientProvider)),
+  ),
+  coursesRepositoryProvider.overrideWith(
+    (ref) => ApiCoursesRepository(ref.watch(apiClientProvider)),
   ),
   sessionsRepositoryProvider.overrideWith(
     (ref) => ApiSessionsRepository(ref.watch(apiClientProvider)),

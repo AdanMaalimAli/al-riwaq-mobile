@@ -13,6 +13,8 @@ import 'package:al_riwaq/features/chats/data/mock_chat_repository.dart';
 import 'package:al_riwaq/features/chats/data/pending_message_store.dart';
 import 'package:al_riwaq/features/classes/data/classes_repository.dart';
 import 'package:al_riwaq/features/classes/data/mock_classes_repository.dart';
+import 'package:al_riwaq/features/courses/data/courses_repository.dart';
+import 'package:al_riwaq/features/courses/data/mock_courses_repository.dart';
 import 'package:al_riwaq/features/hifz/data/hifz_repository.dart';
 import 'package:al_riwaq/features/hifz/data/mock_hifz_repository.dart';
 import 'package:al_riwaq/features/hifz/data/pending_hifz_store.dart';
@@ -68,6 +70,7 @@ List<Override> mockOverrides(
   SupportRepository? support,
   MeRepository? me,
   MarkazRepository? markaz,
+  CoursesRepository? courses,
 }) => [
   mockDbProvider.overrideWithValue(db),
   deviceSettingsProvider.overrideWithValue(
@@ -83,6 +86,9 @@ List<Override> mockOverrides(
   ),
   classesRepositoryProvider.overrideWithValue(
     MockClassesRepository(db, latency: latency),
+  ),
+  coursesRepositoryProvider.overrideWithValue(
+    courses ?? MockCoursesRepository(db, latency: latency),
   ),
   sessionsRepositoryProvider.overrideWithValue(
     sessions ?? MockSessionsRepository(db, latency: latency),

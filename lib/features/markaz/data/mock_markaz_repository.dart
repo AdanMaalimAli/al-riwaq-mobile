@@ -29,6 +29,7 @@ class MockMarkazRepository extends MockRepository implements MarkazRepository {
         ))
           for (final row in rows.values) row.status,
     ];
+    final courses = db.courseDetails.values.where((c) => c.active).length;
     int today(ClassStatus status) => db.sessions.values
         .where((s) => s.status == status)
         .where((s) => db.sessionDay(s) == isoDate(db.today))
@@ -37,7 +38,7 @@ class MockMarkazRepository extends MockRepository implements MarkazRepository {
       students: students,
       tutors: tutors,
       parents: {for (final g in db.guardians) g.parentId}.length,
-      courses: db.courses.length,
+      courses: courses,
       classes: db.classGroups.values.where((g) => g.active).length,
       pendingInvitations: db.pendingInvitations,
       sessionsToday: SessionsToday(
@@ -59,12 +60,12 @@ class MockMarkazRepository extends MockRepository implements MarkazRepository {
           code: 'starter',
           name: 'Starter',
           maxStudents: 30,
-          maxCourses: 5,
+          maxCourses: MockDb.maxCourses,
           maxTutors: 3,
         ),
         used: PlanUsage(
           maxStudents: students,
-          maxCourses: db.courses.length,
+          maxCourses: courses,
           maxTutors: tutors + db.pendingInvitations,
         ),
       ),

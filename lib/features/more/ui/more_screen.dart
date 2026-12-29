@@ -151,10 +151,15 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
                 ),
                 if (me.value?.role == MemberRole.owner) ...[
                   const SizedBox(height: 16),
-                  // Owner screens are phase 2.
                   MenuCard(
                     key: const Key('more-owner'),
                     children: [
+                      MenuRow(
+                        key: const Key('more-courses'),
+                        icon: Icons.auto_stories_outlined,
+                        label: l10n.ownerCourses,
+                        onTap: () => open(AppRoutes.courses),
+                      ),
                       MenuRow(
                         icon: Icons.credit_card,
                         label: l10n.moreSubscription,

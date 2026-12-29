@@ -5,6 +5,8 @@ import 'dart:typed_data';
 import 'package:al_riwaq/core/api/api_client.dart';
 import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/data/failure.dart';
+import 'package:al_riwaq/features/courses/data/api_courses_repository.dart';
+import 'package:al_riwaq/features/courses/data/courses_repository.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -46,6 +48,17 @@ void main() {
       token: () async => 'jwt',
       adapter: server,
     );
+  });
+
+  test('a course field that was emptied is sent as null', () async {
+    await ApiCoursesRepository(api).updateCourse(
+      'c1',
+      CourseUpdate(title: 'Fiqh'),
+      clear: {CourseField.level},
+    );
+    final request = server.requests.single;
+    expect((request.method, request.path), ('PATCH', '/courses/c1'));
+    expect(request.data, {'title': 'Fiqh', 'level': null});
   });
 
   test('sends the token, repeats lists and leaves nulls out', () async {

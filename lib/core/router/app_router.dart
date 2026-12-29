@@ -7,6 +7,8 @@ import 'package:al_riwaq/features/chats/ui/chats_screen.dart';
 import 'package:al_riwaq/features/chats/ui/conversation_screen.dart';
 import 'package:al_riwaq/features/classes/ui/class_group_screen.dart';
 import 'package:al_riwaq/features/classes/ui/my_classes_screen.dart';
+import 'package:al_riwaq/features/courses/ui/course_form_screen.dart';
+import 'package:al_riwaq/features/courses/ui/courses_screen.dart';
 import 'package:al_riwaq/features/hifz/ui/hifz_form_screen.dart';
 import 'package:al_riwaq/features/hifz/ui/hifz_history_screen.dart';
 import 'package:al_riwaq/features/hifz/ui/session_hifz_screen.dart';
@@ -49,6 +51,11 @@ abstract final class AppRoutes {
   static const settings = '/settings';
   static const help = '/help';
   static const contactSupport = '/help/contact';
+
+  /// Owner only.
+  static const courses = '/courses';
+  static const newCourse = '/courses/new';
+  static String course(String courseId) => '/courses/$courseId';
 
   /// Owner only.
   static const newSession = '/schedule/new';
@@ -177,6 +184,22 @@ GoRouter createRouter({
           builder: (context, state) => ClassGroupScreen(
             classGroupId: state.pathParameters['classGroupId']!,
           ),
+        ),
+      ],
+    ),
+    GoRoute(
+      path: AppRoutes.courses,
+      builder: (context, state) => const CoursesScreen(),
+      routes: [
+        GoRoute(
+          path: 'new',
+          builder: (context, state) => const CourseFormScreen(),
+        ),
+        // After 'new', which would match too.
+        GoRoute(
+          path: ':courseId',
+          builder: (context, state) =>
+              CourseFormScreen(courseId: state.pathParameters['courseId']),
         ),
       ],
     ),

@@ -53,6 +53,7 @@ class OwnerHome extends ConsumerWidget {
                   OwnerNumbers(
                     dashboard: dashboard,
                     onStudents: () => context.go(AppRoutes.students),
+                    onCourses: () => context.push(AppRoutes.courses),
                   ),
                   if (state.today.isNotEmpty) ...[
                     const SizedBox(height: 16),

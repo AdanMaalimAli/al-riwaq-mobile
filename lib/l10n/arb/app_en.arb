@@ -1811,5 +1811,107 @@
         "type": "int"
       }
     }
+  },
+  "courseNew": "New course",
+  "@courseNew": {
+    "description": "Screen title and the + button of the courses list."
+  },
+  "courseEdit": "Course",
+  "@courseEdit": {
+    "description": "Title of the screen that shows and changes a course."
+  },
+  "coursesActive": "Active",
+  "@coursesActive": {
+    "description": "Filter of the courses list."
+  },
+  "coursesArchived": "Archived",
+  "@coursesArchived": {
+    "description": "Filter of the courses list."
+  },
+  "coursesLoading": "Loading courses",
+  "@coursesLoading": {
+    "description": "Read by screen readers while loading."
+  },
+  "coursesEmpty": "No courses yet",
+  "@coursesEmpty": {
+    "description": "Empty list."
+  },
+  "coursesArchivedEmpty": "No archived courses",
+  "@coursesArchivedEmpty": {
+    "description": "Empty list."
+  },
+  "courseTitle": "Name",
+  "@courseTitle": {
+    "description": "Field label."
+  },
+  "courseSubject": "Subject",
+  "@courseSubject": {
+    "description": "Field label: Hifz, Tajweed and so on."
+  },
+  "courseLevel": "Level (optional)",
+  "@courseLevel": {
+    "description": "Field label."
+  },
+  "courseCapacity": "Students per class (optional)",
+  "@courseCapacity": {
+    "description": "Field label: the most students in each new class."
+  },
+  "courseNoLimit": "No limit",
+  "@courseNoLimit": {
+    "description": "Placeholder of the students per class field."
+  },
+  "courseCapacityRange": "Enter a number from 1 to {max}.",
+  "@courseCapacityRange": {
+    "description": "Error under the students per class field.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "courseDescription": "Description (optional)",
+  "@courseDescription": {
+    "description": "Field label."
+  },
+  "courseCreate": "Create course",
+  "@courseCreate": {
+    "description": "Button."
+  },
+  "courseSave": "Save",
+  "@courseSave": {
+    "description": "Button."
+  },
+  "courseDiscard": "The course hasn't been saved.",
+  "@courseDiscard": {
+    "description": "Dialog text when leaving the form with changes."
+  },
+  "courseArchive": "Archive course",
+  "@courseArchive": {
+    "description": "Button."
+  },
+  "courseRestore": "Make active again",
+  "@courseRestore": {
+    "description": "Button on an archived course."
+  },
+  "courseArchiveTitle": "Archive this course?",
+  "@courseArchiveTitle": {
+    "description": "Dialog title."
+  },
+  "courseArchiveBody": "It gets no new classes. Its current classes go on.",
+  "@courseArchiveBody": {
+    "description": "Dialog text."
+  },
+  "coursePlanLimit": "Your plan has no room for another active course. Archive one first.",
+  "@coursePlanLimit": {
+    "description": "Error when creating a course or making one active again."
+  },
+  "courseCategory": "{category, select, hifz{Hifz} tajweed{Tajweed} arabic{Arabic} qaida{Qaida} fiqh{Fiqh} aqidah{Aqidah} seerah{Seerah} other{Other}}",
+  "@courseCategory": {
+    "description": "Subject of a course.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
   }
 }

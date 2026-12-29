@@ -9,10 +9,16 @@ import 'package:material_ui/material_ui.dart';
 
 /// Students, tutors, courses and classes, then unanswered invitations.
 class OwnerNumbers extends StatelessWidget {
-  const new({required this.dashboard, required this.onStudents, super.key});
+  const new({
+    required this.dashboard,
+    required this.onStudents,
+    required this.onCourses,
+    super.key,
+  });
 
   final MarkazDashboard dashboard;
   final VoidCallback onStudents;
+  final VoidCallback onCourses;
 
   @override
   Widget build(BuildContext context) {
@@ -40,9 +46,11 @@ class OwnerNumbers extends StatelessWidget {
         StatRow(
           children: [
             StatTile(
+              key: const Key('owner-courses'),
               icon: Icons.menu_book_outlined,
               value: d.courses,
               label: l10n.ownerCourses,
+              onTap: onCourses,
             ),
             StatTile(
               icon: Icons.groups_outlined,

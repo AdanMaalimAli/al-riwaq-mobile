@@ -1389,4 +1389,89 @@ class AppLocalizationsAr extends AppLocalizations {
   String ownerUsage(int used, int max) {
     return '⁧$used من $max⁩';
   }
+
+  @override
+  String get courseNew => '⁧دورة جديدة⁩';
+
+  @override
+  String get courseEdit => '⁧الدورة⁩';
+
+  @override
+  String get coursesActive => '⁧النشطة⁩';
+
+  @override
+  String get coursesArchived => '⁧المؤرشفة⁩';
+
+  @override
+  String get coursesLoading => '⁧جارٍ تحميل الدورات⁩';
+
+  @override
+  String get coursesEmpty => '⁧لا توجد دورات بعد⁩';
+
+  @override
+  String get coursesArchivedEmpty => '⁧لا توجد دورات مؤرشفة⁩';
+
+  @override
+  String get courseTitle => '⁧الاسم⁩';
+
+  @override
+  String get courseSubject => '⁧المادة⁩';
+
+  @override
+  String get courseLevel => '⁧المستوى (اختياري)⁩';
+
+  @override
+  String get courseCapacity => '⁧عدد الطلاب في الفصل (اختياري)⁩';
+
+  @override
+  String get courseNoLimit => '⁧بلا حد⁩';
+
+  @override
+  String courseCapacityRange(int max) {
+    return '⁧أدخل رقمًا من 1 إلى $max.⁩';
+  }
+
+  @override
+  String get courseDescription => '⁧الوصف (اختياري)⁩';
+
+  @override
+  String get courseCreate => '⁧إنشاء الدورة⁩';
+
+  @override
+  String get courseSave => '⁧حفظ⁩';
+
+  @override
+  String get courseDiscard => '⁧لم تُحفظ الدورة.⁩';
+
+  @override
+  String get courseArchive => '⁧أرشفة الدورة⁩';
+
+  @override
+  String get courseRestore => '⁧إعادة التنشيط⁩';
+
+  @override
+  String get courseArchiveTitle => '⁧أرشفة هذه الدورة؟⁩';
+
+  @override
+  String get courseArchiveBody =>
+      '⁧لن تُضاف إليها فصول جديدة، وتستمر فصولها الحالية.⁩';
+
+  @override
+  String get coursePlanLimit =>
+      '⁧لا تتسع باقتك لدورة نشطة أخرى. أرشف دورة أولًا.⁩';
+
+  @override
+  String courseCategory(String category) {
+    String _temp0 = intl.Intl.selectLogic(category, {
+      'hifz': 'الحفظ',
+      'tajweed': 'التجويد',
+      'arabic': 'اللغة العربية',
+      'qaida': 'القاعدة',
+      'fiqh': 'الفقه',
+      'aqidah': 'العقيدة',
+      'seerah': 'السيرة',
+      'other': 'أخرى',
+    });
+    return '⁧$_temp0⁩';
+  }
 }

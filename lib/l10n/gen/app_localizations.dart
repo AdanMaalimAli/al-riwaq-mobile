@@ -2326,6 +2326,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{used} of {max}'**
   String ownerUsage(int used, int max);
+
+  /// Screen title and the + button of the courses list.
+  ///
+  /// In en, this message translates to:
+  /// **'New course'**
+  String get courseNew;
+
+  /// Title of the screen that shows and changes a course.
+  ///
+  /// In en, this message translates to:
+  /// **'Course'**
+  String get courseEdit;
+
+  /// Filter of the courses list.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get coursesActive;
+
+  /// Filter of the courses list.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get coursesArchived;
+
+  /// Read by screen readers while loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading courses'**
+  String get coursesLoading;
+
+  /// Empty list.
+  ///
+  /// In en, this message translates to:
+  /// **'No courses yet'**
+  String get coursesEmpty;
+
+  /// Empty list.
+  ///
+  /// In en, this message translates to:
+  /// **'No archived courses'**
+  String get coursesArchivedEmpty;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get courseTitle;
+
+  /// Field label: Hifz, Tajweed and so on.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get courseSubject;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Level (optional)'**
+  String get courseLevel;
+
+  /// Field label: the most students in each new class.
+  ///
+  /// In en, this message translates to:
+  /// **'Students per class (optional)'**
+  String get courseCapacity;
+
+  /// Placeholder of the students per class field.
+  ///
+  /// In en, this message translates to:
+  /// **'No limit'**
+  String get courseNoLimit;
+
+  /// Error under the students per class field.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number from 1 to {max}.'**
+  String courseCapacityRange(int max);
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get courseDescription;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Create course'**
+  String get courseCreate;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get courseSave;
+
+  /// Dialog text when leaving the form with changes.
+  ///
+  /// In en, this message translates to:
+  /// **'The course hasn\'t been saved.'**
+  String get courseDiscard;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive course'**
+  String get courseArchive;
+
+  /// Button on an archived course.
+  ///
+  /// In en, this message translates to:
+  /// **'Make active again'**
+  String get courseRestore;
+
+  /// Dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive this course?'**
+  String get courseArchiveTitle;
+
+  /// Dialog text.
+  ///
+  /// In en, this message translates to:
+  /// **'It gets no new classes. Its current classes go on.'**
+  String get courseArchiveBody;
+
+  /// Error when creating a course or making one active again.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan has no room for another active course. Archive one first.'**
+  String get coursePlanLimit;
+
+  /// Subject of a course.
+  ///
+  /// In en, this message translates to:
+  /// **'{category, select, hifz{Hifz} tajweed{Tajweed} arabic{Arabic} qaida{Qaida} fiqh{Fiqh} aqidah{Aqidah} seerah{Seerah} other{Other}}'**
+  String courseCategory(String category);
 }
 
 class _AppLocalizationsDelegate
