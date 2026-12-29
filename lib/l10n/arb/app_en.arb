@@ -1701,54 +1701,21 @@
   "@authTooMany": {
     "description": "Sign-in or sign-up error."
   },
-  "startTitle": "Create your Markaz",
+  "startTitle": "No Markaz yet",
   "@startTitle": {
     "description": "Heading of the screen after signing in without a Markaz."
   },
-  "startInvited": "Were you invited to a Markaz? Open the link in the invitation email first.",
-  "@startInvited": {
-    "description": "Under the heading."
+  "startNone": "Your Markaz appears here once it has been set up for your email.",
+  "@startNone": {
+    "description": "Under the heading. Al-Riwaq's admin creates the Markaz for its owner; owners add everyone else."
+  },
+  "startCheckAgain": "Check again",
+  "@startCheckAgain": {
+    "description": "Button: looks for a Markaz again."
   },
   "startLoading": "Opening your Markaz",
   "@startLoading": {
     "description": "Read by screen readers while loading."
-  },
-  "startName": "Name of the Markaz",
-  "@startName": {
-    "description": "Field label."
-  },
-  "startCountry": "Country",
-  "@startCountry": {
-    "description": "Field label and sheet title."
-  },
-  "startCountrySearch": "Search countries",
-  "@startCountrySearch": {
-    "description": "Placeholder."
-  },
-  "startTimezone": "Time zone",
-  "@startTimezone": {
-    "description": "Field label and sheet title. All class times use it."
-  },
-  "startTimezoneSearch": "Search cities",
-  "@startTimezoneSearch": {
-    "description": "Placeholder; time zones are named after cities."
-  },
-  "startNoMatches": "Nothing found",
-  "@startNoMatches": {
-    "description": "Empty search in a picker."
-  },
-  "startCreate": "Create Markaz",
-  "@startCreate": {
-    "description": "Button."
-  },
-  "countryName": "{code, select, KE{Kenya} SO{Somalia} ET{Ethiopia} DJ{Djibouti} UG{Uganda} TZ{Tanzania} RW{Rwanda} SD{Sudan} ZA{South Africa} NG{Nigeria} EG{Egypt} SA{Saudi Arabia} AE{United Arab Emirates} QA{Qatar} KW{Kuwait} BH{Bahrain} OM{Oman} YE{Yemen} JO{Jordan} TR{Türkiye} PK{Pakistan} IN{India} BD{Bangladesh} MY{Malaysia} ID{Indonesia} GB{United Kingdom} SE{Sweden} US{United States} CA{Canada} AU{Australia} other{Another country}}",
-  "@countryName": {
-    "description": "Country by ISO code.",
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
   },
   "ownerToday": "TODAY",
   "@ownerToday": {

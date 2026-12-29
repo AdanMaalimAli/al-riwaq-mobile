@@ -9,7 +9,7 @@ Owner of the project: Adan (Garissa, Kenya). Prefers decisive output, minimal an
 - Flutter 3.50.3 stable, Dart 3.14, Windows 11, Android emulator `Pixel_8` (API 36).
 - `android/app/build.gradle.kts` uses `ndkVersion = "30.0.16248370"` (NDK 28.2 auto-install fails on this machine).
 - Android label is set per flavor in `android/app/build.gradle.kts` (`appLabel` placeholder). Project name `al_riwaq`, org `com.alriwaq`.
-- Done: build steps 1–14 (theme and tabs, API contract and mocks, Home, Schedule, class screen with Start/End, Attendance, Students, assessments, Hifz log, Chats, More, sign in, create Markaz, owner dashboard). Everything runs locally for now.
+- Done: build steps 1–14 (theme and tabs, API contract and mocks, Home, Schedule, class screen with Start/End, Attendance, Students, assessments, Hifz log, Chats, More, sign in, owner dashboard). Everything runs locally for now.
 - Targets Android and iOS only: there are no `linux/`, `macos/`, `windows/` or `web/` folders. Don't recreate them (`flutter create` without `--platforms=android,ios` would).
 - On GitHub: `AdanMaalimAli/al-riwaq-mobile` (`origin`). Work on a branch, merge to `main`, push.
 
@@ -69,8 +69,8 @@ Stack: Node + Express + TypeScript, Prisma, PostgreSQL, Clerk, Socket.IO. REST u
 
 - Try it: in `../al_riwaq_api` set `AUTH_MODE=clerk` in `.env`, run `npm run db` and `npm run dev`, then run the app on the emulator with `config/dev-api.json`. Test accounts: an email containing `+clerk_test` gets no message; its code is 424242.
 - `AuthRepository`: `ClerkAuthRepository` or `MockAuthRepository` (any 6-digit code but 000000). Sign-in is by a one-time code to an email address, without a password. No phone numbers (decided by Adan, Dec 2026): Clerk can't send codes to Kenyan numbers, so phone must not be required in the Clerk dashboard, or sign-up fails with `sign_up_incomplete`. The sign-up form asks for a password only when the dashboard requires one.
-- Routing (`createRouter`): signed out → `/sign-in`; signed in without an active Markaz → `/start`, which opens the user's Markaz or shows Create Markaz; else the tabs. `MainShell` goes to `/start` when `GET /me` says the token's Markaz isn't theirs any more.
-- Create Markaz: `POST /markaz`, then `SessionController.switchMarkaz(id)` makes it the active Clerk organization, then `AppScope.restart()`.
+- Routing (`createRouter`): signed out → `/sign-in`; signed in without an active Markaz → `/start`, which opens the user's Markaz or says there is none yet (`StartScreen`, with Check again); else the tabs. `MainShell` goes to `/start` when `GET /me` says the token's Markaz isn't theirs any more.
+- The platform admin creates each Markaz for its owner, never the owner (decided by Adan, Dec 2026), and does it outside this app. The owner signs in with that email and lands in it. The app has no create form and doesn't call `POST /markaz`.
 - `apiOverrides` (`lib/core/api/api_overrides.dart`) swaps every mock for its `Api…Repository`; a new area must be added there and in its test. Chats, notifications, library and support aren't in the API yet: `Unavailable…Repository` gives empty lists and fails writes.
 - After signing in, `SessionController.signedIn` deletes the offline queues unless the same user is back (`SettingKey.lastUser`).
 - `Failure.keepsQueued` (offline, signed out, Markaz read-only or closed) decides whether a queued entry waits; other failures drop it.
@@ -138,7 +138,7 @@ Palette (`lib/core/theme/app_colors.dart`):
 Rules: cards = white, 1px border, radius 14; buttons radius 12, height 48; touch targets ≥ 44px; 16px screen padding; Inter; no gradients, shadows or emoji; icons are outline style.
 
 Look of every page (asked for by Adan, Dec 2026):
-- Dark green header with light status bar icons. Tabs use `PageFrame` with `PageTitle` (`core/widgets/page_frame.dart`); pushed screens get it from the app bar theme. Where the top of the page matters most (Home, class, student, More, Create Markaz), a `PageHero` continues it, with `AppBar.shape: PageHero.appBarShape`. On dark green, text is white or goldLight and what is selected is gold (`onDark` on `FilterPill` and `OptionGrid`).
+- Dark green header with light status bar icons. Tabs use `PageFrame` with `PageTitle` (`core/widgets/page_frame.dart`); pushed screens get it from the app bar theme. Where the top of the page matters most (Home, class, student, More, No Markaz yet), a `PageHero` continues it, with `AppBar.shape: PageHero.appBarShape`. On dark green, text is white or goldLight and what is selected is gold (`onDark` on `FilterPill` and `OptionGrid`).
 - Motion (`core/widgets/motion.dart`): `Pressable` around cards that open something, `EaseIn` for list items, `AnimatedBar` for progress, `ChoiceSurface` for things to select (with `HapticFeedback.selectionClick`). Short, never looping (`pumpAndSettle` would hang), and off when the device asks for less motion.
 - Icons of rows and tiles sit in an `IconBadge`. `BrandMark` is the logo.
 
@@ -206,8 +206,8 @@ Reference screens (design canvas): https://claude.ai/artifact/3E3k6WjPRqNQvYDzeg
 
 | Role | Scope | Mobile app |
 |---|---|---|
-| Platform admin | Whole platform | Web only |
-| Owner | Creates the Markaz and everything in it: courses, classes, schedules, invites tutors/students/parents, assigns one tutor per class, billing, reports. Can teach by assigning themselves | Own dashboard, all setup and teaching tools (**building now**, steps 14+) |
+| Platform admin | Whole platform. Creates each Markaz for its owner | Web only |
+| Owner | Runs a Markaz the platform admin created for them, and creates everything in it: courses, classes, schedules, invites tutors/students/parents, assigns one tutor per class, billing, reports. Can teach by assigning themselves | Own dashboard, all setup and teaching tools (**building now**, steps 14+) |
 | Tutor | Only classes assigned to them: start/end class, attendance, assessments, Hifz log, homework, chats with those classes and their parents. Cannot create courses/classes, invite, or see billing | Built (steps 1–13) |
 | Student | Own classes, progress, homework, library, class group chats (no direct chat with the tutor) | Phase 3 |
 | Parent | Linked children's schedule, attendance, progress, shared assessments; chat with tutor. Students and parents are never charged | Phase 3 |
@@ -281,7 +281,7 @@ This list is the source of truth for step numbers: refer to steps (in code comme
 10. ✅ Chats list + conversation (mock; Socket.IO when the API exists)
 11. ✅ More: profile, library, notifications, settings, help, sign out
 12. ✅ Sign in and sign up (Clerk), API client and `Api…Repository` for every area the API has
-13. ✅ Onboarding: create a Markaz
+13. ✅ Onboarding: signing in opens the Markaz the platform admin created (the create form was removed, Dec 2026)
 14. ✅ Owner dashboard, and the redesign of Home
 15. Owner: courses (list, create, edit, archive)
 16. Owner: tutors and invitations (tutors, students, parents)

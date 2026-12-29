@@ -1302,73 +1302,16 @@ class AppLocalizationsAr extends AppLocalizations {
       '⁧محاولات كثيرة. انتظر بضع دقائق ثم حاول مرة أخرى.⁩';
 
   @override
-  String get startTitle => '⁧أنشئ مركزك⁩';
+  String get startTitle => '⁧لا يوجد مركز بعد⁩';
 
   @override
-  String get startInvited =>
-      '⁧هل دُعيت إلى مركز؟ افتح الرابط في رسالة الدعوة أولًا.⁩';
+  String get startNone => '⁧سيظهر مركزك هنا بعد إعداده لبريدك الإلكتروني.⁩';
+
+  @override
+  String get startCheckAgain => '⁧تحقق مرة أخرى⁩';
 
   @override
   String get startLoading => '⁧جارٍ فتح مركزك⁩';
-
-  @override
-  String get startName => '⁧اسم المركز⁩';
-
-  @override
-  String get startCountry => '⁧الدولة⁩';
-
-  @override
-  String get startCountrySearch => '⁧ابحث عن دولة⁩';
-
-  @override
-  String get startTimezone => '⁧المنطقة الزمنية⁩';
-
-  @override
-  String get startTimezoneSearch => '⁧ابحث عن مدينة⁩';
-
-  @override
-  String get startNoMatches => '⁧لا توجد نتائج⁩';
-
-  @override
-  String get startCreate => '⁧إنشاء المركز⁩';
-
-  @override
-  String countryName(String code) {
-    String _temp0 = intl.Intl.selectLogic(code, {
-      'KE': 'كينيا',
-      'SO': 'الصومال',
-      'ET': 'إثيوبيا',
-      'DJ': 'جيبوتي',
-      'UG': 'أوغندا',
-      'TZ': 'تنزانيا',
-      'RW': 'رواندا',
-      'SD': 'السودان',
-      'ZA': 'جنوب أفريقيا',
-      'NG': 'نيجيريا',
-      'EG': 'مصر',
-      'SA': 'السعودية',
-      'AE': 'الإمارات',
-      'QA': 'قطر',
-      'KW': 'الكويت',
-      'BH': 'البحرين',
-      'OM': 'عُمان',
-      'YE': 'اليمن',
-      'JO': 'الأردن',
-      'TR': 'تركيا',
-      'PK': 'باكستان',
-      'IN': 'الهند',
-      'BD': 'بنغلاديش',
-      'MY': 'ماليزيا',
-      'ID': 'إندونيسيا',
-      'GB': 'المملكة المتحدة',
-      'SE': 'السويد',
-      'US': 'الولايات المتحدة',
-      'CA': 'كندا',
-      'AU': 'أستراليا',
-      'other': 'دولة أخرى',
-    });
-    return '⁧$_temp0⁩';
-  }
 
   @override
   String get ownerToday => '⁧اليوم⁩';

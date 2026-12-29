@@ -13699,6 +13699,8 @@ mixin _$MarkazCreate {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is MarkazCreate &&
+            (identical(other.owner, _this.owner) ||
+                other.owner == _this.owner) &&
             (identical(other.name, _this.name) || other.name == _this.name) &&
             (identical(other.description, _this.description) ||
                 other.description == _this.description) &&
@@ -13716,6 +13718,7 @@ mixin _$MarkazCreate {
     final _this = this as MarkazCreate;
     return Object.hash(
       runtimeType,
+      _this.owner,
       _this.name,
       _this.description,
       _this.country,
@@ -13727,7 +13730,7 @@ mixin _$MarkazCreate {
   @override
   String toString() {
     final _this = this as MarkazCreate;
-    return 'MarkazCreate(name: ${_this.name}, description: ${_this.description}, country: ${_this.country}, timezone: ${_this.timezone}, currency: ${_this.currency})';
+    return 'MarkazCreate(owner: ${_this.owner}, name: ${_this.name}, description: ${_this.description}, country: ${_this.country}, timezone: ${_this.timezone}, currency: ${_this.currency})';
   }
 }
 
@@ -13739,12 +13742,15 @@ abstract mixin class $MarkazCreateCopyWith<$Res> {
   ) = _$MarkazCreateCopyWithImpl;
   @useResult
   $Res call({
+    MarkazOwner owner,
     String name,
     @JsonKey(includeIfNull: false) String? description,
     @JsonKey(includeIfNull: false) String? country,
     @JsonKey(includeIfNull: false) String? timezone,
     @JsonKey(includeIfNull: false) String? currency,
   });
+
+  $MarkazOwnerCopyWith<$Res> get owner;
 }
 
 /// @nodoc
@@ -13759,6 +13765,7 @@ class _$MarkazCreateCopyWithImpl<$Res> implements $MarkazCreateCopyWith<$Res> {
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? owner = null,
     Object? name = null,
     Object? description = freezed,
     Object? country = freezed,
@@ -13767,6 +13774,10 @@ class _$MarkazCreateCopyWithImpl<$Res> implements $MarkazCreateCopyWith<$Res> {
   }) {
     return _then(
       MarkazCreate(
+        owner: null == owner
+            ? _self.owner
+            : owner // ignore: cast_nullable_to_non_nullable
+                  as MarkazOwner,
         name: null == name
             ? _self.name
             : name // ignore: cast_nullable_to_non_nullable
@@ -13789,6 +13800,16 @@ class _$MarkazCreateCopyWithImpl<$Res> implements $MarkazCreateCopyWith<$Res> {
                   as String?,
       ),
     );
+  }
+
+  /// Create a copy of MarkazCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $MarkazOwnerCopyWith<$Res> get owner {
+    return $MarkazOwnerCopyWith<$Res>(_self.owner, (value) {
+      return _then(_self.copyWith(owner: value));
+    });
   }
 }
 
@@ -14429,6 +14450,224 @@ class _$MarkazDetailCopyWithImpl<$Res> implements $MarkazDetailCopyWith<$Res> {
 
 /// Adds pattern-matching-related methods to [MarkazDetail].
 extension MarkazDetailPatterns on MarkazDetail {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>() {
+    final _that = this;
+    switch (_that) {
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+mixin _$MarkazOwner {
+  /// Create a copy of MarkazOwner
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $MarkazOwnerCopyWith<MarkazOwner> get copyWith =>
+      _$MarkazOwnerCopyWithImpl<MarkazOwner>(this as MarkazOwner, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as MarkazOwner;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is MarkazOwner &&
+            (identical(other.email, _this.email) ||
+                other.email == _this.email) &&
+            (identical(other.firstName, _this.firstName) ||
+                other.firstName == _this.firstName) &&
+            (identical(other.lastName, _this.lastName) ||
+                other.lastName == _this.lastName));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as MarkazOwner;
+    return Object.hash(
+      runtimeType,
+      _this.email,
+      _this.firstName,
+      _this.lastName,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as MarkazOwner;
+    return 'MarkazOwner(email: ${_this.email}, firstName: ${_this.firstName}, lastName: ${_this.lastName})';
+  }
+}
+
+/// @nodoc
+abstract mixin class $MarkazOwnerCopyWith<$Res> {
+  factory $MarkazOwnerCopyWith(
+    MarkazOwner value,
+    $Res Function(MarkazOwner) _then,
+  ) = _$MarkazOwnerCopyWithImpl;
+  @useResult
+  $Res call({String email, String firstName, String lastName});
+}
+
+/// @nodoc
+class _$MarkazOwnerCopyWithImpl<$Res> implements $MarkazOwnerCopyWith<$Res> {
+  _$MarkazOwnerCopyWithImpl(this._self, this._then);
+
+  final MarkazOwner _self;
+  final $Res Function(MarkazOwner) _then;
+
+  /// Create a copy of MarkazOwner
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? email = null,
+    Object? firstName = null,
+    Object? lastName = null,
+  }) {
+    return _then(
+      MarkazOwner(
+        email: null == email
+            ? _self.email
+            : email // ignore: cast_nullable_to_non_nullable
+                  as String,
+        firstName: null == firstName
+            ? _self.firstName
+            : firstName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        lastName: null == lastName
+            ? _self.lastName
+            : lastName // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [MarkazOwner].
+extension MarkazOwnerPatterns on MarkazOwner {
   /// A variant of `map` that fallback to returning `orElse`.
   ///
   /// It is equivalent to doing:

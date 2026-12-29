@@ -1283,73 +1283,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Too many tries. Wait a few minutes, then try again.';
 
   @override
-  String get startTitle => 'Create your Markaz';
+  String get startTitle => 'No Markaz yet';
 
   @override
-  String get startInvited =>
-      'Were you invited to a Markaz? Open the link in the invitation email first.';
+  String get startNone =>
+      'Your Markaz appears here once it has been set up for your email.';
+
+  @override
+  String get startCheckAgain => 'Check again';
 
   @override
   String get startLoading => 'Opening your Markaz';
-
-  @override
-  String get startName => 'Name of the Markaz';
-
-  @override
-  String get startCountry => 'Country';
-
-  @override
-  String get startCountrySearch => 'Search countries';
-
-  @override
-  String get startTimezone => 'Time zone';
-
-  @override
-  String get startTimezoneSearch => 'Search cities';
-
-  @override
-  String get startNoMatches => 'Nothing found';
-
-  @override
-  String get startCreate => 'Create Markaz';
-
-  @override
-  String countryName(String code) {
-    String _temp0 = intl.Intl.selectLogic(code, {
-      'KE': 'Kenya',
-      'SO': 'Somalia',
-      'ET': 'Ethiopia',
-      'DJ': 'Djibouti',
-      'UG': 'Uganda',
-      'TZ': 'Tanzania',
-      'RW': 'Rwanda',
-      'SD': 'Sudan',
-      'ZA': 'South Africa',
-      'NG': 'Nigeria',
-      'EG': 'Egypt',
-      'SA': 'Saudi Arabia',
-      'AE': 'United Arab Emirates',
-      'QA': 'Qatar',
-      'KW': 'Kuwait',
-      'BH': 'Bahrain',
-      'OM': 'Oman',
-      'YE': 'Yemen',
-      'JO': 'Jordan',
-      'TR': 'Türkiye',
-      'PK': 'Pakistan',
-      'IN': 'India',
-      'BD': 'Bangladesh',
-      'MY': 'Malaysia',
-      'ID': 'Indonesia',
-      'GB': 'United Kingdom',
-      'SE': 'Sweden',
-      'US': 'United States',
-      'CA': 'Canada',
-      'AU': 'Australia',
-      'other': 'Another country',
-    });
-    return '$_temp0';
-  }
 
   @override
   String get ownerToday => 'TODAY';

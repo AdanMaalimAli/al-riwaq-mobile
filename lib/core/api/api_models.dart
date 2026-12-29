@@ -1064,6 +1064,7 @@ class Markaz({
 @freezed
 @JsonSerializable()
 class MarkazCreate({
+  required final MarkazOwner owner,
   required final String name,
   @JsonKey(includeIfNull: false) final String? description,
 
@@ -1138,6 +1139,18 @@ class MarkazDetail({
 }) with _$MarkazDetail {
   factory fromJson(Map<String, dynamic> json) => _$MarkazDetailFromJson(json);
   Map<String, dynamic> toJson() => _$MarkazDetailToJson(this);
+}
+
+/// The names are only used when a new account is made.
+@freezed
+@JsonSerializable()
+class MarkazOwner({
+  required final String email,
+  required final String firstName,
+  required final String lastName,
+}) with _$MarkazOwner {
+  factory fromJson(Map<String, dynamic> json) => _$MarkazOwnerFromJson(json);
+  Map<String, dynamic> toJson() => _$MarkazOwnerToJson(this);
 }
 
 @freezed

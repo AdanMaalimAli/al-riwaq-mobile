@@ -2210,68 +2210,26 @@ abstract class AppLocalizations {
   /// Heading of the screen after signing in without a Markaz.
   ///
   /// In en, this message translates to:
-  /// **'Create your Markaz'**
+  /// **'No Markaz yet'**
   String get startTitle;
 
-  /// Under the heading.
+  /// Under the heading. Al-Riwaq's admin creates the Markaz for its owner; owners add everyone else.
   ///
   /// In en, this message translates to:
-  /// **'Were you invited to a Markaz? Open the link in the invitation email first.'**
-  String get startInvited;
+  /// **'Your Markaz appears here once it has been set up for your email.'**
+  String get startNone;
+
+  /// Button: looks for a Markaz again.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get startCheckAgain;
 
   /// Read by screen readers while loading.
   ///
   /// In en, this message translates to:
   /// **'Opening your Markaz'**
   String get startLoading;
-
-  /// Field label.
-  ///
-  /// In en, this message translates to:
-  /// **'Name of the Markaz'**
-  String get startName;
-
-  /// Field label and sheet title.
-  ///
-  /// In en, this message translates to:
-  /// **'Country'**
-  String get startCountry;
-
-  /// Placeholder.
-  ///
-  /// In en, this message translates to:
-  /// **'Search countries'**
-  String get startCountrySearch;
-
-  /// Field label and sheet title. All class times use it.
-  ///
-  /// In en, this message translates to:
-  /// **'Time zone'**
-  String get startTimezone;
-
-  /// Placeholder; time zones are named after cities.
-  ///
-  /// In en, this message translates to:
-  /// **'Search cities'**
-  String get startTimezoneSearch;
-
-  /// Empty search in a picker.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing found'**
-  String get startNoMatches;
-
-  /// Button.
-  ///
-  /// In en, this message translates to:
-  /// **'Create Markaz'**
-  String get startCreate;
-
-  /// Country by ISO code.
-  ///
-  /// In en, this message translates to:
-  /// **'{code, select, KE{Kenya} SO{Somalia} ET{Ethiopia} DJ{Djibouti} UG{Uganda} TZ{Tanzania} RW{Rwanda} SD{Sudan} ZA{South Africa} NG{Nigeria} EG{Egypt} SA{Saudi Arabia} AE{United Arab Emirates} QA{Qatar} KW{Kuwait} BH{Bahrain} OM{Oman} YE{Yemen} JO{Jordan} TR{Türkiye} PK{Pakistan} IN{India} BD{Bangladesh} MY{Malaysia} ID{Indonesia} GB{United Kingdom} SE{Sweden} US{United States} CA{Canada} AU{Australia} other{Another country}}'**
-  String countryName(String code);
 
   /// Above the number of classes on the owner's home, before the date.
   ///

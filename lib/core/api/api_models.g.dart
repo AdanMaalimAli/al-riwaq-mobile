@@ -1214,6 +1214,7 @@ const _$MarkazStatusEnumMap = {
 };
 
 MarkazCreate _$MarkazCreateFromJson(Map<String, dynamic> json) => MarkazCreate(
+  owner: MarkazOwner.fromJson(json['owner'] as Map<String, dynamic>),
   name: json['name'] as String,
   description: json['description'] as String?,
   country: json['country'] as String?,
@@ -1223,6 +1224,7 @@ MarkazCreate _$MarkazCreateFromJson(Map<String, dynamic> json) => MarkazCreate(
 
 Map<String, dynamic> _$MarkazCreateToJson(MarkazCreate instance) =>
     <String, dynamic>{
+      'owner': instance.owner.toJson(),
       'name': instance.name,
       'description': ?instance.description,
       'country': ?instance.country,
@@ -1295,6 +1297,19 @@ Map<String, dynamic> _$MarkazDetailToJson(MarkazDetail instance) =>
       'createdAt': instance.createdAt.toIso8601String(),
       'updatedAt': instance.updatedAt.toIso8601String(),
       'subscription': instance.subscription?.toJson(),
+    };
+
+MarkazOwner _$MarkazOwnerFromJson(Map<String, dynamic> json) => MarkazOwner(
+  email: json['email'] as String,
+  firstName: json['firstName'] as String,
+  lastName: json['lastName'] as String,
+);
+
+Map<String, dynamic> _$MarkazOwnerToJson(MarkazOwner instance) =>
+    <String, dynamic>{
+      'email': instance.email,
+      'firstName': instance.firstName,
+      'lastName': instance.lastName,
     };
 
 MarkazSummary _$MarkazSummaryFromJson(Map<String, dynamic> json) =>

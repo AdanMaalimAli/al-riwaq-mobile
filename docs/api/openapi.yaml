@@ -1341,9 +1341,10 @@ paths:
       x-any-markaz-status: true
       summary: Create a Markaz
       description: |
-        Onboarding. The caller becomes its OWNER, it starts PENDING (the
-        platform admin approves it) and with a 14-day trial. Afterwards the
-        client makes `id` the active Clerk organization to get a token for it.
+        Platform admin only; anyone else gets 403. `owner` becomes its OWNER:
+        an account is made for their email when there is none, so signing in
+        with that email opens the Markaz. It starts ACTIVE, with a 14-day
+        trial. The admin doesn't become a member.
 
         `Idempotency-Key` is required: a repeat with the same key returns the
         Markaz made the first time.
@@ -1351,7 +1352,7 @@ paths:
         - name: Idempotency-Key
           in: header
           required: true
-          description: Client-generated UUID, one per form the owner fills in.
+          description: Client-generated UUID, one per form the admin fills in.
           schema:
             type: string
             format: uuid
@@ -1372,6 +1373,8 @@ paths:
           $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
         '409':
           $ref: '#/components/responses/Conflict'
         '500':
@@ -3948,11 +3951,33 @@ components:
           type: [integer, 'null']
         maxTutors:
           type: [integer, 'null']
+    MarkazOwner:
+      type: object
+      additionalProperties: false
+      required: [email, firstName, lastName]
+      description: The names are only used when a new account is made.
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        firstName:
+          type: string
+          minLength: 1
+          maxLength: 100
+          pattern: '\S'
+        lastName:
+          type: string
+          minLength: 1
+          maxLength: 100
+          pattern: '\S'
     MarkazCreate:
       type: object
       additionalProperties: false
-      required: [name]
+      required: [name, owner]
       properties:
+        owner:
+          $ref: '#/components/schemas/MarkazOwner'
         name:
           type: string
           minLength: 1

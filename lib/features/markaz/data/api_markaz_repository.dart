@@ -9,20 +9,6 @@ class ApiMarkazRepository implements MarkazRepository {
   final ApiClient _api;
 
   @override
-  Future<Result<MarkazDetail>> createMarkaz(
-    MarkazCreate body, {
-    required String idempotencyKey,
-  }) => guard(
-    () async => MarkazDetail.fromJson(
-      await _api.post(
-        '/markaz',
-        body: body.toJson(),
-        idempotencyKey: idempotencyKey,
-      ),
-    ),
-  );
-
-  @override
   Future<Result<MarkazDashboard>> getDashboard() => guard(
     () async => MarkazDashboard.fromJson(await _api.get('/markaz/dashboard')),
   );

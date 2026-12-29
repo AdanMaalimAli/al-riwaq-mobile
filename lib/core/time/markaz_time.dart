@@ -59,9 +59,3 @@ DateTime startOfWeek(DateTime date, int firstWeekday) =>
 /// The UTC instant [date] begins in the Markaz [timezone].
 DateTime markazDayStart(String timezone, DateTime date) =>
     markazToUtc(timezone, date.year, date.month, date.day);
-
-/// Every time zone named after a city ("Africa/Nairobi"), sorted.
-List<String> timezoneNames() => [
-  for (final name in tz.timeZoneDatabase.locations.keys)
-    if (name.contains('/') && !name.startsWith('Etc/')) name,
-]..sort();
