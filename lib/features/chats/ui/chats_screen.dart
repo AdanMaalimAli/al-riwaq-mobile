@@ -5,7 +5,7 @@ import 'package:al_riwaq/core/widgets/error_retry_view.dart';
 import 'package:al_riwaq/core/widgets/load_more.dart';
 import 'package:al_riwaq/core/widgets/motion.dart';
 import 'package:al_riwaq/core/widgets/option_grid.dart';
-import 'package:al_riwaq/core/widgets/page_frame.dart';
+import 'package:al_riwaq/core/widgets/page_heading.dart';
 import 'package:al_riwaq/core/widgets/skeleton.dart';
 import 'package:al_riwaq/features/chats/providers/conversations_notifier.dart';
 import 'package:al_riwaq/features/chats/ui/widgets/conversation_card.dart';
@@ -25,74 +25,78 @@ class ChatsScreen extends ConsumerWidget {
     final chats = ref.watch(conversationsProvider);
     final notifier = ref.read(conversationsProvider.notifier);
     final filter = ref.watch(chatsFilterProvider);
-    return PageFrame(
-      header: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          PageTitle(l10n.chatsTitle),
-          const SizedBox(height: 14),
-          OptionGrid<ConversationSegment>(
-            columns: 2,
-            onDark: true,
-            selected: filter.segment,
-            onSelect: ref.read(chatsFilterProvider.notifier).selectSegment,
-            options: [
-              for (final s in ConversationSegment.values)
-                (
-                  value: s,
-                  label: switch (s) {
-                    ConversationSegment.parents => l10n.chatsParents,
-                    ConversationSegment.groups => l10n.chatsGroups,
-                  },
-                  key: Key('chats-${s.name}'),
-                  semantics: null,
+    return RefreshIndicator(
+      color: Theme.of(context).colorScheme.primary,
+      onRefresh: notifier.refresh,
+      child: CustomScrollView(
+        key: const Key('chats-content'),
+        physics: const AlwaysScrollableScrollPhysics(),
+        slivers: [
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+            sliver: SliverToBoxAdapter(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  PageHeading(l10n.chatsTitle),
+                  const SizedBox(height: 14),
+                  OptionGrid<ConversationSegment>(
+                    columns: 2,
+                    selected: filter.segment,
+                    onSelect: ref
+                        .read(chatsFilterProvider.notifier)
+                        .selectSegment,
+                    options: [
+                      for (final s in ConversationSegment.values)
+                        (
+                          value: s,
+                          label: switch (s) {
+                            ConversationSegment.parents => l10n.chatsParents,
+                            ConversationSegment.groups => l10n.chatsGroups,
+                          },
+                          key: Key('chats-${s.name}'),
+                          semantics: null,
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  const _Search(),
+                ],
+              ),
+            ),
+          ),
+          ...chats.when(
+            data: (state) => [
+              _padded(
+                state.rows.isEmpty && !state.hasMore
+                    ? SliverToBoxAdapter(
+                        child: filter.query.isEmpty
+                            ? EmptyState(
+                                icon: Icons.chat_bubble_outline,
+                                label: l10n.chatsEmpty,
+                              )
+                            : EmptyState(
+                                icon: Icons.search_off,
+                                label: l10n.chatsNoMatches,
+                              ),
+                      )
+                    : _list(context, state, notifier.loadMore),
+              ),
+            ],
+            loading: () => [
+              _padded(const SliverToBoxAdapter(child: _Skeleton())),
+            ],
+            error: (error, _) => [
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: ErrorRetryView(
+                  error: error,
+                  onRetry: () => ref.invalidate(conversationsProvider),
                 ),
+              ),
             ],
           ),
-          const SizedBox(height: 10),
-          const _Search(),
         ],
-      ),
-      child: RefreshIndicator(
-        color: Theme.of(context).colorScheme.primary,
-        onRefresh: notifier.refresh,
-        child: CustomScrollView(
-          key: const Key('chats-content'),
-          physics: const AlwaysScrollableScrollPhysics(),
-          slivers: [
-            ...chats.when(
-              data: (state) => [
-                _padded(
-                  state.rows.isEmpty && !state.hasMore
-                      ? SliverToBoxAdapter(
-                          child: filter.query.isEmpty
-                              ? EmptyState(
-                                  icon: Icons.chat_bubble_outline,
-                                  label: l10n.chatsEmpty,
-                                )
-                              : EmptyState(
-                                  icon: Icons.search_off,
-                                  label: l10n.chatsNoMatches,
-                                ),
-                        )
-                      : _list(context, state, notifier.loadMore),
-                ),
-              ],
-              loading: () => [
-                _padded(const SliverToBoxAdapter(child: _Skeleton())),
-              ],
-              error: (error, _) => [
-                SliverFillRemaining(
-                  hasScrollBody: false,
-                  child: ErrorRetryView(
-                    error: error,
-                    onRetry: () => ref.invalidate(conversationsProvider),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
       ),
     );
   }

@@ -1,6 +1,7 @@
 import 'package:al_riwaq/core/router/app_router.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/time/time_format.dart';
+import 'package:al_riwaq/core/widgets/detail_app_bar.dart';
 import 'package:al_riwaq/core/widgets/empty_state.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
 import 'package:al_riwaq/core/widgets/initials_avatar.dart';
@@ -33,7 +34,7 @@ class SessionHifzScreen extends ConsumerWidget {
       Localizations.localeOf(context).toLanguageTag(),
     );
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.hifzTool)),
+      appBar: DetailAppBar(title: l10n.hifzTool),
       body: ref
           .watch(provider)
           .when(

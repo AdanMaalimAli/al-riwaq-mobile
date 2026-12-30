@@ -1,3 +1,4 @@
+import 'package:al_riwaq/core/widgets/detail_app_bar.dart';
 import 'package:al_riwaq/core/widgets/placeholder_view.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,7 +10,7 @@ class NewSessionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.scheduleAddClass)),
+      appBar: DetailAppBar(title: context.l10n.scheduleAddClass),
       body: PlaceholderView(
         icon: Icons.event_outlined,
         label: context.l10n.screenComingSoon,

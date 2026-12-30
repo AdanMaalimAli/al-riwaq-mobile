@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/time/markaz_time.dart';
 import 'package:al_riwaq/core/time/time_format.dart';
+import 'package:al_riwaq/core/widgets/detail_app_bar.dart';
 import 'package:al_riwaq/core/widgets/empty_state.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
 import 'package:al_riwaq/core/widgets/load_more.dart';
@@ -70,20 +71,8 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
     final chat = ref.watch(provider);
     final data = chat.hasError ? null : chat.value;
     return Scaffold(
-      appBar: AppBar(
-        title: data == null
-            ? null
-            : Text(
-                conversationName(data.conversation),
-                softWrap: true,
-                overflow: TextOverflow.visible,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 17,
-                  height: 1.2,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
+      appBar: DetailAppBar(
+        title: data == null ? '' : conversationName(data.conversation),
       ),
       body: SafeArea(
         top: false,

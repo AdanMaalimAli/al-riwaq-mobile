@@ -30,7 +30,7 @@ void main() {
     expect(find.byKey(const Key('home-content')), findsNothing);
     expect(find.byKey(const Key('home-next-class')), findsNothing);
     expect(find.text('Al-Noor Islamic Academy'), findsOneWidget);
-    expect(inToday('TODAY · Monday 14 Dec'), findsOneWidget);
+    expect(inToday('TODAY'), findsOneWidget);
     expect(inToday('3 classes'), findsOneWidget);
     expect(inToday('Not started'), findsNothing);
     expect(find.text('1 invitation not answered yet'), findsOneWidget);

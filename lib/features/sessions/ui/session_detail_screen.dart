@@ -3,8 +3,9 @@ import 'package:al_riwaq/core/data/failure.dart';
 import 'package:al_riwaq/core/platform/open_url.dart';
 import 'package:al_riwaq/core/router/app_router.dart';
 import 'package:al_riwaq/core/time/time_format.dart';
+import 'package:al_riwaq/core/widgets/detail_app_bar.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
-import 'package:al_riwaq/core/widgets/page_frame.dart';
+import 'package:al_riwaq/core/widgets/hero_card.dart';
 import 'package:al_riwaq/core/widgets/skeleton.dart';
 import 'package:al_riwaq/features/sessions/providers/session_detail_notifier.dart';
 import 'package:al_riwaq/features/sessions/ui/widgets/lesson_plan_card.dart';
@@ -52,16 +53,13 @@ class SessionDetailScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        shape: data == null ? null : PageHero.appBarShape,
-        title: Text(l10n.classDetailTitle),
-      ),
+      appBar: DetailAppBar(title: l10n.classDetailTitle),
       body: session.when(
         data: (state) => ListView(
           key: const Key('session-content'),
           padding: EdgeInsets.zero,
           children: [
-            PageHero(
+            HeroCard(
               child: SessionHeader(
                 state: state,
                 timeFormat: timeFormat!,

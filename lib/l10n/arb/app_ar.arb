@@ -6,7 +6,7 @@
   "tabStudents": "\u2067الطلاب\u2069",
   "tabChats": "\u2067المحادثات\u2069",
   "tabMore": "\u2067المزيد\u2069",
-  "homeGreeting": "\u2067السلام عليكم،\u2069",
+  "homeGreeting": "\u2067السلام عليكم، {name}\u2069",
   "scheduleTitle": "\u2067الجدول\u2069",
   "scheduleToday": "\u2067اليوم\u2069",
   "scheduleTodayDate": "\u2067اليوم · {date}\u2069",
@@ -399,5 +399,14 @@
   "courseArchiveTitle": "\u2067أرشفة هذه الدورة؟\u2069",
   "courseArchiveBody": "\u2067لن تُضاف إليها فصول جديدة، وتستمر فصولها الحالية.\u2069",
   "coursePlanLimit": "\u2067لا تتسع باقتك لدورة نشطة أخرى. أرشف دورة أولًا.\u2069",
-  "courseCategory": "\u2067{category, select, hifz{الحفظ} tajweed{التجويد} arabic{اللغة العربية} qaida{القاعدة} fiqh{الفقه} aqidah{العقيدة} seerah{السيرة} other{أخرى}}\u2069"
+  "courseCategory": "\u2067{category, select, hifz{الحفظ} tajweed{التجويد} arabic{اللغة العربية} qaida{القاعدة} fiqh{الفقه} aqidah{العقيدة} seerah{السيرة} other{أخرى}}\u2069",
+  "search": "\u2067بحث\u2069",
+  "searchLoading": "\u2067جارٍ البحث\u2069",
+  "searchNoResults": "\u2067لا توجد نتائج\u2069",
+  "searchClasses": "\u2067الحلقات\u2069",
+  "searchSessions": "\u2067الحصص\u2069",
+  "profile": "\u2067الملف الشخصي\u2069",
+  "offlineBanner": "\u2067لا يوجد اتصال. عملك محفوظ على هذا الجهاز وسيُرسل لاحقًا.\u2069",
+  "environmentDev": "\u2067تطوير\u2069",
+  "environmentStaging": "\u2067اختبار\u2069"
 }

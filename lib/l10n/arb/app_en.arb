@@ -24,9 +24,14 @@
   "@tabMore": {
     "description": "Bottom tab label."
   },
-  "homeGreeting": "Assalamu alaikum,",
+  "homeGreeting": "Assalamu alaikum, {name}",
   "@homeGreeting": {
-    "description": "Islamic greeting at the top of Home."
+    "description": "Islamic greeting at the top of Home, with the title and first name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "scheduleTitle": "Schedule",
   "@scheduleTitle": {
@@ -1719,7 +1724,7 @@
   },
   "ownerToday": "TODAY",
   "@ownerToday": {
-    "description": "Above the number of classes on the owner's home, before the date."
+    "description": "Above the number of classes on the owner's home."
   },
   "ownerYourMarkaz": "Your Markaz",
   "@ownerYourMarkaz": {
@@ -1913,5 +1918,41 @@
         "type": "String"
       }
     }
+  },
+  "search": "Search",
+  "@search": {
+    "description": "Top bar button and the search field."
+  },
+  "searchLoading": "Searching",
+  "@searchLoading": {
+    "description": "Screen reader label."
+  },
+  "searchNoResults": "No results",
+  "@searchNoResults": {
+    "description": "Search found nothing."
+  },
+  "searchClasses": "Classes",
+  "@searchClasses": {
+    "description": "Heading above the classes found."
+  },
+  "searchSessions": "Sessions",
+  "@searchSessions": {
+    "description": "Heading above the dated sessions found."
+  },
+  "profile": "Profile",
+  "@profile": {
+    "description": "Avatar in the top bar, for screen readers."
+  },
+  "offlineBanner": "Offline. Your work is saved on this device and sends later.",
+  "@offlineBanner": {
+    "description": "Banner on the tabs while the server cannot be reached."
+  },
+  "environmentDev": "Dev",
+  "@environmentDev": {
+    "description": "Pill beside the Markaz name in the dev flavor."
+  },
+  "environmentStaging": "Staging",
+  "@environmentStaging": {
+    "description": "Pill beside the Markaz name in the staging flavor."
   }
 }

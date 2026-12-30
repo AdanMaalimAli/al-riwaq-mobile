@@ -3,9 +3,10 @@ import 'package:al_riwaq/core/data/result.dart';
 import 'package:al_riwaq/core/platform/open_url.dart';
 import 'package:al_riwaq/core/router/app_router.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
+import 'package:al_riwaq/core/widgets/detail_app_bar.dart';
 import 'package:al_riwaq/core/widgets/empty_state.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
-import 'package:al_riwaq/core/widgets/page_frame.dart';
+import 'package:al_riwaq/core/widgets/hero_card.dart';
 import 'package:al_riwaq/core/widgets/skeleton.dart';
 import 'package:al_riwaq/features/chats/providers/conversation_opener.dart';
 import 'package:al_riwaq/features/hifz/ui/widgets/hifz_today_card.dart';
@@ -30,10 +31,7 @@ class StudentProfileScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final provider = studentProfileProvider(studentId);
     return Scaffold(
-      appBar: AppBar(
-        shape: ref.watch(provider).hasValue ? PageHero.appBarShape : null,
-        title: Text(context.l10n.studentProfileTitle),
-      ),
+      appBar: DetailAppBar(title: context.l10n.studentProfileTitle),
       body: ref
           .watch(provider)
           .when(
@@ -131,7 +129,7 @@ class StudentProfileScreen extends ConsumerWidget {
       physics: const AlwaysScrollableScrollPhysics(),
       padding: EdgeInsets.zero,
       children: [
-        PageHero(
+        HeroCard(
           child: ProfileHeader(
             state: state,
             onMessage: state.guardians.isEmpty

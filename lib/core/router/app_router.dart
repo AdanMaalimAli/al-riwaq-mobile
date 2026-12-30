@@ -19,6 +19,7 @@ import 'package:al_riwaq/features/markaz/ui/start_screen.dart';
 import 'package:al_riwaq/features/more/ui/more_screen.dart';
 import 'package:al_riwaq/features/notifications/ui/notifications_screen.dart';
 import 'package:al_riwaq/features/schedule/ui/schedule_screen.dart';
+import 'package:al_riwaq/features/search/ui/search_screen.dart';
 import 'package:al_riwaq/features/sessions/ui/new_session_screen.dart';
 import 'package:al_riwaq/features/sessions/ui/session_detail_screen.dart';
 import 'package:al_riwaq/features/settings/ui/settings_screen.dart';
@@ -47,6 +48,7 @@ abstract final class AppRoutes {
   static String classGroup(String classGroupId) => '/classes/$classGroupId';
   static const library = '/library';
   static String libraryItem(String itemId) => '/library/$itemId';
+  static const search = '/search';
   static const notifications = '/notifications';
   static const settings = '/settings';
   static const help = '/help';
@@ -213,6 +215,10 @@ GoRouter createRouter({
               LibraryItemScreen(itemId: state.pathParameters['itemId']!),
         ),
       ],
+    ),
+    GoRoute(
+      path: AppRoutes.search,
+      builder: (context, state) => const SearchScreen(),
     ),
     GoRoute(
       path: AppRoutes.notifications,

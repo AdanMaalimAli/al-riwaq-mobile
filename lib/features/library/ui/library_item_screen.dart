@@ -1,5 +1,6 @@
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/widgets/async_body.dart';
+import 'package:al_riwaq/core/widgets/detail_app_bar.dart';
 import 'package:al_riwaq/core/widgets/empty_state.dart';
 import 'package:al_riwaq/features/library/providers/library_notifier.dart';
 import 'package:al_riwaq/features/library/ui/widgets/library_labels.dart';
@@ -20,7 +21,7 @@ class LibraryItemScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final value = ref.watch(libraryItemProvider(itemId));
     return Scaffold(
-      appBar: AppBar(title: WrappingTitle(bidiText(value.value?.title ?? ''))),
+      appBar: DetailAppBar(title: bidiText(value.value?.title ?? '')),
       body: AsyncBody(
         value: value,
         loadingLabel: l10n.libraryLoading,

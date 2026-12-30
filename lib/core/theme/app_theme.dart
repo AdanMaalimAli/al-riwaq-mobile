@@ -1,5 +1,4 @@
 import 'package:al_riwaq/core/theme/app_colors.dart';
-import 'package:al_riwaq/core/widgets/page_frame.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -42,20 +41,23 @@ class AppTheme {
       textTheme: _unspaced(base.textTheme)
           .apply(bodyColor: AppColors.text, displayColor: AppColors.text),
       appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.deepGreen,
-        foregroundColor: Colors.white,
-        systemOverlayStyle: SystemUiOverlayStyle.light,
-        shape: RoundedRectangleBorder(borderRadius: pageEdge),
+        backgroundColor: AppColors.background,
+        foregroundColor: AppColors.text,
+        systemOverlayStyle: SystemUiOverlayStyle.dark,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
         titleTextStyle: TextStyle(
           fontFamily: 'Inter',
-          color: Colors.white,
-          fontSize: 20,
+          color: AppColors.text,
+          fontSize: 18,
+          height: 1.25,
           fontWeight: FontWeight.w700,
           letterSpacing: -0.3,
         ),
+      ),
+      actionIconTheme: ActionIconThemeData(
+        backButtonIconBuilder: (_) => const Icon(Icons.chevron_left),
       ),
       cardTheme: CardThemeData(
         color: AppColors.surface,

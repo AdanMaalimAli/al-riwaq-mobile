@@ -1,7 +1,7 @@
 import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/data/result.dart';
-import 'package:al_riwaq/core/widgets/async_body.dart';
 import 'package:al_riwaq/core/widgets/confirm_discard.dart';
+import 'package:al_riwaq/core/widgets/detail_app_bar.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
 import 'package:al_riwaq/core/widgets/section_heading.dart';
 import 'package:al_riwaq/features/support/data/support_repository.dart';
@@ -77,7 +77,7 @@ class _ContactSupportScreenState extends ConsumerState<ContactSupportScreen> {
         }
       },
       child: Scaffold(
-        appBar: AppBar(title: WrappingTitle(l10n.helpContact)),
+        appBar: DetailAppBar(title: l10n.helpContact),
         body: ListView(
           padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
           children: [

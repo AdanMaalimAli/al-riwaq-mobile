@@ -21,7 +21,7 @@ void main() {
         findsOneWidget,
       );
     }
-    expect(find.text('Ustadh Ahmed'), findsOneWidget);
+    expect(find.text('Assalamu alaikum, Ustadh Ahmed'), findsOneWidget);
 
     await tester.tap(find.text('Schedule'));
     await tester.pumpAndSettle();

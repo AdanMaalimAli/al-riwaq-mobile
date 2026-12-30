@@ -1,6 +1,7 @@
 import 'package:al_riwaq/core/router/app_router.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/widgets/async_body.dart';
+import 'package:al_riwaq/core/widgets/detail_app_bar.dart';
 import 'package:al_riwaq/core/widgets/empty_state.dart';
 import 'package:al_riwaq/core/widgets/motion.dart';
 import 'package:al_riwaq/core/widgets/stat_tile.dart';
@@ -19,7 +20,7 @@ class MyClassesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: WrappingTitle(l10n.moreMyClasses)),
+      appBar: DetailAppBar(title: l10n.moreMyClasses),
       body: AsyncBody(
         value: ref.watch(myClassesProvider),
         loadingLabel: l10n.classesLoading,

@@ -3,7 +3,7 @@ import 'package:al_riwaq/core/time/time_format.dart';
 import 'package:al_riwaq/core/widgets/empty_state.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
 import 'package:al_riwaq/core/widgets/motion.dart';
-import 'package:al_riwaq/core/widgets/page_frame.dart';
+import 'package:al_riwaq/core/widgets/page_heading.dart';
 import 'package:al_riwaq/features/schedule/providers/schedule_notifier.dart';
 import 'package:al_riwaq/features/schedule/ui/widgets/day_header.dart';
 import 'package:al_riwaq/features/schedule/ui/widgets/schedule_header.dart';
@@ -25,12 +25,20 @@ class ScheduleScreen extends ConsumerWidget {
     return schedule.when(
       data: (state) => _ScheduleContent(state: state),
       loading: () => const ScheduleSkeleton(),
-      error: (error, _) => PageFrame(
-        header: PageTitle(context.l10n.scheduleTitle),
-        child: ErrorRetryView(
-          error: error,
-          onRetry: () => ref.invalidate(scheduleProvider),
-        ),
+      error: (error, _) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+            child: PageHeading(context.l10n.scheduleTitle),
+          ),
+          Expanded(
+            child: ErrorRetryView(
+              error: error,
+              onRetry: () => ref.invalidate(scheduleProvider),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -53,8 +61,14 @@ class _ScheduleContent extends ConsumerWidget {
     final dateFormat = MarkazDateFormat(locale);
     final day = state.selected;
 
-    return PageFrame(
-      header: Column(
+    return RefreshIndicator(
+      color: Theme.of(context).colorScheme.primary,
+      onRefresh: notifier.refresh,
+      child: ListView(
+        key: const Key('schedule-content'),
+        // Always scrollable so pull-to-refresh works on a short day.
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
           ScheduleHeader(
             month: dateFormat.month(state.selectedDay),
@@ -75,45 +89,34 @@ class _ScheduleContent extends ConsumerWidget {
             onPreviousWeek: notifier.previousWeek,
             onNextWeek: notifier.nextWeek,
           ),
-        ],
-      ),
-      child: RefreshIndicator(
-        color: Theme.of(context).colorScheme.primary,
-        onRefresh: notifier.refresh,
-        child: ListView(
-          key: const Key('schedule-content'),
-          // Always scrollable so pull-to-refresh works on a short day.
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(16, 20, 16, 24),
-          children: [
-            DayHeader(
-              day: day,
-              isToday: state.isTodaySelected,
-              dateFormat: dateFormat,
-            ),
-            const SizedBox(height: 12),
-            if (day.sessions.isEmpty)
-              EmptyState(
-                icon: Icons.event_available_outlined,
-                label: l10n.scheduleNoClasses,
-              )
-            else
-              for (final (i, item) in day.sessions.indexed) ...[
-                EaseIn(
-                  index: i,
-                  replay: state.selectedDay,
-                  child: SessionCard(
-                    item: item,
-                    timeFormat: timeFormat,
-                    minutesUntilNext: state.minutesUntilNext,
-                    onTap: () =>
-                        context.push(AppRoutes.classDetail(item.session.id)),
-                  ),
+          const SizedBox(height: 20),
+          DayHeader(
+            day: day,
+            isToday: state.isTodaySelected,
+            dateFormat: dateFormat,
+          ),
+          const SizedBox(height: 12),
+          if (day.sessions.isEmpty)
+            EmptyState(
+              icon: Icons.event_available_outlined,
+              label: l10n.scheduleNoClasses,
+            )
+          else
+            for (final (i, item) in day.sessions.indexed) ...[
+              EaseIn(
+                index: i,
+                replay: state.selectedDay,
+                child: SessionCard(
+                  item: item,
+                  timeFormat: timeFormat,
+                  minutesUntilNext: state.minutesUntilNext,
+                  onTap: () =>
+                      context.push(AppRoutes.classDetail(item.session.id)),
                 ),
-                const SizedBox(height: 10),
-              ],
-          ],
-        ),
+              ),
+              const SizedBox(height: 10),
+            ],
+        ],
       ),
     );
   }

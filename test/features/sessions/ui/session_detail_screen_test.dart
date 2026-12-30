@@ -147,6 +147,8 @@ void main() {
         Sessions.mondayTajweed,
       );
 
+      await tester.ensureVisible(key('session-tool-attendance'));
+      await tester.pumpAndSettle();
       await tester.tap(key('session-tool-attendance'));
       await tester.pumpAndSettle();
       expect(find.byType(AttendanceScreen), findsOneWidget);

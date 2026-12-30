@@ -4,6 +4,7 @@ import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/data/failure.dart';
 import 'package:al_riwaq/core/router/app_router.dart';
 import 'package:al_riwaq/core/widgets/async_body.dart';
+import 'package:al_riwaq/core/widgets/detail_app_bar.dart';
 import 'package:al_riwaq/core/widgets/empty_state.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
 import 'package:al_riwaq/features/notifications/providers/notifications_notifier.dart';
@@ -36,7 +37,7 @@ class NotificationsScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: WrappingTitle(l10n.homeNotifications)),
+      appBar: DetailAppBar(title: l10n.homeNotifications),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

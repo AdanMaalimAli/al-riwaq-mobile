@@ -47,6 +47,8 @@ class MarkazDateFormat {
     : _rtl = Bidi.isRtlLanguage(locale),
       _month = DateFormat.yMMMM(locale)..useNativeDigits = false,
       _day = DateFormat('EEEE d MMM', locale)..useNativeDigits = false,
+      _dayLongMonth = DateFormat('EEEE d MMMM', locale)
+        ..useNativeDigits = false,
       _shortMonth = DateFormat.yMMM(locale)..useNativeDigits = false,
       _shortDate = DateFormat('d MMM y', locale)..useNativeDigits = false,
       _dayMonth = DateFormat('d MMM', locale)..useNativeDigits = false,
@@ -58,6 +60,7 @@ class MarkazDateFormat {
   final bool _rtl;
   final DateFormat _month;
   final DateFormat _day;
+  final DateFormat _dayLongMonth;
   final DateFormat _shortMonth;
   final DateFormat _shortDate;
   final DateFormat _dayMonth;
@@ -71,6 +74,9 @@ class MarkazDateFormat {
 
   /// "Monday 14 Dec".
   String day(DateTime date) => _isolate(_day.format(date));
+
+  /// "Monday 14 December".
+  String dayLongMonth(DateTime date) => _isolate(_dayLongMonth.format(date));
 
   /// "Dec 2026".
   String shortMonth(DateTime date) => _isolate(_shortMonth.format(date));

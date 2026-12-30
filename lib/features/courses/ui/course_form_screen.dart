@@ -4,6 +4,7 @@ import 'package:al_riwaq/core/data/uuid.dart';
 import 'package:al_riwaq/core/widgets/async_body.dart';
 import 'package:al_riwaq/core/widgets/busy_button.dart';
 import 'package:al_riwaq/core/widgets/confirm_discard.dart';
+import 'package:al_riwaq/core/widgets/detail_app_bar.dart';
 import 'package:al_riwaq/core/widgets/error_note.dart';
 import 'package:al_riwaq/core/widgets/labeled_field.dart';
 import 'package:al_riwaq/core/widgets/option_grid.dart';
@@ -26,8 +27,8 @@ class CourseFormScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final id = courseId;
     return Scaffold(
-      appBar: AppBar(
-        title: WrappingTitle(id == null ? l10n.courseNew : l10n.courseEdit),
+      appBar: DetailAppBar(
+        title: id == null ? l10n.courseNew : l10n.courseEdit,
       ),
       body: id == null
           ? const _CourseForm(course: null)

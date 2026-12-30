@@ -91,14 +91,3 @@ class PagedListView extends StatelessWidget {
     ),
   );
 }
-
-/// An app bar title that wraps instead of being cut off.
-class WrappingTitle extends StatelessWidget {
-  const new(this.text, {super.key});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) =>
-      Text(text, softWrap: true, overflow: TextOverflow.visible);
-}

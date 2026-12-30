@@ -1,4 +1,5 @@
 import 'package:al_riwaq/core/app_scope.dart';
+import 'package:al_riwaq/core/config/app_config.dart';
 import 'package:al_riwaq/core/data/local/device_settings.dart';
 import 'package:al_riwaq/core/data/mock/mock_db.dart';
 import 'package:al_riwaq/core/time/clock.dart';
@@ -71,7 +72,11 @@ List<Override> mockOverrides(
   MeRepository? me,
   MarkazRepository? markaz,
   CoursesRepository? courses,
+  AppEnv env = AppEnv.prod,
 }) => [
+  appConfigProvider.overrideWithValue(
+    AppConfig(env: env, apiBaseUrl: '', useMockData: true),
+  ),
   mockDbProvider.overrideWithValue(db),
   deviceSettingsProvider.overrideWithValue(
     settings ?? DeviceSettings.inMemory(),

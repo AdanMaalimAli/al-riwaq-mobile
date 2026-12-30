@@ -35,9 +35,13 @@ TextDirection directionOf(WidgetTester tester, Finder finder) =>
 
 /// Fails if any text on screen is cut short (ellipsis or maxLines). Arabic
 /// runs longer than English and must wrap instead. [except]: texts that may
-/// be cut (previews of what someone wrote).
+/// be cut (previews of what someone wrote); the Markaz name in the top bar
+/// always may.
 void expectNoTruncatedText(WidgetTester tester, {Finder? except}) {
   final allowed = {
+    for (final e
+        in find.byKey(const Key('markaz-name'), skipOffstage: false).evaluate())
+      ?e.findRenderObject(),
     for (final e in except?.evaluate() ?? const <Element>[])
       ?e.findRenderObject(),
   };

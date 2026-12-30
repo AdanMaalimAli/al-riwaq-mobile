@@ -4,6 +4,7 @@ import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/time/markaz_time.dart';
 import 'package:al_riwaq/core/time/time_format.dart';
 import 'package:al_riwaq/core/widgets/confirm_discard.dart';
+import 'package:al_riwaq/core/widgets/detail_app_bar.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
 import 'package:al_riwaq/core/widgets/initials_avatar.dart';
 import 'package:al_riwaq/core/widgets/option_grid.dart';
@@ -56,14 +57,12 @@ class AssessmentFormScreen extends ConsumerWidget {
         if (discard && context.mounted) _leave(context);
       },
       child: Scaffold(
-        appBar: AppBar(
-          title: Text(
-            assessmentId == null
-                ? l10n.newAssessmentTitle
-                : data?.canEdit ?? false
-                ? l10n.assessmentEditTitle
-                : l10n.assessmentTitle,
-          ),
+        appBar: DetailAppBar(
+          title: assessmentId == null
+              ? l10n.newAssessmentTitle
+              : data?.canEdit ?? false
+              ? l10n.assessmentEditTitle
+              : l10n.assessmentTitle,
         ),
         body: form.when(
           data: (state) =>

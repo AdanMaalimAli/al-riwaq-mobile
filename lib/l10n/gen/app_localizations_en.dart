@@ -28,7 +28,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabMore => 'More';
 
   @override
-  String get homeGreeting => 'Assalamu alaikum,';
+  String homeGreeting(String name) {
+    return 'Assalamu alaikum, $name';
+  }
 
   @override
   String get scheduleTitle => 'Schedule';
@@ -1450,4 +1452,32 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get searchLoading => 'Searching';
+
+  @override
+  String get searchNoResults => 'No results';
+
+  @override
+  String get searchClasses => 'Classes';
+
+  @override
+  String get searchSessions => 'Sessions';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get offlineBanner =>
+      'Offline. Your work is saved on this device and sends later.';
+
+  @override
+  String get environmentDev => 'Dev';
+
+  @override
+  String get environmentStaging => 'Staging';
 }

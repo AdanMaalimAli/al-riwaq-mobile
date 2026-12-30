@@ -50,6 +50,20 @@ void main() {
     );
   });
 
+  test('reports whether the server answered', () async {
+    final answers = <bool>[];
+    final reporting = ApiClient(
+      baseUrl: 'https://api.test/api/v1',
+      token: () async => 'jwt',
+      onReached: ({required reached}) => answers.add(reached),
+      adapter: server,
+    );
+    await reporting.get('/me');
+    server.error = const SocketException('no network');
+    await expectLater(reporting.get('/me'), throwsA(isA<NetworkFailure>()));
+    expect(answers, [true, false]);
+  });
+
   test('a course field that was emptied is sent as null', () async {
     await ApiCoursesRepository(api).updateCourse(
       'c1',

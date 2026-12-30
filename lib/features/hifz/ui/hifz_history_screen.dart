@@ -2,6 +2,7 @@ import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/router/app_router.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/time/time_format.dart';
+import 'package:al_riwaq/core/widgets/detail_app_bar.dart';
 import 'package:al_riwaq/core/widgets/empty_state.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
 import 'package:al_riwaq/core/widgets/filter_pill.dart';
@@ -39,8 +40,8 @@ class _HifzHistoryScreenState extends ConsumerState<HifzHistoryScreen> {
     ));
     final history = ref.watch(provider);
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.hifzLog),
+      appBar: DetailAppBar(
+        title: l10n.hifzLog,
         actions: [
           if (history.value?.canAdd ?? false)
             IconButton(

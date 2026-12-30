@@ -1,6 +1,6 @@
 import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
-import 'package:al_riwaq/core/widgets/async_body.dart';
+import 'package:al_riwaq/core/widgets/detail_app_bar.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
 import 'package:al_riwaq/core/widgets/section_heading.dart';
 import 'package:al_riwaq/core/widgets/skeleton.dart';
@@ -21,7 +21,7 @@ class SettingsScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final language = ref.watch(languageProvider);
     return Scaffold(
-      appBar: AppBar(title: WrappingTitle(l10n.moreSettings)),
+      appBar: DetailAppBar(title: l10n.moreSettings),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
         children: [

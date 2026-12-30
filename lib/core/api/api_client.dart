@@ -13,6 +13,7 @@ class ApiClient {
   new({
     required String baseUrl,
     required this.token,
+    this.onReached,
     HttpClientAdapter? adapter,
   }) : _dio = Dio(
          BaseOptions(
@@ -30,6 +31,9 @@ class ApiClient {
 
   /// Gives a valid bearer token, or throws a [Failure].
   final Future<String> Function() token;
+
+  /// Told after every call whether the server answered.
+  final void Function({required bool reached})? onReached;
   final Dio _dio;
 
   /// Null values in [query] are left out; a list repeats the parameter.
@@ -56,9 +60,9 @@ class ApiClient {
     Object? body,
     String? idempotencyKey,
   }) async {
-    final bearer = await token();
     final Response<Object?> response;
     try {
+      final bearer = await token();
       response = await _dio.request<Object?>(
         path,
         data: body,
@@ -73,10 +77,16 @@ class ApiClient {
           },
         ),
       );
-    } on DioException catch (e) {
-      if (_isNetwork(e)) throw const NetworkFailure();
+    } on NetworkFailure {
+      // The token couldn't be renewed.
+      onReached?.call(reached: false);
       rethrow;
+    } on DioException catch (e) {
+      if (!_isNetwork(e)) rethrow;
+      onReached?.call(reached: false);
+      throw const NetworkFailure();
     }
+    onReached?.call(reached: true);
     final status = response.statusCode ?? 0;
     final data = response.data;
     if (status < 200 || status >= 300) throw apiFailure(status, data);

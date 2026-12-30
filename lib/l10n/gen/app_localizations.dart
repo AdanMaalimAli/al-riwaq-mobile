@@ -131,11 +131,11 @@ abstract class AppLocalizations {
   /// **'More'**
   String get tabMore;
 
-  /// Islamic greeting at the top of Home.
+  /// Islamic greeting at the top of Home, with the title and first name.
   ///
   /// In en, this message translates to:
-  /// **'Assalamu alaikum,'**
-  String get homeGreeting;
+  /// **'Assalamu alaikum, {name}'**
+  String homeGreeting(String name);
 
   /// Schedule screen title.
   ///
@@ -2231,7 +2231,7 @@ abstract class AppLocalizations {
   /// **'Opening your Markaz'**
   String get startLoading;
 
-  /// Above the number of classes on the owner's home, before the date.
+  /// Above the number of classes on the owner's home.
   ///
   /// In en, this message translates to:
   /// **'TODAY'**
@@ -2464,6 +2464,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{category, select, hifz{Hifz} tajweed{Tajweed} arabic{Arabic} qaida{Qaida} fiqh{Fiqh} aqidah{Aqidah} seerah{Seerah} other{Other}}'**
   String courseCategory(String category);
+
+  /// Top bar button and the search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
+  /// Screen reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching'**
+  String get searchLoading;
+
+  /// Search found nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No results'**
+  String get searchNoResults;
+
+  /// Heading above the classes found.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get searchClasses;
+
+  /// Heading above the dated sessions found.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get searchSessions;
+
+  /// Avatar in the top bar, for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profile;
+
+  /// Banner on the tabs while the server cannot be reached.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. Your work is saved on this device and sends later.'**
+  String get offlineBanner;
+
+  /// Pill beside the Markaz name in the dev flavor.
+  ///
+  /// In en, this message translates to:
+  /// **'Dev'**
+  String get environmentDev;
+
+  /// Pill beside the Markaz name in the staging flavor.
+  ///
+  /// In en, this message translates to:
+  /// **'Staging'**
+  String get environmentStaging;
 }
 
 class _AppLocalizationsDelegate

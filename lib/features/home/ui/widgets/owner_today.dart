@@ -1,8 +1,6 @@
 import 'package:al_riwaq/core/theme/app_colors.dart';
-import 'package:al_riwaq/core/time/time_format.dart';
-import 'package:al_riwaq/core/widgets/page_frame.dart';
+import 'package:al_riwaq/core/widgets/hero_card.dart';
 import 'package:al_riwaq/features/home/providers/owner_home_notifier.dart';
-import 'package:al_riwaq/l10n/bidi.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,9 +13,6 @@ class OwnerToday extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final date = MarkazDateFormat(
-      Localizations.localeOf(context).toLanguageTag(),
-    ).day(state.date);
     final parts = [
       (l10n.sessionDone, state.done, AppColors.goldLight),
       (l10n.sessionLive, state.live, AppColors.gold),
@@ -25,13 +20,13 @@ class OwnerToday extends StatelessWidget {
       if (state.notStarted > 0)
         (l10n.sessionNotStarted, state.notStarted, AppColors.dangerBg),
     ];
-    return PageHero(
+    return HeroCard(
       key: const Key('owner-today'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            l10n.join([l10n.ownerToday, date]),
+            l10n.ownerToday,
             style: const TextStyle(
               color: AppColors.goldLight,
               fontSize: 12,

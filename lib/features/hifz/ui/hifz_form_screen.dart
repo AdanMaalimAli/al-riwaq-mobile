@@ -3,6 +3,7 @@ import 'package:al_riwaq/core/router/app_router.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/time/time_format.dart';
 import 'package:al_riwaq/core/widgets/confirm_discard.dart';
+import 'package:al_riwaq/core/widgets/detail_app_bar.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
 import 'package:al_riwaq/core/widgets/option_grid.dart';
 import 'package:al_riwaq/core/widgets/passage_field.dart';
@@ -59,8 +60,8 @@ class HifzFormScreen extends ConsumerWidget {
         if (discard && context.mounted) _leave(context);
       },
       child: Scaffold(
-        appBar: AppBar(
-          title: Text(recordId == null ? l10n.hifzAdd : l10n.hifzEditTitle),
+        appBar: DetailAppBar(
+          title: recordId == null ? l10n.hifzAdd : l10n.hifzEditTitle,
         ),
         body: form.when(
           data: (state) =>

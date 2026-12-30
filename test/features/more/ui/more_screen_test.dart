@@ -62,7 +62,7 @@ void main() {
     testWidgets('profile and menu, no owner items for a tutor', (tester) async {
       await openMore(tester);
 
-      expect(find.text('AH'), findsOneWidget);
+      expect(find.text('AH'), findsNWidgets(2), reason: 'top bar, card');
       expect(find.text('Ahmed Hassan'), findsOneWidget);
       expect(find.text('Al-Noor Islamic Academy · Tutor'), findsOneWidget);
       for (final label in [
@@ -123,7 +123,11 @@ void main() {
       await tap(tester, 'markaz-${MockDb.secondMarkazId}');
 
       expect(settings[SettingKey.activeMarkaz], MockDb.secondMarkazId);
-      expect(find.text('Ustadh Ahmed'), findsOneWidget, reason: 'on Home');
+      expect(
+        find.text('Assalamu alaikum, Ustadh Ahmed'),
+        findsOneWidget,
+        reason: 'on Home',
+      );
     });
 
     testWidgets('waits while something is unsent', (tester) async {
@@ -197,7 +201,7 @@ void main() {
       await tap(tester, 'sign-in-continue');
       await tester.enterText(find.byKey(const Key('code-field')), '123456');
       await tester.pumpAndSettle();
-      expect(find.text('Ustadh Ahmed'), findsOneWidget);
+      expect(find.text('Assalamu alaikum, Ustadh Ahmed'), findsOneWidget);
     });
 
     testWidgets('warns about unsynced items; keeps them on cancel, deletes '

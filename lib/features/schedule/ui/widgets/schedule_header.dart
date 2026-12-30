@@ -1,5 +1,5 @@
 import 'package:al_riwaq/core/theme/app_colors.dart';
-import 'package:al_riwaq/core/widgets/page_frame.dart';
+import 'package:al_riwaq/core/widgets/page_heading.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -27,21 +27,17 @@ class ScheduleHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return Row(
-      children: [
-        Expanded(
-          child: PageTitle(
-            l10n.scheduleTitle,
-            subtitle: month,
-            subtitleKey: const Key('schedule-month'),
-          ),
-        ),
+    return PageHeading(
+      l10n.scheduleTitle,
+      subtitle: month,
+      subtitleKey: const Key('schedule-month'),
+      actions: [
         if (onToday != null)
           TextButton(
             key: const Key('schedule-today'),
             onPressed: onToday,
             style: TextButton.styleFrom(
-              foregroundColor: AppColors.gold,
+              foregroundColor: AppColors.emerald,
               minimumSize: const Size(44, 44),
             ),
             child: Text(l10n.scheduleToday),
@@ -52,13 +48,13 @@ class ScheduleHeader extends StatelessWidget {
           key: const Key('schedule-previous-week'),
           tooltip: l10n.schedulePreviousWeek,
           onPressed: onPreviousWeek,
-          icon: const Icon(Icons.chevron_left, color: Colors.white),
+          icon: const Icon(Icons.chevron_left),
         ),
         IconButton(
           key: const Key('schedule-next-week'),
           tooltip: l10n.scheduleNextWeek,
           onPressed: onNextWeek,
-          icon: const Icon(Icons.chevron_right, color: Colors.white),
+          icon: const Icon(Icons.chevron_right),
         ),
         if (onAdd != null) ...[
           const SizedBox(width: 4),
@@ -69,8 +65,8 @@ class ScheduleHeader extends StatelessWidget {
               tooltip: l10n.scheduleAddClass,
               onPressed: onAdd,
               style: IconButton.styleFrom(
-                backgroundColor: AppColors.gold,
-                foregroundColor: AppColors.deepGreen,
+                backgroundColor: AppColors.emerald,
+                foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),

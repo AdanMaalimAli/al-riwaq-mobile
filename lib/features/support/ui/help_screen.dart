@@ -1,6 +1,6 @@
 import 'package:al_riwaq/core/router/app_router.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
-import 'package:al_riwaq/core/widgets/async_body.dart';
+import 'package:al_riwaq/core/widgets/detail_app_bar.dart';
 import 'package:al_riwaq/core/widgets/section_heading.dart';
 import 'package:al_riwaq/features/more/ui/widgets/menu_card.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
@@ -22,7 +22,7 @@ class HelpScreen extends StatelessWidget {
       (l10n.helpQ5, l10n.helpA5),
     ];
     return Scaffold(
-      appBar: AppBar(title: WrappingTitle(l10n.moreHelp)),
+      appBar: DetailAppBar(title: l10n.moreHelp),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
         children: [

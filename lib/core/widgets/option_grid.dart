@@ -13,7 +13,6 @@ class OptionGrid<T> extends StatelessWidget {
     required this.selected,
     required this.columns,
     required this.onSelect,
-    this.onDark = false,
     super.key,
   });
 
@@ -23,9 +22,6 @@ class OptionGrid<T> extends StatelessWidget {
 
   /// Null: read-only.
   final ValueChanged<T>? onSelect;
-
-  /// On a dark green header: gold when selected.
-  final bool onDark;
 
   @override
   Widget build(BuildContext context) {
@@ -63,15 +59,9 @@ class OptionGrid<T> extends StatelessWidget {
             HapticFeedback.selectionClick().ignore();
             select(option.value);
           };
-    final (background, border, text) = switch ((isSelected, onDark)) {
-      (true, false) => (
-        AppColors.emerald,
-        AppColors.emerald,
-        AppColors.goldLight,
-      ),
-      (false, false) => (AppColors.surface, AppColors.border, AppColors.text),
-      (true, true) => (AppColors.gold, AppColors.gold, AppColors.deepGreen),
-      (false, true) => (AppColors.emerald, AppColors.emerald, Colors.white),
+    final (background, border, text) = switch (isSelected) {
+      true => (AppColors.emerald, AppColors.emerald, AppColors.goldLight),
+      false => (AppColors.surface, AppColors.border, AppColors.text),
     };
     return Semantics(
       key: option.key,

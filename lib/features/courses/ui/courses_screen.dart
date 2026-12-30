@@ -2,6 +2,7 @@ import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/router/app_router.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/widgets/async_body.dart';
+import 'package:al_riwaq/core/widgets/detail_app_bar.dart';
 import 'package:al_riwaq/core/widgets/empty_state.dart';
 import 'package:al_riwaq/core/widgets/filter_pill.dart';
 import 'package:al_riwaq/core/widgets/motion.dart';
@@ -29,8 +30,8 @@ class _CoursesScreenState extends ConsumerState<CoursesScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
-      appBar: AppBar(
-        title: WrappingTitle(l10n.ownerCourses),
+      appBar: DetailAppBar(
+        title: l10n.ownerCourses,
         actions: [
           IconButton(
             key: const Key('course-add'),
@@ -38,7 +39,6 @@ class _CoursesScreenState extends ConsumerState<CoursesScreen> {
             icon: const Icon(Icons.add),
             onPressed: () => context.push(AppRoutes.newCourse),
           ),
-          const SizedBox(width: 4),
         ],
       ),
       body: Column(

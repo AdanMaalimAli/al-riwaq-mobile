@@ -2,7 +2,6 @@ import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/data/mock/mock_db.dart';
 import 'package:al_riwaq/core/data/result.dart';
 import 'package:al_riwaq/core/time/time_format.dart';
-import 'package:al_riwaq/core/widgets/initials_avatar.dart';
 import 'package:al_riwaq/core/widgets/notch_tab_bar.dart';
 import 'package:al_riwaq/features/home/ui/widgets/home_skeleton.dart';
 import 'package:al_riwaq/features/sessions/data/mock_sessions_repository.dart';
@@ -35,7 +34,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(HomeSkeleton), findsNothing);
-      expect(find.text('Ustadh Ahmed'), findsOneWidget);
+      expect(find.text('Assalamu alaikum, Ustadh Ahmed'), findsOneWidget);
     });
   });
 
@@ -47,8 +46,8 @@ void main() {
       await tester.pumpFullApp(mockOverrides(db));
 
       // Header
-      expect(find.text('Assalamu alaikum,'), findsOneWidget);
-      expect(find.text('Ustadh Ahmed'), findsOneWidget);
+      expect(find.text('Monday 14 December'), findsOneWidget);
+      expect(find.text('Assalamu alaikum, Ustadh Ahmed'), findsOneWidget);
       expect(find.text('AH'), findsOneWidget);
       // The seed has 2 unread notifications; the dot waits for step 11.
       expect(find.byKey(const Key('home-unread-dot')), findsNothing);
@@ -120,7 +119,7 @@ void main() {
 
       await tester.pumpFullApp(mockOverrides(db));
 
-      expect(find.text('Ahmed'), findsOneWidget);
+      expect(find.text('Assalamu alaikum, Ahmed'), findsOneWidget);
       expect(find.textContaining('Ustadh'), findsNothing);
     });
 
@@ -131,7 +130,7 @@ void main() {
 
       await tester.pumpFullApp(mockOverrides(db));
 
-      expect(find.text('Sheikh Ahmed'), findsOneWidget);
+      expect(find.text('Assalamu alaikum, Sheikh Ahmed'), findsOneWidget);
     });
 
     testWidgets('pull to refresh reloads the data', (tester) async {
@@ -163,7 +162,7 @@ void main() {
       expect(find.byType(NotchTabBar), findsNothing);
       await tester.pageBack();
       await tester.pumpAndSettle();
-      expect(find.text('Ustadh Ahmed'), findsOneWidget);
+      expect(find.text('Assalamu alaikum, Ustadh Ahmed'), findsOneWidget);
     });
 
     testWidgets('Attendance opens the attendance route', (tester) async {
@@ -184,6 +183,8 @@ void main() {
       await tester.pumpFullApp(mockOverrides(db));
 
       await tester.scrollUntilVisible(find.text('See all'), 200);
+      await tester.ensureVisible(find.text('See all'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('See all'));
       await tester.pumpAndSettle();
 
@@ -220,7 +221,7 @@ void main() {
       await tester.tap(find.text('Try again'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Ustadh Ahmed'), findsOneWidget);
+      expect(find.text('Assalamu alaikum, Ustadh Ahmed'), findsOneWidget);
       expect(sessions.calls, 2);
     });
   });
@@ -235,14 +236,14 @@ void main() {
         TextDirection.ltr,
       );
       // Translated text is isolated right to left (bidi.dart).
-      expect(find.text('\u2067السلام عليكم،\u2069'), findsOneWidget);
-      expect(findText('الأستاذ Ahmed'), findsOneWidget);
+      expect(findText('السلام عليكم، الأستاذ Ahmed'), findsOneWidget);
+      expect(find.textContaining('\u2067السلام عليكم،'), findsOneWidget);
       expect(findText('ابدأ الحصة'), findsOneWidget);
 
-      // Avatar on the left, bell on the right, as in English.
-      final avatar = tester.getCenter(find.byType(InitialsAvatar));
+      // Markaz on the left, bell on the right, as in English.
+      final markaz = tester.getCenter(find.byKey(const Key('markaz-badge')));
       final bell = tester.getCenter(find.byKey(const Key('home-bell')));
-      expect(avatar.dx, lessThan(bell.dx));
+      expect(markaz.dx, lessThan(bell.dx));
       expectNoTruncatedText(tester);
 
       // Times in Arabic, still Nairobi time.

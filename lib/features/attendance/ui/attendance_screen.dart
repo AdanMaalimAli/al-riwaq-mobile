@@ -2,11 +2,13 @@ import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/time/markaz_time.dart';
 import 'package:al_riwaq/core/time/time_format.dart';
 import 'package:al_riwaq/core/widgets/confirm_discard.dart';
+import 'package:al_riwaq/core/widgets/detail_app_bar.dart';
 import 'package:al_riwaq/core/widgets/empty_state.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
 import 'package:al_riwaq/core/widgets/motion.dart';
 import 'package:al_riwaq/core/widgets/read_only_notice.dart';
 import 'package:al_riwaq/core/widgets/skeleton.dart';
+import 'package:al_riwaq/core/widgets/status_banner.dart';
 import 'package:al_riwaq/features/attendance/domain/attendance_rules.dart';
 import 'package:al_riwaq/features/attendance/providers/attendance_notifier.dart';
 import 'package:al_riwaq/features/attendance/providers/attendance_sync.dart';
@@ -54,11 +56,16 @@ class _AttendanceScreenState extends ConsumerState<AttendanceScreen> {
         }
       },
       child: Scaffold(
-        appBar: AppBar(title: Text(l10n.attendanceTitle)),
+        appBar: DetailAppBar(title: l10n.attendanceTitle),
         body: attendance.when(
           data: (state) => Column(
             children: [
-              if (queued) const _OfflineBanner(),
+              if (queued)
+                StatusBanner(
+                  key: const Key('attendance-offline'),
+                  icon: Icons.cloud_upload_outlined,
+                  text: l10n.attendanceSavedOffline,
+                ),
               Expanded(child: _content(context, state)),
             ],
           ),
@@ -265,36 +272,6 @@ class _SaveBar extends StatelessWidget {
                 : Text(l10n.attendanceSave),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _OfflineBanner extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      key: const Key('attendance-offline'),
-      width: double.infinity,
-      color: AppColors.goldTint,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-      child: Row(
-        children: [
-          const Icon(Icons.cloud_off_outlined, color: AppColors.goldDark),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              context.l10n.attendanceSavedOffline,
-              style: const TextStyle(
-                color: AppColors.goldDark,
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }

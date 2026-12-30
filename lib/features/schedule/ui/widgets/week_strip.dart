@@ -84,18 +84,22 @@ class _DayButton extends StatelessWidget {
     final l10n = context.l10n;
     final full = dateFormat.full(day.date);
     final numberColor = selected
-        ? AppColors.deepGreen
+        ? Colors.white
         : isToday
-        ? AppColors.gold
-        : Colors.white;
+        ? AppColors.goldDark
+        : AppColors.text;
     return Semantics(
       button: true,
       selected: selected,
       label: day.hasClasses ? l10n.scheduleDayHasClasses(full) : full,
       excludeSemantics: true,
       child: ChoiceSurface(
-        color: selected ? AppColors.gold : AppColors.emerald,
-        border: selected || isToday ? AppColors.gold : AppColors.emerald,
+        color: selected ? AppColors.emerald : AppColors.surface,
+        border: selected
+            ? AppColors.emerald
+            : isToday
+            ? AppColors.gold
+            : AppColors.border,
         child: InkWell(
           key: Key('schedule-day-${_iso(day.date)}'),
           onTap: () {
@@ -121,8 +125,8 @@ class _DayButton extends StatelessWidget {
                       maxLines: 1,
                       style: TextStyle(
                         color: selected
-                            ? AppColors.deepGreen
-                            : AppColors.goldLight,
+                            ? AppColors.goldLight
+                            : AppColors.textSecondary,
                         fontSize: 11,
                       ),
                     ),
@@ -147,7 +151,7 @@ class _DayButton extends StatelessWidget {
                       ? DecoratedBox(
                           decoration: BoxDecoration(
                             color: selected
-                                ? AppColors.deepGreen
+                                ? AppColors.goldLight
                                 : AppColors.gold,
                             shape: BoxShape.circle,
                           ),

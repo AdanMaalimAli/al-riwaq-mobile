@@ -67,7 +67,7 @@ void main() {
     me.memberships = [db.membership];
     await tap(tester, 'start-check-again');
     expect(auth.switches, [MockDb.markazId]);
-    expect(find.text('Ustadh Ahmed'), findsOneWidget);
+    expect(find.text('Assalamu alaikum, Ustadh Ahmed'), findsOneWidget);
   });
 
   testWidgets('someone who belongs to a Markaz goes straight in', (
@@ -76,7 +76,7 @@ void main() {
     me.memberships = [db.membership];
     await open(tester);
     expect(auth.switches, [MockDb.markazId]);
-    expect(find.text('Ustadh Ahmed'), findsOneWidget);
+    expect(find.text('Assalamu alaikum, Ustadh Ahmed'), findsOneWidget);
   });
 
   testWidgets('no longer in the Markaz of the token: says there is none', (

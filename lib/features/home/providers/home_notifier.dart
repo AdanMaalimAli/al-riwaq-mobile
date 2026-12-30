@@ -19,8 +19,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 class HomeState {
   const new({
     required this.tutorFirstName,
-    required this.tutorLastName,
     required this.tutorTitle,
+    required this.date,
     required this.timezone,
     required this.today,
     required this.next,
@@ -32,10 +32,12 @@ class HomeState {
   });
 
   final String? tutorFirstName;
-  final String? tutorLastName;
 
   /// Shown before the first name; null shows the name alone.
   final UserTitle? tutorTitle;
+
+  /// Today in the Markaz.
+  final DateTime date;
 
   /// Markaz timezone; every time on Home is shown in it.
   final String timezone;
@@ -182,8 +184,8 @@ class HomeNotifier extends AsyncNotifier<HomeState> {
 
     return HomeState(
       tutorFirstName: me.user.firstName,
-      tutorLastName: me.user.lastName,
       tutorTitle: me.user.title,
+      date: markazDate(now, timezone),
       timezone: timezone,
       today: today,
       next: next,

@@ -18,6 +18,7 @@ import 'package:al_riwaq/features/markaz/data/api_markaz_repository.dart';
 import 'package:al_riwaq/features/markaz/data/markaz_repository.dart';
 import 'package:al_riwaq/features/me/data/api_me_repository.dart';
 import 'package:al_riwaq/features/me/data/me_repository.dart';
+import 'package:al_riwaq/features/me/providers/offline.dart';
 import 'package:al_riwaq/features/notifications/data/notifications_repository.dart';
 import 'package:al_riwaq/features/sessions/data/api_sessions_repository.dart';
 import 'package:al_riwaq/features/sessions/data/sessions_repository.dart';
@@ -31,6 +32,7 @@ final apiClientProvider = Provider<ApiClient>((ref) {
   final client = ApiClient(
     baseUrl: ref.watch(appConfigProvider).apiBaseUrl,
     token: ref.watch(authRepositoryProvider).token,
+    onReached: ref.read(offlineProvider.notifier).report,
   );
   ref.onDispose(client.close);
   return client;

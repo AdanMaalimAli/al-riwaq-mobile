@@ -3,7 +3,7 @@ import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/widgets/async_body.dart';
 import 'package:al_riwaq/core/widgets/busy_button.dart';
 import 'package:al_riwaq/core/widgets/empty_state.dart';
-import 'package:al_riwaq/core/widgets/page_frame.dart';
+import 'package:al_riwaq/core/widgets/page_heading.dart';
 import 'package:al_riwaq/features/auth/providers/session_controller.dart';
 import 'package:al_riwaq/features/markaz/providers/start_notifier.dart';
 import 'package:al_riwaq/l10n/l10n.dart';
@@ -23,11 +23,10 @@ class StartScreen extends ConsumerWidget {
     });
     return Scaffold(
       appBar: AppBar(
-        shape: PageHero.appBarShape,
         actions: [
           TextButton(
             key: const Key('start-sign-out'),
-            style: TextButton.styleFrom(foregroundColor: AppColors.gold),
+            style: TextButton.styleFrom(foregroundColor: AppColors.emerald),
             onPressed: () async {
               final app = AppScope.of(context);
               await ref.read(sessionControllerProvider).signOut();
@@ -57,7 +56,10 @@ class _NoMarkaz extends ConsumerWidget {
     return ListView(
       padding: EdgeInsets.zero,
       children: [
-        PageHero(child: PageTitle(l10n.startTitle)),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: PageHeading(l10n.startTitle),
+        ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 20, 16, 24),
           child: Column(

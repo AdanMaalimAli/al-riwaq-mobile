@@ -28,7 +28,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tabMore => '⁧المزيد⁩';
 
   @override
-  String get homeGreeting => '⁧السلام عليكم،⁩';
+  String homeGreeting(String name) {
+    return '⁧السلام عليكم، $name⁩';
+  }
 
   @override
   String get scheduleTitle => '⁧الجدول⁩';
@@ -1474,4 +1476,32 @@ class AppLocalizationsAr extends AppLocalizations {
     });
     return '⁧$_temp0⁩';
   }
+
+  @override
+  String get search => '⁧بحث⁩';
+
+  @override
+  String get searchLoading => '⁧جارٍ البحث⁩';
+
+  @override
+  String get searchNoResults => '⁧لا توجد نتائج⁩';
+
+  @override
+  String get searchClasses => '⁧الحلقات⁩';
+
+  @override
+  String get searchSessions => '⁧الحصص⁩';
+
+  @override
+  String get profile => '⁧الملف الشخصي⁩';
+
+  @override
+  String get offlineBanner =>
+      '⁧لا يوجد اتصال. عملك محفوظ على هذا الجهاز وسيُرسل لاحقًا.⁩';
+
+  @override
+  String get environmentDev => '⁧تطوير⁩';
+
+  @override
+  String get environmentStaging => '⁧اختبار⁩';
 }

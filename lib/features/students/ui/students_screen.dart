@@ -4,7 +4,7 @@ import 'package:al_riwaq/core/widgets/empty_state.dart';
 import 'package:al_riwaq/core/widgets/error_retry_view.dart';
 import 'package:al_riwaq/core/widgets/load_more.dart';
 import 'package:al_riwaq/core/widgets/motion.dart';
-import 'package:al_riwaq/core/widgets/page_frame.dart';
+import 'package:al_riwaq/core/widgets/page_heading.dart';
 import 'package:al_riwaq/core/widgets/skeleton.dart';
 import 'package:al_riwaq/features/me/providers/me_provider.dart';
 import 'package:al_riwaq/features/students/providers/students_notifier.dart';
@@ -28,62 +28,65 @@ class StudentsScreen extends ConsumerWidget {
     final notifier = ref.read(studentsProvider.notifier);
     final total = students.hasError ? null : students.value?.total;
 
-    return PageFrame(
-      header: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          PageTitle(
-            isOwner ? l10n.homeStatStudents : l10n.studentsTitle,
-            subtitle: total == null ? '' : l10n.studentCount(total),
-            subtitleKey: const Key('students-count'),
-          ),
-          const SizedBox(height: 14),
-          const StudentsFilters(),
-        ],
-      ),
-      child: RefreshIndicator(
-        color: Theme.of(context).colorScheme.primary,
-        onRefresh: notifier.refresh,
-        child: CustomScrollView(
-          key: const Key('students-content'),
-          physics: const AlwaysScrollableScrollPhysics(),
-          slivers: [
-            ...students.when(
-              data: (state) => [
-                if (state.items.isEmpty)
-                  _padded(
-                    SliverToBoxAdapter(
-                      child: ref.watch(studentsFilterProvider).isActive
-                          ? EmptyState(
-                              icon: Icons.search_off,
-                              label: l10n.studentsNoMatches,
-                            )
-                          : EmptyState(
-                              icon: Icons.people_outline,
-                              label: l10n.studentsEmpty,
-                            ),
-                    ),
-                  )
-                else
-                  _padded(_list(context, state, notifier.loadMore)),
-              ],
-              loading: () => [
-                _padded(const SliverToBoxAdapter(child: _ListSkeleton())),
-              ],
-              error: (error, _) => [
-                SliverFillRemaining(
-                  hasScrollBody: false,
-                  child: ErrorRetryView(
-                    error: error,
-                    onRetry: () => ref
-                      ..invalidate(studentCoursesProvider)
-                      ..invalidate(studentsProvider),
+    return RefreshIndicator(
+      color: Theme.of(context).colorScheme.primary,
+      onRefresh: notifier.refresh,
+      child: CustomScrollView(
+        key: const Key('students-content'),
+        physics: const AlwaysScrollableScrollPhysics(),
+        slivers: [
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+            sliver: SliverToBoxAdapter(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  PageHeading(
+                    isOwner ? l10n.homeStatStudents : l10n.studentsTitle,
+                    subtitle: total == null ? '' : l10n.studentCount(total),
+                    subtitleKey: const Key('students-count'),
                   ),
-                ),
-              ],
+                  const SizedBox(height: 14),
+                  const StudentsFilters(),
+                ],
+              ),
             ),
-          ],
-        ),
+          ),
+          ...students.when(
+            data: (state) => [
+              if (state.items.isEmpty)
+                _padded(
+                  SliverToBoxAdapter(
+                    child: ref.watch(studentsFilterProvider).isActive
+                        ? EmptyState(
+                            icon: Icons.search_off,
+                            label: l10n.studentsNoMatches,
+                          )
+                        : EmptyState(
+                            icon: Icons.people_outline,
+                            label: l10n.studentsEmpty,
+                          ),
+                  ),
+                )
+              else
+                _padded(_list(context, state, notifier.loadMore)),
+            ],
+            loading: () => [
+              _padded(const SliverToBoxAdapter(child: _ListSkeleton())),
+            ],
+            error: (error, _) => [
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: ErrorRetryView(
+                  error: error,
+                  onRetry: () => ref
+                    ..invalidate(studentCoursesProvider)
+                    ..invalidate(studentsProvider),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

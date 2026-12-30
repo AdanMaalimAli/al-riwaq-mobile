@@ -2,6 +2,7 @@ import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/router/app_router.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/widgets/async_body.dart';
+import 'package:al_riwaq/core/widgets/detail_app_bar.dart';
 import 'package:al_riwaq/core/widgets/empty_state.dart';
 import 'package:al_riwaq/core/widgets/filter_pill.dart';
 import 'package:al_riwaq/core/widgets/motion.dart';
@@ -31,7 +32,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     final provider = libraryProvider(_type);
     final notifier = ref.read(provider.notifier);
     return Scaffold(
-      appBar: AppBar(title: WrappingTitle(l10n.moreLibrary)),
+      appBar: DetailAppBar(title: l10n.moreLibrary),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

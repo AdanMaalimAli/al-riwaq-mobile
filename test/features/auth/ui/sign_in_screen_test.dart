@@ -77,7 +77,7 @@ void main() {
     }
     await type(tester, 'code-field', '123456');
     expect(auth.codes, ['123456']);
-    expect(find.text('Ustadh Ahmed'), findsOneWidget);
+    expect(find.text('Assalamu alaikum, Ustadh Ahmed'), findsOneWidget);
   });
 
   testWidgets('a wrong code can be typed again', (tester) async {
@@ -91,7 +91,7 @@ void main() {
 
     auth.failure = null;
     await type(tester, 'code-field', '123456');
-    expect(find.text('Ustadh Ahmed'), findsOneWidget);
+    expect(find.text('Assalamu alaikum, Ustadh Ahmed'), findsOneWidget);
   });
 
   testWidgets('an unknown address says so and stays editable', (tester) async {
@@ -136,7 +136,7 @@ void main() {
     expect(find.text('k@example.com'), findsOneWidget);
     await type(tester, 'code-field', '111111');
     expect(auth.codes, ['111111']);
-    expect(find.text('Ustadh Ahmed'), findsOneWidget);
+    expect(find.text('Assalamu alaikum, Ustadh Ahmed'), findsOneWidget);
   });
 
   testWidgets('going back keeps what was typed', (tester) async {
@@ -158,7 +158,7 @@ void main() {
       ..userId = 'user_1'
       ..activeMarkazId = MockDb.markazId;
     await open(tester);
-    expect(find.text('Ustadh Ahmed'), findsOneWidget);
+    expect(find.text('Assalamu alaikum, Ustadh Ahmed'), findsOneWidget);
     auth.endSession();
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('sign-in-identifier')), findsOneWidget);

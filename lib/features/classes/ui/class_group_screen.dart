@@ -2,6 +2,7 @@ import 'package:al_riwaq/core/router/app_router.dart';
 import 'package:al_riwaq/core/theme/app_colors.dart';
 import 'package:al_riwaq/core/time/time_format.dart';
 import 'package:al_riwaq/core/widgets/async_body.dart';
+import 'package:al_riwaq/core/widgets/detail_app_bar.dart';
 import 'package:al_riwaq/core/widgets/initials_avatar.dart';
 import 'package:al_riwaq/core/widgets/section_heading.dart';
 import 'package:al_riwaq/features/classes/domain/class_group_name.dart';
@@ -23,9 +24,7 @@ class ClassGroupScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final value = ref.watch(classGroupProvider(classGroupId));
     return Scaffold(
-      appBar: AppBar(
-        title: WrappingTitle(value.value?.group.displayName ?? ''),
-      ),
+      appBar: DetailAppBar(title: value.value?.group.displayName ?? ''),
       body: AsyncBody(
         value: value,
         loadingLabel: l10n.classesLoading,

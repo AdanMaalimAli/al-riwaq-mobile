@@ -7,7 +7,6 @@ class FilterPill extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onTap,
-    this.onDark = false,
     super.key,
   });
 
@@ -15,16 +14,11 @@ class FilterPill extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
-  /// On a dark green header: gold when selected.
-  final bool onDark;
-
   @override
   Widget build(BuildContext context) {
-    final (background, text) = switch ((selected, onDark)) {
-      (true, false) => (AppColors.emerald, AppColors.goldLight),
-      (false, false) => (AppColors.surface, AppColors.text),
-      (true, true) => (AppColors.gold, AppColors.deepGreen),
-      (false, true) => (AppColors.emerald, Colors.white),
+    final (background, text) = switch (selected) {
+      true => (AppColors.emerald, AppColors.goldLight),
+      false => (AppColors.surface, AppColors.text),
     };
     return ChoiceChip(
       label: Text(label),
@@ -40,9 +34,7 @@ class FilterPill extends StatelessWidget {
         fontWeight: FontWeight.w600,
       ),
       shape: StadiumBorder(
-        side: BorderSide(
-          color: selected || onDark ? background : AppColors.border,
-        ),
+        side: BorderSide(color: selected ? background : AppColors.border),
       ),
     );
   }
