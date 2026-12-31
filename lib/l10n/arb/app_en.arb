@@ -1921,7 +1921,7 @@
   },
   "search": "Search",
   "@search": {
-    "description": "Top bar button and the search field."
+    "description": "The search field."
   },
   "searchLoading": "Searching",
   "@searchLoading": {

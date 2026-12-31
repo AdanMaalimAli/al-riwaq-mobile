@@ -2465,7 +2465,7 @@ abstract class AppLocalizations {
   /// **'{category, select, hifz{Hifz} tajweed{Tajweed} arabic{Arabic} qaida{Qaida} fiqh{Fiqh} aqidah{Aqidah} seerah{Seerah} other{Other}}'**
   String courseCategory(String category);
 
-  /// Top bar button and the search field.
+  /// The search field.
   ///
   /// In en, this message translates to:
   /// **'Search'**

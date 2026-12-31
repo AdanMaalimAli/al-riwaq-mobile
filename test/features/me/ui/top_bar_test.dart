@@ -4,6 +4,7 @@ import 'package:al_riwaq/core/data/mock/mock_db.dart';
 import 'package:al_riwaq/features/attendance/providers/attendance_sync.dart';
 import 'package:al_riwaq/features/me/providers/offline.dart';
 import 'package:al_riwaq/features/me/ui/top_bar.dart';
+import 'package:al_riwaq/features/notifications/ui/notifications_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -53,7 +54,6 @@ void main() {
   ) async {
     await pump(tester);
     for (final (k, label) in [
-      ('top-search', 'Search'),
       ('home-bell', 'Notifications'),
       ('top-avatar', 'Profile'),
     ]) {
@@ -64,8 +64,8 @@ void main() {
     }
     await tester.tapKey('top-avatar');
     expect(key('more-profile'), findsOneWidget);
-    await tester.tapKey('top-search');
-    expect(key('search-field'), findsOneWidget);
+    await tester.tapKey('home-bell');
+    expect(find.byType(NotificationsScreen), findsOneWidget);
   });
 
   testWidgets('the environment shows in dev and staging only', (tester) async {

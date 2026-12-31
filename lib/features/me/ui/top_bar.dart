@@ -18,7 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The top of every tab: the Markaz on the left; search, notifications and
+/// The top of every tab: the Markaz on the left; notifications and
 /// the user on the right; then the banners.
 class TopBar extends ConsumerWidget {
   const new({super.key});
@@ -37,14 +37,6 @@ class TopBar extends ConsumerWidget {
           child: Row(
             children: [
               const Expanded(child: _Markaz()),
-              IconButton(
-                key: const Key('top-search'),
-                tooltip: l10n.search,
-                constraints: _target,
-                color: AppColors.text,
-                onPressed: () => context.push(AppRoutes.search),
-                icon: const Icon(Icons.search),
-              ),
               IconButton(
                 key: const Key('home-bell'),
                 tooltip: unread == 0
