@@ -144,6 +144,12 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
                       onTap: () => open(AppRoutes.courses),
                     ),
                     MenuRow(
+                      key: const Key('more-people'),
+                      icon: Icons.people_outline,
+                      label: l10n.peopleTitle,
+                      onTap: () => open(AppRoutes.people),
+                    ),
+                    MenuRow(
                       icon: Icons.credit_card,
                       label: l10n.moreSubscription,
                       note: l10n.comingSoon,
@@ -151,11 +157,6 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
                     MenuRow(
                       icon: Icons.bar_chart,
                       label: l10n.moreReports,
-                      note: l10n.comingSoon,
-                    ),
-                    MenuRow(
-                      icon: Icons.people_outline,
-                      label: l10n.moreTutors,
                       note: l10n.comingSoon,
                     ),
                   ],

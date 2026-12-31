@@ -14,7 +14,7 @@ void main() {
   late MockDb db;
 
   setUp(() {
-    db = MockDb.seed(now: mondayNow)..pendingInvitations = 1;
+    db = MockDb.seed(now: mondayNow);
     db.membership = db.membership.copyWith(role: MemberRole.owner);
   });
 

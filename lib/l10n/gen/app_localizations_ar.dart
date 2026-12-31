@@ -1012,9 +1012,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get moreReports => '⁧التقارير⁩';
 
   @override
-  String get moreTutors => '⁧المعلّمون⁩';
-
-  @override
   String get signOut => '⁧تسجيل الخروج⁩';
 
   @override
@@ -1504,4 +1501,118 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get environmentStaging => '⁧اختبار⁩';
+
+  @override
+  String get peopleTitle => '⁧الأشخاص⁩';
+
+  @override
+  String get peopleParents => '⁧أولياء الأمور⁩';
+
+  @override
+  String get peopleInvitations => '⁧الدعوات⁩';
+
+  @override
+  String get peopleLoading => '⁧جارٍ تحميل الأشخاص⁩';
+
+  @override
+  String get peopleNoTutors => '⁧لا يوجد معلمون بعد⁩';
+
+  @override
+  String get peopleNoParents => '⁧لا يوجد أولياء أمور بعد⁩';
+
+  @override
+  String get peopleNoInvitations => '⁧لا توجد دعوات مفتوحة⁩';
+
+  @override
+  String peopleRole(String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'tutor': 'معلم',
+      'student': 'طالب',
+      'parent': 'ولي أمر',
+      'other': 'مالك',
+    });
+    return '⁧$_temp0⁩';
+  }
+
+  @override
+  String get inviteTitle => '⁧دعوة شخص⁩';
+
+  @override
+  String get inviteRole => '⁧الدعوة بصفة⁩';
+
+  @override
+  String get inviteEmail => '⁧البريد الإلكتروني⁩';
+
+  @override
+  String get inviteChild => '⁧الابن أو الابنة (اختياري)⁩';
+
+  @override
+  String get inviteSend => '⁧إرسال الدعوة⁩';
+
+  @override
+  String inviteSent(String email) {
+    return '⁧أُرسلت الدعوة إلى $email⁩';
+  }
+
+  @override
+  String get inviteDiscard => '⁧لم تُرسل الدعوة.⁩';
+
+  @override
+  String get inviteConflict => '⁧هذا الشخص عضو بالفعل أو لديه دعوة مفتوحة.⁩';
+
+  @override
+  String get invitePlanLimit => '⁧لا تتسع باقتك لمعلم آخر.⁩';
+
+  @override
+  String get inviteEmailInvalid => '⁧تحقق من البريد الإلكتروني.⁩';
+
+  @override
+  String invitationExpires(String date) {
+    return '⁧تنتهي في $date⁩';
+  }
+
+  @override
+  String invitationExpired(String date) {
+    return '⁧انتهت في $date⁩';
+  }
+
+  @override
+  String get invitationActions => '⁧خيارات الدعوة⁩';
+
+  @override
+  String get invitationResend => '⁧إرسال مرة أخرى⁩';
+
+  @override
+  String get invitationRevoke => '⁧إلغاء الدعوة⁩';
+
+  @override
+  String get invitationRevokeTitle => '⁧إلغاء هذه الدعوة؟⁩';
+
+  @override
+  String get invitationRevokeBody =>
+      '⁧سيتوقف الرابط المرسل في البريد عن العمل.⁩';
+
+  @override
+  String get invitationRevoked => '⁧أُلغيت الدعوة⁩';
+
+  @override
+  String get invitationAnswered => '⁧لم تعد هذه الدعوة مفتوحة.⁩';
+
+  @override
+  String get parentNoChildren => '⁧لا يوجد ابن مرتبط⁩';
+
+  @override
+  String get parentLink => '⁧ربط طالب⁩';
+
+  @override
+  String get parentUnlink => '⁧إلغاء الربط⁩';
+
+  @override
+  String parentUnlinkTitle(String name) {
+    return '⁧إلغاء ربط $name؟⁩';
+  }
+
+  @override
+  String get parentUnlinkBody =>
+      '⁧لن يتمكن ولي الأمر من رؤية الطالب، ولن يظهر للمعلمين جهةَ اتصال.⁩';
 }

@@ -1333,10 +1333,6 @@
   "@moreReports": {
     "description": "Owner menu row."
   },
-  "moreTutors": "Tutors",
-  "@moreTutors": {
-    "description": "Owner menu row."
-  },
   "signOut": "Sign out",
   "@signOut": {
     "description": "Menu row and confirm button."
@@ -1954,5 +1950,158 @@
   "environmentStaging": "Staging",
   "@environmentStaging": {
     "description": "Pill beside the Markaz name in the staging flavor."
+  },
+  "peopleTitle": "People",
+  "@peopleTitle": {
+    "description": "Screen title and owner menu row: tutors, parents and invitations."
+  },
+  "peopleParents": "Parents",
+  "@peopleParents": {
+    "description": "Filter on People."
+  },
+  "peopleInvitations": "Invitations",
+  "@peopleInvitations": {
+    "description": "Filter on People."
+  },
+  "peopleLoading": "Loading people",
+  "@peopleLoading": {
+    "description": "Read by screen readers while loading."
+  },
+  "peopleNoTutors": "No tutors yet",
+  "@peopleNoTutors": {
+    "description": "Empty list."
+  },
+  "peopleNoParents": "No parents yet",
+  "@peopleNoParents": {
+    "description": "Empty list."
+  },
+  "peopleNoInvitations": "No open invitations",
+  "@peopleNoInvitations": {
+    "description": "Empty list."
+  },
+  "peopleRole": "{role, select, tutor{Tutor} student{Student} parent{Parent} other{Owner}}",
+  "@peopleRole": {
+    "description": "Role of a person in the Markaz.",
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteTitle": "Invite someone",
+  "@inviteTitle": {
+    "description": "Screen title and the button that opens it."
+  },
+  "inviteRole": "Invite as",
+  "@inviteRole": {
+    "description": "Field label over tutor, student, parent."
+  },
+  "inviteEmail": "Email",
+  "@inviteEmail": {
+    "description": "Field label."
+  },
+  "inviteChild": "Their child (optional)",
+  "@inviteChild": {
+    "description": "Field label: the student a parent is linked to."
+  },
+  "inviteSend": "Send invitation",
+  "@inviteSend": {
+    "description": "Button."
+  },
+  "inviteSent": "Invitation sent to {email}",
+  "@inviteSent": {
+    "description": "Message after sending.",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteDiscard": "The invitation hasn't been sent.",
+  "@inviteDiscard": {
+    "description": "Dialog text when leaving the form."
+  },
+  "inviteConflict": "This person is already a member or has an open invitation.",
+  "@inviteConflict": {
+    "description": "Error when inviting."
+  },
+  "invitePlanLimit": "Your plan has no room for another tutor.",
+  "@invitePlanLimit": {
+    "description": "Error when inviting a tutor."
+  },
+  "inviteEmailInvalid": "Check the email address.",
+  "@inviteEmailInvalid": {
+    "description": "Error when inviting."
+  },
+  "invitationExpires": "Expires {date}",
+  "@invitationExpires": {
+    "description": "Under an open invitation.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationExpired": "Expired {date}",
+  "@invitationExpired": {
+    "description": "Under an invitation nobody accepted in time.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationActions": "Invitation options",
+  "@invitationActions": {
+    "description": "Tooltip of the menu button."
+  },
+  "invitationResend": "Send again",
+  "@invitationResend": {
+    "description": "Menu item."
+  },
+  "invitationRevoke": "Revoke",
+  "@invitationRevoke": {
+    "description": "Menu item and confirm button."
+  },
+  "invitationRevokeTitle": "Revoke this invitation?",
+  "@invitationRevokeTitle": {
+    "description": "Dialog title."
+  },
+  "invitationRevokeBody": "The link in the email stops working.",
+  "@invitationRevokeBody": {
+    "description": "Dialog text."
+  },
+  "invitationRevoked": "Invitation revoked",
+  "@invitationRevoked": {
+    "description": "Message after revoking."
+  },
+  "invitationAnswered": "This invitation is no longer open.",
+  "@invitationAnswered": {
+    "description": "Error when sending again or revoking."
+  },
+  "parentNoChildren": "No child linked",
+  "@parentNoChildren": {
+    "description": "Parent without a linked student."
+  },
+  "parentLink": "Link a student",
+  "@parentLink": {
+    "description": "Opens the list of students to link to this parent."
+  },
+  "parentUnlink": "Unlink",
+  "@parentUnlink": {
+    "description": "Button that removes the link between parent and student."
+  },
+  "parentUnlinkTitle": "Unlink {name}?",
+  "@parentUnlinkTitle": {
+    "description": "Dialog title; the student's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "parentUnlinkBody": "This parent will no longer see the student, and tutors will no longer see them as a contact.",
+  "@parentUnlinkBody": {
+    "description": "Dialog text."
   }
 }

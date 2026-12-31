@@ -20,6 +20,8 @@ import 'package:al_riwaq/features/me/data/api_me_repository.dart';
 import 'package:al_riwaq/features/me/data/me_repository.dart';
 import 'package:al_riwaq/features/me/providers/offline.dart';
 import 'package:al_riwaq/features/notifications/data/notifications_repository.dart';
+import 'package:al_riwaq/features/people/data/api_people_repository.dart';
+import 'package:al_riwaq/features/people/data/people_repository.dart';
 import 'package:al_riwaq/features/sessions/data/api_sessions_repository.dart';
 import 'package:al_riwaq/features/sessions/data/sessions_repository.dart';
 import 'package:al_riwaq/features/students/data/api_students_repository.dart';
@@ -53,6 +55,9 @@ List<Override> apiOverrides(AuthRepository auth) => [
   ),
   coursesRepositoryProvider.overrideWith(
     (ref) => ApiCoursesRepository(ref.watch(apiClientProvider)),
+  ),
+  peopleRepositoryProvider.overrideWith(
+    (ref) => ApiPeopleRepository(ref.watch(apiClientProvider)),
   ),
   sessionsRepositoryProvider.overrideWith(
     (ref) => ApiSessionsRepository(ref.watch(apiClientProvider)),

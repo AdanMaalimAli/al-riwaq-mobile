@@ -999,9 +999,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moreReports => 'Reports';
 
   @override
-  String get moreTutors => 'Tutors';
-
-  @override
   String get signOut => 'Sign out';
 
   @override
@@ -1480,4 +1477,118 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get environmentStaging => 'Staging';
+
+  @override
+  String get peopleTitle => 'People';
+
+  @override
+  String get peopleParents => 'Parents';
+
+  @override
+  String get peopleInvitations => 'Invitations';
+
+  @override
+  String get peopleLoading => 'Loading people';
+
+  @override
+  String get peopleNoTutors => 'No tutors yet';
+
+  @override
+  String get peopleNoParents => 'No parents yet';
+
+  @override
+  String get peopleNoInvitations => 'No open invitations';
+
+  @override
+  String peopleRole(String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'tutor': 'Tutor',
+      'student': 'Student',
+      'parent': 'Parent',
+      'other': 'Owner',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get inviteTitle => 'Invite someone';
+
+  @override
+  String get inviteRole => 'Invite as';
+
+  @override
+  String get inviteEmail => 'Email';
+
+  @override
+  String get inviteChild => 'Their child (optional)';
+
+  @override
+  String get inviteSend => 'Send invitation';
+
+  @override
+  String inviteSent(String email) {
+    return 'Invitation sent to $email';
+  }
+
+  @override
+  String get inviteDiscard => 'The invitation hasn\'t been sent.';
+
+  @override
+  String get inviteConflict =>
+      'This person is already a member or has an open invitation.';
+
+  @override
+  String get invitePlanLimit => 'Your plan has no room for another tutor.';
+
+  @override
+  String get inviteEmailInvalid => 'Check the email address.';
+
+  @override
+  String invitationExpires(String date) {
+    return 'Expires $date';
+  }
+
+  @override
+  String invitationExpired(String date) {
+    return 'Expired $date';
+  }
+
+  @override
+  String get invitationActions => 'Invitation options';
+
+  @override
+  String get invitationResend => 'Send again';
+
+  @override
+  String get invitationRevoke => 'Revoke';
+
+  @override
+  String get invitationRevokeTitle => 'Revoke this invitation?';
+
+  @override
+  String get invitationRevokeBody => 'The link in the email stops working.';
+
+  @override
+  String get invitationRevoked => 'Invitation revoked';
+
+  @override
+  String get invitationAnswered => 'This invitation is no longer open.';
+
+  @override
+  String get parentNoChildren => 'No child linked';
+
+  @override
+  String get parentLink => 'Link a student';
+
+  @override
+  String get parentUnlink => 'Unlink';
+
+  @override
+  String parentUnlinkTitle(String name) {
+    return 'Unlink $name?';
+  }
+
+  @override
+  String get parentUnlinkBody =>
+      'This parent will no longer see the student, and tutors will no longer see them as a contact.';
 }

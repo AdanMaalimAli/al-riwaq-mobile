@@ -1,3 +1,4 @@
+import 'package:al_riwaq/core/api/api_models.dart';
 import 'package:al_riwaq/core/widgets/main_shell.dart';
 import 'package:al_riwaq/features/assessments/ui/assessment_form_screen.dart';
 import 'package:al_riwaq/features/attendance/ui/attendance_screen.dart';
@@ -18,6 +19,8 @@ import 'package:al_riwaq/features/library/ui/library_screen.dart';
 import 'package:al_riwaq/features/markaz/ui/start_screen.dart';
 import 'package:al_riwaq/features/more/ui/more_screen.dart';
 import 'package:al_riwaq/features/notifications/ui/notifications_screen.dart';
+import 'package:al_riwaq/features/people/ui/invite_screen.dart';
+import 'package:al_riwaq/features/people/ui/people_screen.dart';
 import 'package:al_riwaq/features/schedule/ui/schedule_screen.dart';
 import 'package:al_riwaq/features/search/ui/search_screen.dart';
 import 'package:al_riwaq/features/sessions/ui/new_session_screen.dart';
@@ -58,6 +61,11 @@ abstract final class AppRoutes {
   static const courses = '/courses';
   static const newCourse = '/courses/new';
   static String course(String courseId) => '/courses/$courseId';
+
+  /// Owner only.
+  static const people = '/people';
+  static const invitations = '/people?tab=invitations';
+  static String invite(InvitedRole role) => '/people/invite?role=${role.name}';
 
   /// Owner only.
   static const newSession = '/schedule/new';
@@ -202,6 +210,25 @@ GoRouter createRouter({
           path: ':courseId',
           builder: (context, state) =>
               CourseFormScreen(courseId: state.pathParameters['courseId']),
+        ),
+      ],
+    ),
+    GoRoute(
+      path: AppRoutes.people,
+      builder: (context, state) => PeopleScreen(
+        tab:
+            PeopleTab.values.asNameMap()[state.uri.queryParameters['tab']] ??
+            PeopleTab.tutors,
+      ),
+      routes: [
+        GoRoute(
+          path: 'invite',
+          builder: (context, state) => InviteScreen(
+            role:
+                InvitedRole.values
+                    .asNameMap()[state.uri.queryParameters['role']] ??
+                InvitedRole.tutor,
+          ),
         ),
       ],
     ),

@@ -1715,12 +1715,6 @@ abstract class AppLocalizations {
   /// **'Reports'**
   String get moreReports;
 
-  /// Owner menu row.
-  ///
-  /// In en, this message translates to:
-  /// **'Tutors'**
-  String get moreTutors;
-
   /// Menu row and confirm button.
   ///
   /// In en, this message translates to:
@@ -2518,6 +2512,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Staging'**
   String get environmentStaging;
+
+  /// Screen title and owner menu row: tutors, parents and invitations.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get peopleTitle;
+
+  /// Filter on People.
+  ///
+  /// In en, this message translates to:
+  /// **'Parents'**
+  String get peopleParents;
+
+  /// Filter on People.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitations'**
+  String get peopleInvitations;
+
+  /// Read by screen readers while loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading people'**
+  String get peopleLoading;
+
+  /// Empty list.
+  ///
+  /// In en, this message translates to:
+  /// **'No tutors yet'**
+  String get peopleNoTutors;
+
+  /// Empty list.
+  ///
+  /// In en, this message translates to:
+  /// **'No parents yet'**
+  String get peopleNoParents;
+
+  /// Empty list.
+  ///
+  /// In en, this message translates to:
+  /// **'No open invitations'**
+  String get peopleNoInvitations;
+
+  /// Role of a person in the Markaz.
+  ///
+  /// In en, this message translates to:
+  /// **'{role, select, tutor{Tutor} student{Student} parent{Parent} other{Owner}}'**
+  String peopleRole(String role);
+
+  /// Screen title and the button that opens it.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite someone'**
+  String get inviteTitle;
+
+  /// Field label over tutor, student, parent.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite as'**
+  String get inviteRole;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get inviteEmail;
+
+  /// Field label: the student a parent is linked to.
+  ///
+  /// In en, this message translates to:
+  /// **'Their child (optional)'**
+  String get inviteChild;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Send invitation'**
+  String get inviteSend;
+
+  /// Message after sending.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation sent to {email}'**
+  String inviteSent(String email);
+
+  /// Dialog text when leaving the form.
+  ///
+  /// In en, this message translates to:
+  /// **'The invitation hasn\'t been sent.'**
+  String get inviteDiscard;
+
+  /// Error when inviting.
+  ///
+  /// In en, this message translates to:
+  /// **'This person is already a member or has an open invitation.'**
+  String get inviteConflict;
+
+  /// Error when inviting a tutor.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan has no room for another tutor.'**
+  String get invitePlanLimit;
+
+  /// Error when inviting.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the email address.'**
+  String get inviteEmailInvalid;
+
+  /// Under an open invitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires {date}'**
+  String invitationExpires(String date);
+
+  /// Under an invitation nobody accepted in time.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired {date}'**
+  String invitationExpired(String date);
+
+  /// Tooltip of the menu button.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation options'**
+  String get invitationActions;
+
+  /// Menu item.
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get invitationResend;
+
+  /// Menu item and confirm button.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke'**
+  String get invitationRevoke;
+
+  /// Dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke this invitation?'**
+  String get invitationRevokeTitle;
+
+  /// Dialog text.
+  ///
+  /// In en, this message translates to:
+  /// **'The link in the email stops working.'**
+  String get invitationRevokeBody;
+
+  /// Message after revoking.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation revoked'**
+  String get invitationRevoked;
+
+  /// Error when sending again or revoking.
+  ///
+  /// In en, this message translates to:
+  /// **'This invitation is no longer open.'**
+  String get invitationAnswered;
+
+  /// Parent without a linked student.
+  ///
+  /// In en, this message translates to:
+  /// **'No child linked'**
+  String get parentNoChildren;
+
+  /// Opens the list of students to link to this parent.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a student'**
+  String get parentLink;
+
+  /// Button that removes the link between parent and student.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink'**
+  String get parentUnlink;
+
+  /// Dialog title; the student's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink {name}?'**
+  String parentUnlinkTitle(String name);
+
+  /// Dialog text.
+  ///
+  /// In en, this message translates to:
+  /// **'This parent will no longer see the student, and tutors will no longer see them as a contact.'**
+  String get parentUnlinkBody;
 }
 
 class _AppLocalizationsDelegate

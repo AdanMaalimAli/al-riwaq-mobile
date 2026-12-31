@@ -17,6 +17,12 @@ Original design:
 3. "Your Markaz": Students, Tutors, Courses, Classes; unanswered invitations.
 4. "Today's classes": every class with its tutor. 5. Attendance over 30 days. 6. Plan: status or trial days, limits used.
 
+## People (owner)
+- Pills: Tutors (name, classes, email), Parents (name, children), Invitations (email, role, when it expires or expired). Invite button in the header.
+- Tapping a parent opens a sheet: contact details, children with Unlink, "Link a student".
+- An invitation's menu: Send again, Revoke (asks first).
+- Invite: Tutor / Student / Parent, email, and for a parent an optional child.
+
 ## Home
 Now drawn like the owner home: the header and next class are on dark green. Original design:
 1. Header: avatar initials circle (emerald, gold-light text), "Assalamu alaikum," + "Ustadh Ahmed" (20/700), bell button with red unread dot.

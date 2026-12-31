@@ -27,6 +27,8 @@ import 'package:al_riwaq/features/me/data/me_repository.dart';
 import 'package:al_riwaq/features/me/data/mock_me_repository.dart';
 import 'package:al_riwaq/features/notifications/data/mock_notifications_repository.dart';
 import 'package:al_riwaq/features/notifications/data/notifications_repository.dart';
+import 'package:al_riwaq/features/people/data/mock_people_repository.dart';
+import 'package:al_riwaq/features/people/data/people_repository.dart';
 import 'package:al_riwaq/features/sessions/data/mock_sessions_repository.dart';
 import 'package:al_riwaq/features/sessions/data/sessions_repository.dart';
 import 'package:al_riwaq/features/settings/providers/app_version.dart';
@@ -72,6 +74,7 @@ List<Override> mockOverrides(
   MeRepository? me,
   MarkazRepository? markaz,
   CoursesRepository? courses,
+  PeopleRepository? people,
   AppEnv env = AppEnv.prod,
 }) => [
   appConfigProvider.overrideWithValue(
@@ -94,6 +97,9 @@ List<Override> mockOverrides(
   ),
   coursesRepositoryProvider.overrideWithValue(
     courses ?? MockCoursesRepository(db, latency: latency),
+  ),
+  peopleRepositoryProvider.overrideWithValue(
+    people ?? MockPeopleRepository(db, latency: latency),
   ),
   sessionsRepositoryProvider.overrideWithValue(
     sessions ?? MockSessionsRepository(db, latency: latency),

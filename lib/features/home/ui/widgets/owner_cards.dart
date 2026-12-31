@@ -13,12 +13,16 @@ class OwnerNumbers extends StatelessWidget {
     required this.dashboard,
     required this.onStudents,
     required this.onCourses,
+    required this.onTutors,
+    required this.onInvitations,
     super.key,
   });
 
   final MarkazDashboard dashboard;
   final VoidCallback onStudents;
   final VoidCallback onCourses;
+  final VoidCallback onTutors;
+  final VoidCallback onInvitations;
 
   @override
   Widget build(BuildContext context) {
@@ -36,9 +40,11 @@ class OwnerNumbers extends StatelessWidget {
               onTap: onStudents,
             ),
             StatTile(
+              key: const Key('owner-tutors'),
               icon: Icons.school_outlined,
               value: d.tutors,
               label: l10n.ownerTutors,
+              onTap: onTutors,
             ),
           ],
         ),
@@ -61,23 +67,37 @@ class OwnerNumbers extends StatelessWidget {
         ),
         if (d.pendingInvitations > 0) ...[
           const SizedBox(height: 10),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(14),
-              child: Row(
-                children: [
-                  const IconBadge(icon: Icons.mail_outline, highlighted: true),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      l10n.ownerInvitations(d.pendingInvitations),
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
+          Pressable(
+            child: Card(
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                key: const Key('owner-invitations'),
+                onTap: onInvitations,
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Row(
+                    children: [
+                      const IconBadge(
+                        icon: Icons.mail_outline,
+                        highlighted: true,
                       ),
-                    ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          l10n.ownerInvitations(d.pendingInvitations),
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                      const Icon(
+                        Icons.chevron_right,
+                        color: AppColors.textSecondary,
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
             ),
           ),

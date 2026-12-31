@@ -49,8 +49,21 @@ class MockDb {
   /// What the API would say limits the caller, for the banner; set in tests.
   MarkazRestriction? restriction;
 
-  /// Invitations nobody has answered yet.
-  int pendingInvitations = 0;
+  /// Every invitation, by id.
+  final invitations = <String, Invitation>{};
+
+  /// Nothing runs when an invitation expires, so it is worked out.
+  InvitationStatus invitationStatus(Invitation i) =>
+      i.status == InvitationStatus.pending && !i.expiresAt.isAfter(clock())
+      ? InvitationStatus.expired
+      : i.status;
+
+  Iterable<Invitation> get pendingInvitations => invitations.values.where(
+    (i) => invitationStatus(i) == InvitationStatus.pending,
+  );
+
+  /// Members with the parent role, linked to a student or not.
+  final parentIds = <String>{};
 
   /// The caller's memberships in other Markaz.
   final List<Membership> otherMemberships = [];
@@ -64,6 +77,9 @@ class MockDb {
 
   /// Active courses the plan allows.
   static const maxCourses = 5;
+
+  /// Tutors and pending tutor invitations the plan allows.
+  static const maxTutors = 3;
   final lessons = <String, LessonSummary>{};
 
   /// Lesson notes and materials, by lesson id.
@@ -342,6 +358,7 @@ class MockDb {
     ];
     for (final (i, (id, first, last, studentId, relation)) in parents.indexed) {
       _person(id, first, last, '+254 711 200 0${i + 10}');
+      parentIds.add(id);
       final parent = users[id]!;
       guardians.add(
         Guardian(
@@ -357,6 +374,23 @@ class MockDb {
             phone: parent.phone,
           ),
         ),
+      );
+    }
+
+    for (final (id, email, role, daysAgo) in [
+      ('invitation_tutor', 'abdullahi.yusuf@example.com', MemberRole.tutor, 2),
+      ('invitation_parent', 'mariam.ali@example.com', MemberRole.parent, 40),
+    ]) {
+      final sentAt = now.subtract(Duration(days: daysAgo));
+      invitations[id] = Invitation(
+        id: id,
+        email: email,
+        role: role,
+        studentId: null,
+        status: InvitationStatus.pending,
+        invitedById: tutorId,
+        expiresAt: sentAt.add(const Duration(days: 30)),
+        createdAt: sentAt,
       );
     }
 

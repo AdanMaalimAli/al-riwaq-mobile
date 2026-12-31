@@ -76,7 +76,7 @@ void main() {
         expect(find.text(label), findsOneWidget);
       }
       expect(key('more-owner'), findsNothing);
-      for (final label in ['Subscription', 'Reports', 'Tutors']) {
+      for (final label in ['Subscription', 'Reports', 'People']) {
         expect(find.text(label), findsNothing);
       }
       await expectLater(
@@ -90,7 +90,7 @@ void main() {
       await openMore(tester);
 
       expect(find.text('Al-Noor Islamic Academy · Owner'), findsOneWidget);
-      for (final label in ['Subscription', 'Reports', 'Tutors']) {
+      for (final label in ['Subscription', 'Reports', 'People']) {
         expect(find.text(label), findsOneWidget);
       }
     });

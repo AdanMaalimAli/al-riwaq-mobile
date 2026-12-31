@@ -37,10 +37,10 @@ class MockMarkazRepository extends MockRepository implements MarkazRepository {
     return MarkazDashboard(
       students: students,
       tutors: tutors,
-      parents: {for (final g in db.guardians) g.parentId}.length,
+      parents: db.parentIds.length,
       courses: courses,
       classes: db.classGroups.values.where((g) => g.active).length,
-      pendingInvitations: db.pendingInvitations,
+      pendingInvitations: db.pendingInvitations.length,
       sessionsToday: SessionsToday(
         scheduled: today(ClassStatus.scheduled),
         live: today(ClassStatus.live),
@@ -61,12 +61,16 @@ class MockMarkazRepository extends MockRepository implements MarkazRepository {
           name: 'Starter',
           maxStudents: 30,
           maxCourses: MockDb.maxCourses,
-          maxTutors: 3,
+          maxTutors: MockDb.maxTutors,
         ),
         used: PlanUsage(
           maxStudents: students,
           maxCourses: courses,
-          maxTutors: tutors + db.pendingInvitations,
+          maxTutors:
+              tutors +
+              db.pendingInvitations
+                  .where((i) => i.role == MemberRole.tutor)
+                  .length,
         ),
       ),
     );
